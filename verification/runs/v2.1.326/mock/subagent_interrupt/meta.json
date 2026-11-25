@@ -1,0 +1,10 @@
+{
+  "scenario": "subagent_interrupt",
+  "target": "mock",
+  "sessionId": "f7eaf176-4bc3-4809-a169-c6ea2654f4ea",
+  "r1": {
+    "code": 1,
+    "signal": null,
+    "stderr": ""
+  }
+}

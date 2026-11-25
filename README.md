@@ -44,14 +44,15 @@ verification/             CLI change-verification pipeline and recordings
   shape.mjs               shape inference, sequence signatures, diffs
   scenarios-2.1.311.md    recorded behaviour of 2.1.311, with the verified Agent map fields
   static.md / runtime.md / triage.md    pipeline design
-  runs/v2.1.311/, runs/v2.1.325/        recordings
+  runs/v2.1.311/, v2.1.325/, v2.1.326/   recordings
   scenario-docgen/        generator for scenarios-2.1.311.md; orig/ has the harness scripts before the new scenarios
 tools/                    manifest extractors (SDK types, binary strings, --help, settings schema, changelog)
 reference/                third-party material, about 1.6 GB, not for git
-  cli-bins/               darwin-arm64 CLI binaries 2.1.311 and 2.1.325 (integrity- and SHA-256-verified)
-  sdk-pkgs/               Agent SDK packages 0.3.278 / 0.3.300 / 0.3.311 / 0.3.325
+  cli-bins/               darwin-arm64 CLI binaries 2.1.311, 2.1.325, 2.1.326 (integrity- and SHA-256-verified)
+  sdk-pkgs/               Agent SDK packages 0.3.278 / 0.3.300 / 0.3.311 / 0.3.325 / 0.3.326
   vsix-2.1.311/           official extension 2.1.311 (darwin-arm64), unpacked
   vsix-2.1.325/           official extension 2.1.325 (linux-x64), unpacked
+  vsix-2.1.326/           official extension 2.1.326 (darwin-arm64), unpacked
   changelogs/             CLI and SDK changelog snapshots
 ```
 

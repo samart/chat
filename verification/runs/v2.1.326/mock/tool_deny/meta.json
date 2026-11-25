@@ -1,0 +1,10 @@
+{
+  "scenario": "tool_deny",
+  "target": "mock",
+  "sessionId": "c71aed5c-f7f4-4805-8fd7-8a267e73faeb",
+  "r1": {
+    "code": 0,
+    "signal": null,
+    "stderr": ""
+  }
+}

@@ -86,7 +86,7 @@ Conditional flags, each mapped from a plugin option:
 | `--permission-mode <mode>` | mode picker | `default`, `acceptEdits`, `plan`, `bypassPermissions` |
 | `--thinking=adaptive` / `--thinking=disabled` / `--max-thinking-tokens N` | thinking toggle | Extended thinking |
 | `--effort <level>` | effort picker | Reasoning effort |
-| `--mcp-config <json>` / `--strict-mcp-config` | plugin-provided MCP servers | Adds servers (e.g. the IDE server, section 7) |
+| `--mcp-config <json>` / `--strict-mcp-config` | plugin-provided MCP servers | Adds servers (e.g. the IDE server, section 7). With SDK 0.3.326+, set `mcpServersDelivery: 'argv'` explicitly while the CLI is below 2.1.326 (section 13, 2.1.326 report) |
 | `--add-dir <path>` | multi-root workspace | Extra readable/writable roots |
 | `--setting-sources user,project,local` | workspace trust | Which settings files load. The 2.1.311 reference always passes all three; dropping `project,local` for untrusted folders is this plugin's own rule (section 10) |
 | `--allowedTools` / `--disallowedTools` / `--tools` | plugin policy | Tool allow/deny lists |
@@ -254,7 +254,7 @@ Ignore these Internal subtypes: everything prefixed `ui_`, `remote_control`, `ch
 | --- | --- | --- | --- |
 | `can_use_tool` | `tool_name`, `input`, `tool_use_id`, `permission_suggestions`, `blocked_path`, `decision_reason`, `title`, `description`, `agent_id` | allow / deny result (section 6) | Approval card |
 | `hook_callback` | `callback_id`, `input`, `tool_use_id` | hook output JSON | Host-implemented hooks (e.g. capture a file baseline before `Edit` for diffs) |
-| `mcp_message` | `server_name`, JSON-RPC `message` | `{"mcp_response": <JSON-RPC reply>}` | In-process MCP servers (section 7) |
+| `mcp_message` | `server_name`, JSON-RPC `message` | `{"mcp_response": <JSON-RPC reply>}`, echoing the request `id` unchanged (a number in 2.1.311, a string from 2.1.326) | In-process MCP servers (section 7) |
 | `elicitation` | `mcp_server_name`, `message`, `requested_schema`, `url` | `{action: "accept" \| "decline" \| "cancel", content}`; SDK default when unhandled: `{action: "decline"}` | MCP server input form or URL prompt |
 | `request_user_dialog` | `dialog_kind`, `payload` | dialog-specific; a kind you did not declare: `{behavior: "cancelled"}` | Observed; only kinds you declare in `supportedDialogKinds`. The 2.1.311 reference declares three: `refusal_fallback_prompt`, `fable_overage_consent_prompt`, `auto_mode_server_fallback` (`send_to_project_remote_control_offer` is 2.1.325+) |
 
@@ -546,7 +546,7 @@ One record per agent, keyed by `task_id`. Before the CLI sends `task_started`, a
 | `system/task_started` with `task_type: "local_agent"` | Create the record, or rename the provisional `call:<tool_use_id>` record. Every `task_started` also goes into a foreground-call list with `task_type`, `tool_use_id`, `is_backgrounded` and `skip_transcript`. Other task types (`local_workflow`, shell) go to the separate background-task list |
 | `system/task_progress` | Update usage, summary, recent tools. If the record is `stopped` with `processEnded` (the process restarted and the agent is still running), set it back to `working` and clear `endTime` |
 | `system/task_updated` (`patch.status`, `error`, `end_time`, `is_backgrounded`) | Status transitions (`endTime` = `end_time`, else the existing value, else now; clears `processEnded`); foreground ↔ background |
-| `system/task_notification` (`status`, `summary`, `usage`, `output_file`) | Final status and result; end time |
+| `system/task_notification` (`status`, `summary`, `usage`, `output_file`) | Final status and result; end time. A later notification for the same task replaces the earlier one. 2.1.326+ (internal): show `handback_report` instead of `summary` when present (its `warning` above its `text`); `summary_is_report: true` marks `summary` as the final report |
 | `system/background_tasks_changed` (`tasks[]`) | Reconcile the background list; drop backgrounded agents no longer listed |
 | `assistant` with `tool_use` named `Agent` or `Task` | Link the record to its call, or create a provisional `call:<tool_use_id>` record if no task exists yet; take `model` and the parent from the message's `parent_tool_use_id` |
 | any message with `parent_tool_use_id` | Belongs to that subagent: hide it from the main transcript and show it in the agent's detail view |
@@ -638,6 +638,7 @@ Every failure leaves the tab in a recoverable state with one clear next action. 
 - **Permission integrity**: only the user's click resolves an approval (section 6), and "always allow" rules come only from the CLI's suggestions.
 - **Workspace trust** gates project settings (section 10).
 - **Child env hygiene**: pass through only what the user configured plus the variables in section 3; log env names, never values.
+- **MCP secrets on the command line**: `--mcp-config` puts each server's `env` and `headers` in the child's argv, which other users of the machine can read. From CLI 2.1.326, send them in `initialize` instead (`mcpServersDelivery: 'initialize'`); until then, avoid putting secrets in plugin-provided MCP server configs.
 - **Local IDE server** (if exposed over WebSocket): follow the terminal-attach contract in section 7: `127.0.0.1` only, random port 10000–65535, a random-UUID `authToken` checked on every upgrade (`x-claude-code-ide-authorization`, close 1008 otherwise), lockfile in a `0700` directory with mode `0600`, deleted on dispose.
 
 ## Delivery plan
@@ -724,7 +725,7 @@ An item can be both R and A (render it now, build proper UI later); the more sev
 ### Release gating
 
 - **min**: computed — the oldest CLI that has every item in the consumption manifest. Enforced at startup (section 3). For this spec's baseline consumption, that is 2.1.311.
-- **recommended**: an exact pinned version; moving it needs a person to approve the report. Currently 2.1.311 (SDK 0.3.311); 2.1.325 is tested and Ready (report below).
+- **recommended**: an exact pinned version; moving it needs a person to approve the report. Currently 2.1.311 (SDK 0.3.311); 2.1.325 and 2.1.326 are tested and Ready (reports below).
 - **maxTested**: newer CLIs still run, with a non-blocking "untested version" notice.
 - **blocked**: a remote list of known-bad versions that can be changed without shipping the plugin.
 - **Cadence**: nightly `npm view @anthropic-ai/claude-agent-sdk dist-tags`; on a new version run the free signals and triage. Run paid scenarios only when B or U touches CLI → host message shapes, a default changes, or the minor version bumps.
@@ -766,7 +767,7 @@ Real output from running both pipelines on 2.1.278, 2.1.300 and 2.1.325 (no mode
 - 300 → 325: new `system:session_writes_lost`; new control request `set_has_subscribers` (in neither changelog); `reload_plugins` gained `add_plugins` and `refuse_if_busy`; settings gained `autoMode` and `permissions.blockWritesOutsideWorkingDirectories`.
 - Runtime: API errors arrive as `result` with `subtype: "success"` **and** `is_error: true`, plus `terminal_reason` and `api_error_status`; an interrupt ends with `error_during_execution`. Shape diff flagged `commands[].builtin` missing on plugin-provided commands.
 - Probe trick: an unknown subtype returns "Unsupported control request subtype: X", and a bad `set_permission_mode` lists every valid mode, so capability checks need no model call.
-- Runtime diff between two real binaries: done for 2.1.311 → 2.1.325, below.
+- Runtime diff between two real binaries: done for 2.1.311 → 2.1.325 and 2.1.325 → 2.1.326, below.
 
 ### Adoption report: 2.1.311 → 2.1.325
 
@@ -808,5 +809,27 @@ Noise caught and excluded: 2.1.311 emits a `system/informational` billing notice
 | R | Extension handles `system/session_writes_lost`, `plugin_install`, `notification`, `dev_intent` | Same as the R rows above; tolerant reader covers them until then |
 | I | `voice_call_talk`, cloud-session requests, `reload_plugins.refuse_if_busy` | Non-goals / unused |
 | I | 2.1.311-only command `claude-vscode.createWorktree`; one setting description changed | None |
+
+### Adoption report: 2.1.325 → 2.1.326
+
+**Verdict: Ready. Nothing the plugin consumes broke; one setting must be made explicit before the SDK is upgraded.** Run on 2026-11-25. The SDK 0.3.326 tarball and the darwin-arm64 binary package matched their npm integrity hashes, and the binary matched the SHA-256 in the SDK's `manifest.json`. The 2.1.326 VSIX bundles the same binary. The full free suite (hermetic probe + 36 mock scenarios) passed on 2.1.326. Compared with 2.1.311 on the same 36 scenarios, every message shape change is additive. The probe catalog (commands, permission modes, hook events, accepted control subtypes) is unchanged apart from one new `initialize` key. Sequence differences were timing only: a `set_permission_mode` reply ordered differently, collapsed text deltas, and a background-stop race. Evidence: `verification/diff-{sdk,bin,ext,settings}-*-326.md`, `verification/changelog-{sdk,cli}-325-326.json`, recordings in `verification/runs/v2.1.326/`.
+
+| Class | Item | Evidence | Plugin action |
+| --- | --- | --- | --- |
+| B (latent) | SDK 0.3.326 deprecates sending `mcpServers` on the command line (today's default, `mcpServersDelivery: 'argv'`). A later SDK changes the default to `'initialize'`, which a CLI older than the bundled one cannot read: the SDK ends those sessions with an error. Leaving the option unset with `pathToClaudeCodeExecutable` emits a `DeprecationWarning` (`CLAUDE_SDK_MCP_SERVERS_ARGV_DEPRECATED`) | `sdk.d.ts` 0.3.326, SDK changelog | While the pinned CLI is below 2.1.326, set `mcpServersDelivery: 'argv'` explicitly. A raw-protocol host keeps `--mcp-config` and never sends `initialize.mcpServers` |
+| A | `initialize.mcpServers` (read only under `--await-initialize`, handled like one `--mcp-config` item) with `mcp_servers_applied` in the response; absence of the field means not applied | `sdk.d.ts`, binary strings (absent from 2.1.311 and 2.1.325) | Once the minimum CLI is 2.1.326, switch to `'initialize'`: it keeps MCP server `env` and `headers` off the command line, where other users of the machine can read them (section 11) |
+| A | `system/task_notification` gains `summary_is_report` and `handback_report` (internal) | Mock runs, binary schema text | Agent map: when `handback_report` is present, show it (with its `warning` above its `text`) instead of `summary`; when `summary_is_report` is true, `summary` is the final report ("Agent map", events table) |
+| A | Interrupted turns (`result` `error_during_execution`) now carry full `modelUsage`, including `thinkingTokens` and cost | Mock runs (empty in 2.1.325) | The cost and context meters can update after Stop |
+| A | `cancel_async_message` response names the dropped message (`message_uuid`) | SDK changelog | Remove the matching pending bubble by id |
+| R | Requests to SDK (in-process) MCP servers use a **string** JSON-RPC `id` instead of a number | SDK changelog | Echo `id` unchanged. The Go client passes it through as raw JSON; a server handler that parses it as an integer breaks |
+| R | Built-in tool `ProposeGoal` renamed `SetGoal` | `BUILTIN_TOOL_NAMES` | Generic tool card until a renderer exists |
+| R | `user` `tool_result` without `tool_result_meta` when a stopped subagent's tool call is rejected | Mock run `subagent_stop_bg` | Treat `tool_result_meta` as optional |
+| R | New `system/informational` warnings: `managed_mcp_arrived`, and a tool-list entry that does not look like a complete rule | SDK changelog | Informational row; no new type |
+| I | `initialize.hooks_when_unanswered_kept` (internal; counts hook matchers whose `whenUnanswered` was kept) | Probe | Unused |
+| I | Internal cloud-session subtypes `late_allow_not_run`, `set_message_waiting`, `prompt_draft_activity` | Binary strings; the binary labels the two requests as sent by a cloud client, not a host | Non-goal |
+| I | Description-only changes to 28 flags, 9 hidden flags, 14 slash commands, 5 settings; 16 env-var names added, 4 removed | `diff-bin-325-326.md`, `diff-settings-311-326.md` | None |
+| I | Extension 2.1.326: new setting `claudeCode.promptSuggestions` (default `true`) now feeds `promptSuggestions`; internal session-usage reporting. Control subtypes, flags, environment, trust handling, dialog kinds, commands and keybindings unchanged | Static read of both `extension.js` bundles and `package.json` | Make prompt-suggestion chips a user setting, default on, as the reference now does |
+
+Changelog cross-check: the SDK changelog explains 2 of the 9 SDK surface changes and the CLI changelog 29 of 53 binary changes. Silent ones include the `SetGoal` rename and the three new internal subtypes.
 
 The trial scripts and manifests are in `verification/` and `tools/` in this repo.

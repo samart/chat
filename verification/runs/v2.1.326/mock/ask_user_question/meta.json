@@ -1,0 +1,10 @@
+{
+  "scenario": "ask_user_question",
+  "target": "mock",
+  "sessionId": "19e7fe3c-1610-4090-8f9e-11a65c8b1020",
+  "r1": {
+    "code": 0,
+    "signal": null,
+    "stderr": ""
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "bin": "/Users/user/Development/ai/chat-interface-specs/reference/cli-bins/2.1.326/x/package/claude",
+  "args": [
+    "-p",
+    "--input-format",
+    "stream-json",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--permission-prompt-tool",
+    "stdio",
+    "--include-partial-messages",
+    "--model",
+    "haiku",
+    "--max-turns",
+    "1",
+    "--max-budget-usd",
+    "0.01",
+    "--no-session-persistence",
+    "--mcp-config",
+    "{\"mcpServers\":{\"probe_sdk\":{\"type\":\"sdk\",\"name\":\"probe_sdk\"},\"probe_stdio\":{\"type\":\"stdio\",\"command\":\"/opt/homebrew/Cellar/node/24.10.0/bin/node\",\"args\":[\"/Users/user/Development/ai/chat-interface-specs/verification/fake-mcp.mjs\"]},\"probe_broken\":{\"type\":\"stdio\",\"command\":\"/nonexistent/mcp-server-binary\",\"args\":[]}}}",
+    "--strict-mcp-config",
+    "--debug-file",
+    "/Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.326/hermetic/debug.log",
+    "--setting-sources="
+  ],
+  "cwd": "/Users/user/Development/ai/chat-interface-specs/probe-cwd/2.1.326-hermetic",
+  "mode": "isolated"
+}

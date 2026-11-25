@@ -1,0 +1,10 @@
+{
+  "scenario": "subagent_bg_interrupt_affordance",
+  "target": "mock",
+  "sessionId": "13aa4308-ba6f-4b47-8b65-f0208cb65ce3",
+  "r1": {
+    "code": 0,
+    "signal": null,
+    "stderr": ""
+  }
+}

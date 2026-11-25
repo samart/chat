@@ -1,0 +1,717 @@
+[
+  {
+    "section": "settings",
+    "key": "allowManagedPermissionRulesOnly",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "347bbd8517"
+      },
+      "to": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "d4ac05326f"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "allowedHttpHookUrls",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "array<string>",
+        "descHash": "96852b1af6"
+      },
+      "to": {
+        "optional": true,
+        "type": "array<string>",
+        "descHash": "dc8728c7b6"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "allowedProviders",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "array<enum(anthropic|anthropicAws|bedrock|customEndpoint|foundry|gateway|mantle|vertex)>",
+        "descHash": "db4dde2db1"
+      },
+      "to": {
+        "optional": true,
+        "type": "array<enum(anthropic|anthropicAws|bedrock|customEndpoint|foundry|gateway|mantle|vertex)>",
+        "descHash": "cf0cf6dbe6"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "askUserQuestionTimeout",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "enum(10m|5m|60s|never)",
+        "descHash": "fdcc1b40d2"
+      },
+      "to": {
+        "optional": true,
+        "type": "enum(10m|5m|60s|never)",
+        "descHash": "3de509ff4d"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "attributionProject",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "string",
+        "descHash": "f21966b7f1"
+      },
+      "to": {
+        "optional": true,
+        "type": "string",
+        "descHash": "25259d4532"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "attributionProjectPolicy.default",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "string",
+        "descHash": "9103a3bbe1"
+      },
+      "to": {
+        "optional": true,
+        "type": "string",
+        "descHash": "0e76a71217"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "autoMode",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "object",
+      "descHash": "a6271c3a76"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "autoMode.allow",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "array<string>",
+      "descHash": "0dd37b3c67"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "autoMode.classifyAllShell",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "boolean",
+      "descHash": "cbe5033894"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "autoMode.environment",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "array<string>",
+      "descHash": "c7e0777343"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "autoMode.hard_deny",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "array<string>",
+      "descHash": "5bb6b705c2"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "autoMode.soft_deny",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "array<string>",
+      "descHash": "e4422c0fb6"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "bashEditDiffEnabled",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "d444a71aab"
+      },
+      "to": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "71bafde818"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "blockedMarketplaces",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "array<object>",
+        "descHash": "61d0152e62"
+      },
+      "to": {
+        "optional": true,
+        "type": "array<object>",
+        "descHash": "cdb0953dbc"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "cleanupPeriodDays",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "integer",
+        "descHash": "6a0d411c71"
+      },
+      "to": {
+        "optional": true,
+        "type": "integer",
+        "descHash": "385e6157d4"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "desktopSessionCleanupPeriodDays",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "integer",
+        "descHash": "cdb1627f29"
+      },
+      "to": {
+        "optional": true,
+        "type": "integer",
+        "descHash": "30f22a0dbd"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "disableArtifact",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "c2929b9c55",
+        "deprecated": true
+      },
+      "to": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "0a04c43c03",
+        "deprecated": true
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "disableClaudeAiConnectors",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "3def3c8058"
+      },
+      "to": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "a11eb658a3"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "disableReplyCheck",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "boolean",
+      "descHash": "5302c979b2"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "disableWindowsBashCommandSplit",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "boolean",
+      "descHash": "9d92e0b4c9"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "enableArtifact",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "c8e02f48d3"
+      },
+      "to": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "916c6d3d3d"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "enabledPlugins",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "object",
+        "descHash": "3e58a1db79"
+      },
+      "to": {
+        "optional": true,
+        "type": "object",
+        "descHash": "795d624b4f"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "fastMode",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "50862998fd"
+      },
+      "to": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "7165130dff"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "forceLoginMethod",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "enum(claudeai|console|gateway)",
+        "descHash": "a643cf21a6"
+      },
+      "to": {
+        "optional": true,
+        "type": "enum(claudeai|console|gateway)",
+        "descHash": "3c716fc389"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "httpHookAllowedEnvVars",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "array<string>",
+        "descHash": "574d385b05"
+      },
+      "to": {
+        "optional": true,
+        "type": "array<string>",
+        "descHash": "acc899581c"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "idleCompaction",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "c23246b964"
+      },
+      "to": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "ab3180862e"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "permissions.blockReadsExemptPaths",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "array<string>",
+      "descHash": "270bc15679"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "permissions.blockReadsOutsideWorkingDirectories",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "97bf5bd80b"
+      },
+      "to": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "9db7e205fa"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "permissions.blockWritesOutsideWorkingDirectories",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "boolean",
+      "descHash": "3f6ce4529d"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "permissions.denyInsteadOfPrompting",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "boolean",
+      "descHash": "6c2f13201f"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "permissions.disableAutoMode",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "enum(disable)",
+      "descHash": "07cb3e81bf"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "permissions.workingDirectoriesAsGiven",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "array<string>",
+      "descHash": "4ef012ae21"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "pluginSuggestionMarketplaces",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "array<string>",
+        "descHash": "045e3776e7"
+      },
+      "to": {
+        "optional": true,
+        "type": "array<string>",
+        "descHash": "68dda27ead"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "prependPlugins",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "array<string>",
+        "descHash": "5585728239"
+      },
+      "to": {
+        "optional": true,
+        "type": "array<string>",
+        "descHash": "f0ea37c95f"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sandbox.autoAllowBashIfSandboxed",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "e3b0c44298"
+      },
+      "to": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "70a01797f7"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sandbox.excludedCommands",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "array<string>",
+        "descHash": "4e96f2ed54"
+      },
+      "to": {
+        "optional": true,
+        "type": "array<string>",
+        "descHash": "b5e8a6c478"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sandbox.failIfUnavailable",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "a31227547b"
+      },
+      "to": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "22b8194dea"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sandbox.filesystem.disabled",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "7ca1dcb57d"
+      },
+      "to": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "9e9a199bfa"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sandbox.network.allowMachLookup",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "array<string>",
+        "descHash": "9520619817"
+      },
+      "to": {
+        "optional": true,
+        "type": "array<string>",
+        "descHash": "326d78147b"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "skipAutoPermissionPrompt",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "boolean",
+      "descHash": "0a84423aaf"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sshHostCommands",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "array<any>",
+        "descHash": "b885e09f4b"
+      },
+      "to": {
+        "optional": true,
+        "type": "array<any>",
+        "descHash": "9753f6abfd"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "subagentStatusLine",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "object",
+        "descHash": "c575892368"
+      },
+      "to": {
+        "optional": true,
+        "type": "object",
+        "descHash": "687d6f57e0",
+        "deprecated": true
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "useAutoModeDuringPlan",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "boolean",
+      "descHash": "090fdd70cd"
+    }
+  }
+]

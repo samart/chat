@@ -1,0 +1,10 @@
+{
+  "scenario": "plan_mode",
+  "target": "mock",
+  "sessionId": "b220526d-dbed-4c05-909e-2ac6e44f3b0f",
+  "r1": {
+    "code": 0,
+    "signal": null,
+    "stderr": ""
+  }
+}

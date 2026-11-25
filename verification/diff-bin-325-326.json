@@ -1,0 +1,1057 @@
+[
+  {
+    "section": "cliFlags",
+    "key": "--add-dir",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "7eafefb67f",
+        "optional": true,
+        "type": "<directories...>"
+      },
+      "to": {
+        "descHash": "63ecb1ba6c",
+        "optional": true,
+        "type": "<directories...>"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--append-system-prompt",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "53091b8a98",
+        "optional": true,
+        "type": "<prompt>"
+      },
+      "to": {
+        "descHash": "60b10c97ab",
+        "optional": true,
+        "type": "<prompt>"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--brief",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "0226dd0aa8",
+        "optional": true,
+        "type": "boolean"
+      },
+      "to": {
+        "descHash": "da54571d3e",
+        "optional": true,
+        "type": "boolean"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--chrome",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "026303a382",
+        "optional": true,
+        "type": "boolean"
+      },
+      "to": {
+        "descHash": "12c2fac262",
+        "optional": true,
+        "type": "boolean"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--effort",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "ee2d6e33e5",
+        "optional": true,
+        "type": "<level>"
+      },
+      "to": {
+        "descHash": "bb94630413",
+        "optional": true,
+        "type": "<level>"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--email",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "2c35132263",
+        "optional": true,
+        "type": "<email>"
+      },
+      "to": {
+        "descHash": "cc0af1a5a4",
+        "optional": true,
+        "type": "<email>"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--fallback-model",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "47b1dd7d41",
+        "optional": true,
+        "type": "<model>"
+      },
+      "to": {
+        "descHash": "c125c2a92e",
+        "optional": true,
+        "type": "<model>"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--file",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "26f4f61397",
+        "optional": true,
+        "type": "<specs...>"
+      },
+      "to": {
+        "descHash": "e9c9b58f01",
+        "optional": true,
+        "type": "<specs...>"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--force",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "15dd235821",
+        "optional": true,
+        "type": "boolean"
+      },
+      "to": {
+        "descHash": "10d0e02737",
+        "optional": true,
+        "type": "boolean"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--from-pr",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "a917f3c634",
+        "optional": true,
+        "type": "[value]"
+      },
+      "to": {
+        "descHash": "eea114f474",
+        "optional": true,
+        "type": "[value]"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--interactive",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "9aaa474c58",
+        "optional": true,
+        "type": "boolean"
+      },
+      "to": {
+        "descHash": "1277c24d10",
+        "optional": true,
+        "type": "boolean"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--keep-temp",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "9fb2de3757",
+        "optional": true,
+        "type": "boolean"
+      },
+      "to": {
+        "descHash": "0bcc0d67a9",
+        "optional": true,
+        "type": "boolean"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--model",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "ede5567e6b",
+        "optional": true,
+        "type": "<model>"
+      },
+      "to": {
+        "descHash": "cb904b96ca",
+        "optional": true,
+        "type": "<model>"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--no-browser",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "64c1fd2c09",
+        "optional": true,
+        "type": "boolean"
+      },
+      "to": {
+        "descHash": "a3aa201a0b",
+        "optional": true,
+        "type": "boolean"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--no-chrome",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "c3ba67a0cc",
+        "optional": true,
+        "type": "boolean"
+      },
+      "to": {
+        "descHash": "b6cec1e8b6",
+        "optional": true,
+        "type": "boolean"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--no-post",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "18c39485ed",
+        "optional": true,
+        "type": "boolean"
+      },
+      "to": {
+        "descHash": "ee59514344",
+        "optional": true,
+        "type": "boolean"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--no-session-persistence",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "8408abe4dd",
+        "optional": true,
+        "type": "boolean"
+      },
+      "to": {
+        "descHash": "a180b31bdb",
+        "optional": true,
+        "type": "boolean"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--port",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "0417c187df",
+        "optional": true,
+        "type": "<port>"
+      },
+      "to": {
+        "descHash": "e3c0af9a7c",
+        "optional": true,
+        "type": "<port>"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--prompt-suggestions",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "choices": [
+          "0",
+          "1",
+          "false",
+          "no",
+          "off",
+          "on",
+          "true",
+          "yes"
+        ],
+        "descHash": "e0a2449494",
+        "optional": true,
+        "type": "[value]"
+      },
+      "to": {
+        "choices": [
+          "0",
+          "1",
+          "false",
+          "no",
+          "off",
+          "on",
+          "true",
+          "yes"
+        ],
+        "descHash": "de19f07bac",
+        "optional": true,
+        "type": "[value]"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--resume",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "0197671c5b",
+        "optional": true,
+        "type": "[value]"
+      },
+      "to": {
+        "descHash": "ed7b96895a",
+        "optional": true,
+        "type": "[value]"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--settings",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "d97cde6cb0",
+        "optional": true,
+        "type": "<file-or-json>"
+      },
+      "to": {
+        "descHash": "461825a3f8",
+        "optional": true,
+        "type": "<file-or-json>"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--sso",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "630384b986",
+        "optional": true,
+        "type": "boolean"
+      },
+      "to": {
+        "descHash": "a1499859a0",
+        "optional": true,
+        "type": "boolean"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--text",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "4c3c06e846",
+        "optional": true,
+        "type": "boolean"
+      },
+      "to": {
+        "descHash": "d73dbc9ebb",
+        "optional": true,
+        "type": "boolean"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--tools",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "a3ce401af8",
+        "optional": true,
+        "type": "<tools...>"
+      },
+      "to": {
+        "descHash": "ba8632e1b6",
+        "optional": true,
+        "type": "<tools...>"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--transport",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "a310544e79",
+        "optional": true,
+        "type": "<transport>"
+      },
+      "to": {
+        "descHash": "8c0d5e7d2b",
+        "optional": true,
+        "type": "<transport>"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--verbose",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "b4e77cd9ef",
+        "optional": true,
+        "type": "boolean"
+      },
+      "to": {
+        "descHash": "7fb4830faa",
+        "optional": true,
+        "type": "boolean"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--with",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "33ed744ce8",
+        "optional": true,
+        "type": "<components...>"
+      },
+      "to": {
+        "descHash": "95cc47a424",
+        "optional": true,
+        "type": "<components...>"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--worktree",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "d0d4c90980",
+        "optional": true,
+        "type": "[name]"
+      },
+      "to": {
+        "descHash": "1e9a10d013",
+        "optional": true,
+        "type": "[name]"
+      }
+    }
+  },
+  {
+    "section": "cliHiddenFlags",
+    "key": "--advisor",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "observed",
+    "detail": {
+      "from": {
+        "descHash": "be0c637861",
+        "optional": true,
+        "type": "<model>"
+      },
+      "to": {
+        "descHash": "d8b14209fa",
+        "optional": true,
+        "type": "<model>"
+      }
+    }
+  },
+  {
+    "section": "cliHiddenFlags",
+    "key": "--attach-serve",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "observed",
+    "detail": {
+      "from": {
+        "descHash": "7ca306fa69",
+        "optional": true,
+        "type": "<session_id>"
+      },
+      "to": {
+        "descHash": "0e24bcf7e6",
+        "optional": true,
+        "type": "<session_id>"
+      }
+    }
+  },
+  {
+    "section": "cliHiddenFlags",
+    "key": "--await-initialize",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "observed",
+    "detail": {
+      "from": {
+        "descHash": "44bb06a54c",
+        "optional": true,
+        "type": "boolean"
+      },
+      "to": {
+        "descHash": "73191c3443",
+        "optional": true,
+        "type": "boolean"
+      }
+    }
+  },
+  {
+    "section": "cliHiddenFlags",
+    "key": "--max-turns",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "observed",
+    "detail": {
+      "from": {
+        "descHash": "b0bd628565",
+        "optional": true,
+        "type": "<turns>"
+      },
+      "to": {
+        "descHash": "564b9f3fb3",
+        "optional": true,
+        "type": "<turns>"
+      }
+    }
+  },
+  {
+    "section": "cliHiddenFlags",
+    "key": "--on-branch",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "observed",
+    "detail": {
+      "from": {
+        "descHash": "47fedbfe93",
+        "optional": true,
+        "type": "<branch>"
+      },
+      "to": {
+        "descHash": "8561eb430f",
+        "optional": true,
+        "type": "<branch>"
+      }
+    }
+  },
+  {
+    "section": "cliHiddenFlags",
+    "key": "--plugin-dir-no-mcp",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "observed",
+    "detail": {
+      "from": {
+        "descHash": "cd4c96dc95",
+        "optional": true,
+        "type": "<path>"
+      },
+      "to": {
+        "descHash": "7b2d51a1da",
+        "optional": true,
+        "type": "<path>"
+      }
+    }
+  },
+  {
+    "section": "cliHiddenFlags",
+    "key": "--ref",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "observed",
+    "detail": {
+      "from": {
+        "descHash": "112e84608c",
+        "optional": true,
+        "type": "<ref>"
+      },
+      "to": {
+        "descHash": "641a9093f3",
+        "optional": true,
+        "type": "<ref>"
+      }
+    }
+  },
+  {
+    "section": "cliHiddenFlags",
+    "key": "--rewind-files",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "observed",
+    "detail": {
+      "from": {
+        "descHash": "64ce8f2004",
+        "optional": true,
+        "type": "<user-message-id>"
+      },
+      "to": {
+        "descHash": "d80b094c50",
+        "optional": true,
+        "type": "<user-message-id>"
+      }
+    }
+  },
+  {
+    "section": "cliHiddenFlags",
+    "key": "--teammate-mode",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "observed",
+    "detail": {
+      "from": {
+        "choices": [
+          "auto",
+          "in-process",
+          "iterm2",
+          "tmux"
+        ],
+        "descHash": "b434993084",
+        "optional": true,
+        "type": "<mode>"
+      },
+      "to": {
+        "choices": [
+          "auto",
+          "in-process",
+          "iterm2",
+          "tmux"
+        ],
+        "descHash": "97b7840d05",
+        "optional": true,
+        "type": "<mode>"
+      }
+    }
+  },
+  {
+    "section": "slashCommands",
+    "key": "/add-dir",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "7dbf7bc429",
+        "optional": true,
+        "type": "local"
+      },
+      "to": {
+        "descHash": "b2c451349d",
+        "optional": true,
+        "type": "local"
+      }
+    }
+  },
+  {
+    "section": "slashCommands",
+    "key": "/btw",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "bd152ca515",
+        "optional": true,
+        "type": "local-jsx"
+      },
+      "to": {
+        "descHash": "dea14e5f78",
+        "optional": true,
+        "type": "local-jsx"
+      }
+    }
+  },
+  {
+    "section": "slashCommands",
+    "key": "/copy",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "9dfc65038e",
+        "optional": true,
+        "type": "local-jsx"
+      },
+      "to": {
+        "descHash": "2d53ea805b",
+        "optional": true,
+        "type": "local-jsx"
+      }
+    }
+  },
+  {
+    "section": "slashCommands",
+    "key": "/effort",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "a727becb52",
+        "optional": true,
+        "type": "local-jsx"
+      },
+      "to": {
+        "descHash": "b1e5d1d141",
+        "optional": true,
+        "type": "local-jsx"
+      }
+    }
+  },
+  {
+    "section": "slashCommands",
+    "key": "/export",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "7140c5a3ce",
+        "optional": true,
+        "type": "local-jsx"
+      },
+      "to": {
+        "descHash": "ea5b28f5c8",
+        "optional": true,
+        "type": "local-jsx"
+      }
+    }
+  },
+  {
+    "section": "slashCommands",
+    "key": "/fast",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "5d6b2ac03a",
+        "optional": true,
+        "type": "local-jsx"
+      },
+      "to": {
+        "descHash": "8a508f1554",
+        "optional": true,
+        "type": "local-jsx"
+      }
+    }
+  },
+  {
+    "section": "slashCommands",
+    "key": "/fork",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "8ebf0b2c34",
+        "optional": true,
+        "type": "local-jsx"
+      },
+      "to": {
+        "descHash": "78ea302ccc",
+        "optional": true,
+        "type": "local-jsx"
+      }
+    }
+  },
+  {
+    "section": "slashCommands",
+    "key": "/plan",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "ed8e91ab09",
+        "optional": true,
+        "type": "local-jsx"
+      },
+      "to": {
+        "descHash": "9c8ff4554a",
+        "optional": true,
+        "type": "local-jsx"
+      }
+    }
+  },
+  {
+    "section": "slashCommands",
+    "key": "/powerup",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "fb74dd691c",
+        "optional": true,
+        "type": "local-jsx"
+      },
+      "to": {
+        "descHash": "4078f7d469",
+        "optional": true,
+        "type": "local-jsx"
+      }
+    }
+  },
+  {
+    "section": "slashCommands",
+    "key": "/resume",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "aliases": [
+          "continue"
+        ],
+        "descHash": "165020b969",
+        "optional": true,
+        "type": "local-jsx"
+      },
+      "to": {
+        "aliases": [
+          "continue"
+        ],
+        "descHash": "9c77772042",
+        "optional": true,
+        "type": "local-jsx"
+      }
+    }
+  },
+  {
+    "section": "slashCommands",
+    "key": "/setup-bedrock",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "b0a33cf53f",
+        "optional": true,
+        "type": "local-jsx"
+      },
+      "to": {
+        "descHash": "f20d420b7b",
+        "optional": true,
+        "type": "local-jsx"
+      }
+    }
+  },
+  {
+    "section": "slashCommands",
+    "key": "/setup-vertex",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "53ad32492a",
+        "optional": true,
+        "type": "local-jsx"
+      },
+      "to": {
+        "descHash": "34ef85f573",
+        "optional": true,
+        "type": "local-jsx"
+      }
+    }
+  },
+  {
+    "section": "slashCommands",
+    "key": "/status",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "cde6b3b9b0",
+        "optional": true,
+        "type": "local-jsx"
+      },
+      "to": {
+        "descHash": "84f6bf6740",
+        "optional": true,
+        "type": "local-jsx"
+      }
+    }
+  },
+  {
+    "section": "slashCommands",
+    "key": "/ultraplan",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "a75621a818",
+        "optional": true,
+        "type": "local-jsx"
+      },
+      "to": {
+        "descHash": "1cd3a26c7a",
+        "optional": true,
+        "type": "local-jsx"
+      }
+    }
+  },
+  {
+    "section": "observedWire",
+    "key": "subtypeLiterals",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "observed",
+    "detail": {
+      "added": [
+        "late_allow_not_run",
+        "prompt_draft_activity",
+        "set_message_waiting"
+      ],
+      "removed": []
+    }
+  },
+  {
+    "section": "binaryStrings",
+    "key": "envVars",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "added": [
+        "CLAUDE_CODE_ARTIFACT_LIVE_WATCH",
+        "CLAUDE_CODE_AUTO_MODE_GIT_STATUSJ",
+        "CLAUDE_CODE_CHILD_NOTES_DIR",
+        "CLAUDE_CODE_DISABLE_EARLY_KEY_GUARD",
+        "CLAUDE_CODE_DISABLE_MCP_INDEX_ROOM_COUNT",
+        "CLAUDE_CODE_DISABLE_POWERSHELL_ALIAS_SHADOW_CHECK",
+        "CLAUDE_CODE_FIRST_CALL_THINKING_TITLES",
+        "CLAUDE_CODE_HOST_OWNED_SPAWN_ENV",
+        "CLAUDE_CODE_LAUNCHED_BY_SESSION_IDS",
+        "CLAUDE_CODE_MCP_PREWAIT_SERVERS_MS_BY_NAME",
+        "CLAUDE_CODE_NEW_RENDERER",
+        "CLAUDE_CODE_OFF_PERSONS_MACHINE",
+        "CLAUDE_CODE_REQUIRED_PLUGINS_HOLD",
+        "CLAUDE_CODE_SHOW_HIDDEN_CHARACTERS",
+        "CLAUDE_CODE_TUI_ASKED",
+        "CLAUDE_CODE_WITHHOLD_PRODUCT_EVENTS"
+      ],
+      "removed": [
+        "CLAUDE_CODE_AUTO_MODE_REMOTE_BROWSERT",
+        "CLAUDE_CODE_DECSTBM",
+        "CLAUDE_CODE_DISPATCH_V2SD",
+        "CLAUDE_CODE_MEMORY_API_TOKEN4"
+      ]
+    }
+  }
+]

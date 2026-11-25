@@ -1,0 +1,10 @@
+{
+  "scenario": "compact",
+  "target": "mock",
+  "sessionId": "142a9337-6671-46ea-837b-9967f1c89e57",
+  "r1": {
+    "code": 0,
+    "signal": null,
+    "stderr": ""
+  }
+}

@@ -129,7 +129,7 @@ html { scroll-behavior: smooth; }
   <h1>Claude CLI Chat Host</h1>
   <p class="lede">How an editor plugin runs the <code>claude</code> CLI as a child process and builds a full chat panel on top of it: the ways in, the process lifecycle, every message and control flow, permissions, slash commands, sessions and the arguments that tie them together.</p>
   <div class="meta"><span>Derived from: anthropic.claude-code 2.1.311 VSIX (SDK 0.3.311), compared with 2.1.325; live probes of CLI 2.1.311 and 2.1.325</span><span>Updated 2026-11-15</span></div>
-  <p class="lede">Everything here is 2.1.311 behaviour unless tagged <span class="lvl later">2.1.325+</span>: those items come from a later CLI or SDK and must be feature-detected, never assumed. Section 15 lists what the upgrade adds.</p>
+  <p class="lede">Everything here is 2.1.311 behaviour unless tagged <span class="lvl later">2.1.325+</span>: those items come from a later CLI or SDK and must be feature-detected, never assumed. Section 16 lists what the upgrade adds.</p>
 </header>
 
 <div class="page">
@@ -146,6 +146,7 @@ html { scroll-behavior: smooth; }
     <li><a href="#slash">Slash commands</a></li>
     <li><a href="#sessions">Sessions</a></li>
     <li><a href="#agentmap">Agent map</a></li>
+    <li><a href="#working">Working indicator and thinking</a></li>
     <li><a href="#editor">Editor integration</a></li>
     <li><a href="#features">Feature map</a></li>
     <li><a href="#errors">Errors and recovery</a></li>
@@ -205,7 +206,7 @@ const q = query({
     enableFileCheckpointing: true,                   // needed for rewind_files
     settingSources: trusted ? ["user", "project", "local"] : ["user"],  // plugin rule; 2.1.311 ref always passes all three
     systemPrompt: { type: "preset", preset: "claude_code", append: editorContextPrompt },
-    thinking: thinkingOn ? { type: "enabled", budgetTokens: 31999 } : { type: "disabled" },
+    thinking: thinkingOn ? { type: "enabled", budgetTokens: 31999 } : { type: "disabled" },  // adaptive models ignore this; see section 12
     canUseTool: (toolName, input, { signal, suggestions }) =>
       approvals.ask({ toolName, input, suggestions, signal }),   // resolves allow / deny
     supportedDialogKinds: [],                        // reference 2.1.311 declares 3; declare only what you render
@@ -416,7 +417,7 @@ stateDiagram-v2
       <tr><td><code>control_request</code>, <code>control_response</code>, <code>control_cancel_request</code>, <code>keep_alive</code></td><td>Control channel</td><td>Not rendered; routed (section 07)</td></tr>
     </tbody>
   </table></div>
-  <p class="caption"><code>parent_tool_use_id</code> on any message means it came from a subagent started by that tool call: nest it under that card. Content blocks to render: <code>text</code>, <code>thinking</code>, <code>redacted_thinking</code>, <code>tool_use</code>, <code>server_tool_use</code>, <code>web_search_tool_result</code>, <code>tool_result</code>. Messages that only exist in 2.1.325+ (such as <code>system/session_writes_lost</code>) are listed in section 15; until adopted, the tolerant reader logs them.</p>
+  <p class="caption"><code>parent_tool_use_id</code> on any message means it came from a subagent started by that tool call: nest it under that card. Content blocks to render: <code>text</code>, <code>thinking</code>, <code>redacted_thinking</code>, <code>tool_use</code>, <code>server_tool_use</code>, <code>web_search_tool_result</code>, <code>tool_result</code>. Messages that only exist in 2.1.325+ (such as <code>system/session_writes_lost</code>) are listed in section 16; until adopted, the tolerant reader logs them.</p>
 </section>
 
 <section id="flows">
@@ -533,7 +534,7 @@ sequenceDiagram
   H->>C: hook output
   Note over H,E: Tool card shows the diff against the baseline, diagnostics and Revert
   </pre></div>
-  <p class="caption">This is how the reference chat shows diffs in 2.1.311 and 2.1.325. It does not call <code>openDiff</code>: that tool lives on the separate WebSocket IDE server and is used only by a <code>claude</code> running in the terminal (section 12).</p>
+  <p class="caption">This is how the reference chat shows diffs in 2.1.311 and 2.1.325. It does not call <code>openDiff</code>: that tool lives on the separate WebSocket IDE server and is used only by a <code>claude</code> running in the terminal (section 13).</p>
 </section>
 
 <section id="control">
@@ -741,8 +742,107 @@ flowchart LR
   <div class="callout">On resume, rebuild from the JSONL: scan every <code>Agent</code>/<code>Task</code> call and its <code>tool_result</code> (none = stopped, <code>is_error</code> = failed, else finished), then merge result notices and subagent model names. Before trimming old messages from memory, fold their facts into the map and set <code>textRemoved</code>.</div>
 </section>
 
+<section id="working">
+  <h2><span class="n">12</span>Working indicator and thinking</h2>
+  <p class="point">No spinner text crosses the protocol: no verb, tip or "Cooked for 12s" line. The panel draws the working indicator itself from a few raw signals. Thinking arrives as stream events plus a running token estimate, and the CLI also reports each block's duration. Everything here is the same in 2.1.311 and 2.1.326 unless tagged.</p>
+
+  <h3>What the CLI sends during a thinking turn</h3>
+  <div class="frame diagram"><pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant C as claude CLI
+  participant H as Plugin host
+  participant W as Webview
+  C-->>H: system/status requesting
+  H-->>W: spinner on, random verb
+  C-->>H: stream_event message_start
+  C-->>H: content_block_start type thinking
+  H-->>W: open thinking block, header Thinking...
+  loop each thinking delta
+    C-->>H: system/thinking_tokens estimated_tokens
+    C-->>H: content_block_delta thinking_delta
+    H-->>W: append text, header count 1.2k tokens
+  end
+  C-->>H: content_block_delta signature_delta
+  C-->>H: assistant thinking block with thinking_duration_ms
+  C-->>H: content_block_stop
+  H-->>W: header Thought for Ns, collapse
+  C-->>H: text and tool blocks, more thinking blocks between tool calls
+  C-->>H: result with usage thinking_tokens
+  H-->>W: spinner off
+  </pre></div>
+  <p class="caption">Recorded from 2.1.311 against the mock API (<code>verification/runs/v2.1.311/mock/thinking/</code>). One <code>system/thinking_tokens</code> frame precedes each <code>thinking_delta</code>, unthrottled. The <code>assistant</code> frame carrying the finished block arrives <em>before</em> <code>content_block_stop</code>.</p>
+
+  <h3>Working indicator</h3>
+  <p>The official panel and the terminal draw very different indicators from the same signals. For parity with the panel, build the simple one. The terminal-style extras can come later as an option.</p>
+  <div class="frame"><table>
+    <thead><tr><th></th><th>Official panel (extension)</th><th>Terminal (TUI)</th></tr></thead>
+    <tbody>
+      <tr><td>Shows</td><td>Animated glyph + <code>Verb...</code>. No timer, no token count, no tips, no completion line; Send turns into Stop</td><td>Glyph + verb + elapsed time, token estimate (↓ streaming, ↑ requesting), thinking time, effort; tips line; "✻ Cooked for 12s" at the end</td></tr>
+      <tr><td>Verb list</td><td>82 verbs, hard-coded in the webview</td><td>187 verbs in the CLI; 8 past-tense verbs for the completion line</td></tr>
+      <tr><td>Rotation</td><td>Random pick when the indicator appears, swapped after 2 s, then 3 s, then every 5 s; repeats allowed</td><td>One random pick per turn, kept for the whole turn</td></tr>
+      <tr><td>User setting</td><td><code>claudeCode.spinnerVerbs</code> (editor setting); the CLI's own <code>spinnerVerbs</code> is ignored</td><td><code>spinnerVerbs</code>, <code>spinnerTipsEnabled</code>, <code>spinnerTipsOverride</code>, <code>showTurnDuration</code> in Claude settings</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="frame"><table>
+    <thead><tr><th>Indicator state</th><th>Driven by</th><th>Label</th></tr></thead>
+    <tbody>
+      <tr><td>Busy</td><td>On user send (optimistic) and on <code>system/init</code>; off on <code>result</code> or process exit</td><td>Random verb + <code>...</code></td></tr>
+      <tr><td>Hidden while asking</td><td>A pending <code>can_use_tool</code> or AskUserQuestion card; shown again afterwards with a new verb</td><td>none</td></tr>
+      <tr><td>Compacting</td><td><code>system/status</code> <code>status: "compacting"</code> until a status without it</td><td>Compacting</td></tr>
+      <tr><td>Hooks</td><td>Hook counters on <code>system/status</code>; UserPromptSubmit shown only after 1 s, then for at least 1 s</td><td>Running start-up hooks / Running UserPromptSubmit hooks</td></tr>
+      <tr><td>Unchanged by</td><td><code>status: "requesting"</code>, streaming, thinking, tool runs, <code>tool_progress</code>, <code>system/api_retry</code>, queued messages</td><td>keeps the verb</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Glyph:</strong> frames <code>· ✢ * ✶ ✻ ✽ ✽ ✻ ✶ * ✢ ·</code> every 120 ms, coloured by permission mode (default orange, <code>acceptEdits</code> foreground, <code>plan</code> plan colour, bypass and auto error colour). Optional 40 ms left-to-right "decode" effect on each word change.</li>
+    <li><strong>Verbs:</strong> ship your own list (the reference's are product copy). Setting shape <code>{mode: "append" | "replace", verbs: string[]}</code>: <code>replace</code> uses only the user's verbs, <code>append</code> adds them after the defaults, and an invalid value or empty list means defaults. Re-read it when it changes. Honouring the user's CLI <code>spinnerVerbs</code> from <code>get_settings</code> → <code>effective</code> goes beyond parity but costs little.</li>
+    <li><strong>Reduced motion:</strong> static <code>✻</code> and no text effect when the OS asks, the editor's reduce-motion flag is on, or <code>get_settings</code> → <code>effective.prefersReducedMotion</code> is true.</li>
+    <li><strong>Accessibility:</strong> glyph and visible text <code>aria-hidden</code>; a visually hidden label ("Claude is working"); a polite live region announcing "Claude is working.", "Ready for your input.", "Compacting conversation.", "Message queued." and "Claude is waiting for your decision." Nothing announced on first load.</li>
+    <li><strong>Optional terminal-style extras</strong> (not in the panel): elapsed time from the send; output-token estimate as characters ÷ 4 plus <code>thinking_tokens</code>; a retry row from <code>system/api_retry</code> (attempt, max, delay); a completion line "&lt;past-tense verb&gt; for &lt;duration&gt;" from <code>result.duration_ms</code>, its verb chosen by a stable hash of the turn id, hidden when <code>showTurnDuration</code> is false.</li>
+  </ul>
+
+  <h3>Thinking blocks</h3>
+  <div class="frame"><table>
+    <thead><tr><th>Block state</th><th>When</th><th>Header</th><th>Body</th></tr></thead>
+    <tbody>
+      <tr><td>Streaming</td><td>After <code>content_block_start</code> <code>thinking</code>, before the block finishes</td><td><code>Thinking...</code> · <code>1.2k tokens</code></td><td>Collapsed by default; when open, live markdown including the unfinished paragraph</td></tr>
+      <tr><td>Done</td><td><code>assistant</code> frame with the block, or <code>content_block_stop</code></td><td><code>Thought for Ns</code></td><td>Markdown, collapsible</td></tr>
+      <tr><td>Untimed</td><td>Loaded from history or resume, no partial messages (remote), or a gap over 30 s between deltas</td><td><code>Thinking</code></td><td>Markdown, collapsible</td></tr>
+      <tr><td>Empty or redacted</td><td>Empty <code>thinking</code> (omitted display) or <code>redacted_thinking</code></td><td>Same labels, no chevron</td><td>none. The reference shows "Unsupported content type" for redacted; render this row instead</td></tr>
+      <tr><td>Summary</td><td>Block index listed in <code>narration_block_indexes</code></td><td>none</td><td>Inline markdown with " · summarized"</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Duration:</strong> use <code>thinking_duration_ms</code> from the <code>assistant</code> frame. Fallback (what the reference does): time from <code>content_block_start</code> to <code>content_block_stop</code>, or to the last delta if the final frame comes first; drop the timing after a 30 s gap. Show <code>round(ms / 1000)</code>.</li>
+    <li><strong>Token count:</strong> <code>system/thinking_tokens.estimated_tokens</code> is an estimate (characters ÷ 4) for the block being streamed; <code>estimated_tokens_delta</code> is the increment. Show it only in the streaming block's header, never next to the spinner, and reset it at each <code>content_block_start</code>. The exact figure arrives at the end in <code>result</code> usage (<code>thinking_tokens</code>, <code>modelUsage.*.thinkingTokens</code>).</li>
+    <li><strong>Expansion:</strong> one shared open/closed state for every thinking block in the view, toggled by clicking any header or Ctrl+O; not persisted.</li>
+    <li><strong>Interleaving:</strong> expect several thinking blocks per turn, between tool calls, each with its own frame and duration.</li>
+  </ul>
+
+  <h3>Thinking and effort controls</h3>
+  <div class="frame"><table>
+    <thead><tr><th>Control</th><th>Shown when</th><th>At launch</th><th>Mid-session</th></tr></thead>
+    <tbody>
+      <tr><td>Thinking on / off (reference levels <code>off</code>, <code>default_on</code>; default on, stored per machine)</td><td>The selected model's <code>supportsThinkingOff</code> is not <code>false</code>. Every model in the 2.1.311 list reports <code>false</code>, so the switch is hidden today</td><td>On: <code>--max-thinking-tokens 31999</code>. Off: <code>--thinking=disabled</code></td><td><code>set_max_thinking_tokens</code> <code>{max_thinking_tokens: 31999 | 0}</code>; no restart</td></tr>
+      <tr><td>Effort (Low, Medium, High, Extra high, Max; Auto when unset)</td><td>The model's <code>supportsEffort</code>; levels from <code>supportedEffortLevels</code></td><td>The reference passes nothing; <code>--effort &lt;level&gt;</code> also works</td><td><code>update_settings</code> <code>{effortLevel}</code> to persist, then <code>apply_flag_settings</code> <code>{effortLevel}</code>; read back <code>get_settings</code> → <code>applied.effort</code></td></tr>
+      <tr><td>Thinking text display</td><td>Not a user control in the reference</td><td><code>--thinking-display summarized</code> only when the user's Claude setting <code>showThinkingSummaries</code> is true; otherwise the CLI picks its <code>updates</code> display</td><td><code>set_max_thinking_tokens</code> <code>{thinking_display}</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout">On adaptive-thinking models (every model in the 2.1.311 list) the CLI sends <code>{type: "adaptive"}</code> to the API: the 31999 budget is ignored and "disabled" becomes adaptive. Effort is the control that changes how hard the model thinks. Flag precedence: <code>--thinking</code> over env <code>MAX_THINKING_TOKENS</code> over <code>--max-thinking-tokens</code> over the default (on unless <code>alwaysThinkingEnabled: false</code>).</div>
+
+  <h3>Ultrathink</h3>
+  <ul>
+    <li><strong>2.1.311:</strong> typing "ultrathink" only adds a "think harder" reminder to the prompt. No highlight in the reference panel.</li>
+    <li><span class="lvl later">2.1.325+</span> <code>system/init</code> carries <code>ultrathink_available</code> and <code>ultrathink_typed_raises</code>, and a host may mark a user message <code>ultrathink_typed: true</code> to raise effort to <code>xhigh</code> for that turn. The CLI grants this only to Anthropic's own clients, so a third-party host sees both flags as false: treat absent as false and send the word unchanged.</li>
+    <li><strong>Highlight</strong> (reference 2.1.325+): while <code>ultrathinkAvailable</code> is true, paint the whole word, case-insensitive, with an animated rainbow gradient; skip it inside quotes and paths; clear it on <code>system/per_turn_effort_changed</code> or a model switch; static under reduced motion.</li>
+  </ul>
+  <p class="caption">Evidence, with offsets into the 2.1.311 and 2.1.326 bundles: <code>research/ui/spinner-extension.md</code>, <code>research/ui/spinner-cli.md</code>, <code>research/ui/thinking-extension.md</code>, <code>research/ui/thinking-protocol.md</code>.</p>
+</section>
+
 <section id="editor">
-  <h2><span class="n">12</span>Editor integration</h2>
+  <h2><span class="n">13</span>Editor integration</h2>
   <p class="point">Context travels on the user message. The chat gets diffs from the approval card plus host hooks, and its only editor tool is <code>getDiagnostics</code>. The 12-tool server with <code>openDiff</code> is a separate WebSocket surface for a terminal <code>claude</code>.</p>
   <div class="frame"><table>
     <thead><tr><th>Server</th><th>Transport</th><th>Tools</th><th>Used by</th></tr></thead>
@@ -775,13 +875,15 @@ flowchart LR
 </section>
 
 <section id="features">
-  <h2><span class="n">13</span>Feature map</h2>
+  <h2><span class="n">14</span>Feature map</h2>
   <p class="point">Every panel feature traced to the protocol piece that powers it. P0 ships first; P1 reaches parity with the official panel.</p>
   <div class="frame"><table>
     <thead><tr><th>Feature</th><th>Powered by</th><th>Priority</th></tr></thead>
     <tbody>
       <tr><td>Streaming markdown with code actions</td><td><code>stream_event</code> → <code>assistant</code></td><td>P0</td></tr>
-      <tr><td>Thinking rows</td><td><code>thinking_delta</code>, <code>thinking</code>, <code>redacted_thinking</code></td><td>P0</td></tr>
+      <tr><td>Working indicator (glyph + rotating verb; section 12)</td><td>User send, <code>system/init</code>, <code>system/status</code>, <code>result</code></td><td>P0</td></tr>
+      <tr><td>Thinking blocks with live token count and "Thought for Ns" (section 12)</td><td><code>thinking_delta</code>, <code>system/thinking_tokens</code>, <code>thinking</code> + <code>thinking_duration_ms</code>, <code>redacted_thinking</code></td><td>P0</td></tr>
+      <tr><td>Effort picker; thinking switch where the model allows it off</td><td><code>models[].supportsEffort</code> / <code>supportedEffortLevels</code> / <code>supportsThinkingOff</code>, <code>apply_flag_settings</code>, <code>set_max_thinking_tokens</code></td><td>P1</td></tr>
       <tr><td>Tool cards (Bash, Read, Edit first)</td><td><code>tool_use</code>, <code>tool_result</code>, <code>tool_progress</code></td><td>P0</td></tr>
       <tr><td>Approval cards</td><td><code>can_use_tool</code></td><td>P0</td></tr>
       <tr><td>Stop</td><td><code>interrupt</code></td><td>P0</td></tr>
@@ -803,7 +905,7 @@ flowchart LR
 </section>
 
 <section id="errors">
-  <h2><span class="n">14</span>Errors and recovery</h2>
+  <h2><span class="n">15</span>Errors and recovery</h2>
   <p class="point">Check <code>is_error</code>, never <code>subtype</code> alone: API failures arrive as <code>result</code> with <code>subtype: "success"</code> and <code>is_error: true</code>.</p>
   <div class="frame"><table>
     <thead><tr><th>Failure</th><th>Signal</th><th>UI</th></tr></thead>
@@ -821,14 +923,22 @@ flowchart LR
 </section>
 
 <section id="drift">
-  <h2><span class="n">15</span>Version drift</h2>
+  <h2><span class="n">16</span>Version drift</h2>
   <p class="point">The protocol changes every release, often without a changelog line. A nightly job diffs each new CLI against the shipped one before you upgrade.</p>
   <ul>
-    <li><strong>Free signals:</strong> the SDK's <code>sdk.d.ts</code> (SDK 0.3.N ships with CLI 2.1.N), the settings schema, <code>--help</code> and binary strings, a control-only <code>initialize</code> probe, and 14 scenarios against a local fake Messages API.</li>
+    <li><strong>Free signals:</strong> the SDK's <code>sdk.d.ts</code> (SDK 0.3.N ships with CLI 2.1.N), the settings schema, <code>--help</code> and binary strings, a control-only <code>initialize</code> probe, and 36 scenarios against a local fake Messages API.</li>
     <li><strong>Triage:</strong> join the diff with a generated list of what the plugin consumes; classify Breaking, Renders badly, Adoption, Ignorable, Unclassified.</li>
-    <li><strong>Baseline:</strong> recommended and minimum CLI 2.1.311 with SDK 0.3.311. 2.1.325 is tested and Ready.</li>
+    <li><strong>Baseline:</strong> recommended and minimum CLI 2.1.311 with SDK 0.3.311. 2.1.325 and 2.1.326 are tested and Ready.</li>
     <li><strong>2.1.311 → 2.1.325, CLI and SDK surface:</strong> no breaking changes, all additive. Adopt <code>api_error_type</code>, <code>credential_expires_at</code>, <code>invalid_config_file</code> and session archive. Render <code>system/session_writes_lost</code> and the new startup failure reasons. Tolerate the new <code>control_closed</code> type. Hook <code>onFailure</code> + <code>hook_on_failure_supported</code> (0.3.317), the 660 s prompt hold, implicit <code>--await-initialize</code> on resume (0.3.321), and typed <code>error_code</code> on error replies (0.3.325).</li>
     <li><strong>2.1.311 → 2.1.325, official extension:</strong> same 55 outgoing control subtypes. Added: <code>promptSuggestions: true</code>; per-folder trust (<code>settingSources</code> by trust, <code>workspaceTrust</code> attestation, <code>--ignore-persisted-trust</code>, <code>--safe-mode</code>); <code>CLAUDE_CODE_STARTUP_FAILURE_RESULTS=1</code> and one respawn on initialize timeout; dialog kind <code>send_to_project_remote_control_offer</code>; handling of <code>session_writes_lost</code>, <code>plugin_install</code>, <code>notification</code>, <code>dev_intent</code>; voice and cloud sessions; <code>reload_plugins.refuse_if_busy</code>. Dropped: the <code>createWorktree</code> command.</li>
+    <li><strong>2.1.325 → 2.1.326:</strong> all 36 scenarios and the probe pass; every change to what the plugin consumes is additive.
+      <ul>
+        <li><strong>Act before an SDK upgrade:</strong> SDK 0.3.326 deprecates putting <code>mcpServers</code> on the command line and will later default <code>mcpServersDelivery</code> to <code>'initialize'</code>, which a CLI older than the bundled one cannot read. While pinned below 2.1.326, set <code>mcpServersDelivery: 'argv'</code> explicitly.</li>
+        <li><strong>Adopt from 2.1.326:</strong> <code>initialize.mcpServers</code> + <code>mcp_servers_applied</code> (keeps MCP <code>env</code> and <code>headers</code> off the command line); <code>handback_report</code> / <code>summary_is_report</code> on <code>task_notification</code> for the agent map; full <code>modelUsage</code> (including <code>thinkingTokens</code>) on interrupted turns; <code>message_uuid</code> on <code>cancel_async_message</code>.</li>
+        <li><strong>Tolerate:</strong> string JSON-RPC ids on <code>mcp_message</code> (echo them unchanged); the <code>ProposeGoal</code> → <code>SetGoal</code> tool rename; <code>tool_result</code> without <code>tool_result_meta</code> on a rejected subagent call; new <code>system/informational</code> tags.</li>
+        <li><strong>Official extension:</strong> only a new <code>claudeCode.promptSuggestions</code> setting (default on). Control subtypes, flags, environment, trust handling and dialog kinds are unchanged.</li>
+      </ul>
+    </li>
     <li><strong>In the plugin:</strong> feature-detect from <code>initialize</code> instead of version checks; try an Observed subtype once and remember "Unsupported control request subtype"; log unknown message fingerprints.</li>
   </ul>
 </section>

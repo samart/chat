@@ -1,0 +1,117 @@
+[
+  {
+    "section": "controlRequests",
+    "key": "initialize",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "mcpServers",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "Record<string, coreTypes.McpServerConfigForProcessTransport>"
+        }
+      }
+    ]
+  },
+  {
+    "section": "controlResponses",
+    "key": "SDKControlInitializeResponse",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "mcp_servers_applied",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "boolean"
+        }
+      }
+    ]
+  },
+  {
+    "section": "tools",
+    "key": "ArtifactOutput",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable"
+  },
+  {
+    "section": "options",
+    "key": "mcpServersDelivery",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "'argv' | 'initialize'"
+    }
+  },
+  {
+    "section": "exports",
+    "key": "BUILTIN_TOOL_NAMES",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": [
+        "alpha"
+      ],
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "Options",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "SDKControlInitializeResponse",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "SandboxSettings",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "stringEnums",
+    "key": "BUILTIN_TOOL_NAMES",
+    "change": "changed-shape",
+    "impact": "breaking",
+    "stability": "stable",
+    "detail": {
+      "added": [
+        "SetGoal"
+      ],
+      "removed": [
+        "ProposeGoal"
+      ]
+    }
+  }
+]

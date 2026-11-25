@@ -1,0 +1,47 @@
+# Protocol surface diff 2.1.311 -> 2.1.326
+
+## settings (43)
+- **changed-shape** `allowManagedPermissionRulesOnly` [neutral, stable]: descHash: `347bbd8517…` -> `d4ac05326f…`
+- **changed-shape** `allowedHttpHookUrls` [neutral, stable]: descHash: `96852b1af…` -> `dc8728c7b…`
+- **changed-shape** `allowedProviders` [neutral, stable]: descHash: `db4dde2db1…` -> `cf0cf6dbe6…`
+- **changed-shape** `askUserQuestionTimeout` [neutral, stable]: descHash: `fdcc1b40d2…` -> `3de509ff4d…`
+- **changed-shape** `attributionProject` [neutral, stable]: descHash: `f21966b7f1…` -> `25259d4532…`
+- **changed-shape** `attributionProjectPolicy.default` [neutral, stable]: descHash: `9103a3bbe1…` -> `0e76a71217…`
+- **added** `autoMode` [additive, stable]: `object`
+- **added** `autoMode.allow` [additive, stable]: `array<string>`
+- **added** `autoMode.classifyAllShell` [additive, stable]: `boolean`
+- **added** `autoMode.environment` [additive, stable]: `array<string>`
+- **added** `autoMode.hard_deny` [additive, stable]: `array<string>`
+- **added** `autoMode.soft_deny` [additive, stable]: `array<string>`
+- **changed-shape** `bashEditDiffEnabled` [neutral, stable]: descHash: `d444a71aab…` -> `71bafde818…`
+- **changed-shape** `blockedMarketplaces` [neutral, stable]: descHash: `61d0152e62…` -> `cdb0953dbc…`
+- **changed-shape** `cleanupPeriodDays` [neutral, stable]: descHash: `6a0d411c71…` -> `385e6157d4…`
+- **changed-shape** `desktopSessionCleanupPeriodDays` [neutral, stable]: descHash: `cdb1627f29…` -> `30f22a0dbd…`
+- **changed-shape** `disableArtifact` [neutral, stable]: descHash: `c2929b9c55…` -> `0a04c43c03…`
+- **changed-shape** `disableClaudeAiConnectors` [neutral, stable]: descHash: `3def3c8058…` -> `a11eb658a3…`
+- **added** `disableReplyCheck` [additive, stable]: `boolean`
+- **added** `disableWindowsBashCommandSplit` [additive, stable]: `boolean`
+- **changed-shape** `enableArtifact` [neutral, stable]: descHash: `c8e02f48d3…` -> `916c6d3d3d…`
+- **changed-shape** `enabledPlugins` [neutral, stable]: descHash: `3e58a1db79…` -> `795d624b4f…`
+- **changed-shape** `fastMode` [neutral, stable]: descHash: `50862998fd…` -> `7165130dff…`
+- **changed-shape** `forceLoginMethod` [neutral, stable]: descHash: `a643cf21a6…` -> `3c716fc389…`
+- **changed-shape** `httpHookAllowedEnvVars` [neutral, stable]: descHash: `574d385b05…` -> `acc899581c…`
+- **changed-shape** `idleCompaction` [neutral, stable]: descHash: `c23246b964…` -> `ab3180862e…`
+- **added** `permissions.blockReadsExemptPaths` [additive, stable]: `array<string>`
+- **changed-shape** `permissions.blockReadsOutsideWorkingDirectories` [neutral, stable]: descHash: `97bf5bd80b…` -> `9db7e205fa…`
+- **added** `permissions.blockWritesOutsideWorkingDirectories` [additive, stable]: `boolean`
+- **added** `permissions.denyInsteadOfPrompting` [additive, stable]: `boolean`
+- **added** `permissions.disableAutoMode` [additive, stable]: `enum(disable)`
+- **added** `permissions.workingDirectoriesAsGiven` [additive, stable]: `array<string>`
+- **changed-shape** `pluginSuggestionMarketplaces` [neutral, stable]: descHash: `045e3776e7…` -> `68dda27ead…`
+- **changed-shape** `prependPlugins` [neutral, stable]: descHash: `5585728239…` -> `f0ea37c95f…`
+- **changed-shape** `sandbox.autoAllowBashIfSandboxed` [neutral, stable]: descHash: `e3b0c44298…` -> `70a01797f7…`
+- **changed-shape** `sandbox.excludedCommands` [neutral, stable]: descHash: `4e96f2ed54…` -> `b5e8a6c478…`
+- **changed-shape** `sandbox.failIfUnavailable` [neutral, stable]: descHash: `a31227547b…` -> `22b8194dea…`
+- **changed-shape** `sandbox.filesystem.disabled` [neutral, stable]: descHash: `7ca1dcb57d…` -> `9e9a199bfa…`
+- **changed-shape** `sandbox.network.allowMachLookup` [neutral, stable]: descHash: `9520619817…` -> `326d78147b…`
+- **added** `skipAutoPermissionPrompt` [additive, stable]: `boolean`
+- **changed-shape** `sshHostCommands` [neutral, stable]: descHash: `b885e09f4b…` -> `9753f6abfd…`
+- **changed-shape** `subagentStatusLine` [neutral, stable]: deprecated: `Non…` -> `Tru…`; descHash: `c575892368…` -> `687d6f57e0…`
+- **added** `useAutoModeDuringPlan` [additive, stable]: `boolean`
+
