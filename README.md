@@ -1,79 +1,58 @@
-# Chat interface specs: Claude CLI chat host
+# Claude Code CLI: surface analysis and version tracking
 
-Research, specification and starter code for a chat system built on the `claude` CLI:
+This is a public repository of specification analysis, plus the test and verification code behind it, for the [Claude Code](https://docs.claude.com/en/docs/claude-code) CLI (`claude`). It records how chosen CLI versions behave when driven by another program:
 
-- a **Go server** hosts one `claude` CLI process per conversation and speaks the CLI's stream-json protocol;
-- a separate **chat client** talks to the Go server over **gRPC**;
-- the target is **Claude Code CLI 2.1.311** (Agent SDK 0.3.311 behaviour).
+- the command line: flags, arguments, subcommands and `--help` output;
+- the stream-json protocol on stdin and stdout: message types, fields and the order they arrive in;
+- the control protocol: requests in each direction and their payloads;
+- settings, environment variables and the matching Agent SDK (TypeScript) types.
 
-Anthropic publishes the Agent SDK for TypeScript and Python only, so the Go client here reproduces what the TypeScript SDK does on the wire.
+The aim is to **track what changes between specific versions**. Each tracked version gets a manifest of its surface, a diff against earlier versions and a set of recorded runs. Each difference is then sorted by whether a program built on the CLI needs to act on it.
 
-## Start here
+This is independent analysis. It is not affiliated with or endorsed by Anthropic, and it describes observed behaviour, not a supported interface. Anthropic's CLI binaries, SDK packages and VS Code extension are not redistributed here (see [Reference material](#reference-material)).
+
+## Versions tracked
+
+| CLI | Agent SDK | Role | Status |
+| --- | --- | --- | --- |
+| 2.1.278 | 0.3.278 | Early snapshot | Manifests and diffs only |
+| 2.1.311 | 0.3.311 | Stable release; **baseline** for the spec and design | Recorded and verified |
+| 2.1.325 | 0.3.325 | Intermediate release, compared with the baseline | Ready to adopt |
+| 2.1.326 | 0.3.326 | Stable release (npm `stable` tag on 2026-11-25), compared with 2.1.311 and 2.1.325 | Ready to adopt (one SDK setting to pin; see the spec) |
+
+**Stable-to-stable differential:** [spec/stable-2.1.311-to-2.1.326.md](spec/stable-2.1.311-to-2.1.326.md) lists everything that changed between the two stable releases 2.1.311 and 2.1.326, and what a host needs to do about it.
+
+"Ready" means every recorded scenario still passes and every difference is additive, or comes with a documented workaround. The decisions and their evidence are in the adoption reports in the spec's [CLI change verification](spec/claude-chat-plugin-spec.md#cli-change-verification) section.
+
+## What's here
 
 | What | Where |
 | --- | --- |
-| Technical specification | [spec/claude-chat-spec.md](spec/claude-chat-spec.md); living copy at https://claude.ai/artifact/PVcDrqBmQeh6Kf2kRNtsDV |
-| 2.1.311 protocol surface map (flags, messages, control requests) | [spec/surface-2.1.311.md](spec/surface-2.1.311.md) |
-| gRPC contract between chat client and Go server | [proto/claudechat/v1/chat.proto](proto/claudechat/v1/chat.proto) |
-| Go protocol client | [claude-cli-go/](claude-cli-go/) (`README.md`, `PARITY.md`) |
-| What the real 2.1.311 binary emits (36 recorded scenarios) | [verification/scenarios-2.1.311.md](verification/scenarios-2.1.311.md) |
-| HTML design overview | https://claude.ai/artifact/8Q2v6EskY12BW9WiCaqSVf (source: [design/claude-chat-design.html](design/claude-chat-design.html)) |
+| What changed between stable releases 2.1.311 and 2.1.326 | [spec/stable-2.1.311-to-2.1.326.md](spec/stable-2.1.311-to-2.1.326.md) |
+| Specification: CLI process, wire and control protocols, permissions, sessions, agent map, verification rules, adoption reports per version | [spec/claude-chat-plugin-spec.md](spec/claude-chat-plugin-spec.md) |
+| Design overview (HTML): architecture, flows, working indicator and thinking, feature map, drift between versions | [design/claude-chat-design.html](design/claude-chat-design.html) |
+| Surface diffs between versions (SDK types, binary strings, extension, settings schema) | [verification/diff-*.md](verification/) with matching `.json` |
+| Surface manifests per version | [verification/manifests/](verification/manifests/) |
+| Changelog cross-checks per version range | [verification/changelog-*.json](verification/) |
+| What the 2.1.311 binary emits, scenario by scenario | [verification/scenarios-2.1.311.md](verification/scenarios-2.1.311.md) |
+| Recorded runs per version | [verification/runs/](verification/runs/) |
+| How the official VS Code extension drives the CLI | [research/extension-2.1.311.md](research/extension-2.1.311.md) |
+| How the TypeScript SDK drives the CLI (checklists, full API surface) | [research/parity/](research/parity/) |
+| Spinner, working indicator and thinking blocks | [research/ui/](research/ui/) |
+| Go protocol client built from the spec, with replay tests against the recordings | [claude-cli-go/](claude-cli-go/) |
+| gRPC contract for a chat host built on the client | [proto/claudechat/v1/chat.proto](proto/claudechat/v1/chat.proto) |
 
-The Markdown spec in this folder and the living document are kept in step; if they differ, the file in this folder is newer. To republish the HTML overview, pass its artifact URL, or a second page is created.
+## How a version is compared
 
-## Layout
+1. **Static.** Extractors in [tools/](tools/) build a manifest of each surface: SDK type declarations, strings and flags from the CLI binary, `--help` output, the settings schema, extension contributions and changelog entries. Then `diff-manifest.py` compares two manifests.
+2. **Runtime.** [verification/compare.sh](verification/compare.sh) runs a fixed set of scenarios against the binary under test, plus a zero-cost control probe. The scenarios are text, tools, approvals, edits, thinking, MCP, interrupts, resume, API errors and more. A local fake of the Anthropic Messages API ([mock-api.mjs](verification/mock-api.mjs)) makes the runs deterministic and free. [shape.mjs](verification/shape.mjs) reduces each recording to message shapes and sequences, then diffs them against the baseline.
+3. **Triage.** Each difference is classed as B (breaking), R (requires a change), A (additive, worth adopting), I (ignorable) or U (unknown, needs a look). The rules are in [verification/triage.md](verification/triage.md), and the result is the version's adoption report in the spec.
 
-```
-spec/                     The specification, the 2.1.311 surface map, diagram images
-proto/claudechat/v1/      chat.proto: the gRPC contract (not yet compiled by a protobuf compiler)
-claude-cli-go/            Go module example.com/claudecli
-  claude/                 protocol client (hand-written): transport, control channel, approvals, hooks, MCP
-  wire/                   every SDK message / control / option type (generated from sdk.d.ts 0.3.311)
-  cmd/chatdemo/           terminal chat example
-research/
-  extension-2.1.311.md    what the official VS Code extension 2.1.311 does, claim by claim
-  parity/transport-0.3.311.md   64-item checklist of how SDK 0.3.311 drives the CLI (the Go client follows it)
-  parity/transport.md     the same for 0.3.325 (background)
-  parity/api-surface.md   every Query method, option, message and control type
-  parity/typesgen/        generator for claude-cli-go/wire/types.go
-verification/             CLI change-verification pipeline and recordings
-  compare.sh              run the free suite against one binary (never re-run into an existing runs/ folder)
-  probe.mjs               zero-cost control-only probe
-  run-scenario.mjs        scenario runner (mock by default; refuses to overwrite a recording without --force)
-  mock-api.mjs            fake Anthropic Messages API (deterministic, local)
-  shape.mjs               shape inference, sequence signatures, diffs
-  scenarios-2.1.311.md    recorded behaviour of 2.1.311, with the verified Agent map fields
-  static.md / runtime.md / triage.md    pipeline design
-  runs/v2.1.311/, v2.1.325/, v2.1.326/   recordings
-  scenario-docgen/        generator for scenarios-2.1.311.md; orig/ has the harness scripts before the new scenarios
-tools/                    manifest extractors (SDK types, binary strings, --help, settings schema, changelog)
-reference/                third-party material, about 1.6 GB, not for git
-  cli-bins/               darwin-arm64 CLI binaries 2.1.311, 2.1.325, 2.1.326 (integrity- and SHA-256-verified)
-  sdk-pkgs/               Agent SDK packages 0.3.278 / 0.3.300 / 0.3.311 / 0.3.325 / 0.3.326
-  vsix-2.1.311/           official extension 2.1.311 (darwin-arm64), unpacked
-  vsix-2.1.325/           official extension 2.1.325 (linux-x64), unpacked
-  vsix-2.1.326/           official extension 2.1.326 (darwin-arm64), unpacked
-  changelogs/             CLI and SDK changelog snapshots
-```
+The pipeline design is in [verification/static.md](verification/static.md) and [verification/runtime.md](verification/runtime.md).
 
-## Running things
+## Running the checks
 
-Go client tests (unit, fake CLI, and a replay of all 2.1.311 recordings):
-
-```sh
-cd claude-cli-go && go test -race ./...
-```
-
-Go client against the real 2.1.311 binary and the local fake API (no network, throwaway config directory):
-
-```sh
-(cd verification && node mock-api.mjs --port 8791 --log /tmp/mock.ndjson) &
-cd claude-cli-go
-CLAUDE_INTEGRATION_BIN=../reference/cli-bins/2.1.311/x/package/claude \
-CLAUDE_INTEGRATION_MOCK_URL=http://127.0.0.1:8791 go test ./claude -run TestIntegration -v
-```
-
-Checking a new CLI version against the baseline:
+Compare a new CLI version against the baseline:
 
 ```sh
 cd verification
@@ -83,10 +62,55 @@ node shape.mjs diff runs/v2.1.311/mock/shapes.json runs/v<new-version>/mock/shap
 python3 -I ../tools/diff-manifest.py manifests/sdk-0.3.311.json manifests/sdk-<new>.json
 ```
 
-Every run is hermetic: a throwaway `CLAUDE_CONFIG_DIR`, a dummy API key pointed at the local mock, inherited `CLAUDE*` / `ANTHROPIC*` variables removed. Nothing touches `~/.claude`.
+Every run is hermetic. Each run gets a throwaway `CLAUDE_CONFIG_DIR` and a dummy API key pointed at the local mock, and inherited `CLAUDE*` / `ANTHROPIC*` variables are removed. Nothing touches `~/.claude` and nothing calls the real API. `compare.sh` never re-runs into an existing `runs/` folder, and `run-scenario.mjs` refuses to overwrite a recording without `--force`.
 
-## Open decisions
+Go client tests: unit tests, a fake CLI, and a replay of every 2.1.311 recording.
 
-- Whether driving a user's Claude subscription from a third-party product is within Anthropic's usage terms. Not settled; confirm before shipping.
-- `chat.proto` has been reviewed by hand but not compiled; run `buf lint` / `protoc` before generating code.
+```sh
+cd claude-cli-go && go test -race ./...
+```
+
+Go client against a real binary and the local fake API:
+
+```sh
+(cd verification && node mock-api.mjs --port 8791 --log /tmp/mock.ndjson) &
+cd claude-cli-go
+CLAUDE_INTEGRATION_BIN=../reference/cli-bins/2.1.311/x/package/claude \
+CLAUDE_INTEGRATION_MOCK_URL=http://127.0.0.1:8791 go test ./claude -run TestIntegration -v
+```
+
+## Layout
+
+```
+spec/                     specification and diagrams (each .svg is the source for its .png)
+design/                   HTML design overview
+research/                 how the extension and the SDK drive the CLI; spinner and thinking notes
+  parity/typesgen/        generator for claude-cli-go/wire/types.go
+verification/             change-verification pipeline, manifests, diffs and recordings
+  manifests/              one surface manifest per component and version
+  diff-*.md / .json       surface diffs between versions
+  changelog-*.json        changelog entries cross-checked against the diffs
+  runs/v<version>/        recorded scenario runs and probe output (scrubbed of local paths)
+  scenario-docgen/        generator for scenarios-2.1.311.md
+tools/                    manifest extractors (SDK types, binary strings, --help, settings schema, changelog)
+claude-cli-go/            Go protocol client (example.com/claudecli): client, wire types, demo
+proto/claudechat/v1/      gRPC contract (reviewed by hand, not yet compiled)
+reference/changelogs/     CLI and SDK changelog snapshots
+```
+
+## Reference material
+
+The analysis reads Anthropic's published packages, which are not committed and are re-downloadable. Put them under `reference/` (gitignored):
+
+```
+reference/
+  cli-bins/<version>/     CLI binaries from npm (checked against npm integrity and SHA-256 in the manifests)
+  sdk-pkgs/v<version>/    @anthropic-ai/claude-agent-sdk packages, unpacked
+  vsix-<version>/         the official VS Code extension, unpacked
+```
+
+## Open questions
+
+- Whether driving a user's Claude subscription from a third-party product is within Anthropic's usage terms. This is not settled; confirm it before shipping anything built on this.
+- `chat.proto` has not been compiled yet; run `buf lint` / `protoc` before generating code.
 - The Go client sends `CLAUDE_CODE_ENTRYPOINT=sdk-go` and `CLAUDE_AGENT_SDK_VERSION=0.3.311`. Both are settings; see `claude-cli-go/PARITY.md`.
