@@ -1,0 +1,86 @@
+# CLAUDE.md
+
+## Mission
+
+This is a **public** repository that tracks the surface area of the Claude Code CLI (`claude`) between chosen versions. The surface area means:
+
+- the command line: flags, arguments, subcommands, slash commands;
+- the stream-json protocol;
+- the control protocol;
+- settings and environment variables;
+- the matching Agent SDK (TypeScript) types;
+- what the official VS Code extension uses.
+
+For each tracked version, the repo keeps:
+
+- a manifest of every surface;
+- diffs against earlier versions;
+- recorded, deterministic runs;
+- a triaged adoption report saying what a program built on the CLI must change.
+
+Stable-to-stable comparisons get their own differential document.
+
+Everything else here is built from that analysis and kept in step with it:
+
+- the spec (`spec/claude-chat-plugin-spec.md`);
+- the design overview (`design/claude-chat-design.html`);
+- the Go protocol client (`claude-cli-go/`);
+- the gRPC contract (`proto/`).
+
+## Versions
+
+- **Baseline: CLI 2.1.311 / SDK 0.3.311.** The spec, the design and the Go client are written against it.
+- Tracked: 2.1.278 (manifests only), 2.1.311, 2.1.325, 2.1.326. 2.1.311 and 2.1.326 are stable releases.
+- SDK 0.3.N ships with CLI 2.1.N (`claudeCodeVersion` in the SDK's `package.json`). npm skips numbers, so always diff against what was last tracked, not N−1.
+- When a version is added or the baseline moves, update the "Versions tracked" table in `README.md` and the release-gating line in the spec.
+
+## Running an analysis
+
+Use the `analyze-cli-versions` skill (`.claude/skills/analyze-cli-versions/SKILL.md`). It covers fetching and verifying packages, manifests, diffs, changelogs, runtime recordings, scrubbing, triage and the docs to update. The pipeline design is in:
+
+- `verification/static.md`
+- `verification/runtime.md`
+- `verification/triage.md`
+
+## Where things go
+
+| Output | Path | Naming |
+| --- | --- | --- |
+| Surface manifests | `verification/manifests/` | `sdk-0.3.N`, `sdkmjs-0.3.N`, `bin-darwin-2.1.N`, `ext-2.1.N`, `settings-schema-2.1.N` (`.json`) |
+| Surface diffs | `verification/` | `diff-{sdk,sdkmjs,bin,ext,settings}-<old>-<new>.{md,json}`, using the last three digits (`311-326`) |
+| Changelog cross-checks | `verification/` | `changelog-{cli,sdk}-<old>-<new>.json` |
+| Recordings | `verification/runs/v2.1.N/` | Written by `compare.sh`; never re-run into an existing folder |
+| Adoption reports | spec › "CLI change verification" | `### Adoption report: 2.1.A → 2.1.B` |
+| Stable-to-stable differential | `spec/stable-2.1.A-to-2.1.B.md` | Follow `spec/stable-2.1.311-to-2.1.326.md` |
+| Drift summary | design, section 16 (`id="drift"`) | One bullet list per version step |
+| Research notes | `research/` | Claim by claim, each with evidence |
+
+Triage classes: B (breaking), R (renders badly or needs a change), A (adoption), I (ignorable), U (unclassified, needs a person). Stability tags are Stable (public `.d.ts`, schema or `--help`), Observed (only the official extension or SDK code uses it) and Internal (only in the binary).
+
+## Rules for a public repo
+
+- **No personal data.** Never commit an email address, a login name, a home path or the names of other local projects.
+  - Before staging, run `python3 -I tools/scrub-run.py verification/runs/v<new>`.
+  - Then run `python3 -I tools/scrub-run.py --check <every staged file>`.
+  - Both work out what to remove from the current machine; never hard-code personal values in any file.
+- **No third-party binaries or packages.**
+  - `reference/` is gitignored apart from `reference/changelogs/`.
+  - It holds CLI binaries, SDK packages and VSIX downloads; never commit them.
+  - Diagram PNGs are the only binaries committed; each `.svg` beside its PNG is the source.
+- `verification/runs/**/{config,cwd,home}/` and `latest` symlinks are gitignored; keep it that way.
+- Runs are free and hermetic: a local fake Messages API (`verification/mock-api.mjs`), a throwaway config directory and no inherited `CLAUDE*` / `ANTHROPIC*` variables. Paid scenarios (`--allow-spend`) only when the user asks.
+- Commit and push only when asked. Don't push `backup/*` branches or `refs/original`.
+
+## Writing the docs
+
+- Spec and design describe observed behaviour, with the version each item appeared in ("2.1.325+").
+- Every claim cites its evidence (a diff file, a recording, a bundle).
+- Unverified items are marked as such.
+- The design HTML must stay well-formed: section numbers, the table of contents and cross-references ("section 16") have to agree after any renumbering.
+
+## Shell notes
+
+- `grep` may be ugrep on this machine; use `/usr/bin/grep` (in ugrep, `-Z` means fuzzy, not null-separated).
+- In zsh, never name a variable `path` (it is tied to `PATH`), and `$VAR` holding a command with arguments is not word-split.
+- `verification/probe.mjs` has no `--help`. Run without `--bin` and `--hermetic`, it drives the installed `claude` against real config. Always pass both.
+- Run Python with `-I` on downloaded material, and keep scripts outside the folders being read.

@@ -1,0 +1,198 @@
+---
+name: analyze-cli-versions
+description: Analyze one or more Claude Code CLI versions against the tracked baseline. Fetches and verifies the CLI binary, Agent SDK and VS Code extension; builds surface manifests; diffs them; cross-checks changelogs; records the free mock-API scenarios and probe; scrubs the recordings; triages every change; and writes the adoption report, stable differential and doc updates. Use when asked to compare, analyze, track or catalog a new `claude` CLI version, or to diff two versions' command, argument or protocol surface.
+argument-hint: "<new-version>... [--against <old-version>]"
+---
+
+# Analyze Claude Code CLI versions
+
+Arguments:
+
+- **New versions:** one or more CLI versions, such as `2.1.332`, or the npm tags `stable` and `latest`.
+- **Base:** optional, given as `--against <old>`. By default, compare each new version with:
+  - the baseline in `CLAUDE.md`;
+  - the newest version already in `verification/manifests/`.
+
+Do every step for each new version. Work from the repo root. Put intermediate files in the session scratchpad and keep downloads under `reference/`, which is gitignored.
+
+Below, `N` stands for the patch number of the version being added (`2.1.N`, SDK `0.3.N`), and `O` for the version it is compared with.
+
+## 0. Resolve versions
+
+```sh
+npm view @anthropic-ai/claude-code dist-tags
+npm view @anthropic-ai/claude-agent-sdk dist-tags
+npm view @anthropic-ai/claude-agent-sdk@0.3.N claudeCodeVersion dist.tarball dist.integrity
+```
+
+- Resolve tags to numbers.
+- Confirm that `claudeCodeVersion` is `2.1.N`.
+- Record which version npm currently tags `stable`, with today's date.
+- Stop if `verification/runs/v2.1.N/` already exists. Never record into an existing folder.
+
+## 1. Fetch and verify the reference material
+
+The host platform is `darwin-arm64` here. Use the matching platform package elsewhere.
+
+```sh
+R=reference
+mkdir -p $R/sdk-pkgs/v0.3.N $R/cli-bins/2.1.N/x $R/vsix-2.1.N/x
+(cd $R/sdk-pkgs && npm pack @anthropic-ai/claude-agent-sdk@0.3.N --json)
+(cd $R/cli-bins/2.1.N && npm pack @anthropic-ai/claude-agent-sdk-darwin-arm64@0.3.N --json)
+tar -xzf $R/sdk-pkgs/anthropic-ai-claude-agent-sdk-0.3.N.tgz -C $R/sdk-pkgs/v0.3.N
+tar -xzf $R/cli-bins/2.1.N/anthropic-ai-claude-agent-sdk-darwin-arm64-0.3.N.tgz -C $R/cli-bins/2.1.N/x
+```
+
+Verify all of the following, and record the results for the report:
+
+- Each tarball's `integrity` from `npm pack --json` equals `npm view … dist.integrity`.
+- The SHA-256 of `$R/cli-bins/2.1.N/x/package/claude` equals `platforms["darwin-arm64"].checksum` in `$R/sdk-pkgs/v0.3.N/package/manifest.json`.
+
+Then fetch the VS Code extension. The marketplace serves the download gzip-wrapped:
+
+```sh
+curl -sSL --fail -o $R/vsix-2.1.N/c.vsix.gz \
+  'https://marketplace.visualstudio.com/_apis/public/gallery/publishers/anthropic/vsextensions/claude-code/2.1.N/vspackage?targetPlatform=darwin-arm64'
+gunzip $R/vsix-2.1.N/c.vsix.gz && unzip -q $R/vsix-2.1.N/c.vsix -d $R/vsix-2.1.N/x
+```
+
+- Check that `extension/package.json` reports version `2.1.N`.
+- Check that `extension/resources/native-binary/claude` has the same SHA-256 as the npm binary.
+- If no extension was published for this version, say so in the report and skip the extension diffs.
+- `reference/vsix-*/` is already gitignored.
+
+## 2. Surface manifests
+
+```sh
+R=reference M=verification/manifests
+node tools/extract-sdk.mjs $R/sdk-pkgs/v0.3.N/package > $M/sdk-0.3.N.json
+python3 -I tools/extract-bundle.py $R/sdk-pkgs/v0.3.N/package/sdk.mjs sdkmjs --version 0.3.N > $M/sdkmjs-0.3.N.json
+python3 -I tools/extract-bundle.py $R/cli-bins/2.1.N/x/package/claude bin-darwin --version 2.1.N > $M/bin-darwin-2.1.N.json
+python3 -I tools/extract-bundle.py $R/vsix-2.1.N/x/extension/extension.js vsix-ext --version 2.1.N > $M/ext-2.1.N.json
+python3 -I tools/extract-settings-schema.py $R/vsix-2.1.N/x/extension/claude-code-settings.schema.json 2.1.N > $M/settings-schema-2.1.N.json
+```
+
+- If a manifest for the old side is missing (for example `sdkmjs-0.3.O`), build it the same way from its reference folder.
+- Check that every file parses as JSON.
+
+## 3. Diffs
+
+Name each output after the last three digits of each version, as in `diff-sdk-311-326`. For each kind:
+
+| Kind | Old manifest | New manifest |
+| --- | --- | --- |
+| `sdk` | `sdk-0.3.O` | `sdk-0.3.N` |
+| `sdkmjs` | `sdkmjs-0.3.O` | `sdkmjs-0.3.N` |
+| `bin` | `bin-darwin-2.1.O` | `bin-darwin-2.1.N` |
+| `ext` | `ext-2.1.O` | `ext-2.1.N` |
+| `settings` | `settings-schema-2.1.O` | `settings-schema-2.1.N` |
+
+Run, from `verification/`:
+
+```sh
+python3 -I ../tools/diff-manifest.py manifests/<old>.json manifests/<new>.json        > diff-<kind>-O-N.md
+python3 -I ../tools/diff-manifest.py manifests/<old>.json manifests/<new>.json --json > diff-<kind>-O-N.json
+```
+
+The bundle manifests don't capture the extension's behaviour. For that, read both `extension.js` files directly and compare:
+
+- the `query()` options object (search for `enableFileCheckpointing:!0`);
+- spawn flags and environment;
+- `request({subtype:"…"})` and `subtype==="…"` literals in both `extension.js` and `webview/index.js`;
+- `package.json` settings, commands and keybindings.
+
+## 4. Changelogs
+
+```sh
+curl -sSL -o reference/changelogs/CHANGELOG.md https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md
+curl -sSL -o reference/changelogs/SDK-CHANGELOG.md https://raw.githubusercontent.com/anthropics/claude-agent-sdk-typescript/main/CHANGELOG.md
+cd verification
+python3 -I ../tools/extract-changelog.py ../reference/changelogs/CHANGELOG.md 2.1.O 2.1.N --diff diff-bin-O-N.json > changelog-cli-O-N.json
+python3 -I ../tools/extract-changelog.py ../reference/changelogs/SDK-CHANGELOG.md 0.3.O 0.3.N --diff diff-sdk-O-N.json > changelog-sdk-O-N.json
+```
+
+From `crossCheck`, note which surface changes the changelogs explain and which are silent. The silent ones go in the report.
+
+## 5. Runtime recordings
+
+These are free and deterministic. Use a port nobody else is using.
+
+```sh
+cd verification
+node mock-api.mjs --port 8793 --log <scratchpad>/mock-N.ndjson > <scratchpad>/mock-N.out 2>&1 &
+MOCK=http://127.0.0.1:8793 ./compare.sh 2.1.N "$PWD/../reference/cli-bins/2.1.N/x/package/claude"
+pkill -f 'mock-api.mjs --port 8793'
+rm -rf ../probe-cwd
+```
+
+`compare.sh` prints `<scenario> exit <code>` for each scenario. Any non-zero exit is a finding: investigate it before triage.
+
+Next, diff like for like. Older run folders may have fewer scenarios, so build shapes from only the scenarios both versions have, in the scratchpad:
+
+```sh
+S=<scratchpad>/rt; mkdir -p $S
+# For each version, list runs/v<ver>/mock/<scenario>/transcript.ndjson for the common scenarios, then:
+node shape.mjs infer $S/shapes-O.json <old transcripts...>
+node shape.mjs infer $S/shapes-N.json <new transcripts...>
+node shape.mjs diff  $S/shapes-O.json $S/shapes-N.json
+# Sequences: node shape.mjs seq <transcript> for each scenario on both sides, then diff the files.
+node shape.mjs catdiff runs/v2.1.O/hermetic.catalog.json runs/v2.1.N/hermetic.catalog.json
+```
+
+- Classify sequence differences as protocol changes or timing: reply order, collapsed deltas, races.
+- Two runs of the same version should diff empty. If they don't, the normalizer is leaking noise.
+
+## 6. Scrub the recordings
+
+```sh
+python3 -I tools/scrub-run.py verification/runs/v2.1.N
+python3 -I tools/scrub-run.py --check verification/runs/v2.1.N   # must report 0 hits
+```
+
+- The scrubber works out the login name, home path and git email from the machine it runs on.
+- Set `SCRUB_EXTRA=name1,name2` for any other names that must not appear, such as other projects.
+- Never write those values into a file in this repo.
+- Check that the recordings still parse as JSON afterwards.
+
+## 7. Triage
+
+- Classify every diff entry and runtime finding as B, R, A, I or U, following `verification/triage.md`.
+- Judge each one against what the spec consumes: the messages it renders, the fields it reads, the control requests it sends or answers, and the flags it passes.
+- Move an item up to A when the official extension started using it.
+- Treat changelog lines with no matching surface change as U candidates.
+
+Verdict:
+
+- **Ready:** there are no B or U items, or each has a documented workaround.
+- **Blocked:** anything else.
+
+## 8. Write it up
+
+1. **Adoption report.** Add a `### Adoption report: 2.1.O → 2.1.N` to the spec's "CLI change verification" section, after the last report. Follow the existing reports:
+   - the verdict line;
+   - the verification evidence (hashes, scenario count, date);
+   - a table with columns Class / Item / Evidence / Plugin action;
+   - the changelog cross-check.
+2. **Spec body.** Where an item changes a rule the spec states, edit that part and tag it with the version (for example "2.1.N+"). Update the "Release gating" line.
+3. **Design.** In section 16 (`id="drift"`), add a bullet list for the step and update the "tested and Ready" line. If a new feature needs UI, add a feature-map row.
+4. **Stable differential.** If both ends are npm stable releases (or the user asks for one), write `spec/stable-2.1.O-to-2.1.N.md`, structured like `spec/stable-2.1.311-to-2.1.326.md`. Link it from `README.md`.
+5. **README.** Update the "Versions tracked" table.
+6. **CLAUDE.md.** Update the tracked versions, or the baseline if the user moved it.
+
+## 9. Validate before handing back
+
+- Every new or changed `.json` parses.
+- The design HTML is well-formed, and its section numbers, table of contents and cross-references agree.
+- Every relative link in changed Markdown resolves.
+- `python3 -I tools/scrub-run.py --check` passes on every new or changed file.
+- `git status` shows nothing under `reference/` except `reference/changelogs/`, no binaries, and no files over 2 MB.
+
+Then report to the user:
+
+- the verdict;
+- the B and R items, with the action each needs;
+- the top A items;
+- anything left as U;
+- what npm tags `stable` and `latest` today.
+
+Commit and push only when the user asks.

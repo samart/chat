@@ -19,3 +19,4 @@ verification/runs/2.1.278/user-nomcp/transcript.ndjson
 # CLI "latest" debug-log symlinks (absolute local paths)
 verification/runs/**/latest
 reference/vsix-2.1.326/
+reference/vsix-*/

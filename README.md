@@ -50,6 +50,8 @@ This is independent analysis. It is not affiliated with or endorsed by Anthropic
 
 The pipeline design is in [verification/static.md](verification/static.md) and [verification/runtime.md](verification/runtime.md).
 
+With Claude Code, the [`analyze-cli-versions`](.claude/skills/analyze-cli-versions/SKILL.md) skill runs the whole analysis for one or more versions. It fetches and verifies the packages, builds the manifests and diffs, records and scrubs the runs, triages the changes, and writes the adoption report. [CLAUDE.md](CLAUDE.md) holds the repo's mission, naming conventions and rules.
+
 ## Running the checks
 
 Compare a new CLI version against the baseline:
@@ -92,7 +94,9 @@ verification/             change-verification pipeline, manifests, diffs and rec
   changelog-*.json        changelog entries cross-checked against the diffs
   runs/v<version>/        recorded scenario runs and probe output (scrubbed of local paths)
   scenario-docgen/        generator for scenarios-2.1.311.md
-tools/                    manifest extractors (SDK types, binary strings, --help, settings schema, changelog)
+tools/                    manifest extractors (SDK types, binary strings, --help, settings schema, changelog);
+                          scrub-run.py removes local identity from recordings before commit
+.claude/skills/           analyze-cli-versions: the end-to-end analysis as a Claude Code skill
 claude-cli-go/            Go protocol client (example.com/claudecli): client, wire types, demo
 proto/claudechat/v1/      gRPC contract (reviewed by hand, not yet compiled)
 reference/changelogs/     CLI and SDK changelog snapshots
