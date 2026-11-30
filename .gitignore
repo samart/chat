@@ -20,3 +20,4 @@ verification/runs/2.1.278/user-nomcp/transcript.ndjson
 verification/runs/**/latest
 reference/vsix-2.1.326/
 reference/vsix-*/
+reference/desktop-*/

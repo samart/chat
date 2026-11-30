@@ -36,6 +36,7 @@ This is independent analysis. It is not affiliated with or endorsed by Anthropic
 | Changelog cross-checks per version range | [verification/changelog-*.json](verification/) |
 | What the 2.1.311 binary emits, scenario by scenario | [verification/scenarios-2.1.311.md](verification/scenarios-2.1.311.md) |
 | Recorded runs per version | [verification/runs/](verification/runs/) |
+| Claude Desktop 7.37095.0: windows, layout, the page–app bridge, how it runs the CLI, local integrations | [spec/claude-desktop-spec.md](spec/claude-desktop-spec.md), evidence in [research/desktop/](research/desktop/) |
 | How the official VS Code extension drives the CLI | [research/extension-2.1.311.md](research/extension-2.1.311.md) |
 | How the TypeScript SDK drives the CLI (checklists, full API surface) | [research/parity/](research/parity/) |
 | Spinner, working indicator and thinking blocks | [research/ui/](research/ui/) |
