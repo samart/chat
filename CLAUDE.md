@@ -2,7 +2,7 @@
 
 ## Mission
 
-This is a **public** repository that tracks the surface area of the Claude Code CLI (`claude`) between chosen versions. The surface area means:
+This is a **public** repository that tracks the surface area of coding-agent CLIs between chosen versions: mainly the Claude Code CLI (`claude`), and also the GitHub Copilot CLI (`copilot`). For Claude Code, the surface area means:
 
 - the command line: flags, arguments, subcommands, slash commands;
 - the stream-json protocol;
@@ -20,6 +20,8 @@ For each tracked version, the repo keeps:
 
 Stable-to-stable comparisons get their own differential document.
 
+For the Copilot CLI (`spec/copilot-cli-spec.md`, `research/copilot/`), the surface is its subcommands and flags, the JSON-RPC protocol and session events (`schemas/*.json` in the package), the built-in tools, agents and skills, and the terminal UI. Its manifests, diffs and changelog cross-checks sit beside Claude's in `verification/` (`copilot-<ver>.json`, `diff-copilot-*`, `changelog-copilot-*`).
+
 Everything else here is built from that analysis and kept in step with it:
 
 - the spec (`spec/claude-chat-plugin-spec.md`);
@@ -33,10 +35,11 @@ Everything else here is built from that analysis and kept in step with it:
 - Tracked: 2.1.278 (manifests only), 2.1.311, 2.1.325, 2.1.326. 2.1.311 and 2.1.326 are stable releases.
 - SDK 0.3.N ships with CLI 2.1.N (`claudeCodeVersion` in the SDK's `package.json`). npm skips numbers, so always diff against what was last tracked, not N−1.
 - When a version is added or the baseline moves, update the "Versions tracked" table in `README.md` and the release-gating line in the spec.
+- **Copilot CLI:** baseline 1.0.117 (`@microsoft/copilot-sdk` 2.0.4, protocol 4); also tracked: 1.0.116. Versions are `1.0.N`; channels are the npm tags `latest`, `prerelease` and `unstable`. Its RPC methods are all `experimental`, so breaking diffs are expected.
 
 ## Running an analysis
 
-Use the `analyze-cli-versions` skill (`.claude/skills/analyze-cli-versions/SKILL.md`). It covers fetching and verifying packages, manifests, diffs, changelogs, runtime recordings, scrubbing, triage and the docs to update. The pipeline design is in:
+Use the `analyze-cli-versions` skill (`.claude/skills/analyze-cli-versions/SKILL.md`); its last section covers the Copilot CLI. It covers fetching and verifying packages, manifests, diffs, changelogs, runtime recordings, scrubbing, triage and the docs to update. The pipeline design is in:
 
 - `verification/static.md`
 - `verification/runtime.md`
@@ -53,7 +56,9 @@ Use the `analyze-cli-versions` skill (`.claude/skills/analyze-cli-versions/SKILL
 | Adoption reports | spec › "CLI change verification" | `### Adoption report: 2.1.A → 2.1.B` |
 | Stable-to-stable differential | `spec/stable-2.1.A-to-2.1.B.md` | Follow `spec/stable-2.1.311-to-2.1.326.md` |
 | Drift summary | design, section 16 (`id="drift"`) | One bullet list per version step |
-| Research notes | `research/` | Claim by claim, each with evidence |
+| Copilot manifests, diffs, changelogs | `verification/manifests/`, `verification/` | `copilot-1.0.N.json`; `diff-copilot-<old>-<new>.{md,json}` and `changelog-copilot-<old>-<new>.json` with full versions (`1.0.116-1.0.117`) |
+| Copilot recordings | `verification/runs/copilot-1.0.N/` | Handshake only so far |
+| Research notes | `research/` (`research/desktop/`, `research/copilot/`) | Claim by claim, each with evidence |
 
 Triage classes: B (breaking), R (renders badly or needs a change), A (adoption), I (ignorable), U (unclassified, needs a person). Stability tags are Stable (public `.d.ts`, schema or `--help`), Observed (only the official extension or SDK code uses it) and Internal (only in the binary).
 
@@ -84,3 +89,5 @@ Triage classes: B (breaking), R (renders badly or needs a change), A (adoption),
 - In zsh, never name a variable `path` (it is tied to `PATH`), and `$VAR` holding a command with arguments is not word-split.
 - `verification/probe.mjs` has no `--help`. Run without `--bin` and `--hermetic`, it drives the installed `claude` against real config. Always pass both.
 - Run Python with `-I` on downloaded material, and keep scripts outside the folders being read.
+- This machine has no `timeout` command; use `perl -e 'alarm 20; exec @ARGV' …` as `tools/collect-copilot-help.sh` does.
+- Running the `copilot` binary for anything but help text needs `env -i`, a throwaway `HOME`, `COPILOT_OFFLINE=true` and `--no-auto-update`; otherwise a newer cached version may run, or it may use your login.

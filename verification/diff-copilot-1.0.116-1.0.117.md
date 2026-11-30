@@ -1,0 +1,296 @@
+# Protocol surface diff 1.0.116 -> 1.0.117
+
+## slashCommands (1)
+- **changed-shape** `/mcp` [neutral, stable]: hash: `547557864ea8…` -> `1b52d8f87002…`; objectKeys: `['allowDuringAgentExecution', 'args', '…` -> `['allowDuringAgentExecution', 'args', 'details', '…`
+
+## configKeys (2)
+- **changed-shape** `env` [neutral, stable]: @descHash: `81c946e312…` -> `c9252479ca…`
+- **added** `sandbox.userPolicy.network.extraCaCertificates` [additive, stable]: `setting`
+
+## envVars (2)
+- **changed-shape** `COPILOT_AGENT_MODEL` [additive, observed]: @sources +['native'] -[]
+- **removed** `COPILOT_SERVER_TO_SERVER_TELEMETRY` [neutral, internal]: `env`
+
+## helpFlags (1)
+- **changed-shape** `--disable-mcp-server` [neutral, stable]: @descHash: `56c3d5b93c…` -> `8970bdb4da…`
+
+## helpTopics (5)
+- **changed-shape** `config` [neutral, stable]: @contentHash: `f90642efb0…` -> `a1eb0f2d19…`
+- **changed-shape** `extensions` [neutral, stable]: @contentHash: `4e695117b2…` -> `f621c2536c…`
+- **changed-shape** `input` [neutral, stable]: @contentHash: `bd5fcb0af7…` -> `51fd50cad9…`
+- **changed-shape** `permissions` [neutral, stable]: @contentHash: `69ca668c8b…` -> `3f25b22a18…`
+- **changed-shape** `sandbox` [neutral, stable]: @contentHash: `940b3dd169…` -> `8ba4a4e274…`
+
+## nativeToolSchemas (3)
+- **changed-shape** `Finding files` [neutral, internal]: @descHash: `5e67849d5d…` -> `de88547ff8…`; @mentions: `None…` -> `['content', 'count', 'files_with_matches', 'output_mode']…`
+- **removed** `Searching files` [neutral, internal]
+- **added** `params(-A,-B,-C,-i,-n,glob,head_limit,multiline,output_mode,paths,pattern,type)` [neutral, internal] (-A, -B, -C, -i, -n, glob, head_limit, multiline, output_mode, paths, pattern, type)
+
+## package (3)
+- **changed-shape** `buildMetadata` [neutral, stable]: @value: `{'gitCommit': '775f64c5…` -> `{'gitCommit': '8d28cbed…`
+- **changed-shape** `optionalDependencies` [neutral, stable]: @value: `{'@github/copilot-darwin-arm64': '1.0.116', '@github/copilot-darwin-x64': '1.0.116', '@github/copilot-linux-arm64': '1.0.116', '@github/copilot-linux-x64': '1.0…` -> `{'@github/copilot-darwin-arm64': '1.0.117', '@github/copilot-darwin-x64': '1.0.117', '@github/copilot-linux-arm64': '1.0.117', '@github/copilot-linux-x64': '1.0.117', '@github/copilot-linuxmusl-arm64'…`
+- **changed-shape** `version` [neutral, stable]: @value: `1.0.116…` -> `1.0.117…`
+
+## rpcMethods (46)
+- **added** `account.logoutCurrent` [additive, experimental] ()
+- **added** `acp.requestShutdown` [neutral, internal] ()
+- **added** `agents.validateSpawnAgentName` [additive, experimental] (AgentsValidateSpawnAgentNameRequest: builtinNames, customAgents, name)
+- **added** `agents.validateSpawnCwd` [additive, experimental] (AgentsValidateSpawnCwdRequest: cwd)
+- **added** `cloudTasks.list` [neutral, internal] (CloudTasksListParams: )
+- **added** `globalState.getDiagnostics` [neutral, internal] (GlobalStateLoadForConfigDirRequest: )
+- **added** `host.callbacks.register` [additive, experimental] (HostCallbacksRegisterRequest: agentRegistrySpawn, controllerSessionId, foregroundSessionChange)
+- **added** `host.transports.start` [additive, experimental] (HostTransportStartRequest: acp, connectionToken, hostname, port, protocol, transport)
+- **added** `host.transports.stop` [additive, experimental] (HostTransportRequest: transportId)
+- **added** `host.transports.wait` [additive, experimental] (HostTransportRequest: transportId)
+- **added** `mcp.config.files` [neutral, internal] ()
+- **added** `mcp.config.read` [neutral, internal] ()
+- **added** `mcp.config.write` [neutral, internal] (McpConfigWriteRequest: )
+- **added** `mcp.discoverPluginServers` [additive, experimental] (McpDiscoverPluginServersRequest: builtinPluginNames, configDir, homeDirectory, installedPlugins)
+- **added** `permissions.folderTrust.addTrusted` [additive, experimental] (FolderTrustAddTrustedParams: configDir, path)
+- **added** `plugins.scanDirectories` [additive, experimental] (PluginsScanDirectoriesRequest: paths, workingDirectory)
+- **added** `runtime.openPlatformBrowser` [neutral, internal] (RuntimeOpenBrowserRequest: url)
+- **added** `runtimeHost.agentRegistryPrepareSpawn` [additive, experimental] (HostAgentRegistrySpawnRequest: caller, controllerSessionId, request, requestId)
+- **added** `runtimeHost.agentRegistrySpawn` [additive, experimental] (HostAgentRegistrySpawnRequest: caller, controllerSessionId, request, requestId)
+- **added** `runtimeHost.foregroundSessionChange` [additive, experimental] (HostForegroundSessionRequest: caller, sessionId)
+- **removed** `session.accounts.login.list` [breaking, experimental]
+- **changed-shape** `session.accounts.logout` [breaking, experimental]: -selectionId; @descHash: `a9dd7ed885…` -> `44612693af…`
+- **changed-shape** `session.accounts.switchActive` [breaking, experimental]: +accountId; -selectionId; @descHash: `3070ef3a42…` -> `b74a21e0ef…`
+- **added** `session.model.getSelectionPolicy` [additive, experimental] (sessionId)
+- **added** `session.model.refinePrompt` [neutral, internal] (attachId, sessionId, text)
+- **added** `session.permissions.notifyPendingPromptShown` [additive, experimental] (requestId, sessionId)
+- **added** `session.remote.waitForStart` [neutral, internal] (sessionId, timeoutMs)
+- **changed-shape** `session.send` [additive, experimental]: +maxToolTurns
+- **changed-shape** `session.sendAndWait` [neutral, internal]: +maxToolTurns
+- **changed-shape** `session.sendMessages` [additive, experimental]: +maxToolTurns
+- **added** `session.skills.getDefinitions` [additive, experimental] (sessionId)
+- **added** `session.skills.getDiagnostics` [additive, experimental] (sessionId)
+- **added** `session.skillsSource.getDiagnostics` [neutral, internal] (attachId, sessionId)
+- **added** `sessionHandoff.confirm` [additive, experimental] (SessionHandoffConfirmationRequest: callbackId, localRepo, remoteRepo)
+- **added** `sessionHandoff.progress` [additive, experimental] (SessionHandoffProgressNotification: callbackId, update)
+- **added** `sessions.findByName` [additive, experimental] (SessionsFindByNameRequest: configDir, name)
+- **changed-shape** `sessions.import` [additive, experimental]: +clientKind; +clientName
+- **changed-shape** `sessions.importSemantic` [neutral, internal]: +clientKind
+- **added** `sessions.prepareProcessExit` [neutral, internal] ()
+- **added** `sessions.resolvePersistedPrefix` [neutral, internal] (SessionsFindByPrefixRequest: configDir, prefix)
+- **changed-shape** `skills.discover` [additive, experimental]: +blockUserAndWorkspaceSkills; +builtinDir; +configDir; +configOverride; +homeDirectory
+- **added** `skills.getCacheGeneration` [additive, experimental] ()
+- **changed-shape** `skills.getDiscoveryPaths` [additive, experimental]: +configDir; +homeDirectory
+- **added** `skills.invalidate` [additive, experimental] ()
+- **added** `skills.load` [additive, experimental] (SkillsLoadRequest: additionalPlugins, blockUserAndWorkspaceSkills, builtinDirectory, checkOnly, checkSources, configDir, cwd, enableConfigDiscovery, enableSkills, enabledPlugins, environmentSkillDirectories, homeDirectory, ignoredSkillLocations, inputs, teamDefaultEnabledPlugins, useCache)
+- **added** `telemetry.setHostEditorAttribution` [neutral, internal] (HostEditorAttributionRequest: )
+
+## schemaEnums (10)
+- **added** `api/HostTransportKind` [additive, experimental]
+- **added** `api/HostTransportProtocol` [additive, experimental]
+- **added** `api/LocalSkillDefinitionSource` [additive, stable]
+- **added** `api/ManagedExtensionSource` [additive, experimental]
+- **added** `api/McpConfigReadView` [neutral, internal]
+- **added** `api/ProtocolExternalToolExposure` [additive, experimental]
+- **added** `api/SessionLifecycleMode` [additive, stable]
+- **added** `api/SpawnAgentNameValidationReason` [additive, stable]
+- **added** `api/SpawnCwdValidationReason` [additive, stable]
+- **added** `extension/ProtocolExternalToolExposure` [additive, experimental]
+
+## schemaTypes (108)
+- **changed-shape** `api/Account` [breaking, experimental]: ~accountId; -selectionId; +supportsInference
+- **changed-shape** `api/AccountsGetActiveResult` [breaking, experimental]: -authSelectionId
+- **changed-shape** `api/AccountsLogoutRequest` [breaking, experimental]: -selectionId
+- **changed-shape** `api/AccountsSwitchActiveRequest` [breaking, experimental]: +accountId; -selectionId
+- **added** `api/AgentsValidateSpawnAgentNameRequest` [additive, stable] (builtinNames, customAgents, name)
+- **added** `api/AgentsValidateSpawnAgentNameResult` [additive, stable] (message, ok, reason)
+- **added** `api/AgentsValidateSpawnCwdRequest` [additive, stable] (cwd)
+- **added** `api/AgentsValidateSpawnCwdResult` [additive, stable] (message, ok, reason)
+- **changed-shape** `api/AuthLoginAccount` [breaking, experimental]: +accountId; -selectionId
+- **removed** `api/AuthLoginIdentity` [breaking, experimental]
+- **removed** `api/AuthLoginIdentityList` [breaking, experimental]
+- **removed** `api/AuthLoginListRequest` [breaking, experimental]
+- **added** `api/CloudTasksListParams` [neutral, internal] (allPages, authContextId, authInfo, debugGithubApiUrl, includeArchived, integrationId, limit, maxRecords, page, taskCatalog, timeoutMs)
+- **added** `api/CloudTasksListResult` [neutral, internal] (archivedFailure, errorKind, errorMessage, errorPayloadJson, hasMore, ok, recordCount, retryAfterMs, sessionsJson, statusCode, timedOut)
+- **changed-shape** `api/ConnectRequest` [neutral, internal]: +githubClientId; +githubClientSecret
+- **changed-shape** `api/ConnectResult` [neutral, internal]: +runtimeHostConfiguration
+- **changed-shape** `api/EntraTokenAcquireResult` [neutral, experimental]: @alias: `… { accountId: string; kind: "identity"; …` -> `… { accountId: string; kind: "identity"; tenantId: string; …`
+- **changed-shape** `api/ExtensionManagedPolicy` [additive, experimental]: +managedAllowedSources
+- **added** `api/FolderTrustAddTrustedParams` [additive, experimental] (configDir, path)
+- **added** `api/GlobalStateDiagnosticsResult` [additive, stable] (hasState, unreadablePath)
+- **added** `api/HostAcpTransportOptions` [additive, experimental] (agentVersion, loginArgs, loginCommand, sessionDefaults, tempDirectory)
+- **added** `api/HostAgentRegistryPrepareSpawnResult` [additive, experimental]
+- **added** `api/HostAgentRegistrySpawnPrepared` [additive, experimental] (kind)
+- **added** `api/HostAgentRegistrySpawnRequest` [additive, experimental] (caller, controllerSessionId, request, requestId)
+- **added** `api/HostCallbackCaller` [additive, experimental] (connectionId, isExtension)
+- **added** `api/HostCallbacksRegisterRequest` [additive, experimental] (agentRegistrySpawn, controllerSessionId, foregroundSessionChange)
+- **added** `api/HostEditorAttributionRequest` [neutral, internal] (editorName, editorVersion)
+- **added** `api/HostForegroundSessionRequest` [additive, experimental] (caller, sessionId)
+- **added** `api/HostForegroundSessionResult` [additive, experimental] (error, success)
+- **added** `api/HostTransportRequest` [additive, experimental] (transportId)
+- **added** `api/HostTransportStartRequest` [additive, experimental] (acp, connectionToken, hostname, port, protocol, transport)
+- **added** `api/HostTransportStartResult` [additive, experimental] (address, transportId)
+- **added** `api/LocalSkillDefinition` [additive, stable] (allowedTools, argumentHint, baseDir, content, description, disableModelInvocation, filePath, invocationName, isCommand, name, pluginName, pluginVersion, repositoryBoundary, source, userInvocable)
+- **added** `api/LocalSkillDefinitionList` [additive, stable] (displayCwd, errors, skills, warnings)
+- **added** `api/McpConfigFile` [neutral, internal] (birthtimeMs, file, mtimeMs)
+- **added** `api/McpConfigFilesRequest` [neutral, internal] (configDir)
+- **added** `api/McpConfigFilesResult` [neutral, internal] (files)
+- **changed-shape** `api/McpConfigMergeSourcesRequest` [neutral, internal]: +resolvedWorkspaceTrust
+- **added** `api/McpConfigReadRequest` [neutral, internal] (configDir, subDir, view)
+- **added** `api/McpConfigReadResult` [neutral, internal] (configJson, names)
+- **added** `api/McpConfigWriteRequest` [neutral, internal] (configDir, configJson, subDir)
+- **added** `api/McpDiscoverPluginServersRequest` [additive, stable] (builtinPluginNames, configDir, homeDirectory, installedPlugins)
+- **added** `api/McpServersConfig` [additive, stable] (disabledServers, enabledServers, mcpServers)
+- **added** `api/ModelContextTierOption` [additive, experimental] (name, value)
+- **added** `api/ModelRefinePromptRequest` [neutral, internal] (attachId, text)
+- **added** `api/ModelSelectionPolicy` [additive, experimental] (models, ready)
+- **added** `api/ModelSelectionPolicyEntry` [additive, experimental] (contextTiers, defaultContextTier, defaultReasoningEffort, modelId, multiplier, needsEnablement, pickerCategory, priceCategory, providerId, reasoningEfforts)
+- **changed-shape** `api/PermissionDecisionApproveForLocationApproval` [neutral, stable]: @alias: `…isionApproveForLocationApprovalExtension…` -> `…isionApproveForLocationApprovalExtensionLaunch | PermissionDecisionApproveForLocationApprovalExtension…`
+- **added** `api/PermissionDecisionApproveForLocationApprovalExtensionLaunch` [additive, stable] (extensionName, kind)
+- **changed-shape** `api/PermissionDecisionApproveForLocationApprovalExtensionPermissionAccess` [neutral, internal]: @stability: `None…` -> `internal…`
+- **changed-shape** `api/PermissionDecisionApproveForSessionApproval` [neutral, stable]: @alias: `…cisionApproveForSessionApprovalExtension…` -> `…cisionApproveForSessionApprovalExtensionLaunch | PermissionDecisionApproveForSessionApprovalExtension…`
+- **added** `api/PermissionDecisionApproveForSessionApprovalExtensionLaunch` [additive, stable] (extensionName, kind)
+- **changed-shape** `api/PermissionDecisionApproveForSessionApprovalExtensionPermissionAccess` [neutral, internal]: @stability: `None…` -> `internal…`
+- **added** `api/PermissionPendingPromptShownNotification` [additive, experimental] (requestId)
+- **changed-shape** `api/PermissionsLocationsAddToolApprovalDetails` [neutral, stable]: @alias: `…LocationsAddToolApprovalDetailsExtension…` -> `…LocationsAddToolApprovalDetailsExtensionLaunch | PermissionsLocationsAddToolApprovalDetailsExtension…`
+- **added** `api/PermissionsLocationsAddToolApprovalDetailsExtensionLaunch` [additive, stable] (extensionName, kind)
+- **changed-shape** `api/PermissionsLocationsAddToolApprovalDetailsExtensionPermissionAccess` [neutral, internal]: @stability: `None…` -> `internal…`
+- **added** `api/PluginDirectoryMetadata` [additive, stable] (canonicalDirectory, description, pluginPath)
+- **changed-shape** `api/PluginSourcesResolveResult` [neutral, internal]: +builtinPlugins
+- **added** `api/PluginsScanDirectoriesRequest` [additive, stable] (paths, workingDirectory)
+- **added** `api/PluginsScanDirectoriesResult` [additive, stable] (directories, plugins, warnings)
+- **changed-shape** `api/ProtocolExternalToolDefinition` [additive, experimental]: +exposure; +onlyOverridesBuiltInTool
+- **added** `api/RemoteWaitForStartRequest` [neutral, internal] (timeoutMs)
+- **added** `api/RemoteWaitForStartResult` [neutral, internal] (errorMessage, started)
+- **added** `api/RuntimeHostConfiguration` [additive, experimental] (additionalMcpServers, additionalPlugins, allowAllMcpServerInstructions, builtinPlugins, builtinSkillsDirectory, claimSessionOnResume, configDirectory, connectorFlagEnvironment, connectorsHostConfigPreference, connectorsHostOverride, contextManagementToolsConfigPreference, contextManagementToolsSubagentsConfigPreference, eventsLogDirectory, eventsLogIncludesSubagents, expAudience, experimentalFeatureFlags, featureFlags, integrationId, managedMcpExpOverride, managedMcpHostOverride, mcpAppsRequestEnabled, modelFamily, nonExperimentalFeatureFlags, persistUnnamedSessions, rejectResumeOfSessionInUse, requireManagedSettings, sessionCapabilities, sessionLifecycleMode, workingDirectory)
+- **added** `api/RuntimeHostExpAudience` [additive, experimental] (firstLaunchAtMillis, isExperimental, streamerMode)
+- **changed-shape** `api/SandboxConfigUserPolicyNetwork` [additive, stable]: +extraCaCertificates
+- **changed-shape** `api/SendMessagesRequest` [additive, experimental]: +maxToolTurns
+- **changed-shape** `api/SendRequest` [additive, experimental]: +maxToolTurns
+- **added** `api/SessionHandoffConfirmationRequest` [additive, stable] (callbackId, localRepo, remoteRepo)
+- **added** `api/SessionHandoffConfirmationResponse` [additive, stable] (confirmed)
+- **added** `api/SessionHandoffProgressNotification` [additive, stable] (callbackId, update)
+- **changed-shape** `api/SessionImportRequest` [additive, experimental]: +clientKind; +clientName
+- **added** `api/SessionNameMatch` [additive, stable] (name, sessionId)
+- **changed-shape** `api/SessionOpenExecutionOptions` [additive, stable]: +maxToolTurns
+- **changed-shape** `api/SessionOpenOptions` [additive, stable]: +sessionLifecycleMode
+- **added** `api/SessionsFindByNameRequest` [additive, stable] (configDir, name)
+- **added** `api/SessionsFindByNameResult` [additive, stable] (matches)
+- **changed-shape** `api/SessionsImportSemanticRequest` [additive, stable]: +clientKind
+- **changed-shape** `api/SessionsOpenHandoff` [additive, stable]: +callbackId
+- **added** `api/SkillScanInputs` [additive, stable] (commandSources, customDirectories, projectRoot, skillSources, traversalDirectory)
+- **added** `api/SkillScanSource` [additive, stable] (path, pluginId, pluginName, pluginVersion, source, tier)
+- **added** `api/SkillsCacheGeneration` [additive, stable] (generation)
+- **changed-shape** `api/SkillsDiscoverRequest` [additive, stable]: +blockUserAndWorkspaceSkills; +builtinDir; +configDir; +configOverride; +homeDirectory
+- **added** `api/SkillsGetAttachedDiagnosticsRequest` [additive, experimental] (attachId)
+- **changed-shape** `api/SkillsGetDiscoveryPathsRequest` [additive, stable]: +configDir; +homeDirectory
+- **added** `api/SkillsLoadRequest` [additive, stable] (additionalPlugins, blockUserAndWorkspaceSkills, builtinDirectory, checkOnly, checkSources, configDir, cwd, enableConfigDiscovery, enableSkills, enabledPlugins, environmentSkillDirectories, homeDirectory, ignoredSkillLocations, inputs, teamDefaultEnabledPlugins, useCache)
+- **added** `api/SkillsLoadResult` [additive, stable] (cacheGeneration, configurationWarnings, displayCwd, errors, skills, sourcesChanged, warnings)
+- **added** `api/SpawnValidatableAgent` [additive, stable] (id, name)
+- **changed-shape** `api/UserToolSessionApproval` [neutral, stable]: @alias: `…ccess | UserToolSessionApprovalExtension…` -> `…ccess | UserToolSessionApprovalExtensionLaunch | UserToolSessionApprovalExtension…`
+- **added** `api/UserToolSessionApprovalExtensionLaunch` [additive, stable] (extensionName, kind)
+- **changed-shape** `api/UserToolSessionApprovalExtensionPermissionAccess` [neutral, internal]: @stability: `None…` -> `internal…`
+- **changed-shape** `events/AssistantTurnStartData` [additive, stable]: +toolTurnBudget
+- **changed-shape** `events/FusionAttribution` [additive, experimental]: +turnId
+- **changed-shape** `events/PermissionAssistedApproval` [additive, experimental]: +userFeedbackUpload
+- **changed-shape** `events/PermissionPromptRequest` [neutral, stable]: @alias: `…ccess | PermissionPromptRequestExtension…` -> `…ccess | PermissionPromptRequestExtensionLaunch | PermissionPromptRequestExtension…`
+- **added** `events/PermissionPromptRequestExtensionLaunch` [additive, stable] (assistedApproval, capabilities, extensionName, kind, toolCallId)
+- **changed-shape** `events/PermissionPromptRequestExtensionPermissionAccess` [neutral, internal]: @stability: `None…` -> `internal…`
+- **changed-shape** `events/PermissionRequest` [neutral, stable]: @alias: `…onEnvAccess | PermissionRequestExtension…` -> `…onEnvAccess | PermissionRequestExtensionLaunch | PermissionRequestExtension…`
+- **added** `events/PermissionRequestExtensionLaunch` [additive, stable] (capabilities, extensionName, kind, toolCallId)
+- **changed-shape** `events/PermissionRequestExtensionPermissionAccess` [neutral, internal]: @stability: `None…` -> `internal…`
+- **changed-shape** `events/ResumeData` [additive, stable]: +maxToolTurns
+- **changed-shape** `events/StartData` [additive, stable]: +maxToolTurns
+- **added** `events/ToolTurnBudget` [additive, stable] (limit, used)
+- **changed-shape** `events/UserToolSessionApproval` [neutral, stable]: @alias: `…ccess | UserToolSessionApprovalExtension…` -> `…ccess | UserToolSessionApprovalExtensionLaunch | UserToolSessionApprovalExtension…`
+- **added** `events/UserToolSessionApprovalExtensionLaunch` [additive, stable] (extensionName, kind)
+- **changed-shape** `events/UserToolSessionApprovalExtensionPermissionAccess` [neutral, internal]: @stability: `None…` -> `internal…`
+- **changed-shape** `extension/ProtocolExternalToolDefinition` [additive, experimental]: +exposure; +onlyOverridesBuiltInTool
+
+## sdkExports (86)
+- **changed-shape** `Account` [neutral, stable]: @shapeHash: `e26b09e41bec…` -> `8555ac9497d1…`
+- **changed-shape** `AccountsGetActiveResult` [neutral, stable]: @shapeHash: `24cbeb72518d…` -> `be078a77a578…`
+- **changed-shape** `AccountsLogoutRequest` [neutral, stable]: @shapeHash: `dda329166ce6…` -> `0627fac20190…`
+- **changed-shape** `AccountsSwitchActiveRequest` [neutral, stable]: @shapeHash: `21c4a925f232…` -> `e5ae0984e978…`
+- **added** `AgentsValidateSpawnAgentNameRequest` [additive, stable]
+- **added** `AgentsValidateSpawnAgentNameResult` [additive, stable]
+- **added** `AgentsValidateSpawnCwdRequest` [additive, stable]
+- **added** `AgentsValidateSpawnCwdResult` [additive, stable]
+- **changed-shape** `AuthLoginAccount` [neutral, stable]: @shapeHash: `8c393026854b…` -> `a25198170392…`
+- **removed** `AuthLoginIdentity` [breaking, stable]
+- **removed** `AuthLoginIdentityList` [breaking, stable]
+- **removed** `AuthLoginListRequest` [breaking, stable]
+- **changed-shape** `ClientGitHubOptions` [neutral, stable]: +clientId; +clientSecret; @shapeHash: `79cdce095ce2…` -> `349d9fcc336a…`
+- **added** `ContentFilterMode` [additive, stable]
+- **changed-shape** `CopilotClient` [neutral, stable]: @shapeHash: `97d18dc3fba7…` -> `23f7580382a5…`
+- **changed-shape** `CopilotClientOptions` [neutral, stable]: +resolveSessionFsProvider; +sessionHandoff; @shapeHash: `b6ae43cc4756…` -> `af9e3ef0f6d9…`
+- **changed-shape** `CustomAgentConfig` [neutral, stable]: +maxToolTurns; @shapeHash: `3b3774261053…` -> `54c5dad24734…`
+- **added** `FilterMapping` [additive, stable]
+- **added** `FolderTrustAddTrustedParams` [additive, stable]
+- **changed-shape** `FusionAttribution` [neutral, stable]: @shapeHash: `d461521baff1…` -> `0bf5cabdedb2…`
+- **added** `InstalledPlugin` [additive, stable]
+- **added** `InstalledPluginSource` [additive, stable]
+- **added** `InstalledPluginSourceGitHub` [additive, stable]
+- **added** `InstalledPluginSourceLocal` [additive, stable]
+- **added** `InstalledPluginSourceUrl` [additive, stable]
+- **added** `LocalSkillDefinition` [additive, stable]
+- **added** `LocalSkillDefinitionList` [additive, stable]
+- **added** `LocalSkillDefinitionSource` [additive, stable]
+- **added** `ManagedExtensionSource` [additive, stable]
+- **added** `McpConfigAddRequest` [additive, stable]
+- **added** `McpConfigRemoveRequest` [additive, stable]
+- **added** `McpDiscoverPluginServersRequest` [additive, stable]
+- **added** `McpSafeForTelemetry` [additive, stable]
+- **added** `McpSafeForTelemetryFields` [additive, stable]
+- **added** `McpServerAuthConfig` [additive, stable]
+- **added** `McpServerAuthConfigRedirectPort` [additive, stable]
+- **added** `McpServerConfig` [additive, stable]
+- **added** `McpServerConfigDeferTools` [additive, stable]
+- **added** `McpServerConfigHttp` [additive, stable]
+- **added** `McpServerConfigHttpOauthGrantType` [additive, stable]
+- **added** `McpServerConfigHttpType` [additive, stable]
+- **added** `McpServerConfigStdio` [additive, stable]
+- **added** `McpServerConfigStdioType` [additive, stable]
+- **added** `McpServersConfig` [additive, stable]
+- **changed-shape** `MessageOptions` [neutral, stable]: +maxToolTurns; @shapeHash: `faf3e447595b…` -> `aeed64b0f619…`
+- **added** `ModelContextTierOption` [additive, stable]
+- **added** `ModelSelectionPolicyEntry` [additive, stable]
+- **changed-shape** `PermissionAssistedApproval` [neutral, stable]: @shapeHash: `5d5eda603bef…` -> `1ddff50b75f1…`
+- **changed-shape** `PermissionPromptRequest` [neutral, stable]: @shapeHash: `993c1c0c4d0…` -> `123c9cfaa5f…`
+- **added** `PermissionPromptRequestExtensionLaunch` [additive, stable]
+- **removed** `PermissionPromptRequestExtensionPermissionAccess` [breaking, stable]
+- **added** `PermissionRequestExtensionLaunch` [additive, stable]
+- **removed** `PermissionRequestExtensionPermissionAccess` [breaking, stable]
+- **added** `PermissionsFolderTrustAddTrustedResult` [additive, stable]
+- **added** `PermissionsNotifyPromptShownResult` [additive, stable]
+- **added** `PluginDirectoryMetadata` [additive, stable]
+- **added** `PluginsScanDirectoriesRequest` [additive, stable]
+- **added** `PluginsScanDirectoriesResult` [additive, stable]
+- **changed-shape** `ResumeData` [neutral, stable]: @shapeHash: `12c89a71a958…` -> `044dc33434d7…`
+- **changed-shape** `SessionExecutionOptions` [neutral, stable]: +maxToolTurns; @shapeHash: `960f218c2f5f…` -> `4bdcf62a35f1…`
+- **changed-shape** `SessionImportRequest` [neutral, stable]: @shapeHash: `c8e6f1ed7647…` -> `f765265f5a1a…`
+- **added** `SessionLifecycleMode` [additive, stable]
+- **added** `SessionModelGetSelectionPolicyResult` [additive, stable]
+- **added** `SessionNameMatch` [additive, stable]
+- **changed-shape** `SessionOptionsBase` [neutral, stable]: +sessionLifecycleMode; @shapeHash: `f9f6d5e3169e…` -> `6b64e5b642e1…`
+- **added** `SessionPermissionsNotifyPendingPromptShownRequest` [additive, stable]
+- **added** `SessionsFindByNameRequest` [additive, stable]
+- **added** `SessionsFindByNameResult` [additive, stable]
+- **added** `SkillScanInputs` [additive, stable]
+- **added** `SkillScanSource` [additive, stable]
+- **added** `SkillsCacheGeneration` [additive, stable]
+- **added** `SkillsDiscoverRequest` [additive, stable]
+- **added** `SkillsGetDiscoveryPathsRequest` [additive, stable]
+- **added** `SkillsLoadRequest` [additive, stable]
+- **added** `SkillsLoadResult` [additive, stable]
+- **added** `SpawnAgentNameValidationReason` [additive, stable]
+- **added** `SpawnCwdValidationReason` [additive, stable]
+- **added** `SpawnValidatableAgent` [additive, stable]
+- **changed-shape** `StartData` [neutral, stable]: @shapeHash: `7756edbeac69…` -> `84b3c97a6801…`
+- **changed-shape** `Tool` [neutral, stable]: +exposure; +onlyOverridesBuiltInTool; @shapeHash: `92aae9b045d7…` -> `dc2398ce028c…`
+- **added** `ToolExposure` [additive, stable]
+- **added** `ToolTurnBudget` [additive, stable]
+- **changed-shape** `UserToolSessionApproval` [neutral, stable]: @shapeHash: `493065293866…` -> `a52ddf6e61e4…`
+- **added** `UserToolSessionApprovalExtensionLaunch` [additive, stable]
+- **removed** `UserToolSessionApprovalExtensionPermissionAccess` [breaking, stable]
+- **changed-shape** `defineTool` [neutral, stable]: @shapeHash: `4544d93591cf…` -> `dbdc6cb30008…`
+
+## sessionEvents (3)
+- **changed-shape** `assistant.turn_start` [additive, stable]: +toolTurnBudget
+- **changed-shape** `session.resume` [additive, stable]: +maxToolTurns
+- **changed-shape** `session.start` [additive, stable]: +maxToolTurns
+

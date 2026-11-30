@@ -1,6 +1,6 @@
-# Claude Code CLI: surface analysis and version tracking
+# Coding-agent CLIs: surface analysis and version tracking
 
-This is a public repository of specification analysis, plus the test and verification code behind it, for the [Claude Code](https://docs.claude.com/en/docs/claude-code) CLI (`claude`). It records how chosen CLI versions behave when driven by another program:
+This is a public repository of specification analysis, plus the test and verification code behind it, for two coding-agent CLIs: the [Claude Code](https://docs.claude.com/en/docs/claude-code) CLI (`claude`) and, since 2026-11-30, the [GitHub Copilot CLI](https://github.com/github/copilot-cli) (`copilot`). For Claude Code, it records how chosen versions behave when driven by another program:
 
 - the command line: flags, arguments, subcommands and `--help` output;
 - the stream-json protocol on stdin and stdout: message types, fields and the order they arrive in;
@@ -9,9 +9,13 @@ This is a public repository of specification analysis, plus the test and verific
 
 The aim is to **track what changes between specific versions**. Each tracked version gets a manifest of its surface, a diff against earlier versions and a set of recorded runs. Each difference is then sorted by whether a program built on the CLI needs to act on it.
 
-This is independent analysis. It is not affiliated with or endorsed by Anthropic, and it describes observed behaviour, not a supported interface. Anthropic's CLI binaries, SDK packages and VS Code extension are not redistributed here (see [Reference material](#reference-material)).
+For the Copilot CLI it records the same kinds of surface: commands and flags, the JSON-RPC protocol and session events, built-in tools and agents, and the terminal UI. See [spec/copilot-cli-spec.md](spec/copilot-cli-spec.md).
+
+This is independent analysis. It is not affiliated with or endorsed by Anthropic or GitHub, and it describes observed behaviour, not a supported interface. Neither vendor's binaries, SDK packages or extensions are redistributed here (see [Reference material](#reference-material)).
 
 ## Versions tracked
+
+### Claude Code
 
 | CLI | Agent SDK | Role | Status |
 | --- | --- | --- | --- |
@@ -22,12 +26,20 @@ This is independent analysis. It is not affiliated with or endorsed by Anthropic
 
 **Stable-to-stable differential:** [spec/stable-2.1.311-to-2.1.326.md](spec/stable-2.1.311-to-2.1.326.md) lists everything that changed between the two stable releases 2.1.311 and 2.1.326, and what a host needs to do about it.
 
+### GitHub Copilot CLI
+
+| CLI | SDK | Role | Status |
+| --- | --- | --- | --- |
+| 1.0.116 | — | Previous `latest` release | Manifest and help pages |
+| 1.0.117 | `@microsoft/copilot-sdk` 2.0.4 (protocol 4) | npm `latest` on 2026-11-30; **baseline** for [spec/copilot-cli-spec.md](spec/copilot-cli-spec.md) | Manifest, help pages, live handshake; [diff from 1.0.116](verification/diff-copilot-1.0.116-1.0.117.md) |
+
 "Ready" means every recorded scenario still passes and every difference is additive, or comes with a documented workaround. The decisions and their evidence are in the adoption reports in the spec's [CLI change verification](spec/claude-chat-plugin-spec.md#cli-change-verification) section.
 
 ## What's here
 
 | What | Where |
 | --- | --- |
+| GitHub Copilot CLI 1.0.117: command line, JSON-RPC protocol and session events, agent runtime, terminal UI, comparison with Claude Code, version tracking | [spec/copilot-cli-spec.md](spec/copilot-cli-spec.md), evidence in [research/copilot/](research/copilot/) |
 | What changed between stable releases 2.1.311 and 2.1.326 | [spec/stable-2.1.311-to-2.1.326.md](spec/stable-2.1.311-to-2.1.326.md) |
 | Specification: CLI process, wire and control protocols, permissions, sessions, agent map, verification rules, adoption reports per version | [spec/claude-chat-plugin-spec.md](spec/claude-chat-plugin-spec.md) |
 | Design overview (HTML): architecture, flows, working indicator and thinking, feature map, drift between versions | [design/claude-chat-design.html](design/claude-chat-design.html) |
@@ -96,6 +108,7 @@ verification/             change-verification pipeline, manifests, diffs and rec
   runs/v<version>/        recorded scenario runs and probe output (scrubbed of local paths)
   scenario-docgen/        generator for scenarios-2.1.311.md
 tools/                    manifest extractors (SDK types, binary strings, --help, settings schema, changelog);
+                          extract-copilot*.py and collect-copilot-help.sh for the Copilot CLI;
                           scrub-run.py removes local identity from recordings before commit
 .claude/skills/           analyze-cli-versions: the end-to-end analysis as a Claude Code skill
 claude-cli-go/            Go protocol client (example.com/claudecli): client, wire types, demo
@@ -105,13 +118,16 @@ reference/changelogs/     CLI and SDK changelog snapshots
 
 ## Reference material
 
-The analysis reads Anthropic's published packages, which are not committed and are re-downloadable. Put them under `reference/` (gitignored):
+The analysis reads the vendors' published packages, which are not committed and are re-downloadable. Put them under `reference/` (gitignored):
 
 ```
 reference/
-  cli-bins/<version>/     CLI binaries from npm (checked against npm integrity and SHA-256 in the manifests)
+  cli-bins/<version>/     Claude Code CLI binaries from npm (checked against npm integrity and SHA-256 in the manifests)
   sdk-pkgs/v<version>/    @anthropic-ai/claude-agent-sdk packages, unpacked
-  vsix-<version>/         the official VS Code extension, unpacked
+  vsix-<version>/         the official Claude Code VS Code extension, unpacked
+  desktop-<version>/      the Claude Desktop app bundle, unpacked
+  copilot-<version>/      @github/copilot loader and platform package, the app unpacked from its SEA binary
+                          (tools/extract-copilot-sea.py), and the Copilot SDK packages
 ```
 
 ## Open questions

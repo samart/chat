@@ -1,10 +1,10 @@
 ---
 name: analyze-cli-versions
-description: Analyze one or more Claude Code CLI versions against the tracked baseline. Fetches and verifies the CLI binary, Agent SDK and VS Code extension; builds surface manifests; diffs them; cross-checks changelogs; records the free mock-API scenarios and probe; scrubs the recordings; triages every change; and writes the adoption report, stable differential and doc updates. Use when asked to compare, analyze, track or catalog a new `claude` CLI version, or to diff two versions' command, argument or protocol surface.
+description: Analyze one or more Claude Code CLI or GitHub Copilot CLI versions against the tracked baseline. Fetches and verifies the CLI binary, Agent SDK and VS Code extension; builds surface manifests; diffs them; cross-checks changelogs; records the free mock-API scenarios and probe; scrubs the recordings; triages every change; and writes the adoption report, stable differential and doc updates. Use when asked to compare, analyze, track or catalog a new `claude` or `copilot` CLI version, or to diff two versions' command, argument or protocol surface.
 argument-hint: "<new-version>... [--against <old-version>]"
 ---
 
-# Analyze Claude Code CLI versions
+# Analyze CLI versions (Claude Code; Copilot CLI in section 10)
 
 Arguments:
 
@@ -185,7 +185,7 @@ Verdict:
 - The design HTML is well-formed, and its section numbers, table of contents and cross-references agree.
 - Every relative link in changed Markdown resolves.
 - `python3 -I tools/scrub-run.py --check` passes on every new or changed file.
-- `git status` shows nothing under `reference/` except `reference/changelogs/`, no binaries, and no files over 2 MB.
+- `git status` shows nothing under `reference/` except `reference/changelogs/`, no binaries, and no files over 3 MB (Copilot manifests are about 2.1 MB).
 
 Then report to the user:
 
@@ -196,3 +196,48 @@ Then report to the user:
 - what npm tags `stable` and `latest` today.
 
 Commit and push only when the user asks.
+
+## 10. GitHub Copilot CLI
+
+Use this section instead of steps 0–8 when the versions are Copilot CLI versions (`1.0.N`, or `copilot latest` / `copilot prerelease`). The current baseline is in `CLAUDE.md`. Compare with the newest `verification/manifests/copilot-*.json`.
+
+1. **Resolve.** Run `npm view @github/copilot dist-tags`. For the SDK that pairs with a version, check `npm view @microsoft/copilot-sdk version copilotCliVersion`.
+2. **Fetch and verify.**
+
+   ```sh
+   V=1.0.N R=reference/copilot-$V; mkdir -p $R/loader $R/bin
+   (cd $R && npm pack @github/copilot@$V --json > pack-loader.json && npm pack @github/copilot-darwin-arm64@$V --json > pack-bin.json)
+   npm view @github/copilot@$V dist.integrity; npm view @github/copilot-darwin-arm64@$V dist.integrity   # must match pack-*.json
+   tar -xzf $R/github-copilot-$V.tgz -C $R/loader; tar -xzf $R/github-copilot-darwin-arm64-$V.tgz -C $R/bin
+   python3 -I tools/extract-copilot-sea.py $R/bin/package/copilot $R
+   ```
+
+   Also `npm pack` the matching `@microsoft/copilot-sdk` into `$R/sdk-microsoft_copilot-sdk_<ver>/` and unpack it.
+3. **Help pages.** Run `tools/collect-copilot-help.sh $R/bin/package/copilot <scratchpad>/copilot-help/$V`. It is hermetic and runs only help, version and topic commands. Never run the binary any other way without `env -i`, a throwaway `HOME`, `COPILOT_OFFLINE=true` and `--no-auto-update`.
+4. **Manifest.**
+
+   ```sh
+   python3 -I tools/extract-copilot.py $R/app/package --sea-blob $R/sea-blob.json \
+     --sdk $R/sdk-microsoft_copilot-sdk_<ver>/package --help-dir <scratchpad>/copilot-help/$V > verification/manifests/copilot-$V.json
+   ```
+
+   Always pass `--help-dir`. The `config` topic is rendered at run time, so the embedded copy can miss settings. Run the extractor twice and confirm the output is byte-identical.
+5. **Diff and changelog.** From `verification/`:
+
+   ```sh
+   python3 -I ../tools/diff-manifest.py manifests/copilot-<old>.json manifests/copilot-$V.json [--json] > diff-copilot-<old>-$V.{md,json}
+   python3 -I ../tools/extract-copilot-changelog.py ../reference/copilot-$V/app/package/changelog.json <old> $V --diff diff-copilot-<old>-$V.json > changelog-copilot-<old>-$V.json
+   ```
+
+   Also diff the saved help pages directly (`diff -r`): text changes there are the clearest user-facing changes.
+6. **Optional handshake.** Follow `verification/runs/copilot-1.0.117/handshake/handshake.py`: offline, no login, only `connect`, `ping`, `status.get`, `session.list` and `runtime.shutdown`. Save the result to `verification/runs/copilot-$V/handshake/`, then scrub it (step 6 above).
+7. **Triage and write up.** Classify the changes as above:
+   - every RPC method is `experimental`, so a removed or renamed method is B only if a host would call it;
+   - `internal` items are I.
+
+   Then update:
+   - section 7 of `spec/copilot-cli-spec.md` with the new version's headline;
+   - `research/copilot/versioning.md` §4;
+   - the Copilot table in `README.md`;
+   - the Copilot line in `CLAUDE.md` if the baseline moves.
+8. **Validate** as in step 9.

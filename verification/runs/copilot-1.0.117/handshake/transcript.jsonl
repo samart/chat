@@ -1,0 +1,13 @@
+{"meta": {"argv": ["<copilot-1.0.117-binary>", "--headless", "--no-auto-update", "--stdio", "--no-auto-login"], "env_keys": ["COPILOT_AUTO_UPDATE", "COPILOT_DISABLE_KEYTAR", "COPILOT_MODEL", "COPILOT_OFFLINE", "COPILOT_PROVIDER_BASE_URL", "HOME", "PATH", "TERM"], "exit": 0, "stderr_tail": "", "stdout_nonframed_prefix": "Content-Length: 124\r\n\r\n{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"ok\":true,\"protocolVersion\":4,\"version\":\"1.0.117\",\"taskKinds\":[\"agent\",\"shell\",\"client\"]}}Content-Length: 130\r\n\r\n{\"jsonrpc\":\"2.0\",\"id\":2,\"resul"}}
+{"t": 0.0, "dir": "client->cli", "headers": "Content-Length: 112", "msg": {"jsonrpc": "2.0", "id": 1, "method": "connect", "params": {"supportedTaskKinds": ["agent", "client", "shell"]}}}
+{"t": 0.177, "dir": "cli->client", "headers": "Content-Length: 124", "msg": {"jsonrpc": "2.0", "id": 1, "result": {"ok": true, "protocolVersion": 4, "version": "1.0.117", "taskKinds": ["agent", "shell", "client"]}}}
+{"t": 0.178, "dir": "client->cli", "headers": "Content-Length: 87", "msg": {"jsonrpc": "2.0", "id": 2, "method": "ping", "params": {"message": "handshake-check"}}}
+{"t": 0.178, "dir": "cli->client", "headers": "Content-Length: 130", "msg": {"jsonrpc": "2.0", "id": 2, "result": {"message": "pong: handshake-check", "timestamp": "2026-11-30T20:48:22.54324Z", "protocolVersion": 4}}}
+{"t": 0.238, "dir": "client->cli", "headers": "Content-Length: 65", "msg": {"jsonrpc": "2.0", "id": 3, "method": "status.get", "params": {}}}
+{"t": 0.238, "dir": "cli->client", "headers": "Content-Length: 123", "msg": {"jsonrpc": "2.0", "id": 3, "result": {"version": "1.0.117", "protocolVersion": 4, "hostDiagnostics": {"errorReporting": "disabled"}}}}
+{"t": 0.298, "dir": "client->cli", "headers": "Content-Length: 67", "msg": {"jsonrpc": "2.0", "id": 4, "method": "session.list", "params": {}}}
+{"t": 0.298, "dir": "cli->client", "headers": "Content-Length: 49", "msg": {"jsonrpc": "2.0", "id": 4, "result": {"sessions": []}}}
+{"t": 0.358, "dir": "client->cli", "headers": "Content-Length: 69", "msg": {"jsonrpc": "2.0", "id": 5, "method": "no.such.method", "params": {}}}
+{"t": 0.358, "dir": "cli->client", "headers": "Content-Length: 92", "msg": {"jsonrpc": "2.0", "id": 5, "error": {"code": -32601, "message": "Unhandled method no.such.method"}}}
+{"t": 0.418, "dir": "client->cli", "headers": "Content-Length: 71", "msg": {"jsonrpc": "2.0", "id": 6, "method": "runtime.shutdown", "params": {}}}
+{"t": 0.426, "dir": "cli->client", "headers": "Content-Length: 38", "msg": {"jsonrpc": "2.0", "id": 6, "result": null}}
