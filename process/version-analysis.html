@@ -1,0 +1,532 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Version Analysis Process</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap">
+<style>
+/* Layout: a process map. The top half is a picture of the whole run (inputs, pipeline, team, outputs);
+   the bottom half is the same pipeline unrolled into a vertical flow, one card per phase with its gate.
+   Colour says who is acting: lead (blue), binaries running (amber), parallel analysts (violet), checks (green). */
+:root {
+  --bg: #f7f8f9; --surface: #ffffff; --ink: #16191d; --muted: #5a626d; --line: #dde1e6;
+  --lead: #1f5f8b; --lead-soft: #e4eef6;
+  --run: #8a5a12; --run-soft: #f6eedf;
+  --fan: #6a4c9c; --fan-soft: #eee9f7;
+  --ok: #2c7a4b; --ok-soft: #e3f1e8;
+  --bad: #b3261e; --bad-soft: #f9e6e4;
+  --code-bg: #f0f2f4;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "IBM Plex Sans Condensed", "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111418; --surface: #171b20; --ink: #e6e9ed; --muted: #9aa3ad; --line: #2a3038;
+    --lead: #79b4e0; --lead-soft: #1b2a37; --run: #e0b46a; --run-soft: #30271a;
+    --fan: #b9a2e6; --fan-soft: #272036; --ok: #6cc28f; --ok-soft: #18291f;
+    --bad: #f08a80; --bad-soft: #351c1a; --code-bg: #1d2228; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111418; --surface: #171b20; --ink: #e6e9ed; --muted: #9aa3ad; --line: #2a3038;
+  --lead: #79b4e0; --lead-soft: #1b2a37; --run: #e0b46a; --run-soft: #30271a;
+  --fan: #b9a2e6; --fan-soft: #272036; --ok: #6cc28f; --ok-soft: #18291f;
+  --bad: #f08a80; --bad-soft: #351c1a; --code-bg: #1d2228; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 15.5px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-bottom: 72px;
+}
+a { color: var(--lead); text-underline-offset: 2px; }
+code { font-family: var(--font-mono); font-size: 0.86em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.2; text-wrap: balance; margin: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; }
+
+header.masthead { padding-block: 44px 28px; border-bottom: 1px solid var(--line); }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-size: clamp(32px, 5.4vw, 48px); font-weight: 700; letter-spacing: -0.01em; margin: 8px 0 12px; }
+.lede { max-width: 68ch; font-size: 17px; color: var(--muted); margin: 0; }
+nav.jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+nav.jump a { font-family: var(--font-mono); font-size: 12.5px; text-decoration: none; color: var(--muted); border: 1px solid var(--line); background: var(--surface); padding: 4px 10px; border-radius: 999px; }
+nav.jump a:hover { color: var(--ink); border-color: var(--lead); }
+
+section { padding-block: 36px 8px; }
+h2 { font-size: 27px; display: flex; gap: 12px; align-items: baseline; }
+h2 .n { font-family: var(--font-mono); font-size: 13px; color: var(--lead); font-weight: 500; }
+.point { color: var(--muted); max-width: 70ch; margin: 6px 0 18px; font-size: 16px; }
+.cap { font-size: 13px; color: var(--muted); margin: 10px 0 0; max-width: 72ch; }
+
+/* stat tiles */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 26px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.stat b { display: block; font-family: var(--font-head); font-size: 34px; line-height: 1; }
+.stat span { font-size: 13px; color: var(--muted); }
+
+/* hero: inputs -> process -> outputs */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1.25fr) 28px minmax(0, 1fr); gap: 10px; align-items: stretch; }
+.arrow { display: grid; place-items: center; color: var(--muted); font-size: 22px; }
+.arrow::before { content: "→"; }
+@media (max-width: 860px) { .hero { grid-template-columns: minmax(0, 1fr); } .arrow::before { content: "↓"; } }
+.col { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 10px; align-content: start; }
+.col > .lab { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.prod { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--bg); }
+.prod h4 { font-size: 16px; margin-bottom: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-family: var(--font-mono); font-size: 11.5px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); white-space: nowrap; }
+.chip.lead { color: var(--lead); background: var(--lead-soft); border-color: transparent; }
+.chip.run { color: var(--run); background: var(--run-soft); border-color: transparent; }
+.chip.fan { color: var(--fan); background: var(--fan-soft); border-color: transparent; }
+.chip.ok { color: var(--ok); background: var(--ok-soft); border-color: transparent; }
+.chip.bad { color: var(--bad); background: var(--bad-soft); border-color: transparent; }
+.core { border-color: var(--lead); box-shadow: inset 0 0 0 1px var(--lead); }
+.core ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.core li { display: grid; grid-template-columns: 10px 1fr; gap: 10px; align-items: center; font-size: 14.5px; }
+.core li::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--c, var(--lead)); }
+.out { display: grid; grid-template-columns: 22px 1fr; gap: 8px; font-size: 14.5px; align-items: start; }
+.out i { font-style: normal; color: var(--ok); }
+.out.main { font-weight: 600; }
+
+/* pipeline stepper */
+.pipe { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 6px; }
+@media (max-width: 980px) { .pipe { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .pipe { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.step { position: relative; background: var(--soft); border-top: 4px solid var(--c); border-radius: 4px 4px 10px 10px; padding: 10px 10px 12px; text-decoration: none; color: var(--ink); display: grid; gap: 2px; align-content: start; min-height: 104px; }
+.step:hover { outline: 2px solid var(--c); }
+.step .k { font-family: var(--font-mono); font-size: 11.5px; color: var(--c); }
+.step .t { font-family: var(--font-head); font-size: 15.5px; line-height: 1.15; }
+.step .g { margin-top: auto; padding-top: 6px; font-family: var(--font-mono); font-size: 10.5px; color: var(--ok); }
+.step .g::before { content: "◆ "; }
+.k-lead { --c: var(--lead); --soft: var(--lead-soft); }
+.k-run { --c: var(--run); --soft: var(--run-soft); }
+.k-fan { --c: var(--fan); --soft: var(--fan-soft); }
+.k-ok { --c: var(--ok); --soft: var(--ok-soft); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); margin-top: 12px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; background: var(--c); display: inline-block; }
+
+/* team flow */
+.team { display: grid; grid-template-columns: minmax(0, 0.9fr) 24px minmax(0, 2.2fr) 24px minmax(0, 0.9fr) 24px minmax(0, 0.9fr); gap: 8px; align-items: stretch; }
+@media (max-width: 860px) { .team { grid-template-columns: minmax(0, 1fr); } }
+.role { border-radius: 12px; padding: 14px; background: var(--soft); border: 1px solid transparent; display: grid; gap: 6px; align-content: start; }
+.role h4 { font-size: 16.5px; color: var(--c); }
+.role p { margin: 0; font-size: 13.5px; color: var(--muted); }
+.lanes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 520px) { .lanes { grid-template-columns: minmax(0, 1fr); } }
+.lane { background: var(--surface); border-radius: 8px; padding: 8px 10px; }
+.lane b { font-size: 12.5px; font-family: var(--font-mono); color: var(--muted); font-weight: 500; display: block; margin-bottom: 6px; }
+.lane .chips { flex-direction: column; align-items: stretch; }
+.lane .chip { border-radius: 6px; white-space: normal; }
+
+/* two-signal rule */
+.twosig { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 0.8fr) 24px minmax(0, 1fr); gap: 8px; align-items: center; }
+@media (max-width: 760px) { .twosig { grid-template-columns: minmax(0, 1fr); } }
+.sigs { display: grid; gap: 8px; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: 14px; }
+.box b { display: block; font-family: var(--font-head); font-size: 16px; }
+.box.q { text-align: center; border-color: var(--ok); background: var(--ok-soft); }
+.box.yes { border-left: 4px solid var(--ok); }
+.box.no { border-left: 4px solid var(--bad); }
+
+/* detailed flow */
+.flow { position: relative; display: grid; gap: 0; margin-top: 8px; }
+.phase { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; position: relative; padding-bottom: 22px; scroll-margin-top: 16px; }
+.phase::before { content: ""; position: absolute; left: 27px; top: 54px; bottom: 0; width: 2px; background: var(--line); }
+.phase:last-child::before { display: none; }
+.num { width: 56px; height: 56px; border-radius: 16px; background: var(--c); color: var(--surface); display: grid; place-items: center; font-family: var(--font-head); font-size: 24px; font-weight: 700; z-index: 1; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.card > header { padding: 12px 16px; background: var(--soft); display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; }
+.card > header h3 { font-size: 20px; }
+.card > header .who { font-family: var(--font-mono); font-size: 11.5px; color: var(--c); letter-spacing: 0.04em; text-transform: uppercase; }
+.card > header p { margin: 0; flex-basis: 100%; color: var(--muted); font-size: 14.5px; }
+.body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0; }
+@media (max-width: 760px) { .body { grid-template-columns: minmax(0, 1fr); } .phase { grid-template-columns: 40px minmax(0, 1fr); gap: 10px; } .num { width: 40px; height: 40px; border-radius: 12px; font-size: 18px; } .phase::before { left: 19px; top: 40px; } }
+.do, .gate { padding: 14px 16px; }
+.do ul, .gate ul { margin: 0; padding-left: 18px; font-size: 14.5px; }
+.do li + li, .gate li + li { margin-top: 5px; }
+.gate { background: color-mix(in srgb, var(--ok-soft) 55%, var(--surface)); border-left: 1px solid var(--line); }
+@media (max-width: 760px) { .gate { border-left: 0; border-top: 1px solid var(--line); } }
+.gate h4 { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ok); margin-bottom: 8px; }
+.gate h4::before { content: "◆ "; }
+.gate ul { list-style: none; padding-left: 0; }
+.gate li { padding-left: 22px; position: relative; }
+.gate li::before { content: "✓"; position: absolute; left: 2px; color: var(--ok); font-weight: 600; }
+.foot { border-top: 1px solid var(--line); padding: 9px 16px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12.5px; color: var(--muted); }
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+@media (max-width: 520px) { .split { grid-template-columns: minmax(0, 1fr); } }
+.split div { border: 1px dashed var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13.5px; }
+.split b { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); font-weight: 500; display: block; }
+
+/* triage */
+.triage { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 860px) { .triage { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cls { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 4px 4px 12px 12px; padding: 12px 14px; display: grid; gap: 4px; align-content: start; }
+.cls .L { font-family: var(--font-head); font-size: 34px; line-height: 1; color: var(--c); }
+.cls h4 { font-size: 16px; }
+.cls p { margin: 0; font-size: 13.5px; color: var(--muted); }
+.cls .eff { font-family: var(--font-mono); font-size: 11.5px; color: var(--c); margin-top: 4px; }
+.verdict { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+@media (max-width: 520px) { .verdict { grid-template-columns: minmax(0, 1fr); } }
+
+/* spec anatomy */
+.anat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 760px) { .anat { grid-template-columns: minmax(0, 1fr); } }
+.paper { background: var(--surface); border: 1px solid var(--line); border-radius: 6px 22px 6px 6px; padding: 18px; display: grid; gap: 6px; box-shadow: 0 1px 0 var(--line), 0 10px 24px -18px rgb(0 0 0 / 0.35); }
+.paper .ti { font-family: var(--font-head); font-size: 18px; margin-bottom: 4px; }
+.bar { border-radius: 6px; padding: 6px 10px; font-size: 13.5px; background: var(--soft, var(--bg)); border-left: 4px solid var(--c, var(--line)); display: flex; justify-content: space-between; gap: 10px; }
+.bar span { font-family: var(--font-mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
+.surf { display: grid; gap: 10px; }
+
+/* principles */
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; counter-reset: r; }
+.rule { counter-increment: r; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 4px; align-content: start; }
+.rule::before { content: counter(r, decimal-leading-zero); font-family: var(--font-mono); font-size: 12px; color: var(--lead); }
+.rule h4 { font-size: 16.5px; }
+.rule p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+.frame { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 560px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 14px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 500; background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+.done { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; max-width: 76ch; }
+.done li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; font-size: 14.5px; }
+.done li::before { content: ""; width: 16px; height: 16px; border: 2px solid var(--ok); border-radius: 4px; margin-top: 3px; }
+footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+</style>
+
+<div class="wrap">
+<header class="masthead">
+  <div class="eyebrow">Process · Claude Code and GitHub Copilot CLI · visual guide</div>
+  <h1>Version analysis process</h1>
+  <p class="lede">How an agent team turns a new CLI, SDK or extension release into a differential spec: what changed since the last tracked version, the evidence for it, and what a host program must do. This page is the picture; <a href="version-analysis.md">version-analysis.md</a> is the authority, and the <code>analyze-cli-versions</code> skill holds the commands.</p>
+  <nav class="jump" aria-label="Sections">
+    <a href="#glance">At a glance</a><a href="#pipeline">Pipeline</a><a href="#team">Team</a><a href="#signals">Two signals</a><a href="#flow">Detailed flow</a><a href="#triage">Triage</a><a href="#spec">Differential spec</a><a href="#rules">Principles</a><a href="#wrong">When it goes wrong</a>
+  </nav>
+  <div class="stats">
+    <div class="stat"><b>2</b><span>products tracked</span></div>
+    <div class="stat"><b>5</b><span>surfaces: 3 for Claude, 2 for Copilot</span></div>
+    <div class="stat"><b>11</b><span>phases, numbered 0 to 10</span></div>
+    <div class="stat"><b>10</b><span>gates that must hold</span></div>
+    <div class="stat"><b>9</b><span>analyst roles in parallel</span></div>
+    <div class="stat"><b>1</b><span>differential spec per version step</span></div>
+  </div>
+</header>
+
+<section id="glance">
+  <h2><span class="n">01</span>At a glance</h2>
+  <p class="point">A release goes in on the left. Evidence files and one differential spec come out on the right. Nothing in the middle is trusted until its gate holds.</p>
+  <div class="hero">
+    <div class="col">
+      <div class="lab">In: a new version</div>
+      <div class="prod"><h4>Claude Code</h4>
+        <div class="chips"><span class="chip">CLI 2.1.N</span><span class="chip">Agent SDK 0.3.N</span><span class="chip">VS Code extension</span></div></div>
+      <div class="prod"><h4>GitHub Copilot CLI</h4>
+        <div class="chips"><span class="chip">CLI 1.0.N</span><span class="chip">SDK 2.0.M</span></div></div>
+      <p class="cap">Compared with the newest version already tracked, never simply N−1. Both vendors skip numbers.</p>
+    </div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="col core">
+      <div class="lab">The run</div>
+      <ol>
+        <li style="--c:var(--lead)"><span><b>Build evidence.</b> Download, verify hashes, extract manifests, diff.</span></li>
+        <li style="--c:var(--run)"><span><b>Run it safely.</b> Hermetic recordings against a local mock; scrub them.</span></li>
+        <li style="--c:var(--fan)"><span><b>Fan out.</b> One analyst per surface explains every change.</span></li>
+        <li style="--c:var(--ok)"><span><b>Verify.</b> The lead re-checks claims; a reviewer tries to disprove the draft.</span></li>
+        <li style="--c:var(--lead)"><span><b>Triage and write.</b> Classify each change, give a verdict, publish.</span></li>
+      </ol>
+    </div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="col">
+      <div class="lab">Out: per version step</div>
+      <div class="out main"><i>★</i><span>Differential spec<br><code>spec/differentials/&lt;product&gt;-&lt;old&gt;-to-&lt;new&gt;.md</code></span></div>
+      <div class="out"><i>✓</i><span>Manifests and diffs in <code>verification/</code></span></div>
+      <div class="out"><i>✓</i><span>Changelog cross-check</span></div>
+      <div class="out"><i>✓</i><span>Scrubbed recordings</span></div>
+      <div class="out"><i>✓</i><span>Standing spec, design, README updated</span></div>
+      <div class="out"><i>✓</i><span>A verdict: Ready or Blocked</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="pipeline">
+  <h2><span class="n">02</span>The pipeline</h2>
+  <p class="point">Eleven phases in a fixed order. Each ◆ is a gate: a short list of facts that must be true, and recorded, before the next phase starts. Select a phase to jump to its detail.</p>
+  <div class="pipe">
+    <a class="step k-lead" href="#p0"><span class="k">0</span><span class="t">Resolve</span><span class="g">Gate 0</span></a>
+    <a class="step k-lead" href="#p1"><span class="k">1</span><span class="t">Acquire and verify</span><span class="g">Gate 1</span></a>
+    <a class="step k-lead" href="#p2"><span class="k">2</span><span class="t">Extract manifests</span><span class="g">Gate 2</span></a>
+    <a class="step k-lead" href="#p3"><span class="k">3</span><span class="t">Diff</span><span class="g">Gate 3</span></a>
+    <a class="step k-run" href="#p4"><span class="k">4</span><span class="t">Runtime</span><span class="g">Gate 4</span></a>
+    <a class="step k-fan" href="#p5"><span class="k">5</span><span class="t">Analyze</span><span class="g">Gate 5</span></a>
+    <a class="step k-ok" href="#p6"><span class="k">6</span><span class="t">Verify findings</span><span class="g">Gate 6</span></a>
+    <a class="step k-lead" href="#p7"><span class="k">7</span><span class="t">Triage</span><span class="g">Gate 7</span></a>
+    <a class="step k-lead" href="#p8"><span class="k">8</span><span class="t">Write</span><span class="g">Gate 8</span></a>
+    <a class="step k-ok" href="#p9"><span class="k">9</span><span class="t">Validate</span><span class="g">Gate 9</span></a>
+    <a class="step k-lead" href="#p10"><span class="k">10</span><span class="t">Report</span></a>
+  </div>
+  <div class="legend">
+    <span class="k-lead"><i></i>Lead works alone, in order</span>
+    <span class="k-run"><i></i>A binary under test runs</span>
+    <span class="k-fan"><i></i>Analysts work in parallel</span>
+    <span class="k-ok"><i></i>Checking, not producing</span>
+  </div>
+</section>
+
+<section id="team">
+  <h2><span class="n">03</span>The team</h2>
+  <p class="point">One lead owns the run. Analysts explain; they don't certify their own work. The reviewer never sees the lead's reasoning, only the draft and the evidence.</p>
+  <div class="team">
+    <div class="role k-lead"><h4>Lead</h4><p>Resolves, downloads, verifies, extracts, diffs and records. Writes each analyst a full brief.</p>
+      <div class="chips"><span class="chip lead">phases 0–4</span></div></div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="role k-fan"><h4>Surface analysts, in parallel</h4>
+      <div class="lanes">
+        <div class="lane"><b>Claude Code</b><div class="chips">
+          <span class="chip fan">SDK types and behaviour</span><span class="chip fan">CLI binary, flags, settings</span><span class="chip fan">VS Code extension</span><span class="chip fan">Runtime recordings</span><span class="chip fan">Changelog</span></div></div>
+        <div class="lane"><b>Copilot CLI</b><div class="chips">
+          <span class="chip fan">Command line and help text</span><span class="chip fan">Protocol and SDK</span><span class="chip fan">Runtime: tools, agents, plugins</span><span class="chip fan">Changelog</span></div></div>
+      </div>
+      <p>One agent per row. Each writes one report: summary, claims tagged Verified or Inferred, and a "Not determined" list.</p></div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="role k-ok"><h4>Lead spot-check</h4><p>Re-finds quoted evidence for every breaking, "must do" and "no change" claim, plus five more per report. Recomputes every count.</p>
+      <div class="chips"><span class="chip ok">phase 6</span></div></div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="role k-ok"><h4>Independent reviewer</h4><p>Picks the ten claims most likely to be wrong and tries to disprove them. Lists what the draft omits.</p>
+      <div class="chips"><span class="chip ok">after the draft</span></div></div>
+  </div>
+</section>
+
+<section id="signals">
+  <h2><span class="n">04</span>The two-signal rule</h2>
+  <p class="point">"Nothing changed" is a claim, and it needs evidence too. Every surface is diffed twice, by independent routes, and the two must agree.</p>
+  <div class="twosig">
+    <div class="sigs">
+      <div class="box"><b>Signal A: manifest diff</b>Structured. Built by the extractors, compared entry by entry.</div>
+      <div class="box"><b>Signal B: raw diff</b>Plain <code>diff</code> of the human-readable source: help pages, schema name lists, extension contributions.</div>
+    </div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="box q"><b>Do they agree?</b>Gate 3</div>
+    <div class="arrow" aria-hidden="true"></div>
+    <div class="sigs">
+      <div class="box yes"><b>Yes</b>Continue. Counts come from the diff's JSON, not from a summary.</div>
+      <div class="box no"><b>No</b>The raw diff wins. Fix the extractor or record the gap, then rebuild both manifests.</div>
+    </div>
+  </div>
+  <p class="cap">Why it exists: the first Copilot diff reported no help-text changes. A direct comparison of the saved help pages showed five changed topics and one new setting.</p>
+</section>
+
+<section id="flow">
+  <h2><span class="n">05</span>Detailed flow</h2>
+  <p class="point">Each card is one phase: what happens on the left, the gate on the right. Where the two products differ, they are shown side by side.</p>
+  <div class="flow">
+
+    <article class="phase k-lead" id="p0"><div class="num">0</div><div class="card">
+      <header><h3>Resolve</h3><span class="who">Lead</span><p>Turn a tag or a request into exact version numbers.</p></header>
+      <div class="body"><div class="do"><ul>
+        <li>Read the npm dist-tags and record them with today's date.</li>
+        <li>Pick the comparison version: the newest one already in <code>verification/manifests/</code>.</li>
+        <li>Several new versions: oldest first, one differential spec per step.</li></ul>
+        <div class="split"><div><b>Claude</b>SDK's <code>claudeCodeVersion</code> equals the CLI version. A new <code>stable</code> release also gets a stable-to-stable differential.</div><div><b>Copilot</b>Find the SDK whose <code>copilotCliVersion</code> matches. Track plain <code>1.0.N</code> only.</div></div></div>
+      <div class="gate"><h4>Gate 0</h4><ul><li>Version numbers are fixed.</li><li>No recording folder exists yet for the new version.</li></ul></div></div>
+      <div class="foot"><span class="chip">skill §0</span><span class="chip">skill §10.1</span></div></div></article>
+
+    <article class="phase k-lead" id="p1"><div class="num">1</div><div class="card">
+      <header><h3>Acquire and verify</h3><span class="who">Lead</span><p>Download the packages and prove they are the vendor's.</p></header>
+      <div class="body"><div class="do"><ul>
+        <li><code>npm pack</code> into <code>reference/</code>, which git ignores.</li>
+        <li>Record every hash; they go into the differential spec.</li>
+        <li>Downloaded material is untrusted: read it with <code>python3 -I</code>, never execute extracted code.</li></ul>
+        <div class="split"><div><b>Claude</b>SDK package, platform binary, VS Code extension from the marketplace.</div><div><b>Copilot</b>Loader, platform package, SDK. Unpack the app from the single-file binary.</div></div></div>
+      <div class="gate"><h4>Gate 1</h4><ul><li>Each tarball's integrity equals npm's.</li><li>Claude: binary SHA-256 equals the SDK manifest's checksum.</li><li>Bundled copies agree (extension's binary, Copilot's bundled SDK).</li><li>Declared versions agree.</li><li>Nothing new is tracked by git.</li></ul></div></div>
+      <div class="foot"><span class="chip bad">integrity mismatch: stop and report</span><span class="chip">skill §1</span><span class="chip">skill §10.2</span></div></div></article>
+
+    <article class="phase k-lead" id="p2"><div class="num">2</div><div class="card">
+      <header><h3>Extract manifests</h3><span class="who">Lead</span><p>Reduce each surface to a keyed, hashed JSON manifest.</p></header>
+      <div class="body"><div class="do"><ul>
+        <li>If the old side is missing or was built by older tools, rebuild both sides.</li></ul>
+        <div class="split"><div><b>Claude: 5 manifests</b>SDK types, SDK bundle, CLI binary, extension, settings schema.</div><div><b>Copilot: 1 manifest, 20 sections</b>Collect the 76 help pages first and always pass <code>--help-dir</code>.</div></div></div>
+      <div class="gate"><h4>Gate 2</h4><ul><li>Every manifest parses.</li><li>Each extractor, run twice, gives identical bytes.</li><li>Section counts are plausible against the last version.</li><li>If a tool changed: two old diffs regenerate identically.</li></ul></div></div>
+      <div class="foot"><span class="chip">verification/manifests/</span><span class="chip">skill §2</span><span class="chip">skill §10.3–10.4</span></div></div></article>
+
+    <article class="phase k-lead" id="p3"><div class="num">3</div><div class="card">
+      <header><h3>Diff</h3><span class="who">Lead</span><p>Compare manifests, then confirm with a raw diff of the same source.</p></header>
+      <div class="body"><div class="do"><ul>
+        <li>Manifest diffs as Markdown and JSON.</li>
+        <li>Raw diffs: both <code>--help</code> outputs, every saved help page, schema name lists, extension contributions.</li>
+        <li>Changelog cross-check: which changes it explains, which are silent.</li></ul></div>
+      <div class="gate"><h4>Gate 3</h4><ul><li>Every "zero changes" section is confirmed by the raw diff.</li><li>Every raw change appears in the manifest diff, or is a recorded gap.</li><li>Impact counts come from the JSON.</li></ul></div></div>
+      <div class="foot"><span class="chip">verification/diff-*</span><span class="chip">verification/changelog-*</span><span class="chip">skill §3–4</span><span class="chip">skill §10.5</span></div></div></article>
+
+    <article class="phase k-run" id="p4"><div class="num">4</div><div class="card">
+      <header><h3>Runtime</h3><span class="who">Lead · binary runs</span><p>Record what the binary actually emits, without spending money or touching real accounts.</p></header>
+      <div class="body"><div class="do">
+        <div class="split" style="margin-top:0"><div><b>Claude</b>36 scenarios plus a control-only probe against a local fake of the Messages API. Diff message shapes and sequences over the scenarios both versions have.</div><div><b>Copilot</b>Offline handshake only: <code>connect</code>, <code>ping</code>, <code>status.get</code>, <code>session.list</code>, <code>runtime.shutdown</code>, and the ACP <code>initialize</code>.</div></div>
+        <ul style="margin-top:10px"><li>Empty environment, throwaway <code>HOME</code>, no credentials, auto-update off.</li><li>Scrub the recordings, then check them.</li></ul></div>
+      <div class="gate"><h4>Gate 4</h4><ul><li>Claude: every scenario exits 0, or the failure is explained.</li><li>Sequence differences are classed as protocol or timing.</li><li>Copilot: handshake shows the expected version and protocol, exit 0.</li><li>Identity check reports 0 hits; recordings still parse.</li></ul></div></div>
+      <div class="foot"><span class="chip run">any other way of running the binary needs the user's say-so</span><span class="chip">skill §5–6</span><span class="chip">skill §10.6</span></div></div></article>
+
+    <article class="phase k-fan" id="p5"><div class="num">5</div><div class="card">
+      <header><h3>Analyze</h3><span class="who">Analysts · parallel</span><p>One analyst per surface explains every change in its diff.</p></header>
+      <div class="body"><div class="do"><ul>
+        <li>Every brief has seven parts: goal, what to read first, exact material, scope, rules, output file, final message.</li>
+        <li>Agents never re-download and never read user data.</li>
+        <li>The lead reads the diffs too and drafts "What to do", so its view is not only the agents' view.</li>
+        <li>Findings that affect another analyst are passed on at once.</li></ul></div>
+      <div class="gate"><h4>Gate 5</h4><ul><li>Every report exists and opens with a summary.</li><li>Each claim is tagged Verified or Inferred.</li><li>Each ends with "Not determined".</li></ul></div></div>
+      <div class="foot"><span class="chip fan">interrupted agent: resume from its notes, don't restart</span></div></div></article>
+
+    <article class="phase k-ok" id="p6"><div class="num">6</div><div class="card">
+      <header><h3>Verify findings</h3><span class="who">Lead · reviewer</span><p>Nothing an agent says is used until it has been re-checked against the source.</p></header>
+      <div class="body"><div class="do"><ul>
+        <li><b>Spot-check:</b> re-find each quoted literal in the cited file, or re-run the cited diff.</li>
+        <li>Covers every breaking item, every "must do", every "no change", and five more per report.</li>
+        <li>A failed claim is corrected and traced. A systematic fault means fixing the tool and rerunning the phase.</li>
+        <li><b>Independent review</b> of the draft, after phase 8.</li></ul></div>
+      <div class="gate"><h4>Gate 6</h4><ul><li>All checked claims hold or are corrected.</li><li>The reviewer's findings are resolved.</li><li>No number in the draft differs from the data.</li></ul></div></div></div></article>
+
+    <article class="phase k-lead" id="p7"><div class="num">7</div><div class="card">
+      <header><h3>Triage</h3><span class="who">Lead</span><p>Give every change a class and a stability, then a verdict.</p></header>
+      <div class="body"><div class="do"><ul>
+        <li>Classes B, R, A, I, U: see the next section.</li>
+        <li>Stability: Stable, Observed or Internal.</li></ul>
+        <div class="split"><div><b>Claude</b>Judge against what the spec consumes. What the official extension starts using moves up to Adoption.</div><div><b>Copilot</b>Every method is marked experimental. An item is Breaking only if a host following our spec would use it.</div></div></div>
+      <div class="gate"><h4>Gate 7</h4><ul><li>Every diff entry and runtime finding has a class.</li><li>The verdict follows from the classes.</li></ul></div></div>
+      <div class="foot"><span class="chip">verification/triage.md</span><span class="chip">skill §7</span></div></div></article>
+
+    <article class="phase k-lead" id="p8"><div class="num">8</div><div class="card">
+      <header><h3>Write</h3><span class="who">Lead</span><p>Publish the differential spec and bring the standing documents up to the new version.</p></header>
+      <div class="body"><div class="do"><ul>
+        <li>The differential spec, from the fixed template. It must stand alone.</li>
+        <li>Research notes only when a surface needed study beyond the diff.</li></ul>
+        <div class="split"><div><b>Claude</b>Adoption report and tagged rules in the spec, the design's drift section, README, CLAUDE.md.</div><div><b>Copilot</b>The Copilot spec (section 7 and any changed facts), the versioning note, README, CLAUDE.md.</div></div></div>
+      <div class="gate"><h4>Gate 8</h4><ul><li>Every template section is present; an empty one says so.</li><li>Every item cites evidence.</li><li>The standing docs name the new version.</li></ul></div></div>
+      <div class="foot"><span class="chip">spec/differentials/</span><span class="chip">skill §8</span><span class="chip">skill §10.7</span></div></div></article>
+
+    <article class="phase k-ok" id="p9"><div class="num">9</div><div class="card">
+      <header><h3>Validate</h3><span class="who">Lead</span><p>Mechanical checks on everything about to be handed over.</p></header>
+      <div class="body"><div class="do"><ul>
+        <li>JSON parses. Relative links resolve. The design HTML is well-formed.</li>
+        <li>The identity check passes on every new or changed file.</li>
+        <li>No binaries, nothing from <code>reference/</code>, no file over 3 MB, no stray folders.</li></ul></div>
+      <div class="gate"><h4>Gate 9</h4><ul><li>All checks pass.</li><li>README and CLAUDE.md name the new version.</li></ul></div></div>
+      <div class="foot"><span class="chip">skill §9</span></div></div></article>
+
+    <article class="phase k-lead" id="p10"><div class="num">10</div><div class="card">
+      <header><h3>Report</h3><span class="who">Lead → user</span><p>Lead with the verdict. Then ask before committing.</p></header>
+      <div class="body"><div class="do"><ul>
+        <li>The verdict and the one or two actions that matter.</li>
+        <li>Breaking and Requires-a-change items, each with its action.</li>
+        <li>Top Adoption items; anything Unclassified or not determined.</li>
+        <li>What the vendor tags stable and latest today; what was not done.</li></ul></div>
+      <div class="gate"><h4>Rule</h4><ul><li>Commit and push only when the user asks.</li></ul></div></div></div></article>
+  </div>
+</section>
+
+<section id="triage">
+  <h2><span class="n">06</span>Triage classes and verdict</h2>
+  <p class="point">A change matters only if a host uses the thing that changed. Each change gets exactly one class.</p>
+  <div class="triage">
+    <div class="cls" style="--c:var(--bad)"><span class="L">B</span><h4>Breaking</h4><p>Something a host consumes was removed or reshaped, or a host must now send something new.</p><span class="eff">blocks until a workaround is written</span></div>
+    <div class="cls" style="--c:var(--run)"><span class="L">R</span><h4>Requires a change</h4><p>New output a host would show badly or mishandle.</p><span class="eff">listed with the change needed</span></div>
+    <div class="cls" style="--c:var(--ok)"><span class="L">A</span><h4>Adoption</h4><p>A new capability worth using.</p><span class="eff">ranked, never blocks</span></div>
+    <div class="cls" style="--c:var(--muted)"><span class="L">I</span><h4>Ignorable</h4><p>Internal, or irrelevant to hosts.</p><span class="eff">collapsed</span></div>
+    <div class="cls" style="--c:var(--fan)"><span class="L">U</span><h4>Unclassified</h4><p>Can't be judged from the evidence.</p><span class="eff">blocks until a person decides</span></div>
+  </div>
+  <div class="verdict">
+    <div class="box yes"><b>Ready</b>No B or U items, or each has a documented workaround.</div>
+    <div class="box no"><b>Blocked</b>Anything else. The blockers are named.</div>
+  </div>
+</section>
+
+<section id="spec">
+  <h2><span class="n">07</span>Anatomy of a differential spec</h2>
+  <p class="point">Same sections, same order, every time. A section with nothing to report says "No changes" and names the evidence that shows it.</p>
+  <div class="anat">
+    <div class="paper" aria-label="Differential spec layout">
+      <div class="ti">&lt;Product&gt; &lt;old&gt; → &lt;new&gt;: what changed</div>
+      <div class="bar" style="--c:var(--ok);--soft:var(--ok-soft)">Verdict and items needing attention<span>first screen</span></div>
+      <div class="bar" style="--c:var(--lead);--soft:var(--lead-soft)">How this was measured<span>gate results</span></div>
+      <div class="bar" style="--c:var(--bad);--soft:var(--bad-soft)">What to do<span>Must · Should · May</span></div>
+      <div class="bar" style="--c:var(--fan);--soft:var(--fan-soft)">One section per surface<span>added · removed · changed</span></div>
+      <div class="bar" style="--c:var(--run);--soft:var(--run-soft)">Runtime behaviour<span>shapes · sequences</span></div>
+      <div class="bar">Ignorable for most hosts</div>
+      <div class="bar">Changelog coverage<span>explained vs silent</span></div>
+      <div class="bar">Not determined</div>
+      <div class="bar">Evidence<span>every file used</span></div>
+    </div>
+    <div class="surf">
+      <div class="box"><b>Claude Code surfaces</b>
+        <div class="chips" style="margin-top:8px"><span class="chip fan">Command line</span><span class="chip fan">stream-json output</span><span class="chip fan">Control protocol</span><span class="chip fan">Agent SDK</span><span class="chip fan">Settings</span><span class="chip fan">VS Code extension</span></div></div>
+      <div class="box"><b>Copilot CLI surfaces</b>
+        <div class="chips" style="margin-top:8px"><span class="chip fan">Command line</span><span class="chip fan">Settings and environment</span><span class="chip fan">Help text</span><span class="chip fan">JSON-RPC methods</span><span class="chip fan">Session events</span><span class="chip fan">SDK</span><span class="chip fan">Tools, agents, skills, plugins</span></div></div>
+      <div class="box"><b>How evidence is cited</b>Quoted literals in named files, diff entries by file and key, recordings by run and scenario, help text by page. Anything outside the public surface is marked <i>observed</i> or <i>internal</i>.</div>
+    </div>
+  </div>
+</section>
+
+<section id="rules">
+  <h2><span class="n">08</span>Principles</h2>
+  <p class="point">Eleven rules that apply in every phase. Each exists because skipping it once produced a wrong result.</p>
+  <div class="rules">
+    <div class="rule"><h4>Evidence or it didn't happen</h4><p>Every published claim points at a diff entry, a recording, a help page or a quoted literal.</p></div>
+    <div class="rule"><h4>"No change" is a claim too</h4><p>Confirm it with a second, independent signal.</p></div>
+    <div class="rule"><h4>Compare like with like</h4><p>Only scenarios, sections and files that exist on both sides.</p></div>
+    <div class="rule"><h4>Deterministic or discarded</h4><p>Extractors run twice must match byte for byte. Same-version runs must diff empty.</p></div>
+    <div class="rule"><h4>Hermetic, free, offline</h4><p>Empty environment, throwaway home, no credentials, no real model unless asked.</p></div>
+    <div class="rule"><h4>Diff against what was tracked</h4><p>Not N−1. Version numbers are skipped.</p></div>
+    <div class="rule"><h4>Counts come from data</h4><p>Recomputed from the files at write time, never copied from a summary.</p></div>
+    <div class="rule"><h4>The lead verifies</h4><p>Agents explain; they don't certify their own work.</p></div>
+    <div class="rule"><h4>Downloads are untrusted</h4><p>Verify first, read with <code>python3 -I</code>, execute nothing extracted.</p></div>
+    <div class="rule"><h4>Nothing personal in git</h4><p>Scrub recordings, run the identity check, keep <code>reference/</code> local.</p></div>
+    <div class="rule"><h4>Commit only when asked</h4><p>The run ends with a report and a question.</p></div>
+  </div>
+</section>
+
+<section id="wrong">
+  <h2><span class="n">09</span>When something goes wrong</h2>
+  <div class="frame"><table>
+    <thead><tr><th>Situation</th><th>Do</th></tr></thead>
+    <tbody>
+      <tr><td>Integrity mismatch</td><td>Stop. Report both hashes. Don't analyze.</td></tr>
+      <tr><td>Extractor output differs between two runs</td><td>Fix the extractor, then rerun phase 2 for both sides.</td></tr>
+      <tr><td>Manifest diff and raw diff disagree</td><td>The raw diff wins. Fix the tool or record the gap; rebuild both manifests.</td></tr>
+      <tr><td>A scenario fails on the new version only</td><td>It is a finding. Reproduce once, read the transcript, classify it.</td></tr>
+      <tr><td>A scenario fails on both versions</td><td>The harness is at fault. Fix it; re-record only the new version.</td></tr>
+      <tr><td>An agent's claim fails the spot-check</td><td>Correct it and check that agent's other claims of the same kind.</td></tr>
+      <tr><td>A binary ran outside the allowed conditions</td><td>Delete what it wrote, check <code>git status</code>, tell the user.</td></tr>
+      <tr><td>The vendor changed the package layout</td><td>Stop. Study it, update the extractor and the process, then resume.</td></tr>
+    </tbody></table></div>
+
+  <h2 style="margin-top:36px"><span class="n">10</span>Done when</h2>
+  <p class="point">A version step is finished only when all of these are true.</p>
+  <ul class="done">
+    <li>Gates 0–9 hold, and their results are in the differential spec.</li>
+    <li>The differential spec exists and is linked from the README.</li>
+    <li>Every Breaking and Unclassified item has a decision or a documented workaround.</li>
+    <li>The standing spec for the product describes the new version.</li>
+    <li>Manifests, diffs, changelog cross-checks and scrubbed recordings are in <code>verification/</code>.</li>
+    <li>The independent review's findings are resolved.</li>
+    <li>The user has the report.</li>
+  </ul>
+
+  <h2 style="margin-top:36px"><span class="n">11</span>Known gaps</h2>
+  <p class="point">Limits of today's tooling. A differential spec states them when they affect its conclusions.</p>
+  <div class="chips">
+    <span class="chip run">Copilot: no recorded model turn yet</span>
+    <span class="chip run">Copilot: hidden flags found by string search</span>
+    <span class="chip run">Copilot: tool schemas keyed by display title</span>
+    <span class="chip run">Claude: paid real-API scenarios off by default</span>
+    <span class="chip run">macOS arm64 only</span>
+    <span class="chip run">Extension behaviour read by hand</span>
+  </div>
+</section>
+
+<footer>Source of truth: <a href="version-analysis.md">process/version-analysis.md</a>. Commands: <code>.claude/skills/analyze-cli-versions/SKILL.md</code>. Independent analysis; not affiliated with Anthropic or GitHub.</footer>
+</div>

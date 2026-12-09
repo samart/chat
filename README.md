@@ -63,6 +63,8 @@ This is independent analysis. It is not affiliated with or endorsed by Anthropic
 
 The pipeline design is in [verification/static.md](verification/static.md) and [verification/runtime.md](verification/runtime.md).
 
+The repeatable process for analyzing a new version of either CLI is in [process/version-analysis.md](process/version-analysis.md), with a visual guide in [process/version-analysis.html](process/version-analysis.html): phases, agent roles, the gate each phase must pass, evidence rules and the template for the differential spec each version step produces.
+
 With Claude Code, the [`analyze-cli-versions`](.claude/skills/analyze-cli-versions/SKILL.md) skill runs the whole analysis for one or more versions. It fetches and verifies the packages, builds the manifests and diffs, records and scrubs the runs, triages the changes, and writes the adoption report. [CLAUDE.md](CLAUDE.md) holds the repo's mission, naming conventions and rules.
 
 ## Running the checks
@@ -107,6 +109,7 @@ verification/             change-verification pipeline, manifests, diffs and rec
   changelog-*.json        changelog entries cross-checked against the diffs
   runs/v<version>/        recorded scenario runs and probe output (scrubbed of local paths)
   scenario-docgen/        generator for scenarios-2.1.311.md
+process/                  version-analysis.md: the process agents follow for each new version
 tools/                    manifest extractors (SDK types, binary strings, --help, settings schema, changelog);
                           extract-copilot*.py and collect-copilot-help.sh for the Copilot CLI;
                           scrub-run.py removes local identity from recordings before commit

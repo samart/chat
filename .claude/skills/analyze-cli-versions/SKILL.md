@@ -13,6 +13,8 @@ Arguments:
   - the baseline in `CLAUDE.md`;
   - the newest version already in `verification/manifests/`.
 
+**Follow `process/version-analysis.md`.** It defines the phases, the agent team, the gates each phase must pass, the evidence rules and the differential spec template. This skill holds the commands for each phase.
+
 Do every step for each new version. Work from the repo root. Put intermediate files in the session scratchpad and keep downloads under `reference/`, which is gitignored.
 
 Below, `N` stands for the patch number of the version being added (`2.1.N`, SDK `0.3.N`), and `O` for the version it is compared with.
@@ -175,7 +177,7 @@ Verdict:
    - the changelog cross-check.
 2. **Spec body.** Where an item changes a rule the spec states, edit that part and tag it with the version (for example "2.1.N+"). Update the "Release gating" line.
 3. **Design.** In section 16 (`id="drift"`), add a bullet list for the step and update the "tested and Ready" line. If a new feature needs UI, add a feature-map row.
-4. **Stable differential.** If both ends are npm stable releases (or the user asks for one), write `spec/stable-2.1.O-to-2.1.N.md`, structured like `spec/stable-2.1.311-to-2.1.326.md`. Link it from `README.md`.
+4. **Differential spec.** Write `spec/differentials/claude-2.1.O-to-2.1.N.md` from the template in `process/version-analysis.md` §8, and link it from `README.md`. If the new version is an npm stable release, also write one from the previous stable. `spec/stable-2.1.311-to-2.1.326.md` is the model.
 5. **README.** Update the "Versions tracked" table.
 6. **CLAUDE.md.** Update the tracked versions, or the baseline if the user moved it.
 
@@ -230,12 +232,12 @@ Use this section instead of steps 0–8 when the versions are Copilot CLI versio
    ```
 
    Also diff the saved help pages directly (`diff -r`): text changes there are the clearest user-facing changes.
-6. **Optional handshake.** Follow `verification/runs/copilot-1.0.117/handshake/handshake.py`: offline, no login, only `connect`, `ping`, `status.get`, `session.list` and `runtime.shutdown`. Save the result to `verification/runs/copilot-$V/handshake/`, then scrub it (step 6 above).
+6. **Handshake.** Follow `verification/runs/copilot-1.0.117/handshake/handshake.py`: offline, no login, only `connect`, `ping`, `status.get`, `session.list` and `runtime.shutdown`. Save the result to `verification/runs/copilot-$V/handshake/`, then scrub it (step 6 above).
 7. **Triage and write up.** Classify the changes as above:
    - every RPC method is `experimental`, so a removed or renamed method is B only if a host would call it;
    - `internal` items are I.
 
-   Then update:
+   Then write `spec/differentials/copilot-1.0.<old>-to-1.0.N.md` from the template in `process/version-analysis.md` §8, and update:
    - section 7 of `spec/copilot-cli-spec.md` with the new version's headline;
    - `research/copilot/versioning.md` §4;
    - the Copilot table in `README.md`;

@@ -39,7 +39,7 @@ Everything else here is built from that analysis and kept in step with it:
 
 ## Running an analysis
 
-Use the `analyze-cli-versions` skill (`.claude/skills/analyze-cli-versions/SKILL.md`); its last section covers the Copilot CLI. It covers fetching and verifying packages, manifests, diffs, changelogs, runtime recordings, scrubbing, triage and the docs to update. The pipeline design is in:
+Follow `process/version-analysis.md`: the phases, agent roles, gates, evidence rules and the differential spec template. Use the `analyze-cli-versions` skill (`.claude/skills/analyze-cli-versions/SKILL.md`); its last section covers the Copilot CLI. It covers fetching and verifying packages, manifests, diffs, changelogs, runtime recordings, scrubbing, triage and the docs to update. The pipeline design is in:
 
 - `verification/static.md`
 - `verification/runtime.md`
@@ -54,7 +54,7 @@ Use the `analyze-cli-versions` skill (`.claude/skills/analyze-cli-versions/SKILL
 | Changelog cross-checks | `verification/` | `changelog-{cli,sdk}-<old>-<new>.json` |
 | Recordings | `verification/runs/v2.1.N/` | Written by `compare.sh`; never re-run into an existing folder |
 | Adoption reports | spec › "CLI change verification" | `### Adoption report: 2.1.A → 2.1.B` |
-| Stable-to-stable differential | `spec/stable-2.1.A-to-2.1.B.md` | Follow `spec/stable-2.1.311-to-2.1.326.md` |
+| Differential spec, one per version step | `spec/differentials/<product>-<old>-to-<new>.md` (`claude-2.1.A-to-2.1.B`, `copilot-1.0.A-to-1.0.B`) | Template in `process/version-analysis.md` §8. `spec/stable-2.1.311-to-2.1.326.md` predates the folder and is the model |
 | Drift summary | design, section 16 (`id="drift"`) | One bullet list per version step |
 | Copilot manifests, diffs, changelogs | `verification/manifests/`, `verification/` | `copilot-1.0.N.json`; `diff-copilot-<old>-<new>.{md,json}` and `changelog-copilot-<old>-<new>.json` with full versions (`1.0.116-1.0.117`) |
 | Copilot recordings | `verification/runs/copilot-1.0.N/` | Handshake only so far |

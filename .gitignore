@@ -23,3 +23,4 @@ reference/vsix-*/
 reference/desktop-*/
 reference/copilot-*/
 __pycache__/
+.playwright-mcp/
