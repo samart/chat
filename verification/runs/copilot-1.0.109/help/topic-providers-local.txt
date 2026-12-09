@@ -1,0 +1,44 @@
+Models you bring or run yourself:
+
+  Models you run yourself, such as Ollama, appear in /model under "Local and
+  self-hosted" when Copilot finds them. Copilot looks for Ollama on this
+  machine, at http://127.0.0.1:11434. To use another local address or port,
+  set OLLAMA_HOST; an address on another machine is ignored. Press ctrl+r in
+  /model to scan again.
+
+Cost:
+
+  GitHub doesn't charge for models you bring. You pay your provider, if it
+  charges, and Copilot doesn't show Copilot usage or quota for these models.
+
+Local model status:
+
+  The Status column in /model shows:
+
+  Discovered  Copilot found the model, but you haven't added it yet. Select
+              it to add it.
+  Added       Copilot saved the model, so it's there each time you start.
+
+Saved models:
+
+  Copilot saves the models you add and manages the file for you
+  (providers.json in your Copilot home directory). To use a different file,
+  set COPILOT_PROVIDERS_CONFIG.
+
+What's different:
+
+  Auto model selection isn't available. Features that run on GitHub's servers
+  use GitHub-hosted models, not yours: Copilot cloud agent, Copilot code
+  review, remote sessions, and cloud sandboxes.
+
+Work offline:
+
+  Set COPILOT_OFFLINE=true with a local provider to skip all network access.
+  This also turns off GitHub sign-in, web tools, the GitHub MCP server,
+  delegating to Copilot cloud agent, sharing to GitHub, telemetry, and
+  auto-update.
+
+See also:
+
+  copilot help providers       Models and providers overview
+  copilot help providers-env   Environment variables (legacy)

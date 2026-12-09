@@ -1,0 +1,136 @@
+Provider environment variables (legacy):
+
+  Use these for providers that Copilot can't set up for you yet, and in
+  scripts. GitHub authentication isn't required.
+
+  If COPILOT_PROVIDER_* variables set a provider, Copilot uses it, ignores
+  the models saved in providers.json and shows a warning. To use the saved
+  models instead, unset the variables or set COPILOT_PROVIDERS_CONFIG to the
+  file's path: a file named there wins over the variables.
+
+Provider variables:
+
+  COPILOT_PROVIDER_BASE_URL          API endpoint URL (required for environment-variable
+                                     provider configuration)
+  COPILOT_PROVIDER_TYPE              "openai" (default), "azure", "anthropic", or
+                                     "google"
+  COPILOT_PROVIDER_API_KEY           API key (optional for local providers like Ollama)
+  COPILOT_PROVIDER_API_KEY_COMMAND   Command that prints a fresh API key per request
+  COPILOT_PROVIDER_BEARER_TOKEN      Bearer token; "openai", "azure" and "google" send
+                                     it instead of the API key, "anthropic" sends both
+  COPILOT_PROVIDER_WIRE_API          "completions" (default) or "responses"
+  COPILOT_PROVIDER_TRANSPORT         "http" (default) or "websockets"
+  COPILOT_PROVIDER_AZURE_API_VERSION Azure API version (default: versionless v1)
+  COPILOT_PROVIDER_HEADERS           Custom HTTP headers sent only to the provider
+                                     (newline-separated "Name: Value" pairs)
+
+Model Configuration:
+
+  COPILOT_MODEL                             Model name (sets both model ID and wire model)
+  COPILOT_PROVIDER_MODEL_ID                 Well-known model ID for agent config and token limits
+  COPILOT_PROVIDER_WIRE_MODEL               Model name sent to the provider API for inference
+  COPILOT_PROVIDER_MAX_PROMPT_TOKENS        Maximum prompt tokens
+  COPILOT_PROVIDER_MAX_OUTPUT_TOKENS        Maximum output tokens
+  COPILOT_PROVIDER_VISION                   "true" if the model accepts image input
+
+  A model is required for BYOK. Set COPILOT_MODEL, COPILOT_PROVIDER_MODEL_ID, or --model.
+
+  COPILOT_MODEL is the simplest option: it sets both the model ID (used internally for
+  agent configuration and token limits) and the wire model (sent to the provider).
+
+  When the wire model differs from the base model (e.g., a fine-tuned variant or
+  Azure deployment), set COPILOT_PROVIDER_MODEL_ID to a well-known base model name
+  (like "gpt-5.4" or "claude-sonnet-4") and COPILOT_PROVIDER_WIRE_MODEL to the
+  name your provider expects. Matching a well-known model ID lets the agent use
+  model-specific configuration such as tool support, token limits, and prompting
+  strategies. Without a recognized model ID, the agent falls back to safe defaults.
+  When not set explicitly, both default to the --model value, else COPILOT_MODEL,
+  and the wire model then falls back to COPILOT_PROVIDER_MODEL_ID.
+
+  Token limits are resolved in order: manual env vars → built-in model catalog → defaults.
+
+  Some well-known model IDs, such as gpt-4o or o3, accept images by default;
+  other BYOK models are treated as text-only, so images that tools return are
+  not sent to them. Set COPILOT_PROVIDER_VISION=true or false to override this.
+  For a model defined in $COPILOT_HOME/providers.json, add
+  "capabilities": { "supports": { "vision": true } } to its entry instead.
+
+  Use "openai" type for any OpenAI-compatible endpoint, including Ollama, vLLM,
+  and Foundry Local. Use "responses" wire API for GPT-5 series models.
+  Add COPILOT_PROVIDER_TRANSPORT=websockets to use websockets for the responses
+  API. Websockets work only with the "openai" type, not "azure", "anthropic" or
+  "google".
+  Use "google" type (experimental) for Google's native Gemini Interactions API;
+  it ignores COPILOT_PROVIDER_WIRE_API.
+
+Examples:
+
+  # Custom OpenAI-compatible endpoint
+  $ COPILOT_PROVIDER_BASE_URL=https://my-api.example.com/v1 \
+    COPILOT_PROVIDER_API_KEY=sk-... \
+    COPILOT_MODEL=gpt-4.1 \
+    copilot
+
+  # Azure OpenAI with a custom wire model
+  $ COPILOT_PROVIDER_TYPE=azure \
+    COPILOT_PROVIDER_BASE_URL=https://my-resource.openai.azure.com \
+    COPILOT_PROVIDER_API_KEY=your-key-here \
+    COPILOT_PROVIDER_MODEL_ID=gpt-4.1 \
+    COPILOT_PROVIDER_WIRE_MODEL=my-gpt4-deployment \
+    copilot
+
+  # Anthropic
+  $ COPILOT_PROVIDER_TYPE=anthropic \
+    COPILOT_PROVIDER_BASE_URL=https://api.anthropic.com \
+    COPILOT_PROVIDER_API_KEY=sk-ant-... \
+    COPILOT_MODEL=claude-sonnet-4-20250514 \
+    copilot
+
+  # Google Gemini (native Gemini Interactions API, experimental)
+  $ COPILOT_PROVIDER_TYPE=google \
+    COPILOT_PROVIDER_BASE_URL=https://generativelanguage.googleapis.com/v1beta \
+    COPILOT_PROVIDER_API_KEY=your-gemini-api-key \
+    COPILOT_MODEL=gemini-3.8-flash \
+    copilot
+
+  # Short-lived API key refreshed before every request
+  $ COPILOT_PROVIDER_TYPE=azure \
+    COPILOT_PROVIDER_BASE_URL=https://my-resource.openai.azure.com \
+    COPILOT_PROVIDER_API_KEY_COMMAND='az keyvault secret show --vault-name my-vault --name azure-openai-api-key --query value -o tsv' \
+    COPILOT_PROVIDER_WIRE_API=responses \
+    COPILOT_MODEL=gpt-5.1 \
+    copilot
+
+  # Endpoint behind a gateway that needs custom headers
+  $ COPILOT_PROVIDER_BASE_URL=https://gateway.example.com/v1 \
+    COPILOT_PROVIDER_API_KEY=sk-... \
+    COPILOT_PROVIDER_HEADERS="X-Gateway-Key: abc123
+  X-Tenant-Id: mai" \
+    COPILOT_MODEL=mai-code-1 \
+    copilot
+
+Notes:
+  - For Azure endpoints, use type "azure" (not "openai") and set
+    COPILOT_PROVIDER_BASE_URL to a host URL (e.g.,
+    https://my-resource.openai.azure.com) or a full project URL (e.g.,
+    https://my-resource.services.ai.azure.com/api/projects/my-project).
+    The project path is preserved when the API path is constructed.
+  - COPILOT_PROVIDER_HEADERS are sent only to the provider endpoint, never to
+    GitHub Copilot services. Use newline-separated "Name: Value" pairs; in a
+    double-quoted shell string a literal "\n" also separates entries. Avoid
+    custom headers that have the same name as the credential
+    header Copilot sends for COPILOT_PROVIDER_API_KEY or
+    COPILOT_PROVIDER_BEARER_TOKEN: which one the provider receives depends on
+    the provider type. COPILOT_PROVIDER_API_KEY_COMMAND output replaces a
+    matching custom header, but Copilot doesn't run
+    COPILOT_PROVIDER_API_KEY_COMMAND when COPILOT_PROVIDER_BEARER_TOKEN is set.
+    The bearer token is always sent as Authorization; the API key (including
+    command output) is sent as Authorization for openai, api-key for azure,
+    x-api-key for anthropic, and x-goog-api-key for google.
+    Set only one credential source to avoid ambiguity.
+  - See `copilot help environment` for quick reference of all environment variables.
+
+See also:
+
+  copilot help providers         Models and providers overview
+  copilot help providers-local   Models you bring or run yourself

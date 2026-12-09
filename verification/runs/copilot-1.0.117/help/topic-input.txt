@@ -1,0 +1,86 @@
+Input and Keys:
+
+  /help, or ? on an empty prompt, lists the shortcuts; this explains how they behave.
+
+Sending while the agent works:
+
+  Enter steers: the message joins the running turn, and the agent reads it before its next model
+  request. ctrl+q (ctrl+enter in terminals with the kitty keyboard protocol) queues it instead, to
+  run as a new turn after the current one. In local sessions, slash commands that can't run
+  mid-turn are queued automatically. Remote sessions require explicit queueing for commands
+  advertised by the host that support it; otherwise, wait for the turn to finish and retry.
+  Up in an empty prompt takes back a steering message the agent hasn't read yet (local sessions,
+  not shell mode).
+  ctrl+c stops the turn and drops the queue; esc esc stops it and sends the queue as the next turn.
+
+Stopping and exiting:
+
+  A first esc only shows what a second esc within 0.5 s will do. esc esc acts in this order: cancel
+  a running ! command or /compact, take back a prompt the agent hasn't answered, interrupt the turn
+  (background agents keep running), stop background agents, clear the prompt, or, on an empty idle
+  prompt, open /rewind. In shell mode a single esc on an empty idle prompt leaves shell mode instead.
+  In a permission prompt a single esc rejects and stops the turn. ctrl+c acts at once: cancel a !
+  command, close a dialog, stop a /compact or the turn, clear the prompt, leave shell mode, then
+  stop background agents. On an empty idle prompt it only warns; a second ctrl+c quits
+  (`sidebar.ctrlCClosesSession` can make it close only this session). ctrl+d on an empty prompt
+  quits at once. To stop one subagent or shell command, open /tasks, select it and press x.
+
+Multi-line input and the editor:
+
+  shift+enter or alt+enter inserts a newline, and ctrl+j does in every terminal. If shift+enter
+  sends, run /terminal-setup in VS Code, Cursor, Windsurf or Windows Terminal: it backs up the
+  terminal's key bindings and adds shift+enter, leaving an existing shift+enter binding alone.
+  ctrl+g opens the prompt in $COPILOT_EDITOR, $VISUAL or $EDITOR (the first one set, else vi on
+  macOS and Linux); save and quit to bring the text back.
+
+  Pasted text over 10 lines collapses into a token (`compactPaste`) that is expanded when sent. In
+  shell mode, or when the prompt starts with a slash command, pasted text is inserted in full.
+  Pasting an image, or the path of an image file, attaches it.
+
+History and stash:
+
+  Up and Down walk earlier prompts; ctrl+r searches them (ctrl+r again for older matches, Enter runs
+  the match, esc keeps it for editing). All sessions under one Copilot home share the history file,
+  command-history-state.json, which keeps `commandHistoryMaxSize` prompts (default 50). ctrl+s
+  stashes the draft and clears the prompt; ctrl+s on an empty prompt, or the end of the agent's
+  turn, restores it. One draft is kept; drafts with attachments or collapsed pastes can't be
+  stashed.
+
+Shell commands:
+
+  Start a prompt with ! to run a shell command yourself, without the agent. @file mentions expand to
+  paths, and the command and its output are added to the conversation for the agent's next turn. On
+  macOS and Linux it runs as $SHELL -c, a non-interactive shell, so aliases and functions from
+  ~/.bashrc or ~/.zshrc are not loaded; on Windows it runs in PowerShell with `powershellFlags`
+  (default -NoProfile -NoLogo).
+
+  With sandboxing on (/sandbox), a ! command runs inside the sandbox, and on macOS and Linux as
+  bash --norc --noprofile -c instead of $SHELL, so zsh or fish users get bash. On Windows, if no
+  PowerShell is found, an unsandboxed ! command runs in %COMSPEC% (usually cmd.exe) with /d /s /c.
+
+  Backspace at the start of the input leaves shell mode and keeps any text after the cursor. A lone
+  $ then Enter opens your interactive shell ($SHELL, or %COMSPEC% on Windows) in the session
+  directory, and exit returns to Copilot (local, trusted sessions; turn it off with
+  `shellShortcut`).
+
+Mouse, scrolling and copying:
+
+  With `mouse` on (the default) the wheel scrolls the timeline, drag selects, double-click selects
+  a word and triple-click a line. ctrl+c, cmd+c or right-click copies the selection;
+  `copyOnSelect` copies on release (default on macOS only), and right-click with nothing selected
+  pastes. `copyOnCodeBlockClick` copies a code block you click. /copy copies the last response.
+  PageUp and PageDown scroll from the keyboard. --no-mouse or `mouse` off leaves selection to your
+  terminal. If the wheel recalls old prompts, turn `mouse` back on.
+
+  Scrolling up pauses auto-scroll: the timeline stops following new output while you read. To get
+  back to the latest output, click the "Jump to latest" chip at the bottom of the timeline, press
+  End with the cursor at the end of your prompt, or scroll to the bottom; auto-scroll then resumes.
+
+  The prompt has no keyboard text selection: shift with an arrow key does not select or highlight
+  what you typed, and Vim mode has no visual mode. To select text, drag with the mouse.
+
+Customizing keys:
+
+  Shortcuts can't be rebound or turned off; there is no key binding setting. `editorMode` "vim"
+  (or /vim) adds Vim-style editing to the prompt. Remap a clashing key in your terminal or
+  multiplexer.

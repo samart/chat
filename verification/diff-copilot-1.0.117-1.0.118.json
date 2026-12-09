@@ -1,0 +1,2873 @@
+[
+  {
+    "section": "cliFlags",
+    "key": "--auto-tier",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "hash": "d48e7a234ebe",
+        "optional": true,
+        "sources": [
+          "clap",
+          "helpTopics",
+          "js"
+        ],
+        "type": "unknown"
+      },
+      "to": {
+        "hash": "ce29c24f939a",
+        "optional": true,
+        "sources": [
+          "clap",
+          "helpTopics",
+          "js"
+        ],
+        "type": "<preference>"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--credits",
+    "change": "removed",
+    "impact": "breaking",
+    "stability": "observed",
+    "detail": {
+      "hash": "41d9add3cde0",
+      "optional": true,
+      "sources": [
+        "clap"
+      ],
+      "stability": "observed",
+      "type": "unknown"
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--head",
+    "change": "removed",
+    "impact": "breaking",
+    "stability": "observed",
+    "detail": {
+      "hash": "125272967a40",
+      "optional": true,
+      "sources": [
+        "clap"
+      ],
+      "stability": "observed",
+      "type": "<movenoopdiskshowspec>"
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--managed-server",
+    "change": "added",
+    "impact": "additive",
+    "stability": "observed",
+    "detail": {
+      "hash": "41d9add3cde0",
+      "optional": true,
+      "sources": [
+        "clap"
+      ],
+      "stability": "observed",
+      "type": "unknown"
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--max-ai-credits",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "hash": "9f6250fb6ef7",
+        "optional": true,
+        "sources": [
+          "clap",
+          "helpTopics"
+        ],
+        "type": "unknown"
+      },
+      "to": {
+        "hash": "11cde2e51a3c",
+        "optional": true,
+        "sources": [
+          "clap",
+          "helpTopics"
+        ],
+        "type": "<credits>"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--max-autopilot-continues",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "hash": "9f6250fb6ef7",
+        "optional": true,
+        "sources": [
+          "clap",
+          "helpTopics"
+        ],
+        "type": "unknown"
+      },
+      "to": {
+        "hash": "51ed5a140769",
+        "optional": true,
+        "sources": [
+          "clap",
+          "helpTopics"
+        ],
+        "type": "<count>"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--on-conflict",
+    "change": "removed",
+    "impact": "breaking",
+    "stability": "observed",
+    "detail": {
+      "hash": "41d9add3cde0",
+      "optional": true,
+      "sources": [
+        "clap"
+      ],
+      "stability": "observed",
+      "type": "unknown"
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--session-id",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "observed",
+    "detail": {
+      "from": {
+        "hash": "143903900861",
+        "optional": true,
+        "sources": [
+          "clap",
+          "js"
+        ],
+        "stability": "observed",
+        "type": "unknown"
+      },
+      "to": {
+        "hash": "d6cc72a90168",
+        "optional": true,
+        "sources": [
+          "clap",
+          "js"
+        ],
+        "stability": "observed",
+        "type": "<id>"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--session-idle-timeout",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "observed",
+    "detail": {
+      "from": {
+        "hash": "41d9add3cde0",
+        "optional": true,
+        "sources": [
+          "clap"
+        ],
+        "stability": "observed",
+        "type": "unknown"
+      },
+      "to": {
+        "hash": "3824a0524a5a",
+        "optional": true,
+        "sources": [
+          "clap"
+        ],
+        "stability": "observed",
+        "type": "<seconds>"
+      }
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--ui-server",
+    "change": "added",
+    "impact": "additive",
+    "stability": "observed",
+    "detail": {
+      "hash": "41d9add3cde0",
+      "optional": true,
+      "sources": [
+        "clap"
+      ],
+      "stability": "observed",
+      "type": "unknown"
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--working-directory",
+    "change": "added",
+    "impact": "additive",
+    "stability": "observed",
+    "detail": {
+      "hash": "41d9add3cde0",
+      "optional": true,
+      "sources": [
+        "clap"
+      ],
+      "stability": "observed",
+      "type": "unknown"
+    }
+  },
+  {
+    "section": "configKeys",
+    "key": "timelineExpansion",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "descHash": "2c4034ae03",
+      "optional": true,
+      "type": "setting"
+    }
+  },
+  {
+    "section": "envVars",
+    "key": "COPILOT_AHP_HOST_SETTLE_MS",
+    "change": "removed",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "optional": true,
+      "sources": [
+        "native"
+      ],
+      "stability": "internal",
+      "type": "env"
+    }
+  },
+  {
+    "section": "envVars",
+    "key": "COPILOT_ALLOW_PROCESS_SPAWN",
+    "change": "added",
+    "impact": "additive",
+    "stability": "observed",
+    "detail": {
+      "descHash": "190a624b95",
+      "optional": true,
+      "sources": [
+        "documented",
+        "native"
+      ],
+      "type": "env"
+    }
+  },
+  {
+    "section": "envVars",
+    "key": "COPILOT_EDITORVISUALEDITOR",
+    "change": "removed",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "optional": true,
+      "sources": [
+        "native"
+      ],
+      "stability": "internal",
+      "type": "env"
+    }
+  },
+  {
+    "section": "envVars",
+    "key": "COPILOT_EDITORVISUALEDITORSHELL",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "optional": true,
+      "sources": [
+        "native"
+      ],
+      "stability": "internal",
+      "type": "env"
+    }
+  },
+  {
+    "section": "envVars",
+    "key": "COPILOT_ENABLE_BUILTIN_GITHUB_MCP",
+    "change": "removed",
+    "impact": "breaking",
+    "stability": "observed",
+    "detail": {
+      "optional": true,
+      "sources": [
+        "js"
+      ],
+      "stability": "observed",
+      "type": "env"
+    }
+  },
+  {
+    "section": "envVars",
+    "key": "COPILOT_LARGE_OUTPUT_THRESHOLD_BYTES",
+    "change": "removed",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "optional": true,
+      "sources": [
+        "native"
+      ],
+      "stability": "internal",
+      "type": "env"
+    }
+  },
+  {
+    "section": "envVars",
+    "key": "COPILOT_LOG_LEVEL",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "optional": true,
+      "sources": [
+        "native"
+      ],
+      "stability": "internal",
+      "type": "env"
+    }
+  },
+  {
+    "section": "envVars",
+    "key": "COPILOT_MODEL_FAMILY",
+    "change": "added",
+    "impact": "additive",
+    "stability": "observed",
+    "detail": {
+      "optional": true,
+      "sources": [
+        "js",
+        "native"
+      ],
+      "stability": "observed",
+      "type": "env"
+    }
+  },
+  {
+    "section": "envVars",
+    "key": "COPILOT_SUBCONSCIOUS",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "observed",
+    "detail": [
+      {
+        "op": "~",
+        "field": "@sources",
+        "impact": "additive",
+        "value": {
+          "added": [
+            "native"
+          ],
+          "removed": []
+        }
+      }
+    ]
+  },
+  {
+    "section": "envVars",
+    "key": "COPILOT_TEST_FOOTER_MODE_READ_FAILURE_FILE",
+    "change": "added",
+    "impact": "additive",
+    "stability": "observed",
+    "detail": {
+      "optional": true,
+      "sources": [
+        "js"
+      ],
+      "stability": "observed",
+      "type": "env"
+    }
+  },
+  {
+    "section": "envVars",
+    "key": "GITHUB_TELEMETRY_EVENT",
+    "change": "removed",
+    "impact": "breaking",
+    "stability": "observed",
+    "detail": {
+      "optional": true,
+      "sources": [
+        "js"
+      ],
+      "stability": "observed",
+      "type": "env"
+    }
+  },
+  {
+    "section": "helpTopics",
+    "key": "config",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "~",
+        "field": "@contentHash",
+        "impact": "neutral",
+        "value": {
+          "from": "a1eb0f2d19",
+          "to": "96e719c62c"
+        }
+      }
+    ]
+  },
+  {
+    "section": "helpTopics",
+    "key": "environment",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "~",
+        "field": "@contentHash",
+        "impact": "neutral",
+        "value": {
+          "from": "45f77c16d2",
+          "to": "2514b9ddda"
+        }
+      }
+    ]
+  },
+  {
+    "section": "helpTopics",
+    "key": "sandbox",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "~",
+        "field": "@contentHash",
+        "impact": "neutral",
+        "value": {
+          "from": "8ba4a4e274",
+          "to": "7b3e8095ab"
+        }
+      }
+    ]
+  },
+  {
+    "section": "helpTopics",
+    "key": "timeline",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "~",
+        "field": "@contentHash",
+        "impact": "neutral",
+        "value": {
+          "from": "b6da42ac56",
+          "to": "08bd8cbfe7"
+        }
+      }
+    ]
+  },
+  {
+    "section": "nativeToolSchemas",
+    "key": "Blocks",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "fdb82559bc",
+      "fields": [
+        "limit",
+        "pattern"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "nativeToolSchemas",
+    "key": "Finding files",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": [
+      {
+        "op": "~",
+        "field": "@descHash",
+        "impact": "neutral",
+        "value": {
+          "from": "de88547ff8",
+          "to": "72889d68e8"
+        }
+      },
+      {
+        "op": "~",
+        "field": "@mentions",
+        "impact": "neutral",
+        "value": {
+          "from": [
+            "content",
+            "count",
+            "files_with_matches",
+            "output_mode"
+          ],
+          "to": null
+        }
+      }
+    ]
+  },
+  {
+    "section": "nativeToolSchemas",
+    "key": "GitHub Code Search #2",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "d76d93a808",
+      "fields": [
+        "limit",
+        "query"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "nativeToolSchemas",
+    "key": "Invoking canvas action",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "71c26d898d",
+      "fields": [
+        "actionName",
+        "input",
+        "instanceId"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "nativeToolSchemas",
+    "key": "Invoking canvas action #2",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "c10bd0dd51",
+      "fields": [
+        "actionName",
+        "input",
+        "instanceId"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "nativeToolSchemas",
+    "key": "Searching files",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "dc1cdb745a",
+      "fields": [
+        "-A",
+        "-B",
+        "-C",
+        "-i",
+        "-n",
+        "glob",
+        "head_limit",
+        "multiline",
+        "output_mode",
+        "paths",
+        "pattern",
+        "type"
+      ],
+      "mentions": [
+        "content",
+        "count",
+        "files_with_matches",
+        "output_mode"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "nativeToolSchemas",
+    "key": "Versionfewer elements in array",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "fc2a703aa6",
+      "fields": [
+        "paths",
+        "pattern"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "nativeToolSchemas",
+    "key": "params(-A,-B,-C,-i,-n,glob,head_limit,multiline,output_mode,paths,pattern,type)",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": [
+      {
+        "op": "~",
+        "field": "@descHash",
+        "impact": "neutral",
+        "value": {
+          "from": "8b1785e1db",
+          "to": "ac84b0c675"
+        }
+      },
+      {
+        "op": "~",
+        "field": "@mentions",
+        "impact": "neutral",
+        "value": {
+          "from": null,
+          "to": [
+            "edit"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "section": "nativeToolSchemas",
+    "key": "params(-A,-B,-C,-i,-n,glob,head_limit,multiline,output_mode,paths,pattern,type) #2",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "46e8744cde",
+      "fields": [
+        "-A",
+        "-B",
+        "-C",
+        "-i",
+        "-n",
+        "glob",
+        "head_limit",
+        "multiline",
+        "output_mode",
+        "paths",
+        "pattern",
+        "type"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "nativeToolSchemas",
+    "key": "params(actionName,input,instanceId)",
+    "change": "removed",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "71c26d898d",
+      "fields": [
+        "actionName",
+        "input",
+        "instanceId"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "nativeToolSchemas",
+    "key": "params(canvasId,extensionId) #3",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "ff328b73b1",
+      "fields": [
+        "canvasId",
+        "extensionId"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "nativeToolSchemas",
+    "key": "params(canvasId,extensionId) #4",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "dc8491900d",
+      "fields": [
+        "canvasId",
+        "extensionId"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "nativeToolSchemas",
+    "key": "params(canvasId,extensionId,input,instanceId) #3",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "b015c26257",
+      "fields": [
+        "canvasId",
+        "extensionId",
+        "input",
+        "instanceId"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "nativeToolSchemas",
+    "key": "params(limit,query) #2",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "c67ec56ac0",
+      "fields": [
+        "limit",
+        "query"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "nativeToolSchemas",
+    "key": "params(max_length,raw,start_index,url)",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "00c7dfea0a",
+      "fields": [
+        "max_length",
+        "raw",
+        "start_index",
+        "url"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "nativeToolSchemas",
+    "key": "params(message,requestedSchema)",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": [
+      {
+        "op": "~",
+        "field": "@descHash",
+        "impact": "neutral",
+        "value": {
+          "from": "15947cfa89",
+          "to": "e8f761b5b2"
+        }
+      },
+      {
+        "op": "~",
+        "field": "@mentions",
+        "impact": "neutral",
+        "value": {
+          "from": [
+            "edit"
+          ],
+          "to": null
+        }
+      }
+    ]
+  },
+  {
+    "section": "nativeToolSchemas",
+    "key": "params(name)",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": [
+      {
+        "op": "~",
+        "field": "@descHash",
+        "impact": "neutral",
+        "value": {
+          "from": "07518fcc49",
+          "to": "63e213c363"
+        }
+      },
+      {
+        "op": "~",
+        "field": "@mentions",
+        "impact": "neutral",
+        "value": {
+          "from": null,
+          "to": [
+            "run_program"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "section": "nativeToolSchemas",
+    "key": "params(server,skill,uri) #2",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "85cbd7256d",
+      "fields": [
+        "server",
+        "skill",
+        "uri"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "package",
+    "key": "buildMetadata",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "~",
+        "field": "@value",
+        "impact": "neutral",
+        "value": {
+          "from": {
+            "gitCommit": "8d28cbed"
+          },
+          "to": {
+            "gitCommit": "24482e5a"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "section": "package",
+    "key": "optionalDependencies",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "~",
+        "field": "@value",
+        "impact": "neutral",
+        "value": {
+          "from": {
+            "@github/copilot-darwin-arm64": "1.0.117",
+            "@github/copilot-darwin-x64": "1.0.117",
+            "@github/copilot-linux-arm64": "1.0.117",
+            "@github/copilot-linux-x64": "1.0.117",
+            "@github/copilot-linuxmusl-arm64": "1.0.117",
+            "@github/copilot-linuxmusl-x64": "1.0.117",
+            "@github/copilot-win32-arm64": "1.0.117",
+            "@github/copilot-win32-x64": "1.0.117"
+          },
+          "to": {
+            "@github/copilot-darwin-arm64": "1.0.118",
+            "@github/copilot-darwin-x64": "1.0.118",
+            "@github/copilot-linux-arm64": "1.0.118",
+            "@github/copilot-linux-x64": "1.0.118",
+            "@github/copilot-linuxmusl-arm64": "1.0.118",
+            "@github/copilot-linuxmusl-x64": "1.0.118",
+            "@github/copilot-win32-arm64": "1.0.118",
+            "@github/copilot-win32-x64": "1.0.118"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "section": "package",
+    "key": "version",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "~",
+        "field": "@value",
+        "impact": "neutral",
+        "value": {
+          "from": "1.0.117",
+          "to": "1.0.118"
+        }
+      }
+    ]
+  },
+  {
+    "section": "rpcMethods",
+    "key": "agents.loadFilePrompt",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "db7fa6fba4",
+      "fields": [
+        "path"
+      ],
+      "group": "server",
+      "result": "AgentsLoadFilePromptResult",
+      "stability": "internal",
+      "typeName": "AgentsLoadFilePromptRequest"
+    }
+  },
+  {
+    "section": "rpcMethods",
+    "key": "host.callbacks.registerApplication",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "697bb77b10",
+      "fields": [],
+      "group": "server",
+      "result": "null",
+      "stability": "internal",
+      "typeName": "HostApplicationCallbacksRegisterRequest"
+    }
+  },
+  {
+    "section": "rpcMethods",
+    "key": "host.configureSessionDefaults",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "be7436df23",
+      "fields": [
+        "additionalMcpServers",
+        "additionalPlugins",
+        "allowAllMcpServerInstructions",
+        "applicationTelemetry",
+        "builtinPlugins",
+        "builtinSkillsDirectory",
+        "bundledExtensionSdkPath",
+        "claimSessionOnResume",
+        "configDirectory",
+        "connectorFlagEnvironment",
+        "connectorsHostConfigPreference",
+        "connectorsHostOverride",
+        "contextManagementToolsConfigPreference",
+        "contextManagementToolsSubagentsConfigPreference",
+        "eventsLogDirectory",
+        "eventsLogIncludesSubagents",
+        "expAudience",
+        "experimentalFeatureFlags",
+        "extensionSdkPath",
+        "featureFlagConfiguration",
+        "featureFlags",
+        "integrationId",
+        "managedMcpExpOverride",
+        "managedMcpHostOverride",
+        "mcpAppsRequestEnabled",
+        "modelFamily",
+        "nonExperimentalFeatureFlags",
+        "persistUnnamedSessions",
+        "rejectResumeOfSessionInUse",
+        "requireManagedSettings",
+        "sessionCapabilities",
+        "sessionLifecycleMode",
+        "workingDirectory"
+      ],
+      "group": "server",
+      "result": "null",
+      "stability": "internal",
+      "typeName": "RuntimeHostConfiguration"
+    }
+  },
+  {
+    "section": "rpcMethods",
+    "key": "host.configureTelemetry",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "4a2b67e653",
+      "fields": [],
+      "group": "server",
+      "result": "null",
+      "stability": "internal",
+      "typeName": "HostTelemetryConfiguration"
+    }
+  },
+  {
+    "section": "rpcMethods",
+    "key": "host.prepareMcpGithubAuth",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "1193983e46",
+      "fields": [],
+      "group": "server",
+      "result": "HostPrepareMcpGithubAuthResult",
+      "stability": "internal",
+      "typeName": "HostPrepareMcpGithubAuthRequest"
+    }
+  },
+  {
+    "section": "rpcMethods",
+    "key": "host.releaseSessionRetention",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "a652bd7b31",
+      "fields": [],
+      "group": "server",
+      "result": "HostReleaseSessionRetentionResult",
+      "stability": "internal",
+      "typeName": "HostReleaseSessionRetentionRequest"
+    }
+  },
+  {
+    "section": "rpcMethods",
+    "key": "host.retainSession",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "ee441e1142",
+      "fields": [],
+      "group": "server",
+      "result": "HostRetainSessionResult",
+      "stability": "internal",
+      "typeName": "HostRetainSessionRequest"
+    }
+  },
+  {
+    "section": "rpcMethods",
+    "key": "host.setForegroundSession",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "57576a125e",
+      "fields": [],
+      "group": "server",
+      "result": "null",
+      "stability": "internal",
+      "typeName": "HostSetForegroundSessionRequest"
+    }
+  },
+  {
+    "section": "rpcMethods",
+    "key": "host.transports.start",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "experimental",
+    "detail": [
+      {
+        "op": "+",
+        "field": "bootstrap",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "HostJsonRpcBootstrapOptions"
+        }
+      }
+    ]
+  },
+  {
+    "section": "rpcMethods",
+    "key": "runtimeHost.extensionHostStateChanged",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "fb2df019b0",
+      "fields": [],
+      "group": "clientGlobal",
+      "result": "null",
+      "stability": "internal",
+      "typeName": "HostRetainSessionRequest"
+    }
+  },
+  {
+    "section": "rpcMethods",
+    "key": "runtimeHost.mcpOauthAuthorizationUrl",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "16b9abea0b",
+      "fields": [],
+      "group": "clientGlobal",
+      "result": "HostEmptyResult",
+      "stability": "internal",
+      "typeName": "HostMcpOauthAuthorizationUrlRequest"
+    }
+  },
+  {
+    "section": "rpcMethods",
+    "key": "runtimeHost.mcpOauthFlowStatus",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "c3ae8ff765",
+      "fields": [],
+      "group": "clientGlobal",
+      "result": "HostEmptyResult",
+      "stability": "internal",
+      "typeName": "HostMcpOauthFlowStatusRequest"
+    }
+  },
+  {
+    "section": "rpcMethods",
+    "key": "runtimeHost.mcpOauthStoreRead",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "f3bdc4de0c",
+      "fields": [],
+      "group": "clientGlobal",
+      "result": "HostMcpOauthStoreResult",
+      "stability": "internal",
+      "typeName": "HostMcpOauthStoreRequest"
+    }
+  },
+  {
+    "section": "rpcMethods",
+    "key": "runtimeHost.mcpOauthStoreWrite",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "ade349a9c9",
+      "fields": [],
+      "group": "clientGlobal",
+      "result": "HostMcpOauthStoreResult",
+      "stability": "internal",
+      "typeName": "HostMcpOauthStoreRequest"
+    }
+  },
+  {
+    "section": "rpcMethods",
+    "key": "runtimeHost.memorySnapshot",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "ee28922d2b",
+      "fields": [],
+      "group": "clientGlobal",
+      "result": "HostMemorySnapshotResult",
+      "stability": "internal",
+      "typeName": "HostMemorySnapshotRequest"
+    }
+  },
+  {
+    "section": "rpcMethods",
+    "key": "runtimeHost.prepareShutdown",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "828c4fcb21",
+      "fields": [],
+      "group": "clientGlobal",
+      "result": "null",
+      "stability": "internal",
+      "typeName": "HostEmptyResult"
+    }
+  },
+  {
+    "section": "rpcMethods",
+    "key": "runtimeHost.sessionCleanup",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "2b83dd7d5e",
+      "fields": [],
+      "group": "clientGlobal",
+      "result": "HostSessionCleanupResult",
+      "stability": "internal",
+      "typeName": "HostSessionCleanupRequest"
+    }
+  },
+  {
+    "section": "rpcMethods",
+    "key": "runtimeHost.sessionClosed",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "7f894f066f",
+      "fields": [],
+      "group": "clientGlobal",
+      "result": "null",
+      "stability": "internal",
+      "typeName": "HostSessionClosedRequest"
+    }
+  },
+  {
+    "section": "rpcMethods",
+    "key": "session.agent.fetchRemotePrompt",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "ba428ca3bd",
+      "fields": [
+        "agentName",
+        "repoName",
+        "repoOwner",
+        "sessionId"
+      ],
+      "group": "session",
+      "result": "AgentFetchRemotePromptResult",
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "rpcMethods",
+    "key": "session.eventLog.resolveBinaryReferences",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "1e42efc105",
+      "fields": [
+        "data",
+        "eventType",
+        "sessionId"
+      ],
+      "group": "session",
+      "result": "EventLogResolveBinaryReferencesResult",
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "rpcMethods",
+    "key": "session.extensions.configure",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "14a99de4ff",
+      "fields": [
+        "blockedEnv",
+        "disabledIds",
+        "disabledIdsFromSettings",
+        "exposeManagementTools",
+        "homeDirectory",
+        "includeSources",
+        "initialStartupToken",
+        "launchProcesses",
+        "managementToolsEnabled",
+        "projectRoot",
+        "retainProcessesIfUnchanged",
+        "sdkPath",
+        "sessionId",
+        "sessionStatePath",
+        "settingsPath",
+        "workingDirectory"
+      ],
+      "group": "session",
+      "result": "null",
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "rpcMethods",
+    "key": "session.extensions.getHostState",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "4c2371b305",
+      "fields": [
+        "sessionId"
+      ],
+      "group": "session",
+      "result": "ExtensionsHostState",
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "rpcMethods",
+    "key": "session.extensions.setManagementTools",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "84cddd6193",
+      "fields": [
+        "enabled",
+        "sessionId"
+      ],
+      "group": "session",
+      "result": "null",
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "rpcMethods",
+    "key": "session.extensions.shutdown",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "e283b27329",
+      "fields": [
+        "sessionId"
+      ],
+      "group": "session",
+      "result": "null",
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "rpcMethods",
+    "key": "session.gitHubAuth.resolveCurrentState",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "211a0dda3b",
+      "fields": [
+        "sessionId",
+        "timeoutMs"
+      ],
+      "group": "session",
+      "result": "SessionAuthStateResult",
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "rpcMethods",
+    "key": "session.model.resolveDefault",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "descHash": "a1d2994dd3",
+      "fields": [
+        "attachId",
+        "autoAvailable",
+        "cliModel",
+        "gptDefaultEnabled",
+        "isStaff",
+        "models",
+        "sessionId",
+        "settingsContext"
+      ],
+      "group": "session",
+      "result": "ModelResolveDefaultResult",
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "rpcMethods",
+    "key": "session.remote.getFrontendUrl",
+    "change": "added",
+    "impact": "additive",
+    "stability": "experimental",
+    "detail": {
+      "descHash": "69e949cb02",
+      "fields": [],
+      "group": "session",
+      "result": "RemoteGetFrontendUrlResult",
+      "stability": "experimental"
+    }
+  },
+  {
+    "section": "rpcMethods",
+    "key": "user.settings.diagnoseProblems",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": [
+      {
+        "op": "+",
+        "field": "allowHttpAuthHooks",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "boolean"
+        }
+      },
+      {
+        "op": "+",
+        "field": "allowLocalhostHooks",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "boolean"
+        }
+      }
+    ]
+  },
+  {
+    "section": "schemaEnums",
+    "key": "api/GitHubSecretGistUseCase",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": [
+      {
+        "op": "~",
+        "field": "@values",
+        "impact": "additive",
+        "value": {
+          "added": [
+            "\"debug\""
+          ],
+          "removed": []
+        }
+      }
+    ]
+  },
+  {
+    "section": "schemaEnums",
+    "key": "api/HostSessionCleanupRenderingFailureKind",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "stability": "internal",
+      "values": [
+        "\"napi\""
+      ]
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/AgentFetchRemotePromptRequest",
+    "change": "added",
+    "impact": "additive",
+    "stability": "experimental",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "agentName",
+        "repoName",
+        "repoOwner"
+      ],
+      "stability": "experimental"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/AgentFetchRemotePromptResult",
+    "change": "added",
+    "impact": "additive",
+    "stability": "experimental",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "prompt"
+      ],
+      "stability": "experimental"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/AgentsLoadFilePromptRequest",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "path"
+      ]
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/AgentsLoadFilePromptResult",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "prompt"
+      ]
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/EventLogResolveBinaryReferencesRequest",
+    "change": "added",
+    "impact": "additive",
+    "stability": "experimental",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "data",
+        "eventType"
+      ],
+      "stability": "experimental"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/EventLogResolveBinaryReferencesResult",
+    "change": "added",
+    "impact": "additive",
+    "stability": "experimental",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "data"
+      ],
+      "stability": "experimental"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/ExtensionSources",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "experimental",
+    "detail": [
+      {
+        "op": "+",
+        "field": "session",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "boolean"
+        }
+      }
+    ]
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/ExtensionsConfigureRequest",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "blockedEnv",
+        "disabledIds",
+        "disabledIdsFromSettings",
+        "exposeManagementTools",
+        "homeDirectory",
+        "includeSources",
+        "initialStartupToken",
+        "launchProcesses",
+        "managementToolsEnabled",
+        "projectRoot",
+        "retainProcessesIfUnchanged",
+        "sdkPath",
+        "sessionStatePath",
+        "settingsPath",
+        "workingDirectory"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/ExtensionsHostState",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "configDir",
+        "initialStartupPending",
+        "userOptedOut"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/ExtensionsSetManagementToolsRequest",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "enabled"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/GlobalStateLoadResult",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": [
+      {
+        "op": "+",
+        "field": "feedbackNudgeLastShownAt",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "string"
+        }
+      }
+    ]
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/HostApplicationCallbacksRegisterRequest",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "cliDocumentationHelp",
+        "extensionHostStateChanged",
+        "mcpOauth",
+        "memorySnapshots",
+        "sessionDisposal",
+        "shutdown"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/HostJsonRpcBootstrapOptions",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "managedSession",
+        "newSessionId",
+        "providerContextId",
+        "remote",
+        "remoteExport",
+        "remoteSessions",
+        "resume",
+        "syncSession"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/HostManagedSessionOptions",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "agent",
+        "allowAll",
+        "allowAllPaths",
+        "allowAllTools",
+        "allowAllUrls",
+        "copilotHome",
+        "homeDirectory",
+        "limits",
+        "model",
+        "name",
+        "startedAt",
+        "version",
+        "workingDirectory"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/HostMcpOauthAuthorizationUrlRequest",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "authorizationUrl",
+        "flowId",
+        "sessionId"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/HostMcpOauthFlowStatusRequest",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "flowId",
+        "message",
+        "payloadJson",
+        "sessionId",
+        "status"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/HostMcpOauthStoreRequest",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "args",
+        "method",
+        "sessionId",
+        "storeId"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/HostMcpOauthStoreResult",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "error",
+        "ok",
+        "value"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/HostMemorySnapshotRequest",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "captureFullMemory"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/HostMemorySnapshotResult",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "snapshot"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/HostPrepareMcpGithubAuthRequest",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "additionalConfigJson",
+        "specifications"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/HostPrepareMcpGithubAuthResult",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "additionalConfigJson"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/HostReleaseSessionRetentionRequest",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "retentionId",
+        "sessionId"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/HostReleaseSessionRetentionResult",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "released"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/HostRetainSessionRequest",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "sessionId"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/HostRetainSessionResult",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "retentionId"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/HostSessionCleanupError",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "alias": "{ kind: \"rendered\"; message: string } | { kind: \"renderingFailure\"; secondary: HostSessionCleanupRenderingFailure }",
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/HostSessionCleanupFailure",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "failure",
+        "generation",
+        "nativeSessionId",
+        "registrationToken"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/HostSessionCleanupRenderingFailure",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "cause",
+        "kind",
+        "message",
+        "status"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/HostSessionCleanupRequest",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "detachSessionEndHooks",
+        "sessionId"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/HostSessionCleanupResult",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "facadeShutdownFailure"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/HostSessionClosedRequest",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "sessionId"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/HostSetForegroundSessionRequest",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "sessionId"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/HostTelemetryConfiguration",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "hostConfigJson",
+        "options"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/HostTelemetryOptions",
+    "change": "added",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "clientType",
+        "configStaff",
+        "hasCustomProvider",
+        "serverMode",
+        "streamerMode"
+      ],
+      "stability": "internal"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/HostTransportStartRequest",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "experimental",
+    "detail": [
+      {
+        "op": "+",
+        "field": "bootstrap",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "HostJsonRpcBootstrapOptions"
+        }
+      }
+    ]
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/ModelDefaultResolutionBilling",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "fields": [
+        "multiplier"
+      ]
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/ModelDefaultResolutionCatalogEntry",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "fields": [
+        "billing",
+        "custom_model",
+        "id",
+        "issues",
+        "modelProviderId",
+        "model_picker_enabled",
+        "name",
+        "policy",
+        "preview"
+      ]
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/ModelDefaultResolutionCustomModel",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "fields": []
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/ModelDefaultResolutionIssue",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "fields": [
+        "code",
+        "message"
+      ]
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/ModelDefaultResolutionPolicy",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "fields": [
+        "state"
+      ]
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/ModelResolveDefaultRequest",
+    "change": "added",
+    "impact": "additive",
+    "stability": "experimental",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "attachId",
+        "autoAvailable",
+        "cliModel",
+        "gptDefaultEnabled",
+        "isStaff",
+        "models",
+        "settingsContext"
+      ],
+      "stability": "experimental"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/ModelResolveDefaultResult",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "modelId",
+        "providerId",
+        "reasoningEffort",
+        "source",
+        "warning"
+      ]
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/RemoteGetFrontendUrlRequest",
+    "change": "added",
+    "impact": "additive",
+    "stability": "experimental",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "attachId"
+      ],
+      "stability": "experimental"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/RemoteGetFrontendUrlResult",
+    "change": "added",
+    "impact": "additive",
+    "stability": "experimental",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "frontendUrl"
+      ],
+      "stability": "experimental"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/RuntimeHostConfiguration",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "experimental",
+    "detail": [
+      {
+        "op": "+",
+        "field": "applicationTelemetry",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "boolean"
+        }
+      },
+      {
+        "op": "+",
+        "field": "bundledExtensionSdkPath",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "string"
+        }
+      },
+      {
+        "op": "+",
+        "field": "extensionSdkPath",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "string"
+        }
+      },
+      {
+        "op": "+",
+        "field": "featureFlagConfiguration",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "SessionFeatureFlagConfiguration"
+        }
+      }
+    ]
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/SessionAuthState",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "authInfo",
+        "selectionId"
+      ]
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/SessionAuthStateRequest",
+    "change": "added",
+    "impact": "additive",
+    "stability": "experimental",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "timeoutMs"
+      ],
+      "stability": "experimental"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/SessionAuthStateResult",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "alias": "SessionAuthState | null"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/SessionOpenHookOptions",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "enableHostHooks",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "boolean"
+        }
+      }
+    ]
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/SessionUpdateHookOptions",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "enableHostHooks",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "boolean"
+        }
+      }
+    ]
+  },
+  {
+    "section": "schemaTypes",
+    "key": "api/UserSettingsProblemsRequest",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "allowHttpAuthHooks",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "boolean"
+        }
+      },
+      {
+        "op": "+",
+        "field": "allowLocalhostHooks",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "boolean"
+        }
+      }
+    ]
+  },
+  {
+    "section": "schemaTypes",
+    "key": "events/FeedbackNudgeData",
+    "change": "added",
+    "impact": "additive",
+    "stability": "experimental",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "abortCount",
+        "failedTaskCount",
+        "frustratedMessageCount",
+        "modelSwitchCount"
+      ],
+      "stability": "experimental"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "events/FeedbackNudgeEvent",
+    "change": "added",
+    "impact": "additive",
+    "stability": "experimental",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "agentId",
+        "checkpoint",
+        "data",
+        "ephemeral",
+        "id",
+        "occurredAt",
+        "parentId",
+        "timestamp",
+        "type"
+      ],
+      "stability": "experimental"
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "events/PromptCacheBreakData",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "excessTokens",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "integer"
+        }
+      },
+      {
+        "op": "+",
+        "field": "rewriteChangedFields",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "string[]"
+        }
+      },
+      {
+        "op": "+",
+        "field": "rewriteExplainsShortfall",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "boolean"
+        }
+      },
+      {
+        "op": "+",
+        "field": "rewriteIndexExact",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "boolean"
+        }
+      },
+      {
+        "op": "+",
+        "field": "rewriteIndexLowerBound",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "integer"
+        }
+      },
+      {
+        "op": "+",
+        "field": "rewriteIsInsertion",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "boolean"
+        }
+      },
+      {
+        "op": "+",
+        "field": "rewritePartKinds",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "string[]"
+        }
+      },
+      {
+        "op": "+",
+        "field": "rewritePreviousPartKinds",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "string[]"
+        }
+      },
+      {
+        "op": "+",
+        "field": "rewriteRole",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "string"
+        }
+      },
+      {
+        "op": "+",
+        "field": "rewriteTokenOffset",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "integer"
+        }
+      }
+    ]
+  },
+  {
+    "section": "schemaTypes",
+    "key": "events/ResponsesTextFormat",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "additional": false,
+      "fields": [
+        "format",
+        "initialFormat"
+      ]
+    }
+  },
+  {
+    "section": "schemaTypes",
+    "key": "events/SessionEvent",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "~",
+        "field": "@alias",
+        "impact": "neutral",
+        "value": {
+          "from": "AbortEvent | AgentInterruptedEvent | AssistantFusionPhaseActivityEvent | AssistantFusionPhaseCompletedEvent | AssistantFusionPhaseFailedEvent | AssistantFusionPhaseStartedEvent | AssistantIdleEvent | AssistantIntentEvent | AssistantMessageDeltaEvent | AssistantMessageEvent | AssistantMessageStartEvent | AssistantReasoningDeltaEvent | AssistantReasoningEvent | AssistantServerToolProgressEvent | AssistantStreamingDeltaEvent | AssistantToolCallDeltaEvent | AssistantTurnEndEvent | AssistantTurnRetryEvent | AssistantTurnStartEvent | AssistantUsageEvent | AutoModeRecoveryConsentCompletedEvent | AutoModeRecoveryConsentRequestedEvent | AutoModeRecoveryOutcomeEvent | AutoModeResolvedEvent | AutoModeSwitchCompletedEvent | AutoModeSwitchRequestedEvent | AutoTierRecommendationEvent | AutoTierSwitchFailedEvent | AutopilotObjectiveChangedEvent | AutopilotStoppedEvent | BackgroundTasksChangedEvent | BinaryAssetEvent | CanvasClosedEvent | CanvasOpenedEvent | CanvasRecordedEvent | CanvasRegistryChangedEvent | CanvasRemovedEvent | CanvasUnavailableEvent | CapabilitiesChangedEvent | CommandCompletedEvent | CommandExecuteEvent | CommandQueuedEvent | CommandsChangedEvent | CompactionCompleteEvent | CompactionStartEvent | CompactionSummarizedEvent | CompletionReceiptEvent | ContextChangedEvent | ContextClearedEvent | CustomAgentsUpdatedEvent | CustomNotificationEvent | ElicitationCompletedEvent | ElicitationRequestedEvent | ErrorEvent | ExitPlanModeCompletedEvent | ExitPlanModeRequestedEvent | ExtensionsAttachmentsPushedEvent | ExtensionsLoadedEvent | ExternalToolCompletedEvent | ExternalToolRequestedEvent | FusionChangeCheckpointEvent | FusionCommitStartedEvent | FusionCompletedEvent | FusionHandoffEvent | FusionResolvedEvent | FusionRouteFailedEvent | FusionRouteStartedEvent | HandoffEvent | HookEndEvent | HookProgressEvent | HookStartEvent | HumanResponseRecordedEvent | IdeAddFileReferenceEvent | IdeConnectionChangedEvent | IdeElicitationCompleteEvent | IdeSelectionChangedEvent | IdleEvent | IndexedSearchEvent | InfoEvent | InstructionUpdateDeliveryEvent | InstructionUpdateEvent | JournalLinkEvent | ManagedPluginProgressEvent | ManagedSettingsEnforcedEvent | ManagedSettingsResolvedEvent | McpAppToolCallCompleteEvent | McpHeadersRefreshCompletedEvent | McpHeadersRefreshRequiredEvent | McpOauthCompletedEvent | McpOauthRecoveryCompletedEvent | McpOauthRequiredEvent | McpPromptsListChangedEvent | McpResourcesListChangedEvent | McpServerNeedsReconnectEvent | McpServerRemovedEvent | McpServerStatusChangedEvent | McpServerToolsLoadedEvent | McpServersLoadedEvent | McpToolsListChangedEvent | MemoryChangedEvent | ModeChangedEvent | ModeNoticeDeliveredEvent | ModelCallFailureEvent | ModelCallFinalResultEvent | ModelCallFinishedEvent | ModelCallStartEvent | ModelChangeEvent | ModelDeselectedEvent | PendingMessagesModifiedEvent | PermissionAssentDetectedEvent | PermissionCarriedForwardEvent | PermissionCompletedEvent | PermissionContextualAuthorizationEvent | PermissionGrantsRecordedEvent | PermissionMessageAuthorizationDegradedEvent | PermissionMessageAuthorizationEvent | PermissionMessageAuthorizationReadEvent | PermissionRecoveryEvent | PermissionRequestedEvent | PermissionsChangedEvent | PlanChangedEvent | ProgramExecutionEvent | ProgramPermissionRequestedEvent | ProgramToolExecutionCompleteEvent | ProgramToolExecutionStartEvent | PromptCacheBreakEvent | PromptCachePrefixChangeEvent | PromptCacheToolUpdateEvent | ProviderQuotaObservationEvent | RemoteSteerableChangedEvent | RequestBodyCompressionDisabledEvent | ResumeEvent | SamplingCompletedEvent | SamplingRequestedEvent | SandboxDecisionEvent | SandboxStateChangedEvent | ScheduleCancelledEvent | ScheduleCreatedEvent | ScheduleRearmedEvent | SensitivityLabelObservationEvent | SessionLimitsChangedEvent | SessionLimitsExhaustedCompletedEvent | SessionLimitsExhaustedRequestedEvent | ShutdownEvent | SkillContextDeliveredEvent | SkillContextDeliveredRefEvent | SkillInvokedEvent | SkillInvokedRefEvent | SkillsLoadedEvent | SnapshotRewindEvent | StartEvent | SubagentCompletedEvent | SubagentConfiguredEvent | SubagentDeselectedEvent | SubagentFailedEvent | SubagentSelectedEvent | SubagentStartedEvent | SystemMessageEvent | SystemNotificationEvent | TaskCompleteEvent | TitleChangedEvent | TodosChangedEvent | ToolBaselineEvent | ToolExecutionCompleteEvent | ToolExecutionProgressEvent | ToolExecutionStartEvent | ToolOutcomesRecordedEvent | ToolSearchActivatedEvent | ToolShellOutputEvent | ToolUpdateEvent | ToolUserRequestedEvent | ToolsUpdatedEvent | TruncationEvent | UIEphemeralQueryEvent | UsageAccountingRecordEvent | UsageCheckpointEvent | UsageInfoEvent | UserInputCompletedEvent | UserInputRequestedEvent | UserMessageEvent | WarningEvent | WorkflowRunSettledEvent | WorkflowRunStartedEvent | WorkflowRunUpdatedEvent | WorkspaceFileChangedEvent",
+          "to": "AbortEvent | AgentInterruptedEvent | AssistantFusionPhaseActivityEvent | AssistantFusionPhaseCompletedEvent | AssistantFusionPhaseFailedEvent | AssistantFusionPhaseStartedEvent | AssistantIdleEvent | AssistantIntentEvent | AssistantMessageDeltaEvent | AssistantMessageEvent | AssistantMessageStartEvent | AssistantReasoningDeltaEvent | AssistantReasoningEvent | AssistantServerToolProgressEvent | AssistantStreamingDeltaEvent | AssistantToolCallDeltaEvent | AssistantTurnEndEvent | AssistantTurnRetryEvent | AssistantTurnStartEvent | AssistantUsageEvent | AutoModeRecoveryConsentCompletedEvent | AutoModeRecoveryConsentRequestedEvent | AutoModeRecoveryOutcomeEvent | AutoModeResolvedEvent | AutoModeSwitchCompletedEvent | AutoModeSwitchRequestedEvent | AutoTierRecommendationEvent | AutoTierSwitchFailedEvent | AutopilotObjectiveChangedEvent | AutopilotStoppedEvent | BackgroundTasksChangedEvent | BinaryAssetEvent | CanvasClosedEvent | CanvasOpenedEvent | CanvasRecordedEvent | CanvasRegistryChangedEvent | CanvasRemovedEvent | CanvasUnavailableEvent | CapabilitiesChangedEvent | CommandCompletedEvent | CommandExecuteEvent | CommandQueuedEvent | CommandsChangedEvent | CompactionCompleteEvent | CompactionStartEvent | CompactionSummarizedEvent | CompletionReceiptEvent | ContextChangedEvent | ContextClearedEvent | CustomAgentsUpdatedEvent | CustomNotificationEvent | ElicitationCompletedEvent | ElicitationRequestedEvent | ErrorEvent | ExitPlanModeCompletedEvent | ExitPlanModeRequestedEvent | ExtensionsAttachmentsPushedEvent | ExtensionsLoadedEvent | ExternalToolCompletedEvent | ExternalToolRequestedEvent | FeedbackNudgeEvent | FusionChangeCheckpointEvent | FusionCommitStartedEvent | FusionCompletedEvent | FusionHandoffEvent | FusionResolvedEvent | FusionRouteFailedEvent | FusionRouteStartedEvent | HandoffEvent | HookEndEvent | HookProgressEvent | HookStartEvent | HumanResponseRecordedEvent | IdeAddFileReferenceEvent | IdeConnectionChangedEvent | IdeElicitationCompleteEvent | IdeSelectionChangedEvent | IdleEvent | IndexedSearchEvent | InfoEvent | InstructionUpdateDeliveryEvent | InstructionUpdateEvent | JournalLinkEvent | ManagedPluginProgressEvent | ManagedSettingsEnforcedEvent | ManagedSettingsResolvedEvent | McpAppToolCallCompleteEvent | McpHeadersRefreshCompletedEvent | McpHeadersRefreshRequiredEvent | McpOauthCompletedEvent | McpOauthRecoveryCompletedEvent | McpOauthRequiredEvent | McpPromptsListChangedEvent | McpResourcesListChangedEvent | McpServerNeedsReconnectEvent | McpServerRemovedEvent | McpServerStatusChangedEvent | McpServerToolsLoadedEvent | McpServersLoadedEvent | McpToolsListChangedEvent | MemoryChangedEvent | ModeChangedEvent | ModeNoticeDeliveredEvent | ModelCallFailureEvent | ModelCallFinalResultEvent | ModelCallFinishedEvent | ModelCallStartEvent | ModelChangeEvent | ModelDeselectedEvent | PendingMessagesModifiedEvent | PermissionAssentDetectedEvent | PermissionCarriedForwardEvent | PermissionCompletedEvent | PermissionContextualAuthorizationEvent | PermissionGrantsRecordedEvent | PermissionMessageAuthorizationDegradedEvent | PermissionMessageAuthorizationEvent | PermissionMessageAuthorizationReadEvent | PermissionRecoveryEvent | PermissionRequestedEvent | PermissionsChangedEvent | PlanChangedEvent | ProgramExecutionEvent | ProgramPermissionRequestedEvent | ProgramToolExecutionCompleteEvent | ProgramToolExecutionStartEvent | PromptCacheBreakEvent | PromptCachePrefixChangeEvent | PromptCacheToolUpdateEvent | ProviderQuotaObservationEvent | RemoteSteerableChangedEvent | RequestBodyCompressionDisabledEvent | ResumeEvent | SamplingCompletedEvent | SamplingRequestedEvent | SandboxDecisionEvent | SandboxStateChangedEvent | ScheduleCancelledEvent | ScheduleCreatedEvent | ScheduleRearmedEvent | SensitivityLabelObservationEvent | SessionLimitsChangedEvent | SessionLimitsExhaustedCompletedEvent | SessionLimitsExhaustedRequestedEvent | ShutdownEvent | SkillContextDeliveredEvent | SkillContextDeliveredRefEvent | SkillInvokedEvent | SkillInvokedRefEvent | SkillsLoadedEvent | SnapshotRewindEvent | StartEvent | SubagentCompletedEvent | SubagentConfiguredEvent | SubagentDeselectedEvent | SubagentFailedEvent | SubagentSelectedEvent | SubagentStartedEvent | SystemMessageEvent | SystemNotificationEvent | TaskCompleteEvent | TitleChangedEvent | TodosChangedEvent | ToolBaselineEvent | ToolExecutionCompleteEvent | ToolExecutionProgressEvent | ToolExecutionStartEvent | ToolOutcomesRecordedEvent | ToolSearchActivatedEvent | ToolShellOutputEvent | ToolUpdateEvent | ToolUserRequestedEvent | ToolsUpdatedEvent | TruncationEvent | UIEphemeralQueryEvent | UsageAccountingRecordEvent | UsageCheckpointEvent | UsageInfoEvent | UserInputCompletedEvent | UserInputRequestedEvent | UserMessageEvent | WarningEvent | WorkflowRunSettledEvent | WorkflowRunStartedEvent | WorkflowRunUpdatedEvent | WorkspaceFileChangedEvent"
+        }
+      }
+    ]
+  },
+  {
+    "section": "schemaTypes",
+    "key": "events/SystemNotificationData",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "responsesTextFormat",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "ResponsesTextFormat"
+        }
+      }
+    ]
+  },
+  {
+    "section": "schemaTypes",
+    "key": "events/UserMessageData",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "responsesTextFormat",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "ResponsesTextFormat"
+        }
+      }
+    ]
+  },
+  {
+    "section": "sdkExports",
+    "key": "CopilotClient",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "onExtensionHostStateChanged",
+        "impact": "additive",
+        "value": {
+          "optional": false,
+          "type": "(handler: (sessionId: string) => void | Promise<void>): () => void"
+        }
+      },
+      {
+        "op": "+",
+        "field": "setExtensionHostStateNotificationsEnabled",
+        "impact": "additive",
+        "value": {
+          "optional": false,
+          "type": "(enabled: boolean): Promise<void>"
+        }
+      },
+      {
+        "op": "~",
+        "field": "@shapeHash",
+        "impact": "neutral",
+        "value": {
+          "from": "23f7580382a5",
+          "to": "53f364fb2642"
+        }
+      }
+    ]
+  },
+  {
+    "section": "sdkExports",
+    "key": "ExtensionSources",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "~",
+        "field": "@shapeHash",
+        "impact": "neutral",
+        "value": {
+          "from": "a33acd07ad08",
+          "to": "145259b80c41"
+        }
+      }
+    ]
+  },
+  {
+    "section": "sdkExports",
+    "key": "FeedbackNudgeData",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "from": "generated/session-events.d.ts",
+      "kind": "interface",
+      "shapeHash": "e5a5bb16651a",
+      "typeOnly": true
+    }
+  },
+  {
+    "section": "sdkExports",
+    "key": "FeedbackNudgeEvent",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "from": "generated/session-events.d.ts",
+      "kind": "interface",
+      "shapeHash": "a4a0db427db9",
+      "typeOnly": true
+    }
+  },
+  {
+    "section": "sdkExports",
+    "key": "RemoteGetFrontendUrlRequest",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "from": "generated/rpc.d.ts",
+      "kind": "interface",
+      "shapeHash": "31cda4b936d8",
+      "typeOnly": true
+    }
+  },
+  {
+    "section": "sdkExports",
+    "key": "RemoteGetFrontendUrlResult",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "from": "generated/rpc.d.ts",
+      "kind": "interface",
+      "shapeHash": "a95cad435cfd",
+      "typeOnly": true
+    }
+  },
+  {
+    "section": "sdkExports",
+    "key": "ResponsesTextFormat",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "from": "generated/session-events.d.ts",
+      "kind": "interface",
+      "shapeHash": "bf17aa37b25d",
+      "typeOnly": true
+    }
+  },
+  {
+    "section": "sdkExports",
+    "key": "SessionHookOptions",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "enableHostHooks",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "boolean"
+        }
+      },
+      {
+        "op": "~",
+        "field": "@shapeHash",
+        "impact": "neutral",
+        "value": {
+          "from": "5788106d77c6",
+          "to": "d03605923070"
+        }
+      }
+    ]
+  },
+  {
+    "section": "sdkExports",
+    "key": "SystemNotificationData",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "~",
+        "field": "@shapeHash",
+        "impact": "neutral",
+        "value": {
+          "from": "0f4bbe2b490a",
+          "to": "23cd77ea52fd"
+        }
+      }
+    ]
+  },
+  {
+    "section": "sdkExports",
+    "key": "UserMessageData",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "~",
+        "field": "@shapeHash",
+        "impact": "neutral",
+        "value": {
+          "from": "c56ab049eff6",
+          "to": "d3d82e0007ab"
+        }
+      }
+    ]
+  },
+  {
+    "section": "sessionEvents",
+    "key": "prompt_cache_break",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": [
+      {
+        "op": "+",
+        "field": "excessTokens",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "integer"
+        }
+      },
+      {
+        "op": "+",
+        "field": "rewriteChangedFields",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "string[]"
+        }
+      },
+      {
+        "op": "+",
+        "field": "rewriteExplainsShortfall",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "boolean"
+        }
+      },
+      {
+        "op": "+",
+        "field": "rewriteIndexExact",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "boolean"
+        }
+      },
+      {
+        "op": "+",
+        "field": "rewriteIndexLowerBound",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "integer"
+        }
+      },
+      {
+        "op": "+",
+        "field": "rewriteIsInsertion",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "boolean"
+        }
+      },
+      {
+        "op": "+",
+        "field": "rewritePartKinds",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "string[]"
+        }
+      },
+      {
+        "op": "+",
+        "field": "rewritePreviousPartKinds",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "string[]"
+        }
+      },
+      {
+        "op": "+",
+        "field": "rewriteRole",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "string"
+        }
+      },
+      {
+        "op": "+",
+        "field": "rewriteTokenOffset",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "integer"
+        }
+      }
+    ]
+  },
+  {
+    "section": "sessionEvents",
+    "key": "session.feedback_nudge",
+    "change": "added",
+    "impact": "additive",
+    "stability": "experimental",
+    "detail": {
+      "dataType": "FeedbackNudgeData",
+      "descHash": "c19bfb613d",
+      "envelope": "cc4a1d149c19",
+      "ephemeral": "true",
+      "fields": [
+        "abortCount",
+        "failedTaskCount",
+        "frustratedMessageCount",
+        "modelSwitchCount"
+      ],
+      "stability": "experimental",
+      "typeName": "FeedbackNudgeEvent"
+    }
+  },
+  {
+    "section": "sessionEvents",
+    "key": "system.notification",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "responsesTextFormat",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "ResponsesTextFormat"
+        }
+      }
+    ]
+  },
+  {
+    "section": "sessionEvents",
+    "key": "user.message",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "responsesTextFormat",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "ResponsesTextFormat"
+        }
+      }
+    ]
+  }
+]

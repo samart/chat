@@ -1,0 +1,50 @@
+Extensions:
+
+  Extensions add your own tools and hooks to Copilot CLI. Each is a JavaScript file, extension.mjs,
+  in its own folder under .github/extensions/ in a project or ~/.copilot/extensions/ for you. It
+  runs in its own Node.js process and talks to the CLI through @microsoft/copilot-sdk.
+  Extensions are experimental: start the CLI with --experimental, or run /settings experimental on.
+  In an interactive session they load once you trust the folder and approve the launch. With -p,
+  project extensions are skipped unless GITHUB_COPILOT_PROMPT_MODE_EXTENSIONS=true, and an
+  extension starts only if its launch is already approved: by --allow-all-tools or --yolo, or by
+  an approval saved in an earlier session.
+
+Writing an extension:
+
+  To write your own, create a JavaScript file for the project at
+  .github/extensions/<name>/extension.mjs (in the repository root, or the current folder outside
+  git), or for yourself in every project at ~/.copilot/extensions/<name>/extension.mjs
+  ($COPILOT_HOME/extensions when set). It can also be extension.cjs or extension.js; TypeScript is
+  not supported. The file calls joinSession() from "@microsoft/copilot-sdk/extension" with the tools
+  and hooks it adds; the CLI provides the SDK, so there is nothing to install. Installed plugins
+  can also bring extensions.
+
+  Or ask the agent to write one, for the project, for you or for this session only: it scaffolds
+  the extension, reads the authoring guide, reloads extensions after a change and shows an
+  extension's log when it fails.
+
+Managing extensions:
+
+  /extensions shows whether extensions are enabled. /extensions manage lists them by source and
+  status; enter or space turns one off or on (`extensions.disabledExtensions`).
+
+  An extension that declares tools, canvases or slash commands in an extension.json beside its file
+  shows as Dormant: not started yet, which is not an error. It starts the first time the agent calls
+  one of those tools, one of its canvases opens or you run one of those commands. Without a valid
+  extension.json, it starts with the session; the agent's authoring guide describes the file.
+
+  /extensions mode opens the Enabled/Disabled control and saves `extensions.enabled`.
+  When enabled, eligible extensions load and the agent can manage them subject to permissions.
+  When disabled, extension processes stop and their tools are unavailable. Individual-extension
+  preferences remain saved. The preference defaults to enabled after the existing activation
+  requirements are met. Setting it to true does not bypass experimental availability, trust,
+  enterprise restrictions, or permissions.
+
+Legacy settings:
+
+  Saved legacy modes disabled and load_only migrate to `extensions.enabled: false`.
+  load_and_augment migrates to true. An explicit enabled boolean takes precedence over an old mode.
+  A derived disabled value remains on disk so older releases stay disabled after rollback.
+  Load Only users receive a one-time notice explaining how to reenable extensions through /extensions.
+  SDK compatibility mode readouts return disabled or load_and_augment, never load_only.
+  SDK activation, omission fallback, and configuration-discovery behavior remain unchanged.

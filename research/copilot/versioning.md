@@ -204,6 +204,15 @@ Evidence:
   - The automatic cross-check explains 5 surface changes (tool `exposure`, `extraCaCertificates`).
   - The other 257 are silent. Most are `experimental` or `internal` RPC and schema additions, which the user-facing changelog does not cover.
 
+## 4b. 1.0.109 → 1.0.118
+
+Run on 2026-12-09 with the process in `process/version-analysis.md`. The differential spec is [spec/differentials/copilot-1.0.109-to-1.0.118.md](../../spec/differentials/copilot-1.0.109-to-1.0.118.md); the analyst reports are `analysis-1.0.109-1.0.118-*.md` in this folder.
+
+- **Diff:** 2,244 changes (1,197 additive, 960 neutral, 87 labelled breaking).
+- **SDK pairing:** 1.0.109 pairs with `@github/copilot-sdk` 1.0.31 (protocol 3); 1.0.118 with `@microsoft/copilot-sdk` 2.0.5 (protocol 4). `@microsoft/copilot-sdk` 2.0.N pairs with CLI 1.0.(113+N).
+- **Extractor fixes made during the run:** 1.0.118 embeds its help topics differently and carries duplicate tool schemas, so flags, subcommands and topic summaries now come from the saved help pages, identical schemas are kept once, and an unindented last entry in a help page is read. All Copilot manifests were rebuilt; the 1.0.116 → 1.0.117 diff still has 270 entries.
+- **Help pages and handshakes are kept in the repo:** `verification/runs/copilot-<ver>/help/` (all four versions) and `…/handshake/` (1.0.109, 1.0.117, 1.0.118). The handshake scripts are now `tools/copilot-handshake.py` and `tools/copilot-acp-init.py`.
+
 ## 5. Files
 
 | File | Notes |

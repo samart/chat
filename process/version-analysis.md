@@ -368,6 +368,7 @@ These are limits of the current tooling. State them in a differential spec when 
 - **Copilot has no recorded model turn.** Its event order comes from schemas and SDK code. Pointing `COPILOT_PROVIDER_BASE_URL` at a local OpenAI-compatible mock should allow free recordings; that harness does not exist yet.
 - **Copilot flags come from help pages and heuristics** over native code. Hidden flags are found by string search in `cli-native.node` and can be missed.
 - **Copilot tool schemas** in `runtime.node` are keyed by display title, so a reworded title shows as a removal plus an addition.
+- **Copilot manifest depth:** RPC methods are compared by top-level parameters and events by top-level `data` fields, so nested changes (about 30 or more methods in 1.0.109 → 1.0.118) appear only in a direct schema comparison. Undocumented environment names in native code are found only when cleanly delimited, so some show as "removed" while still present. Managed-policy keys and feature-flag names are not captured. Analysts must check these by hand.
 - **Claude paid scenarios** (real API) are off by default, so server-side message types the mock cannot produce are not covered.
 - **One platform.** Both products are analyzed on macOS arm64 only.
 - **The VS Code extension's behaviour** is read by hand from minified code; the manifest captures only its literals.

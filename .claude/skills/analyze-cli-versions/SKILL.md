@@ -215,12 +215,12 @@ Use this section instead of steps 0–8 when the versions are Copilot CLI versio
    ```
 
    Also `npm pack` the matching `@microsoft/copilot-sdk` into `$R/sdk-microsoft_copilot-sdk_<ver>/` and unpack it.
-3. **Help pages.** Run `tools/collect-copilot-help.sh $R/bin/package/copilot <scratchpad>/copilot-help/$V`. It is hermetic and runs only help, version and topic commands. Never run the binary any other way without `env -i`, a throwaway `HOME`, `COPILOT_OFFLINE=true` and `--no-auto-update`.
+3. **Help pages.** Run `tools/collect-copilot-help.sh $R/bin/package/copilot verification/runs/copilot-$V/help`. Keep the pages in the repo: they are the second signal for gate 3 and the input to `--help-dir`, and scratchpad copies can be cleared mid-run. It is hermetic and runs only help, version and topic commands. Never run the binary any other way without `env -i`, a throwaway `HOME`, `COPILOT_OFFLINE=true` and `--no-auto-update`.
 4. **Manifest.**
 
    ```sh
    python3 -I tools/extract-copilot.py $R/app/package --sea-blob $R/sea-blob.json \
-     --sdk $R/sdk-microsoft_copilot-sdk_<ver>/package --help-dir <scratchpad>/copilot-help/$V > verification/manifests/copilot-$V.json
+     --sdk $R/sdk-microsoft_copilot-sdk_<ver>/package --help-dir verification/runs/copilot-$V/help > verification/manifests/copilot-$V.json
    ```
 
    Always pass `--help-dir`. The `config` topic is rendered at run time, so the embedded copy can miss settings. Run the extractor twice and confirm the output is byte-identical.
@@ -232,7 +232,7 @@ Use this section instead of steps 0–8 when the versions are Copilot CLI versio
    ```
 
    Also diff the saved help pages directly (`diff -r`): text changes there are the clearest user-facing changes.
-6. **Handshake.** Follow `verification/runs/copilot-1.0.117/handshake/handshake.py`: offline, no login, only `connect`, `ping`, `status.get`, `session.list` and `runtime.shutdown`. Save the result to `verification/runs/copilot-$V/handshake/`, then scrub it (step 6 above).
+6. **Handshake.** Run `python3 -I tools/copilot-handshake.py <abs path to binary> <scratch dir with home/ and cwd/> verification/runs/copilot-$V/handshake/transcript.jsonl` and `tools/copilot-acp-init.py` the same way (`acp-initialize.jsonl`): offline, no login, only `connect`, `ping`, `status.get`, `session.list` and `runtime.shutdown`. Save the result to `verification/runs/copilot-$V/handshake/`, then scrub it (step 6 above).
 7. **Triage and write up.** Classify the changes as above:
    - every RPC method is `experimental`, so a removed or renamed method is B only if a host would call it;
    - `internal` items are I.

@@ -1,0 +1,28 @@
+Corporate Proxies and Certificates:
+
+  Copilot CLI connects to GitHub and to model providers over HTTPS. On a corporate network it
+  may need a proxy, and it must trust the certificate authority (CA) your company's proxy uses.
+  To choose a proxy, see `proxyUrl` in copilot help config, and HTTPS_PROXY, NO_PROXY and
+  COPILOT_SYSTEM_PROXY in copilot help environment.
+
+Certificate errors behind a TLS-inspecting proxy:
+
+  A proxy that inspects HTTPS re-signs the traffic with your company's root CA. Until Copilot
+  trusts that CA, requests fail with a certificate error about the issuer, worded by the platform's
+  TLS library: on Linux it includes "certificate verify failed" and "unable to get local issuer
+  certificate". Checking your sign-in then fails with only "Authentication token found but could
+  not be validated" and "error sending request for url"; to see the certificate error, start
+  copilot with --log-level debug and read the log in ~/.copilot/logs/ (or the --log-dir directory).
+
+  Copilot trusts the operating system's root certificates: the Windows certificate store, the
+  certificates marked as trusted in the macOS keychain, and the system CA bundle on Linux.
+  Adding your company's root CA there fixes Copilot and most other tools.
+
+  Or point NODE_EXTRA_CA_CERTS at a PEM file holding the CA before you start copilot. Its
+  certificates are trusted in addition to the operating system's:
+    $ export NODE_EXTRA_CA_CERTS=/path/to/company-root-ca.pem
+    $ copilot
+
+  Copilot also adds the certificates in SSL_CERT_FILE and CURL_CA_BUNDLE. On Linux, setting
+  SSL_CERT_FILE or SSL_CERT_DIR replaces the system CA bundle, so point them at a complete
+  bundle, not at your company CA alone.

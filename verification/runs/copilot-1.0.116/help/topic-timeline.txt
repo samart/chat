@@ -1,0 +1,43 @@
+Timeline and Tool Output:
+
+  The timeline is the session's transcript: your prompts, the agent's replies and reasoning, and
+  the tools it runs.
+
+Expanding and collapsing tool output:
+
+  Tool calls in the transcript, including every command the agent runs, start collapsed to one
+  line, so their output and file contents stay out of the way: a shell command shows the command
+  and how many lines it printed, a file read how many lines it read, and an edit the file with its
+  added and removed line counts.
+
+  Click an entry to open or collapse it and see its full output or diff (with `mouse` on, the
+  default). ctrl+o on an empty prompt expands or collapses every entry at once.
+
+Reasoning:
+
+  ctrl+t shows or hides the model's reasoning summaries, for models that provide them, and saves
+  the choice as `showReasoning`. Hidden reasoning stays as one "Thought for Ns" line; click it
+  to read it.
+
+The agent's todo list and progress:
+
+  When the agent tracks multi-step work as a todo list, its updates show in the timeline as
+  "Todo added", "Todo started", "Todo completed" or "Todo blocked". An update that changes several
+  todos is still one entry, named for the todos it adds or else the first todo it updates; open it
+  to see every change, such as a todo started by the update that completed another. To list every
+  todo and its status, ask the agent, for example "show the pending todos".
+
+  In autopilot, the panel above the prompt shows todo progress such as "3/5 todos" and how many
+  are blocked; ctrl+x then g collapses or expands it. /session plan shows the session's plan
+  (plan.md), such as one written in plan mode.
+
+Timestamps and tool durations:
+
+  `showTimestamps` puts the time next to each message you send, and `showToolDurations` shows
+  how long a tool call took when it took at least 5 seconds. Both are on by default; turn one off
+  with /settings, for example /settings showToolDurations off.
+
+  `showTimelineTimestamps` is off by default. Turn it on to show, on your messages, the agent's
+  replies, tool calls and sub-agents, the start time, plus the end time and how long it took once
+  an item finishes, and a live elapsed time while it runs. Times follow your locale, and the date
+  shows on the first item and when the day changes. They show only at 120 columns or wider.

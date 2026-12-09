@@ -1,0 +1,58 @@
+Models you bring or run yourself:
+
+  Models you run yourself, such as Ollama, appear in /model under "Local and
+  self-hosted" when Copilot finds them. Copilot looks for Ollama on this
+  machine, at http://127.0.0.1:11434. To use another local address or port,
+  set OLLAMA_HOST; an address on another machine is ignored. Press ctrl+r in
+  /model to scan again.
+
+  Copilot doesn't find other local servers, such as llama.cpp's llama-server,
+  but you can use one that is already running. Add it to providers.json as a
+  provider of type "openai" whose baseUrl is its OpenAI-compatible address
+  (http://127.0.0.1:<port>/v1 for llama-server), add a model for it, and
+  restart copilot; an API key is optional. Set the model's maxPromptTokens to
+  match the server's context size. For a single run or a script, you can set
+  COPILOT_PROVIDER_BASE_URL and COPILOT_MODEL instead; see
+  copilot help providers-env.
+
+Cost:
+
+  GitHub doesn't charge for models you bring. You pay your provider, if it
+  charges, and Copilot doesn't show Copilot usage or quota for these models.
+
+Local model status:
+
+  The Status column in /model shows:
+
+  Discovered  Copilot found the model, but you haven't added it yet. Select
+              it to add it.
+  Added       Copilot saved the model, so it's there each time you start.
+
+Saved models:
+
+  Copilot saves the models you add and manages the file for you
+  (providers.json in your Copilot home directory). To use a different file,
+  set COPILOT_PROVIDERS_CONFIG.
+
+  /model hides query parameters and other parts of saved provider URLs that
+  may contain secrets. The full URL stays in the configuration file. Leave
+  the Endpoint field unchanged when editing other settings to keep that URL.
+  Entering a different URL replaces it without carrying over the hidden parts.
+
+What's different:
+
+  Auto model selection isn't available. Features that run on GitHub's servers
+  use GitHub-hosted models, not yours: Copilot cloud agent, Copilot code
+  review, remote sessions, and cloud sandboxes.
+
+Work offline:
+
+  Set COPILOT_OFFLINE=true with a local provider to skip all network access.
+  This also turns off GitHub sign-in, web tools, the GitHub MCP server,
+  delegating to Copilot cloud agent, sharing to GitHub, telemetry, and
+  auto-update.
+
+See also:
+
+  copilot help providers       Models and providers overview
+  copilot help providers-env   Environment variables (legacy)

@@ -1,0 +1,31 @@
+Extensions:
+
+  Extensions add your own tools and hooks to Copilot CLI. Each is a JavaScript file, extension.mjs,
+  in its own folder under .github/extensions/ in a project or ~/.copilot/extensions/ for you. It
+  runs in its own Node.js process and talks to the CLI through @github/copilot-sdk.
+  Extensions are experimental: start the CLI with --experimental, or run /settings experimental on.
+  In an interactive session they load once you trust the folder. With -p, project extensions are
+  skipped unless GITHUB_COPILOT_PROMPT_MODE_EXTENSIONS=true; your own and plugin extensions load.
+
+Writing an extension:
+
+  To write your own, create a JavaScript file for the project at
+  .github/extensions/<name>/extension.mjs (in the repository root, or the current folder outside
+  git), or for yourself in every project at ~/.copilot/extensions/<name>/extension.mjs
+  ($COPILOT_HOME/extensions when set). It can also be extension.cjs or extension.js; TypeScript is
+  not supported. The file calls joinSession() from "@github/copilot-sdk/extension" with the tools
+  and hooks it adds; the CLI provides the SDK, so there is nothing to install. Installed plugins
+  can also bring extensions.
+
+  Or ask the agent to write one, for the project, for you or for this session only: it scaffolds
+  the extension, reads the authoring guide, reloads extensions after a change and shows an
+  extension's log when it fails.
+
+Managing extensions:
+
+  /extensions shows the mode and how many extensions are enabled. /extensions manage lists them by
+  source with their status; enter or space turns one off or on (`extensions.disabledExtensions`).
+  /extensions mode sets `extensions.mode`:
+    load_and_augment   Load extensions, and let the agent create, reload and manage them (default).
+    load_only          Load extensions; the agent cannot create, reload or manage them.
+    disabled           Do not load extensions.

@@ -35,7 +35,7 @@ Everything else here is built from that analysis and kept in step with it:
 - Tracked: 2.1.278 (manifests only), 2.1.311, 2.1.325, 2.1.326. 2.1.311 and 2.1.326 are stable releases.
 - SDK 0.3.N ships with CLI 2.1.N (`claudeCodeVersion` in the SDK's `package.json`). npm skips numbers, so always diff against what was last tracked, not N−1.
 - When a version is added or the baseline moves, update the "Versions tracked" table in `README.md` and the release-gating line in the spec.
-- **Copilot CLI:** baseline 1.0.117 (`@microsoft/copilot-sdk` 2.0.4, protocol 4); also tracked: 1.0.116. Versions are `1.0.N`; channels are the npm tags `latest`, `prerelease` and `unstable`. Its RPC methods are all `experimental`, so breaking diffs are expected.
+- **Copilot CLI:** baseline 1.0.118 (`@microsoft/copilot-sdk` 2.0.5, protocol 4); also tracked: 1.0.109 (protocol 3), 1.0.116, 1.0.117. `@microsoft/copilot-sdk` 2.0.N pairs with CLI 1.0.(113+N); `@github/copilot-sdk` pairs with 1.0.112 and earlier. Versions are `1.0.N`; channels are the npm tags `latest`, `prerelease` and `unstable`. Its RPC methods are all `experimental`, so breaking diffs are expected.
 
 ## Running an analysis
 
@@ -57,7 +57,7 @@ Follow `process/version-analysis.md`: the phases, agent roles, gates, evidence r
 | Differential spec, one per version step | `spec/differentials/<product>-<old>-to-<new>.md` (`claude-2.1.A-to-2.1.B`, `copilot-1.0.A-to-1.0.B`) | Template in `process/version-analysis.md` §8. `spec/stable-2.1.311-to-2.1.326.md` predates the folder and is the model |
 | Drift summary | design, section 16 (`id="drift"`) | One bullet list per version step |
 | Copilot manifests, diffs, changelogs | `verification/manifests/`, `verification/` | `copilot-1.0.N.json`; `diff-copilot-<old>-<new>.{md,json}` and `changelog-copilot-<old>-<new>.json` with full versions (`1.0.116-1.0.117`) |
-| Copilot recordings | `verification/runs/copilot-1.0.N/` | Handshake only so far |
+| Copilot recordings | `verification/runs/copilot-1.0.N/` | `help/` (saved help pages, the input to `--help-dir`) and `handshake/` |
 | Research notes | `research/` (`research/desktop/`, `research/copilot/`) | Claim by claim, each with evidence |
 
 Triage classes: B (breaking), R (renders badly or needs a change), A (adoption), I (ignorable), U (unclassified, needs a person). Stability tags are Stable (public `.d.ts`, schema or `--help`), Observed (only the official extension or SDK code uses it) and Internal (only in the binary).

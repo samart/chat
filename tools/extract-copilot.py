@@ -258,7 +258,7 @@ def documented_items(content):
     out = {}
     cur = None
     for line in content.splitlines():
-        m = re.match(r"^  `([^`]+)`[^:]*:\s*(.*)$", line)
+        m = re.match(r"^ {0,2}`([^`]+)`[^:]*:\s*(.*)$", line)  # the last entry of a page can be unindented
         if m:
             cur = m.group(1)
             out[cur] = [m.group(2)]
@@ -561,7 +561,7 @@ def native_tool_schemas(blob):
     """Tool input schemas compiled into runtime.node. Each is laid out as
     <title, e.g. "Viewing file"><JSON schema><description>; the tool's wire name is not stored next
     to it, so entries are keyed by the title, or by their parameter list when untitled."""
-    dec, out, covered = json.JSONDecoder(), {}, -1
+    dec, out, covered, sigs = json.JSONDecoder(), {}, -1, {}
     for m in re.finditer(rb'\{"(?:type|properties|description|required|additionalProperties)":', blob):
         if m.start() < covered:
             continue  # nested inside a schema already taken
@@ -589,9 +589,14 @@ def native_tool_schemas(blob):
             and not re.search(r"\b(failed|error|invalid|expected)\b", tail) else None  # log messages are not titles
         desc = re.split(r"(?<=[.!?])\s|\n", post, maxsplit=1)[0][:200]
         key = title or "params(" + ",".join(sorted(o["properties"])) + ")"
+        # runtime.node can hold several identical copies of one schema (1.0.118 does); keep one
+        sig = H({"fields": fields_of(o), "desc": DH(desc)})
+        if any(seen == sig for kk, seen in sigs.items() if kk == key or kk.startswith(key + " #")):
+            continue
         k, i = key, 2
         while k in out:
             k, i = f"{key} #{i}", i + 1
+        sigs[k] = sig
         names = sorted(set(re.findall(r"(?:`|\*\*)([a-z][a-z0-9_]{2,40})(?:`|\*\*)", post[:300])))
         out[k] = entry({"fields": fields_of(o), "descHash": DH(desc), "mentions": names or None,
                         "stability": "internal"}, exclude=("descHash",))
@@ -835,9 +840,19 @@ def main():
     # Saved `copilot help <topic>` pages win over the embedded text: some topics (config) are
     # rendered at run time from the settings catalog, so only the real output is complete.
     if arg("--help-dir"):
+        # summaries come from the "Help Topics:" list in the saved top-level --help page
+        hp, summ = os.path.join(arg("--help-dir"), "help.txt"), {}
+        if os.path.exists(hp):
+            block = re.search(r"^Help Topics:\n((?:  \S.*\n?)+)", read(hp), re.M)
+            for line in (block.group(1).splitlines() if block else []):
+                parts = line.strip().split(None, 1)
+                summ[parts[0]] = parts[1].strip() if len(parts) > 1 else ""
         for p in sorted(glob.glob(os.path.join(arg("--help-dir"), "topic-*.txt"))):
             name = os.path.basename(p)[len("topic-"):-len(".txt")]
-            tmap[name] = {"name": name, "summary": tmap.get(name, {}).get("summary", ""), "content": read(p)}
+            tmap[name] = {"name": name, "summary": summ.get(name) or tmap.get(name, {}).get("summary", ""), "content": read(p)}
+        # the flag and subcommand heuristics below read the same pages, so they do not depend on
+        # how a given build embeds its help topics (1.0.118 changed that)
+        topics = sorted(tmap.values(), key=lambda t: t["name"])
 
     out = {"manifestVersion": 1, "cliVersion": version,
            "source": {"kind": "copilot-app", "label": arg("--label", "copilot"), "version": version,

@@ -1,0 +1,2 @@
+GitHub Copilot CLI 1.0.118.
+Run 'copilot update' to check for updates.

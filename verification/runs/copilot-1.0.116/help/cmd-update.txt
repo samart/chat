@@ -1,0 +1,48 @@
+Usage: copilot update [channel]
+
+Download the latest version.
+
+Checks for a newer release and downloads it. The CLI supports two update
+channels: "stable" and "prerelease". When you pass no channel and have not set
+autoUpdatesChannel, a prerelease build stays on prerelease. Other builds use
+stable, except staff with experimental mode enabled use prerelease.
+
+By default, the CLI also checks for updates automatically on startup, and on
+standalone-binary installations a downloaded version applies at your next
+launch of the CLI, as long as auto-update is still enabled then.
+
+Auto-update is disabled in CI environments (detected via CI, BUILD_NUMBER,
+RUN_ID, or SYSTEM_COLLECTIONURI environment variables).
+
+Use --no-auto-update or set COPILOT_AUTO_UPDATE=false to disable it manually.
+
+To downgrade (roll back to an earlier release) or install a specific version,
+run npm install -g @github/copilot@<version>, or download that release from
+https://github.com/github/copilot-cli/releases. Then launch the CLI with
+--no-auto-update or COPILOT_AUTO_UPDATE=false: otherwise a newer version
+already in its package cache can run instead, and auto-update can download
+the latest again.
+
+Arguments:
+  [channel]
+          update channel
+          
+          [possible values: stable, prerelease]
+
+Options:
+  -h, --help
+          Print help (see a summary with '-h')
+
+Examples:
+  # Check for and install updates
+  $ copilot update
+
+  # Update to the latest stable release
+  $ copilot update stable
+
+  # Update to the latest prerelease
+  $ copilot update prerelease
+
+Learn More:
+  Use `copilot <command> --help` for more information about a command.
+  Read the documentation at https://docs.github.com/copilot/how-tos/copilot-cli

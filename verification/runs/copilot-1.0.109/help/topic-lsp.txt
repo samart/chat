@@ -1,0 +1,34 @@
+Language Servers:
+
+  Language servers (LSP) give the agent code intelligence through its lsp tool: go to definition,
+  find references, hover, rename, symbols and calls. No language server ships with Copilot CLI:
+  install one for your language, such as rust-analyzer, gopls or typescript-language-server, then
+  add it to ~/.copilot/lsp-config.json, or to .github/lsp.json for a project.
+
+Configuring a language server:
+
+  Add the server to a JSON file with a top-level "lspServers" object:
+    ~/.copilot/lsp-config.json   Your servers ($COPILOT_HOME/lsp-config.json).
+    .github/lsp.json             Project servers, read in each folder from the repository root down
+                                 to the working directory; a file nearer the working directory wins.
+
+    {
+      "lspServers": {
+        "rust-analyzer": { "command": "rust-analyzer", "fileExtensions": { ".rs": "rust" } }
+      }
+    }
+
+  Each server needs "fileExtensions", mapping file extensions to LSP language IDs, and a "command"
+  to run (or a "bash" or "powershell" script). Optional: "args", "env", "cwd", "rootUri" and
+  "initializationOptions". Server names use letters, digits, _ and -.
+
+  Plugins can bring language servers too. For the same server name, the later source wins: your
+  file, plugins, then project files. A project entry with "disabled": true removes a server of that
+  name from earlier sources; a plugin entry with "disabled": true removes only earlier plugin
+  definitions, not your user-configured server. No command-line flag adds a language server.
+
+Checking a language server:
+
+  /lsp list shows the configured servers and any configuration errors, /lsp test <name> checks
+  that a server starts, /lsp logs opens live status and server logs, and /lsp reload rereads the
+  files. In a shell, `copilot lsp list` lists the configured servers.

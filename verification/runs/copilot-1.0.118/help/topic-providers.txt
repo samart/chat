@@ -1,0 +1,38 @@
+Models and providers:
+
+  GitHub Copilot CLI works with models hosted by GitHub, custom models from
+  your enterprise, and models you bring yourself. Using your own models is
+  also known as bring your own key (BYOK).
+
+  The goal is one experience wherever a model runs. You can use models from
+  GitHub, your enterprise, or your own machine and switch between them
+  without leaving Copilot CLI.
+
+Find your models:
+
+  Run /model to see every model you can use, then select one. Run /model again
+  any time to switch. Your choice applies to the current session. To change
+  the default for future sessions, use /config model.
+
+  You can switch while the agent is working, too: the running turn finishes on
+  the model it started with, and the new model is queued to apply after it.
+  Changing only the reasoning effort applies from the agent's next model request,
+  unless a model switch is already queued: then it waits behind that switch.
+
+Models hosted by GitHub:
+
+  These models need a Copilot subscription. Your organization or enterprise
+  administrators may also limit which models you can use. GitHub doesn't
+  charge for custom models from your enterprise or models you bring yourself.
+
+More help:
+
+  copilot help providers-local   Models you bring or run yourself
+  copilot help providers-env     Environment variables (legacy)
+
+Learn more:
+
+  Add your own model to Copilot CLI:
+    https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/use-byok-models
+  Enable custom models for your enterprise:
+    https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/enable-custom-models

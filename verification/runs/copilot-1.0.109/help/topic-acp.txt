@@ -1,0 +1,55 @@
+Agent Client Protocol (ACP):
+
+  Editors that support ACP agents, such as Zed or a JetBrains IDE, can use Copilot CLI as their
+  agent: register a custom agent in the editor's settings that runs `copilot --acp` (command
+  `copilot`, argument `--acp`). The editor starts it and talks to it over stdio.
+
+  It uses the same sign-in as Copilot CLI in a terminal, so run `copilot login` first; editors
+  that offer a login button run that command. With no sign-in and no model provider of your own,
+  it refuses to open a session.
+
+Prompt completion and background work:
+  A `session/prompt` response waits for the session to finish acting on the prompt,
+  including attached background work. A shell started with `mode: "async"` can
+  therefore keep the request pending after the foreground reply has streamed.
+  Use `detach: true` for a shell that is intended to outlive the prompt, such as a
+  development server. Detaching does not disable its later completion notification.
+
+Foreground activity notifications (protocol version 1):
+  Clients can distinguish foreground activity from pending background work without
+  cancelling the prompt. Opt in to these runtime events in the initialize request:
+
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "initialize",
+    "params": {
+      "protocolVersion": 1,
+      "clientCapabilities": {
+        "_meta": {
+          "github.com/copilot": {
+            "events": ["assistant.turn_start", "assistant.idle", "session.idle"]
+          }
+        }
+      }
+    }
+  }
+
+  Subscribed events arrive as `github.com/copilot/sessionEvent` notifications.
+  Read `params.sessionId`, `params.type` and `params.data`. An event carrying
+  `params.agentId` belongs to a subagent, not the foreground agent.
+
+  `assistant.turn_start`: the agent is starting a model turn. A foreground run
+    can contain several model turns, including tool calls.
+  `assistant.idle`: foreground work has settled, even if an attached shell or
+    another background task is still running. The prompt response may remain
+    pending. If `data.aborted` is true, the foreground work was interrupted.
+  `session.idle`: the whole session is quiescent, including attached work.
+
+  Track foreground activity separately from the outstanding prompt request.
+  Background completion or Autopilot can start more work after `assistant.idle`;
+  it does not mean that the entire task is complete.
+  Do not substitute `assistant.turn_end` (which ends an individual model turn) or
+  `session.usage_checkpoint` (an optional accounting event) for `assistant.idle`.
+  Clients that do not subscribe receive no extra runtime-event notifications.
+

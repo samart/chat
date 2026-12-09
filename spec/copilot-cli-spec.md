@@ -1,6 +1,6 @@
 # GitHub Copilot CLI: surface specification
 
-This document specifies the surface of the **GitHub Copilot CLI** (`copilot`, npm `@github/copilot`) at **version 1.0.117** on macOS arm64:
+This document specifies the surface of the **GitHub Copilot CLI** (`copilot`, npm `@github/copilot`) at **version 1.0.118** on macOS arm64 (first written for 1.0.117; updated by the [1.0.109 → 1.0.118 differential](differentials/copilot-1.0.109-to-1.0.118.md)):
 
 - the command line;
 - the programmatic protocol;
@@ -10,7 +10,7 @@ This document specifies the surface of the **GitHub Copilot CLI** (`copilot`, np
 
 It is written for people who build on or alongside the Copilot CLI. Section 6 compares it with the Claude Code CLI documented in the rest of this repo.
 
-This is independent analysis of observed behaviour, not a GitHub document. Everything was checked on 2026-11-30:
+This is independent analysis of observed behaviour, not a GitHub document. Everything was checked on 2026-11-30 (1.0.117) and 2026-12-09 (1.0.118):
 
 - **Static reads** of the npm packages, verified against npm's integrity hashes.
 - **Help text:** the binary was run only for `--help`, `--version` and `help <topic>`, hermetically.
@@ -25,10 +25,11 @@ Each claim's evidence is in the research notes:
 | Built-in tools, agents, skills, plugins, extensions, MCP, instructions, hooks, sessions | [research/copilot/runtime.md](../research/copilot/runtime.md) |
 | Terminal UI layout, timeline, working indicator, prompts, slash commands, keys, themes | [research/copilot/tui-layout.md](../research/copilot/tui-layout.md) |
 | Channels, package layout, extraction and diff tooling, 1.0.116 → 1.0.117 | [research/copilot/versioning.md](../research/copilot/versioning.md) |
+| 1.0.109 → 1.0.118, by surface | `research/copilot/analysis-1.0.109-1.0.118-*.md` |
 
 ## Key caveats
 
-- **The protocol is all experimental.** Every one of the 1,004 RPC methods is marked `experimental`, and 396 are `internal`. Expect breaking changes between releases (17 in 1.0.116 → 1.0.117).
+- **The protocol is all experimental.** Every one of the 1,030 RPC methods is marked `experimental`, and 421 are `internal`. Expect breaking changes between releases (17 labelled breaking in 1.0.116 → 1.0.117; 87 in 1.0.109 → 1.0.118).
 - **Most behaviour is native code.** The flag parser, help text, agent runtime, tools, MCP and sandbox are compiled Rust (`cli-native.node`, `runtime.node`). Tool parameters that are built at run time are therefore not fully known.
 - **Event order is pieced together.** The order of events in a turn (section 3.4) comes from schemas and SDK code. No real model turn was recorded.
 
@@ -41,8 +42,8 @@ Each claim's evidence is in the research notes:
 | First run | Unpacks the app to the package cache (macOS `~/Library/Caches/copilot/pkg/darwin-arm64/<version>/`, override with `COPILOT_PKG_CACHE_HOME` / `COPILOT_CACHE_HOME`) |
 | App contents | `cli-main.js` (about 8 MB, mostly the terminal UI); `prebuilds/<platform>/cli-native.node` (23 MB: argument parser and help text); `prebuilds/<platform>/runtime.node` (149 MB: the agent runtime in Rust); JSON schemas; built-in agents, skills and plugins; ripgrep, tgrep; tree-sitter grammars for highlighting |
 | Auto-update | A **newer version already in the cache can run instead of the binary you launched**. Pass `--no-auto-update` (or `COPILOT_AUTO_UPDATE=false`) for reproducible runs. It is off by default in CI |
-| Channels (npm dist-tags) | `latest` 1.0.117, `prerelease` 1.0.118-2, `unstable` builds. Releases come every few days; `changelog.json` ships inside the app |
-| SDK | `@microsoft/copilot-sdk` **2.0.4** pairs with CLI 1.0.117 (`copilotCliVersion` 1.0.117, protocol 4), and the CLI bundles the same SDK. `@github/copilot-sdk` 1.0.34 is the older line (CLI 1.0.112, protocol 3); its own version check would refuse 1.0.117 |
+| Channels (npm dist-tags) | On 2026-12-09: `latest` 1.0.123, `prerelease` 1.0.124-2, plus `unstable` builds. Releases come every few days; `changelog.json` ships inside the app |
+| SDK | `@microsoft/copilot-sdk` **2.0.5** pairs with CLI 1.0.118 (`copilotCliVersion` 1.0.118, protocol 4); 2.0.N pairs with 1.0.(113+N). The CLI bundles the same SDK. `@github/copilot-sdk` (up to 1.0.34, CLI 1.0.112) is the older line on protocol 3, and its own version check refuses 1.0.113 and later. The SDK defaults to the in-process transport; `COPILOT_SDK_DEFAULT_CONNECTION=stdio` spawns a child instead |
 
 ## 2. Command line
 
@@ -119,7 +120,7 @@ Four old flags now fail with a message: `--environment-compute-id`, `--environme
 
   The binary contains about 400 `COPILOT_*` names in all, many of them test or cloud-agent internals.
 - **Auth precedence.** `COPILOT_GITHUB_TOKEN` > `GH_TOKEN` > `GITHUB_TOKEN` > stored login (keychain, or plain text in `config.json`) > `gh auth token`. Classic `ghp_` tokens are not supported.
-- **Models.** They come from a server catalog, and `copilot help config` lists 33 IDs. Selection order: `--model` > `COPILOT_MODEL` > the `model` setting.
+- **Models.** They come from a server catalog, and `copilot help config` lists 32 IDs (1.0.117 and 1.0.118). Selection order: `--model` > `COPILOT_MODEL` > the `model` setting.
 
 ## 3. Programmatic protocol
 
@@ -137,21 +138,21 @@ Four old flags now fail with a message: `--environment-compute-id`, `--environme
 
 ### 3.2 Handshake and shutdown
 
-1. **`connect`** with `{supportedTaskKinds, token?, clientInfo?}` returns `{ok, protocolVersion, version, taskKinds}`. A live run returned `{"ok":true,"protocolVersion":4,"version":"1.0.117","taskKinds":["agent","shell","client"]}`. Older runtimes are reached with `ping` instead.
+1. **`connect`** with `{supportedTaskKinds, token?, clientInfo?}` returns `{ok, protocolVersion, version, taskKinds}`. Live runs returned `{"ok":true,"protocolVersion":4,"version":"1.0.118","taskKinds":["agent","shell","client"]}` (protocol 3 on 1.0.109 and earlier). Older runtimes are reached with `ping` instead.
 2. **Version check.** The SDK refuses a server outside its `[MIN, MAX]` protocol range (2.0.4 accepts only 4).
 3. **Unknown methods** return `-32601 "Unhandled method <name>"`.
 4. **Shutdown.** Send `session.detach` for each session, then `runtime.shutdown`, then close stdin. A live run exited with code 0. The SDK kills the process after 10 s.
 
 ### 3.3 Methods
 
-`schemas/api.schema.json` ships in the package and lists 1,004 methods in four blocks:
+`schemas/api.schema.json` ships in the package and lists 1,030 methods in four blocks (1.0.118):
 
 | Block | Direction | Count |
 | --- | --- | --- |
-| `server` | client → CLI, process-wide (auth, models, MCP config, plugins, skills, session store, settings) | 487 |
-| `session` | client → CLI, per session (`session.<area>.<verb>`) | 450 |
+| `server` | client → CLI, process-wide (auth, models, MCP config, plugins, skills, session store, settings) | 495 |
+| `session` | client → CLI, per session (`session.<area>.<verb>`) | 459 |
 | `clientSession` | CLI → client, per session (file system, canvas, workflow, provider tokens) | 30 |
-| `clientGlobal` | CLI → client, connection-wide (hooks, proxy auth, token providers, install confirmation) | 37 |
+| `clientGlobal` | CLI → client, connection-wide (hooks, proxy auth, token providers, install confirmation) | 46 |
 
 **Core methods outside the schema** (hand-written in the SDK):
 
@@ -171,11 +172,11 @@ Four old flags now fail with a message: `--environment-compute-id`, `--environme
 
 ### 3.4 Session events
 
-There are **185 typed events** (`schemas/session-events.schema.json`), delivered as `session.event` notifications.
+There are **186 typed events** (`schemas/session-events.schema.json`), delivered as `session.event` notifications.
 
-- **Envelope.** Each event is `{id, timestamp, parentId, ephemeral?, agentId?, type, data}`.
+- **Envelope.** Each event is `{id, timestamp, parentId, ephemeral?, agentId?, checkpoint?, occurredAt?, type, data}`. `occurredAt` is new in 1.0.116 or earlier; `parentToolCallId` was removed from turn events by then (use `agentId`).
 - **Linking.** `parentId` links each event to the one before it, forming a chain.
-- **Ephemeral events.** 96 types are never written to disk.
+- **Ephemeral events.** 97 types are never written to disk.
 - **No content blocks.** The model is flat events, not Messages-API content blocks.
 
 The likely order of events in a turn (pieced together, not recorded):
@@ -292,13 +293,13 @@ $ Shell Run the test suite 128 lines                             ┃
 
 ## 6. Compared with Claude Code
 
-| | Claude Code CLI 2.1.x | Copilot CLI 1.0.117 |
+| | Claude Code CLI 2.1.x | Copilot CLI 1.0.118 |
 | --- | --- | --- |
 | Packaging | Native binary from npm platform packages | Node SEA from npm platform packages, unpacked to a cache. A newer cached version can run instead of the one launched |
 | Programmatic launch | `claude --input-format stream-json --output-format stream-json --verbose …`, one process per session | `copilot --headless --stdio …`, or in-process through the C ABI, or TCP. One process hosts many sessions |
 | Framing | Newline-delimited JSON | JSON-RPC 2.0 with `Content-Length` headers (ACP mode uses newline-delimited JSON) |
 | Handshake | `initialize` control request; features detected from the response | `connect` → integer `protocolVersion`; the SDK refuses a mismatch |
-| Message model | Messages-API shapes: content blocks, `stream_event` deltas, `result` at turn end | 185 flat typed events, `*_delta` events, `assistant.idle` / `session.idle` at turn end |
+| Message model | Messages-API shapes: content blocks, `stream_event` deltas, `result` at turn end | 186 flat typed events, `*_delta` events, `assistant.idle` / `session.idle` at turn end |
 | Approvals | `can_use_tool` control request; reply on the same `request_id` | `permission.requested` event; reply with a separate RPC call |
 | Host tools | In-process SDK MCP servers | First-class `tools.definitions` + `external_tool.requested` |
 | Modes | One axis: `default`, `acceptEdits`, `plan`, `bypassPermissions`, `dontAsk`, `auto` | Two axes: permission `manual`, `assisted`, `allow-all`; agent `interactive`, `plan`, `autopilot` |
@@ -349,6 +350,13 @@ Always pass `--help-dir`. The `config` help page is generated at run time, so on
   - repository settings files, including `.claude/settings.json`, are read-only inside the sandbox.
 - **Unchanged.** No flags or subcommands were added or removed.
 - **Changelog coverage.** The changelog explains only 9 of the 270 changes.
+
+**1.0.109 → 1.0.118** ([differential spec](differentials/copilot-1.0.109-to-1.0.118.md), [diff](../verification/diff-copilot-1.0.109-1.0.118.md)): 2,244 changes, of which 1,197 additive, 960 neutral and 87 labelled breaking. Ready, with two required changes:
+
+- protocol 3 → 4 and the SDK move from `@github/copilot-sdk` to `@microsoft/copilot-sdk`;
+- `session.create` / `session.resume` regrouped from flat keys into named groups.
+
+Also: `parentToolCallId` and `tool.execution_partial_result` removed; `copilot -p` exits 1 on an empty answer; `extensions.mode` became `extensions.enabled`. The 1.0.117 → 1.0.118 step alone has [151 changes](../verification/diff-copilot-1.0.117-1.0.118.md).
 
 ## 8. Open questions
 

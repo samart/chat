@@ -1,0 +1,1044 @@
+{
+  "range": [
+    "1.0.117",
+    "1.0.118"
+  ],
+  "source": {
+    "file": "changelog.json",
+    "versionKeys": 513,
+    "prereleaseKeys": 325,
+    "unpublished": 0
+  },
+  "releases": [
+    {
+      "version": "1.0.118",
+      "prereleases": [
+        "1.0.118-0",
+        "1.0.118-1",
+        "1.0.118-2"
+      ],
+      "bullets": [
+        {
+          "verb": "new",
+          "protocol": true,
+          "idents": [],
+          "text": "Show a concise transcript by default: each run of tool calls folds into one row. Ctrl+O steps through collapsed, grouped and detailed views; /settings timelineExpansion sets one.",
+          "pullRequests": 1,
+          "issues": [
+            "https://github.com/github/copilot-agent-runtime/issues/44479"
+          ]
+        },
+        {
+          "verb": "added",
+          "protocol": true,
+          "idents": [],
+          "text": "Add an SDK session option to exclude session-owned extensions while keeping other extension sources available",
+          "pullRequests": 1,
+          "issues": [
+            "https://github.com/github/copilot-agent-runtime/issues/44096"
+          ]
+        },
+        {
+          "verb": "added",
+          "protocol": true,
+          "idents": [
+            "COPILOT_ALLOW_PROCESS_SPAWN=0"
+          ],
+          "text": "Set `COPILOT_ALLOW_PROCESS_SPAWN=0` before starting Copilot CLI to prevent its runtime from launching child processes, including shell commands and Git.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "Load the correct plugins when plugin settings change during activation, instead of leaving them unavailable for the session.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Keep the selected custom agent active when the agent list refreshes, even if another agent has the same display name",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [
+            "/after",
+            "/every",
+            "/loop"
+          ],
+          "text": "`/after`, `/every`, and `/loop` accept natural-language schedules with Auto selected, even before you send your first prompt.",
+          "pullRequests": 1,
+          "issues": [
+            "https://github.com/github/copilot-agent-runtime/issues/32918"
+          ]
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "Choosing Default in /agent restores the administrator-managed model after using a custom agent that specifies its own model.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Keep text you type during Copilot Free account setup in the prompt box when setup finishes.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [
+            "copilot -p"
+          ],
+          "text": "Keep failed tool logs in `copilot -p` from overwriting text or changing how the answer and shell prompt appear.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "When resuming a session, show warnings about missing directories, invalid URL rules or launch flags that could not be saved on separate lines and clear the resume spinner.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [
+            "--log-dir"
+          ],
+          "text": "Preserve your project's error.log and rotated error logs when you point --log-dir at your project's log directory.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Preserve line endings on unchanged lines when Copilot edits files that mix LF and CRLF, so diffs show only the intended changes.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "Turning off IDE auto-connect in /ide takes effect immediately, even if your IDE opens the workspace later or comes back after a connection loss.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "A Copilot Fusion turn that completes no longer ends with a stale \"Compacting conversation history...\" notice for a compaction that already finished.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "When you edit repository settings with Ctrl+E in /settings, the CLI lists the top-level settings it couldn't save and keeps a copy of your edits.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Prevent HTML comments and other HTML blocks with no visible text from adding extra blank lines to replies in the interactive CLI",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "Prevent false MCP server startup errors when you answer a folder trust prompt after using /cd.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [
+            "copilot -p"
+          ],
+          "text": "Prevent failed tool output in `copilot -p` from changing terminal state while preserving text, colors, and links.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [
+            "!"
+          ],
+          "text": "Keep shell output and later timeline entries visible when `!` commands emit certain terminal control sequences, such as window titles or hyperlinks.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "The CLI footer clears the Autopilot limited badge when you switch from Manual Approval to Assisted Permissions.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "In /tasks, screen readers announce whether subagents are running or idle and when shell commands are running, and a subagent that runs again after going idle stays aligned with the other rows.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "CLI subcommands now honor your saved proxy settings when installing plugins, browsing marketplaces, adding skills from URLs, and checking for updates.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "In /config, Enter still opens the selected command and Esc still closes the screen after clicking the Account, Usage limits, or Terminal setup pane.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "Correctly read the first line of .github/allowed_models.txt when the file is saved with a UTF-8 byte-order mark.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Prevent file edits that match across blank lines from joining the next line to the replacement or dropping the file's final newline.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [
+            "/clear",
+            "/new"
+          ],
+          "text": "MCP sign-in after `/new` or `/clear` continues even if you finish signing in from a browser tab left open by an earlier session.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Keep links clickable and prevent stray terminal escape characters from appearing on lines with URLs in shell output",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [
+            "/settings unset"
+          ],
+          "text": "`/settings unset` preserves changes to other settings saved at the same time.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [
+            "copilot -p"
+          ],
+          "text": "Prevent streamed and sub-agent replies in `copilot -p` from clearing the terminal, moving the cursor, changing the window title, or writing to the clipboard.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Refreshing an unchanged organization policy no longer triggers a false warning or delays setup of required plugins.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "Prevent false warnings about required organization plugins when using /restart or resuming a session.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "Show why CLI settings updates, MCP operations, and skill changes fail without exposing internal request details.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Preserve the UTF-8 byte order mark (BOM) and indentation when Copilot edits the first line of a file with a BOM.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Show Manual Approval instead of Allow All in the footer and status line after turning off Allow All granted through the individual permission flags.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Keep words separated in the terminal window or tab title when the first message spans multiple lines.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Up and Down keep walking prompt history past a recalled prompt that ends in an @ file or # issue mention, instead of getting stuck in the mention picker.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "Apply managed MCP deny rules written as patterns to tools whose names are too long to fit in their tool ID.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "Custom agents created with /agent load with the name and description you enter, including names like @reviewer.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Keep later shell output and timeline entries visible when command output contains an unfinished terminal escape sequence.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "/move reports when Git worktree overrides leave uncommitted changes in the original worktree instead of saying the changes moved.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [
+            "/mcp search"
+          ],
+          "text": "Prevent `/mcp search` from blanking the terminal when opening a configuration form with non-text registry fields.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [
+            "/exit print",
+            "copilot -p"
+          ],
+          "text": "Prevent control characters from failed shell commands from overwriting or splitting output in `copilot -p` and `/exit print`.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "Custom status line commands receive the current model's token usage (context_window.current_usage) when the model comes from providers.json.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [
+            "copilot -p"
+          ],
+          "text": "Keep the end of streamed `copilot -p` replies on the correct line when they contain trailing control characters or incomplete escape sequences.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "In /tasks, pressing x keeps the highlight on the stopped task so pressing x again doesn't stop another task.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [
+            "--all",
+            "copilot plugin update --all"
+          ],
+          "text": "`copilot plugin update --all` reports the correct installed plugin count even when a managed policy names plugins you haven't installed.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "Fix CLI server mode startup when settings.json contains integers outside JavaScript's safe integer range.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Keep matches grouped under the correct files when built-in grep finds date-stamped or versioned filenames, except in searches that ask for surrounding context without line numbers.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "Network errors in GitHub home tabs, gist uploads, /agent, and /delegate show the cause without an internal error marker.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [
+            "customAgents.defaultLocalOnly"
+          ],
+          "text": "New ACP sessions honor `customAgents.defaultLocalOnly`, so remote organization and enterprise agents are no longer offered in them when the setting is enabled.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [
+            "/cd",
+            "/restart"
+          ],
+          "text": "`/restart` restores the session after `/cd` without losing relative startup paths for additional directories, plugins, or MCP configuration files.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [
+            "/sandbox",
+            "/sandbox config"
+          ],
+          "text": "On Linux, `/sandbox` and `/sandbox config` explain when process launching is disabled instead of only suggesting that you install bubblewrap.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "Show the startup warning for deprecated nested OAuth settings even when your MCP configuration file contains comments or trailing commas.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [
+            "COPILOT_HOOK_DIR",
+            "env"
+          ],
+          "text": "Command hooks can find scripts next to their hook file via `COPILOT_HOOK_DIR` even when the global `env` setting defines that variable.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "In Vim Normal mode, pressing End when the cursor is already at the end of the draft jumps to the latest output.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "Accepting the folder trust prompt no longer repeats an unchanged warning about MCP servers blocked by policy.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "copilot plugin enable and copilot plugin disable no longer report success for a plugin your organization's managed settings name but that is not installed; they say no plugin by that name is configured",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "Keep repository settings warnings from disrupting the interactive UI when using /skills, /mcp, or /mcp enable.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "Browse cached plugin marketplace catalogs with COPILOT_OFFLINE=true without contacting the remote, even when the cache is stale.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "Enabling or disabling a plugin in the /plugin dashboard while the agent is working now takes effect when the current turn finishes.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "MCP OAuth sign-in works when the authorization server URL and issuer differ only by a trailing slash at the root, as with Google Workspace.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Reduce the risk of losing session history when Copilot CLI repairs a session that is still open in another process",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [
+            "/mcp auth"
+          ],
+          "text": "Retrying MCP sign-in with `/mcp auth` now works even if you finish the canceled attempt in an old browser tab.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "Keep ACP turns running when the client returns an error instead of a permission decision, so Copilot can try another approach without granting permission.",
+          "pullRequests": 1,
+          "issues": [
+            "https://github.com/github/copilot-cli/issues/5514"
+          ]
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "Keep nested agents indented under the correct parent in /tasks and prevent extra blank lines in narrow terminals.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Sandboxed Python 3.13+ tools can make HTTPS requests through the credential proxy without disabling strict TLS verification.",
+          "pullRequests": 1,
+          "issues": [
+            "https://github.com/github/copilot-cli/issues/5619"
+          ]
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Explain when a shell command is blocked because content exclusion cannot evaluate a path, instead of incorrectly reporting an organization policy match.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [
+            "--available-tools"
+          ],
+          "text": "Subagents using a different model from the main session keep their built-in file editing tools when those tools are explicitly listed in --available-tools.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Prevent large replies with terminal formatting from stalling the CLI.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [
+            "/mcp search"
+          ],
+          "text": "Keep the configuration form in `/mcp search` usable when a server provides an invalid input description.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Show accurate line counts for large file creations and edits, even when the diff preview is truncated or the session is resumed.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [
+            "/chronicle reindex"
+          ],
+          "text": "`/chronicle reindex` preserves saved checkpoint titles when rebuilding local session history.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "Markdown and HTML exports work for resumed sessions with unnamed images, and the /rewind picker shows those attachments as [Image].",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "At startup, Copilot CLI shows a single warning that names the MCP servers blocked by your organization's registry policy and explains why.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Prevent the CLI from submitting configured startup prompts and commands twice when a session starts.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Page Down no longer skips unread reply lines near the bottom of the conversation, with or without pinned prompts.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Keep saved extension approvals when resuming a session in a different folder, so you aren't prompted to approve them again.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "When you resume a session, parallel tool calls that are ready to proceed no longer get stuck waiting for responses to other tool calls.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "Consecutive toggles in /settings save the selected value even when an earlier refresh is delayed",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Use Up and Down after a Ctrl+R search match to navigate prompt history without applying hidden suggestions.",
+          "firstIn": "1.0.118-2",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [
+            "copilot mcp disable",
+            "copilot mcp enable"
+          ],
+          "text": "Preserve changes to different MCP servers when `copilot mcp enable` or `copilot mcp disable` commands run at the same time.",
+          "firstIn": "1.0.118-1",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [
+            "/sandbox policy"
+          ],
+          "text": "Show paths to additional CA certificates trusted by the sandbox in `/sandbox policy`, including certificates from managed settings.",
+          "firstIn": "1.0.118-0",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "Show reasoning effort and context tier in the /tasks footer for subagents that start their own subagents.",
+          "firstIn": "1.0.118-0",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "The detailed transcript shows match counts for grep and rg searches with automatically corrected flags, and shows clean results when expanded.",
+          "firstIn": "1.0.118-0",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Copilot Fusion shows shell commands interrupted with Ctrl+C as aborted instead of pending, including after you resume the session.",
+          "firstIn": "1.0.118-0",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [
+            "--model"
+          ],
+          "text": "Organization custom agents use their configured model when it is available and you haven't specified a model with --model.",
+          "firstIn": "1.0.118-0",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "The Issues and Pull requests tabs become available without restarting Copilot CLI when you add a GitHub remote to the current repository",
+          "firstIn": "1.0.118-0",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "Fix interactive turns failing when an MCP tool advertises a null anyOf in its output schema.",
+          "firstIn": "1.0.118-0",
+          "pullRequests": 1,
+          "issues": [
+            "https://github.com/github/copilot-cli/issues/5557"
+          ]
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "Keep Git configuration and hooks read-only in sandboxed repositories granted write access through readwritePaths, even when automatic working directory access is disabled",
+          "firstIn": "1.0.118-0",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Git authentication for plugin marketplaces no longer opens an extra console window on Windows",
+          "firstIn": "1.0.118-0",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "On Linux with non-setuid Bubblewrap 0.11 or later, sandboxed commands can start when a denied path under a read-only mount does not yet exist.",
+          "firstIn": "1.0.118-0",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "Keep the current CLI session signed out after /logout instead of automatically signing back in with another available credential.",
+          "firstIn": "1.0.118-0",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "Keep newer notifications in /settings visible for their full duration when an older notification expires.",
+          "firstIn": "1.0.118-0",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "improved",
+          "protocol": true,
+          "idents": [],
+          "text": "Group MCP server startup warnings into concise summaries instead of repeating them for each server. Open /mcp for details.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "improved",
+          "protocol": true,
+          "idents": [],
+          "text": "PowerShell hooks that run many cmdlets complete faster, so they are less likely to hit the hook timeout.",
+          "pullRequests": 1,
+          "issues": []
+        },
+        {
+          "verb": "improved",
+          "protocol": false,
+          "idents": [],
+          "text": "Assisted Permissions can skip confirmation for deleting unchanged Git-tracked files and for non-force pushes to eligible non-default branches in the session's repository.",
+          "pullRequests": 1,
+          "issues": []
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "releases": 1,
+    "bullets": 96,
+    "protocolBullets": 63,
+    "uniqueBullets": 96,
+    "byType": {
+      "added": 2,
+      "fixed": 90,
+      "improved": 3,
+      "new": 1
+    }
+  },
+  "crossCheck": {
+    "explained": [
+      "cliFlags:--working-directory added ~ --working-directory",
+      "configKeys:timelineExpansion added ~ timelineExpansion",
+      "envVars:COPILOT_ALLOW_PROCESS_SPAWN added ~ COPILOT_ALLOW_PROCESS_SPAWN",
+      "helpTopics:timeline changed-shape ~ timeline",
+      "rpcMethods:session.extensions.configure added ~ configure",
+      "schemaTypes:api/ExtensionSources changed-shape ~ ExtensionSources",
+      "sdkExports:ExtensionSources changed-shape ~ ExtensionSources",
+      "sessionEvents:system.notification changed-shape ~ notification"
+    ],
+    "silent": [
+      "cliFlags:--auto-tier changed-shape",
+      "cliFlags:--credits removed",
+      "cliFlags:--head removed",
+      "cliFlags:--managed-server added",
+      "cliFlags:--max-ai-credits changed-shape",
+      "cliFlags:--max-autopilot-continues changed-shape",
+      "cliFlags:--on-conflict removed",
+      "cliFlags:--session-id changed-shape",
+      "cliFlags:--session-idle-timeout changed-shape",
+      "cliFlags:--ui-server added",
+      "envVars:COPILOT_AHP_HOST_SETTLE_MS removed",
+      "envVars:COPILOT_EDITORVISUALEDITOR removed",
+      "envVars:COPILOT_EDITORVISUALEDITORSHELL added",
+      "envVars:COPILOT_ENABLE_BUILTIN_GITHUB_MCP removed",
+      "envVars:COPILOT_LARGE_OUTPUT_THRESHOLD_BYTES removed",
+      "envVars:COPILOT_LOG_LEVEL added",
+      "envVars:COPILOT_MODEL_FAMILY added",
+      "envVars:COPILOT_SUBCONSCIOUS changed-shape",
+      "envVars:COPILOT_TEST_FOOTER_MODE_READ_FAILURE_FILE added",
+      "envVars:GITHUB_TELEMETRY_EVENT removed",
+      "helpTopics:config changed-shape",
+      "helpTopics:environment changed-shape",
+      "helpTopics:sandbox changed-shape",
+      "nativeToolSchemas:Blocks added",
+      "nativeToolSchemas:Finding files changed-shape",
+      "nativeToolSchemas:GitHub Code Search #2 added",
+      "nativeToolSchemas:Invoking canvas action added",
+      "nativeToolSchemas:Invoking canvas action #2 added",
+      "nativeToolSchemas:Searching files added",
+      "nativeToolSchemas:Versionfewer elements in array added",
+      "nativeToolSchemas:params(-A,-B,-C,-i,-n,glob,head_limit,multiline,output_mode,paths,pattern,type) changed-shape",
+      "nativeToolSchemas:params(-A,-B,-C,-i,-n,glob,head_limit,multiline,output_mode,paths,pattern,type) #2 added",
+      "nativeToolSchemas:params(actionName,input,instanceId) removed",
+      "nativeToolSchemas:params(canvasId,extensionId) #3 added",
+      "nativeToolSchemas:params(canvasId,extensionId) #4 added",
+      "nativeToolSchemas:params(canvasId,extensionId,input,instanceId) #3 added",
+      "nativeToolSchemas:params(limit,query) #2 added",
+      "nativeToolSchemas:params(max_length,raw,start_index,url) added",
+      "nativeToolSchemas:params(message,requestedSchema) changed-shape",
+      "nativeToolSchemas:params(name) changed-shape",
+      "nativeToolSchemas:params(server,skill,uri) #2 added",
+      "package:buildMetadata changed-shape",
+      "package:optionalDependencies changed-shape",
+      "package:version changed-shape",
+      "rpcMethods:agents.loadFilePrompt added",
+      "rpcMethods:host.callbacks.registerApplication added",
+      "rpcMethods:host.configureSessionDefaults added",
+      "rpcMethods:host.configureTelemetry added",
+      "rpcMethods:host.prepareMcpGithubAuth added",
+      "rpcMethods:host.releaseSessionRetention added",
+      "rpcMethods:host.retainSession added",
+      "rpcMethods:host.setForegroundSession added",
+      "rpcMethods:host.transports.start changed-shape",
+      "rpcMethods:runtimeHost.extensionHostStateChanged added",
+      "rpcMethods:runtimeHost.mcpOauthAuthorizationUrl added",
+      "rpcMethods:runtimeHost.mcpOauthFlowStatus added",
+      "rpcMethods:runtimeHost.mcpOauthStoreRead added",
+      "rpcMethods:runtimeHost.mcpOauthStoreWrite added",
+      "rpcMethods:runtimeHost.memorySnapshot added",
+      "rpcMethods:runtimeHost.prepareShutdown added",
+      "rpcMethods:runtimeHost.sessionCleanup added",
+      "rpcMethods:runtimeHost.sessionClosed added",
+      "rpcMethods:session.agent.fetchRemotePrompt added",
+      "rpcMethods:session.eventLog.resolveBinaryReferences added",
+      "rpcMethods:session.extensions.getHostState added",
+      "rpcMethods:session.extensions.setManagementTools added",
+      "rpcMethods:session.extensions.shutdown added",
+      "rpcMethods:session.gitHubAuth.resolveCurrentState added",
+      "rpcMethods:session.model.resolveDefault added",
+      "rpcMethods:session.remote.getFrontendUrl added",
+      "rpcMethods:user.settings.diagnoseProblems changed-shape",
+      "schemaEnums:api/GitHubSecretGistUseCase changed-shape",
+      "schemaEnums:api/HostSessionCleanupRenderingFailureKind added",
+      "schemaTypes:api/AgentFetchRemotePromptRequest added",
+      "schemaTypes:api/AgentFetchRemotePromptResult added",
+      "schemaTypes:api/AgentsLoadFilePromptRequest added",
+      "schemaTypes:api/AgentsLoadFilePromptResult added",
+      "schemaTypes:api/EventLogResolveBinaryReferencesRequest added",
+      "schemaTypes:api/EventLogResolveBinaryReferencesResult added",
+      "schemaTypes:api/ExtensionsConfigureRequest added",
+      "schemaTypes:api/ExtensionsHostState added",
+      "schemaTypes:api/ExtensionsSetManagementToolsRequest added",
+      "schemaTypes:api/GlobalStateLoadResult changed-shape",
+      "schemaTypes:api/HostApplicationCallbacksRegisterRequest added",
+      "schemaTypes:api/HostJsonRpcBootstrapOptions added",
+      "schemaTypes:api/HostManagedSessionOptions added",
+      "schemaTypes:api/HostMcpOauthAuthorizationUrlRequest added",
+      "schemaTypes:api/HostMcpOauthFlowStatusRequest added",
+      "schemaTypes:api/HostMcpOauthStoreRequest added",
+      "schemaTypes:api/HostMcpOauthStoreResult added",
+      "schemaTypes:api/HostMemorySnapshotRequest added",
+      "schemaTypes:api/HostMemorySnapshotResult added",
+      "schemaTypes:api/HostPrepareMcpGithubAuthRequest added",
+      "schemaTypes:api/HostPrepareMcpGithubAuthResult added",
+      "schemaTypes:api/HostReleaseSessionRetentionRequest added",
+      "schemaTypes:api/HostReleaseSessionRetentionResult added",
+      "schemaTypes:api/HostRetainSessionRequest added",
+      "schemaTypes:api/HostRetainSessionResult added",
+      "schemaTypes:api/HostSessionCleanupError added",
+      "schemaTypes:api/HostSessionCleanupFailure added",
+      "schemaTypes:api/HostSessionCleanupRenderingFailure added",
+      "schemaTypes:api/HostSessionCleanupRequest added",
+      "schemaTypes:api/HostSessionCleanupResult added",
+      "schemaTypes:api/HostSessionClosedRequest added",
+      "schemaTypes:api/HostSetForegroundSessionRequest added",
+      "schemaTypes:api/HostTelemetryConfiguration added",
+      "schemaTypes:api/HostTelemetryOptions added",
+      "schemaTypes:api/HostTransportStartRequest changed-shape",
+      "schemaTypes:api/ModelDefaultResolutionBilling added",
+      "schemaTypes:api/ModelDefaultResolutionCatalogEntry added",
+      "schemaTypes:api/ModelDefaultResolutionCustomModel added",
+      "schemaTypes:api/ModelDefaultResolutionIssue added",
+      "schemaTypes:api/ModelDefaultResolutionPolicy added",
+      "schemaTypes:api/ModelResolveDefaultRequest added",
+      "schemaTypes:api/ModelResolveDefaultResult added",
+      "schemaTypes:api/RemoteGetFrontendUrlRequest added",
+      "schemaTypes:api/RemoteGetFrontendUrlResult added",
+      "schemaTypes:api/RuntimeHostConfiguration changed-shape",
+      "schemaTypes:api/SessionAuthState added",
+      "schemaTypes:api/SessionAuthStateRequest added",
+      "schemaTypes:api/SessionAuthStateResult added",
+      "schemaTypes:api/SessionOpenHookOptions changed-shape",
+      "schemaTypes:api/SessionUpdateHookOptions changed-shape",
+      "schemaTypes:api/UserSettingsProblemsRequest changed-shape",
+      "schemaTypes:events/FeedbackNudgeData added",
+      "schemaTypes:events/FeedbackNudgeEvent added",
+      "schemaTypes:events/PromptCacheBreakData changed-shape",
+      "schemaTypes:events/ResponsesTextFormat added",
+      "schemaTypes:events/SessionEvent changed-shape",
+      "schemaTypes:events/SystemNotificationData changed-shape",
+      "schemaTypes:events/UserMessageData changed-shape",
+      "sdkExports:CopilotClient changed-shape",
+      "sdkExports:FeedbackNudgeData added",
+      "sdkExports:FeedbackNudgeEvent added",
+      "sdkExports:RemoteGetFrontendUrlRequest added",
+      "sdkExports:RemoteGetFrontendUrlResult added",
+      "sdkExports:ResponsesTextFormat added",
+      "sdkExports:SessionHookOptions changed-shape",
+      "sdkExports:SystemNotificationData changed-shape",
+      "sdkExports:UserMessageData changed-shape",
+      "sessionEvents:prompt_cache_break changed-shape",
+      "sessionEvents:session.feedback_nudge added",
+      "sessionEvents:user.message changed-shape"
+    ]
+  }
+}

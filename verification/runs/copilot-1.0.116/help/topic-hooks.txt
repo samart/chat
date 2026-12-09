@@ -1,0 +1,54 @@
+Hooks:
+
+  Hooks run your own scripts when something happens in a session, such as before a tool call or
+  when a session ends, and a hook command reads the event as JSON on stdin. Put a hook file
+  (any *.json) in ~/.copilot/hooks/ ($COPILOT_HOME/hooks) to run its hooks in every repository, or
+  in .github/hooks/ to share them with one repository; repository hooks run only once you trust the
+  folder. The `hooks` key of settings.json takes the same events, in your user settings or a
+  repository's (.github/copilot/settings.json, or Claude Code's .claude/settings.json). /env lists
+  the hooks loaded.
+
+Writing a hook file:
+
+  A hook file lists commands under each event:
+
+    {
+      "version": 1,
+      "hooks": {
+        "preToolUse": [
+          { "type": "command", "bash": "./scripts/check.sh", "powershell": "./scripts/check.ps1",
+            "matcher": "bash|powershell" }
+        ]
+      }
+    }
+
+  Events are the `hooks.*` settings in `copilot help config`, such as sessionStart, sessionEnd,
+  userPromptSubmitted, preToolUse, postToolUse and agentStop; Claude Code names (PreToolUse, Stop)
+  also work. A command runs `bash` on macOS and Linux and `powershell` on Windows, so give both
+  for a hook that runs everywhere; `command` sets both at once, and `windows`, `linux` or `osx`
+  overrides one system. A hook with only `bash` runs in bash on Windows too. Commands run in the
+  repository root (outside one, the current folder) unless `cwd` says otherwise; `env` adds
+  environment variables, and `timeoutSec` stops a slow hook (default 30 seconds). On tool events,
+  `matcher` is a regular expression the whole tool name must match. A relative path such as
+  ./scripts/check.sh starts in that directory, not beside the hook file; for a script kept next to
+  the hook file, use $COPILOT_HOOK_DIR, the hook file's folder: "$COPILOT_HOOK_DIR/check.sh" in
+  bash, & (Join-Path $env:COPILOT_HOOK_DIR 'check.ps1') in PowerShell (the & runs the script).
+
+What a hook receives and returns:
+
+  A hook reads the event as JSON on stdin: sessionId, timestamp and cwd, plus the event's own
+  fields, such as toolName and toolArgs for a tool call or prompt for userPromptSubmitted. A tool
+  call made by a subagent also has agentId, agentType and parentAgentId. In PowerShell, read it
+  with $payload = [Console]::In.ReadToEnd() | ConvertFrom-Json.
+
+  Hooks under the Claude Code event names PreToolUse, PostToolUse, PostToolUseFailure,
+  SessionStart, SessionEnd, UserPromptSubmit, ErrorOccurred, Stop, SubagentStop and PreCompact get
+  Claude Code's field names instead: session_id, tool_name, tool_input, agent_id, agent_type and
+  parent_agent_id. Other events, such as PermissionRequest, SubagentStart and Notification, keep
+  the camelCase fields above, with agent_id, agent_type and parent_agent_id for a subagent.
+
+  To respond, exit 0 and print JSON on stdout. A preToolUse hook blocks the call with
+  {"permissionDecision": "deny", "permissionDecisionReason": "why"}, or asks you first with
+  "ask". userPromptSubmitted and postToolUse hooks can add `additionalContext` for the model.
+  A preToolUse hook that fails denies the call; one that times out lets it run. The environment
+  variables hooks get (COPILOT_PROJECT_DIR, COPILOT_HOOK_DIR) are in `copilot help environment`.
