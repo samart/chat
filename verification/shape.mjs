@@ -150,7 +150,11 @@ function render(node) {
 //   ADOPT  - new message key / field / enum value: candidate UI feature
 //   INFO   - required->optional, optional->required and similar
 function diff(a, b, path, out) {
-  const ta = Object.keys(a.types ?? {}), tb = Object.keys(b.types ?? {});
+  // Inputs are rendered shapes (`type`: string or sorted array); raw nodes carry `types` counts.
+  // integer vs number is an artifact of the sampled values (0 vs 0.12), so both count as "number".
+  const typesOf = (n) => [...new Set((n.type !== undefined ? [].concat(n.type) : Object.keys(n.types ?? {}))
+    .map((t) => (t === "integer" ? "number" : t)))];
+  const ta = typesOf(a), tb = typesOf(b);
   for (const t of tb) if (!ta.includes(t)) out.push(["ADOPT", path, `new type ${t}`]);
   for (const t of ta) if (!tb.includes(t)) out.push(["BREAK", path, `type ${t} no longer seen`]);
   for (const v of b.enum ?? []) if (!(a.enum ?? []).includes(v)) out.push(["ADOPT", path, `new enum value ${JSON.stringify(v)}`]);

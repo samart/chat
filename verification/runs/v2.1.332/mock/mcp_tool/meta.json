@@ -1,0 +1,10 @@
+{
+  "scenario": "mcp_tool",
+  "target": "mock",
+  "sessionId": "d4919cac-3722-40e3-8018-cf8e36469b12",
+  "r1": {
+    "code": 0,
+    "signal": null,
+    "stderr": ""
+  }
+}

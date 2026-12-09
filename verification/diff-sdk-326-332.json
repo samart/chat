@@ -1,0 +1,404 @@
+[
+  {
+    "section": "controlRequests",
+    "key": "mcp_call",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "soft_error_result",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "boolean"
+        }
+      }
+    ]
+  },
+  {
+    "section": "controlResponses",
+    "key": "SDKControlSetPermissionModeResponse",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "typeName": "SDKControlSetPermissionModeResponse",
+      "fields": [
+        "mode"
+      ]
+    }
+  },
+  {
+    "section": "tools",
+    "key": "ArtifactOutput",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable"
+  },
+  {
+    "section": "tools",
+    "key": "CronCreateOutput",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "maxAgeMs",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "number"
+        }
+      },
+      {
+        "op": "+",
+        "field": "otherOneShots",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "{ id: string; humanSchedule: string; prompt: string; }[]"
+        }
+      }
+    ]
+  },
+  {
+    "section": "tools",
+    "key": "MonitorOutput",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "keptInSandboxByCheck",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "boolean"
+        }
+      }
+    ]
+  },
+  {
+    "section": "tools",
+    "key": "ReportFindingsInput",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "~",
+        "field": "findings",
+        "impact": "neutral",
+        "value": {
+          "from": {
+            "optional": false,
+            "type": "{ file: string; line?: number; summary: string; short_summary?: string; failure_scenario: string; category?: string; verdict?: \"CONFIRMED\" | \"PLAUSIBLE\"; outcome?: \"fixed\" | \"skipped\" | \"no_change_needed\"; }[]"
+          },
+          "to": {
+            "optional": false,
+            "type": "{ file: string; line?: number; summary: string; short_summary?: string; failure_scenario: string; category?: string; severity?: \"important\" | \"pre_existing\" | \"nit\"; verdict?: \"CONFIRMED\" | \"PLAUSIBLE\"; outcome?: \"fixed\" | \"skipped\" | \"no_change_needed\"; }[]"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "section": "tools",
+    "key": "ReportFindingsOutput",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "~",
+        "field": "findings",
+        "impact": "neutral",
+        "value": {
+          "from": {
+            "optional": false,
+            "type": "{ file: string; line?: number; summary: string; short_summary?: string; failure_scenario: string; category?: string; verdict?: \"CONFIRMED\" | \"PLAUSIBLE\"; outcome?: \"fixed\" | \"skipped\" | \"no_change_needed\"; }[]"
+          },
+          "to": {
+            "optional": false,
+            "type": "{ file: string; line?: number; summary: string; short_summary?: string; failure_scenario: string; category?: string; severity?: \"important\" | \"pre_existing\" | \"nit\"; verdict?: \"CONFIRMED\" | \"PLAUSIBLE\"; outcome?: \"fixed\" | \"skipped\" | \"no_change_needed\"; }[]"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "section": "queryMethods",
+    "key": "setPermissionMode",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": false,
+        "type": "(mode: PermissionMode): Promise<void>;"
+      },
+      "to": {
+        "optional": false,
+        "type": "(mode: PermissionMode): Promise<SDKControlSetPermissionModeResponse | undefined>;"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "allowNestedModelAccessUnderForceLogin",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "boolean"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "desktopMcpServersListScope",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "string"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "downloadsMirrorUrl",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "string"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "hooks",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "{ [k: string]: { matcher?: string; hooks: ({ type: 'command'; command: string; args?: string[]; if?: string; shell?: 'bash' | 'powershell'; timeout?: number; onFailure?: 'continue' | 'block'; statusMessage?: string; once?: boolean; async?: boolean; asyncRewake?: boolean; } | { type: 'prompt'; prompt: string; if?: string; timeout?: number; model?: string; continueOnBlock?: boolean; statusMessage?: string; once?: boolean; } | { type: 'agent'; prompt: string; if?: string; timeout?: number; model?: string; statusMessage?: string; once?: boolean; } | { type: 'http'; url: string; if?: string; timeout?: number; onFailure?: 'continue' | 'block'; headers?: { [k: string]: string; }; allowedEnvVars?: string[]; statusMessage?: string; once?: boolean; } | { type: 'mcp_tool'; server: string; tool: string; input?: { [k: string]: unknown; }; if?: string; timeout?: number; statusMessage?: string; once?: boolean; })[]; }[]; }"
+      },
+      "to": {
+        "optional": true,
+        "type": "{ [k: string]: { matcher?: string; hooks: ({ type: 'command'; command: string; args?: string[]; if?: string; shell?: 'bash' | 'powershell'; timeout?: number; onFailure?: 'continue' | 'block'; statusMessage?: string; once?: boolean; async?: boolean; asyncRewake?: boolean; } | { type: 'prompt'; prompt: string; if?: string; timeout?: number; model?: string; continueOnBlock?: boolean; statusMessage?: string; once?: boolean; } | { type: 'agent'; prompt: string; if?: string; timeout?: number; model?: string; statusMessage?: string; once?: boolean; } | { type: 'http'; url: string; if?: string; timeout?: number; onFailure?: 'continue' | 'block'; headers?: { [k: string]: string; }; allowedEnvVars?: string[]; statusMessage?: string; once?: boolean; } | { type: 'mcp_tool'; server: string; tool: string; input?: { [k: string]: unknown; }; if?: string; timeout?: number; onFailure?: 'continue' | 'block'; statusMessage?: string; once?: boolean; })[]; }[]; }"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "permissions",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "{ allow?: string[]; deny?: string[]; ask?: string[]; defaultMode?: 'acceptEdits' | 'auto' | 'bypassPermissions' | 'default' | 'dontAsk' | 'plan'; disableBypassPermissionsMode?: 'disable'; blockReadsOutsideWorkingDirectories?: boolean; blockWritesOutsideWorkingDirectories?: boolean; blockReadsExemptPaths?: string[]; workingDirectoriesAsGiven?: string[]; disableAutoMode?: 'disable'; denyInsteadOfPrompting?: boolean; additionalDirectories?: string[]; [k: string]: unknown; }"
+      },
+      "to": {
+        "optional": true,
+        "type": "{ allow?: string[]; deny?: string[]; ask?: string[]; defaultMode?: 'acceptEdits' | 'auto' | 'bypassPermissions' | 'default' | 'dontAsk' | 'plan'; disableBypassPermissionsMode?: 'disable'; blockReadsOutsideWorkingDirectories?: boolean; blockWritesOutsideWorkingDirectories?: boolean; blockReadsExemptPaths?: string[]; workingDirectoriesAsGiven?: string[]; workingDirectoriesExclude?: string[]; disableAutoMode?: 'disable'; denyInsteadOfPrompting?: boolean; additionalDirectories?: string[]; [k: string]: unknown; }"
+      }
+    }
+  },
+  {
+    "section": "exports",
+    "key": "HOOK_EVENTS",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "HookEvent",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "HookInput",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "PreSkillShellCommandHookInput",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "kind": "TypeAlias",
+      "shapeHash": "a2979f3c893b"
+    }
+  },
+  {
+    "section": "exports",
+    "key": "PreSkillShellCommandHookSpecificOutput",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "kind": "TypeAlias",
+      "shapeHash": "ab45465f95c2"
+    }
+  },
+  {
+    "section": "exports",
+    "key": "Query",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "ResolveSettingsOptions",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": [
+        "alpha"
+      ],
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "ResolvedSettings",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": [
+        "alpha"
+      ],
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "SDKControlSetPermissionModeResponse",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "kind": "TypeAlias",
+      "shapeHash": "2d1f0a074603"
+    }
+  },
+  {
+    "section": "exports",
+    "key": "SDKMessageOrigin",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "SDKStartupFailureReason",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "Settings",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "SyncHookJSONOutput",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "stringEnums",
+    "key": "HOOK_EVENTS",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "added": [
+        "PreSkillShellCommand"
+      ],
+      "removed": []
+    }
+  },
+  {
+    "section": "stringEnums",
+    "key": "HookEvent",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "added": [
+        "PreSkillShellCommand"
+      ],
+      "removed": []
+    }
+  },
+  {
+    "section": "stringEnums",
+    "key": "SDKStartupFailureReason",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "added": [
+        "initialize_fields_not_delivered",
+        "sideload_flags_disabled"
+      ],
+      "removed": []
+    }
+  }
+]

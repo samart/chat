@@ -1,0 +1,10 @@
+{
+  "scenario": "queued_cancel",
+  "target": "mock",
+  "sessionId": "43b49894-4e60-44bf-a149-eb651a8c4055",
+  "r1": {
+    "code": 1,
+    "signal": null,
+    "stderr": ""
+  }
+}

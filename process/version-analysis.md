@@ -83,7 +83,7 @@ One **lead** owns the run. The lead does the sequential phases itself and fans o
 3. The exact material: paths to the diff files, manifests and reference folders. Never ask an agent to re-download.
 4. The scope: the questions from the table above, and what is out of scope (other analysts' rows).
 5. The rules: read-only under the repo and `reference/`; no user data (`~/.claude`, `~/.copilot`, app data); binaries only as allowed in section 5 phase 4; scripts in a named scratchpad folder; `/usr/bin/grep`, `python3 -I`.
-6. The output: one file path, the evidence format (section 7), a 5-line summary at the top, a "Not determined" section at the end.
+6. The output: the report in the evidence format (section 7), with a 5-line summary at the top and a "Not determined" section at the end, returned **as the agent's final message**. Subagents can't write report files (the harness refuses), so the lead saves each report under `research/` and runs the identity check on it.
 7. The final message: key findings and open questions, nothing else.
 
 If an agent is interrupted, resume it from its scratchpad notes; don't restart it.
@@ -368,6 +368,7 @@ These are limits of the current tooling. State them in a differential spec when 
 - **Copilot has no recorded model turn.** Its event order comes from schemas and SDK code. Pointing `COPILOT_PROVIDER_BASE_URL` at a local OpenAI-compatible mock should allow free recordings; that harness does not exist yet.
 - **Copilot flags come from help pages and heuristics** over native code. Hidden flags are found by string search in `cli-native.node` and can be missed.
 - **Copilot tool schemas** in `runtime.node` are keyed by display title, so a reworded title shows as a removal plus an addition.
+- **Claude shape diff:** `verification/shape.mjs diff` did not compare value types until 2026-12-09 (it read a field the shape files don't carry). It does now, treating integer and number as one type; a like-for-like re-run found no type change that earlier reports had missed.
 - **Copilot manifest depth:** RPC methods are compared by top-level parameters and events by top-level `data` fields, so nested changes (about 30 or more methods in 1.0.109 → 1.0.118) appear only in a direct schema comparison. Undocumented environment names in native code are found only when cleanly delimited, so some show as "removed" while still present. Managed-policy keys and feature-flag names are not captured. Analysts must check these by hand.
 - **Claude paid scenarios** (real API) are off by default, so server-side message types the mock cannot produce are not covered.
 - **One platform.** Both products are analyzed on macOS arm64 only.

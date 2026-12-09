@@ -1,0 +1,10 @@
+{
+  "scenario": "interrupt_pending_approval",
+  "target": "mock",
+  "sessionId": "1953ec25-a8e0-4fce-ad90-b9e0445f226a",
+  "r1": {
+    "code": 1,
+    "signal": null,
+    "stderr": ""
+  }
+}

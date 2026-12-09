@@ -1,0 +1,497 @@
+{
+  "range": [
+    "0.3.326",
+    "0.3.332"
+  ],
+  "releases": [
+    {
+      "version": "0.3.332",
+      "bullets": [
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "session.append",
+            "tool_result_meta[].rewritten_by_plugin"
+          ],
+          "text": "Added `tool_result_meta[].rewritten_by_plugin`, set when a mod's `session.append` hook changed a tool result"
+        },
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "PreSkillShellCommand"
+          ],
+          "text": "Added the `PreSkillShellCommand` hook event with its input and output types"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "isSynthetic: true"
+          ],
+          "text": "Fixed auto mode missing mid-turn user messages where feature flags aren't fetched, as on clouds or with telemetry off, from Opus 4.8 on. They count as the user's: mark other text `isSynthetic: true`"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "Promise<void>",
+            "Query.setPermissionMode()",
+            "undefined",
+            "{ mode }"
+          ],
+          "text": "Changed `Query.setPermissionMode()` to resolve with `{ mode }`, the mode now in effect, or `undefined`; code that holds its promise as `Promise<void>` no longer compiles"
+        },
+        {
+          "verb": "Updated",
+          "protocol": false,
+          "idents": [],
+          "text": "Updated to parity with Claude Code v2.1.332"
+        }
+      ]
+    },
+    {
+      "version": "0.3.331",
+      "bullets": [
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "disableSideloadFlags",
+            "sideload_flags_disabled",
+            "startup_failure_reason"
+          ],
+          "text": "Added `sideload_flags_disabled` to `startup_failure_reason`, for a start that managed `disableSideloadFlags` refuses over a flag or launch option"
+        },
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "getCcrEvent()",
+            "processing_at",
+            "sse"
+          ],
+          "text": "Added `processing_at` to `getCcrEvent()`, and fixed browser SDK `sse` queries dropping the server's queued notices"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "Retry-After"
+          ],
+          "text": "Fixed the browser SDK ignoring `Retry-After` when a session's event stream is refused"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "canUseTool",
+            "updatedInput"
+          ],
+          "text": "Fixed the Edit and Write tool results not reporting that `canUseTool` changed the text through `updatedInput`"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "listSessions()"
+          ],
+          "text": "Fixed `listSessions()` without a limit opening every transcript at once, which could leave sessions out when the open-file limit was reached"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "fileCheckpointingEnabled: false",
+            "rewindFiles()"
+          ],
+          "text": "Changed `rewindFiles()` to refuse under a managed `fileCheckpointingEnabled: false`, and fixed it deleting files after a restore had failed"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "task_notification.output_file"
+          ],
+          "text": "Changed `task_notification.output_file` to name a foreground subagent's output file, as it already does for background subagents"
+        },
+        {
+          "verb": "Updated",
+          "protocol": false,
+          "idents": [],
+          "text": "Updated to parity with Claude Code v2.1.331"
+        }
+      ]
+    },
+    {
+      "version": "0.3.330",
+      "bullets": [
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "settings",
+            "settings_not_in_effect",
+            "system/informational"
+          ],
+          "text": "Added a `system/informational` warning, tagged `settings_not_in_effect`, when `settings` or a user, project or local settings file fails validation and is not in effect"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "stopTask()"
+          ],
+          "text": "Fixed Claude still waiting for a background agent that `stopTask()` stopped just as it finished"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "CLAUDE_ENV_FILE",
+            "SessionStart",
+            "continue"
+          ],
+          "text": "Fixed variables that a `SessionStart` hook writes to `CLAUDE_ENV_FILE` not reaching the Bash tool with the `continue` option"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "ANTHROPIC_MODEL",
+            "fastMode",
+            "settings"
+          ],
+          "text": "Fixed Google Cloud's Agent Platform sessions ignoring `fastMode` in `settings` when the model comes from `ANTHROPIC_MODEL` or a settings file; such sessions now bill at the fast mode price"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "fast_mode_state"
+          ],
+          "text": "Fixed the initialize response's `fast_mode_state` describing the default model instead of the model the session runs"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "id"
+          ],
+          "text": "Fixed a lost or swapped tool result from an SDK MCP server when a call overlapped a reconnect; while an earlier request is unanswered, a new one can carry an `id` of 1,048,576 or more"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "query()",
+            "settings"
+          ],
+          "text": "Changed the TypeScript SDK's `query()` to fail with an error when `settings` is a JSON string that doesn't parse"
+        },
+        {
+          "verb": "Updated",
+          "protocol": false,
+          "idents": [],
+          "text": "Updated to parity with Claude Code v2.1.330"
+        }
+      ]
+    },
+    {
+      "version": "0.3.329",
+      "bullets": [
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "managed_hooks_not_loaded",
+            "system/informational"
+          ],
+          "text": "Added a `system/informational` warning, tagged `managed_hooks_not_loaded`, when hooks in managed settings fail to load"
+        },
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "--settings",
+            "Settings",
+            "permissions.workingDirectoriesExclude"
+          ],
+          "text": "Added `permissions.workingDirectoriesExclude` to the `Settings` type: paths, read only from `--settings` and settings the host sends, that the working-directory read and write blocks treat as outside"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "SpareProcess.claim()",
+            "autoCompactWindow",
+            "settings"
+          ],
+          "text": "Fixed sessions bound with `SpareProcess.claim()` ignoring `autoCompactWindow` from the folder's settings or the claim's `settings`"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Fixed retained memory when an in-process MCP server does not answer its start-up handshake"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "--replay-user-messages"
+          ],
+          "text": "Fixed memory growth in long sessions that use `--replay-user-messages`: the SDK no longer keeps echoes of its own tool results and permission answers"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "reload_plugins"
+          ],
+          "text": "Fixed an MCP server that a plugin started at launch staying connected after the plugin was disabled or uninstalled and `reload_plugins` ran, in headless and SDK sessions"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "rewind_conversation"
+          ],
+          "text": "Fixed `rewind_conversation` removing history under a message sent right after a model change: the request is now refused with \"commands queued\", and callers can send it again"
+        },
+        {
+          "verb": "Improved",
+          "protocol": true,
+          "idents": [],
+          "text": "Improved memory use of idle SDK sessions: after 30 seconds idle, large tool result data that no model request reads is released, except while Remote Control is on"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "api_error_status",
+            "authentication_failed",
+            "error",
+            "invalid_request",
+            "null"
+          ],
+          "text": "Changed the error when the macOS Keychain can't save a refreshed login: `error` is now `invalid_request`, not `authentication_failed`, and `api_error_status` is `null`, not 401"
+        },
+        {
+          "verb": "Updated",
+          "protocol": false,
+          "idents": [],
+          "text": "Updated to parity with Claude Code v2.1.329"
+        }
+      ]
+    },
+    {
+      "version": "0.3.328",
+      "bullets": [
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "\"block\"",
+            "Settings",
+            "mcp_tool",
+            "onFailure"
+          ],
+          "text": "Added `onFailure` to `mcp_tool` hooks in the `Settings` type: with `\"block\"`, a hook whose call fails blocks the action it guards"
+        },
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "CLAUDE_CODE_DISABLE_DEFERRED_TOOL_RESUME",
+            "continue",
+            "env",
+            "resume"
+          ],
+          "text": "Added `CLAUDE_CODE_DISABLE_DEFERRED_TOOL_RESUME`: set it in the `env` option to stop `resume` and `continue` from running a tool call that a hook deferred; settings can't set it"
+        },
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "allowManagedModsOnly",
+            "managedSettings"
+          ],
+          "text": "Added support for the policy plugin's `allowManagedModsOnly` option in host-supplied `managedSettings`; an admin's managed settings still win"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "agent",
+            "agents"
+          ],
+          "text": "Fixed the `agent` option: an inline definition in `agents` now wins over a user, project, plugin or built-in agent of the same name for model, prompt and hooks"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "agent",
+            "systemPrompt"
+          ],
+          "text": "Fixed the `agent` option: an agent from an agents directory now keeps its system prompt when `systemPrompt` is not set"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "Fixed the model saying background agents were still running after an SDK interrupt had stopped them"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "CLAUDE_CODE_FORK_SUBAGENT=0"
+          ],
+          "text": "Changed subagents to wait for their own subagents by default when `CLAUDE_CODE_FORK_SUBAGENT=0` is set"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "PermissionRequest",
+            "canUseTool"
+          ],
+          "text": "Changed a shell command rewritten by a `PermissionRequest` hook: the rewrite's own permission check now decides the sandbox, so a sandbox-excluded rewrite runs outside it; `canUseTool` is unchanged"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "resolveSettings()"
+          ],
+          "text": "Changed `resolveSettings()` on Windows to re-read registry policy every 6 hours while none is set (was 30 minutes)"
+        },
+        {
+          "verb": "Updated",
+          "protocol": false,
+          "idents": [],
+          "text": "Updated to parity with Claude Code v2.1.328"
+        }
+      ]
+    },
+    {
+      "version": "0.3.327",
+      "bullets": [
+        {
+          "verb": "Breaking",
+          "protocol": true,
+          "idents": [
+            "prewarm()",
+            "query()",
+            "startup()"
+          ],
+          "text": "Breaking: Changed `query()`, `startup()` and `prewarm()` to refuse options that can't be sent to Claude Code, such as an agent with a circular or BigInt field. Fix the named option."
+        },
+        {
+          "verb": "Breaking",
+          "protocol": true,
+          "idents": [
+            "hooks",
+            "true"
+          ],
+          "text": "Breaking: Changed hook options to require arrays: a hook event's value and a matcher's `hooks`. A Set, generator, plain object, `true` or number is now refused."
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "prompt",
+            "task_started"
+          ],
+          "text": "Fixed `task_started` sending Claude Code's own text, such as a task notification, as `prompt` when a background subagent is woken; such an event now has no `prompt`"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "canUseTool"
+          ],
+          "text": "Fixed Claude reporting a background agent as still running when its permission request had waited on `canUseTool` for 30 seconds or more"
+        },
+        {
+          "verb": "Reverted",
+          "protocol": true,
+          "idents": [],
+          "text": "Reverted 0.3.326's fix for a tool result from an SDK MCP server being lost, or delivered to another call, after a reconnect"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "id"
+          ],
+          "text": "Changed the JSON-RPC `id` of requests to an SDK MCP server back from a string to a number"
+        },
+        {
+          "verb": "Changed",
+          "protocol": false,
+          "idents": [],
+          "text": "Changed background retries for most MCP servers on other machines, reached by hostname over https, to go on for about a day after a drop, up from at most about 27 minutes"
+        },
+        {
+          "verb": "Deprecated",
+          "protocol": true,
+          "idents": [
+            "createSdkMcpServer()",
+            "mcpServers"
+          ],
+          "text": "Deprecated `createSdkMcpServer()` servers in an agent's `mcpServers`: ignored with a warning, and other options apply. Move them to top-level `mcpServers`, which gives the main session their tools."
+        },
+        {
+          "verb": "Updated",
+          "protocol": false,
+          "idents": [],
+          "text": "Updated to parity with Claude Code v2.1.327"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "releases": 6,
+    "bullets": 50,
+    "protocolBullets": 42
+  },
+  "crossCheck": {
+    "explained": [
+      "queryMethods:setPermissionMode changed-shape",
+      "settings:hooks changed-shape",
+      "settings:permissions changed-shape",
+      "exports:HOOK_EVENTS changed-shape",
+      "exports:HookEvent changed-shape",
+      "exports:Query changed-shape",
+      "exports:Settings changed-shape",
+      "stringEnums:HOOK_EVENTS changed-shape",
+      "stringEnums:HookEvent changed-shape",
+      "stringEnums:SDKStartupFailureReason changed-shape"
+    ],
+    "silent": [
+      "controlRequests:mcp_call changed-shape",
+      "controlResponses:SDKControlSetPermissionModeResponse added",
+      "tools:ArtifactOutput changed-shape",
+      "tools:CronCreateOutput changed-shape",
+      "tools:MonitorOutput changed-shape",
+      "tools:ReportFindingsInput changed-shape",
+      "tools:ReportFindingsOutput changed-shape",
+      "settings:allowNestedModelAccessUnderForceLogin added",
+      "settings:desktopMcpServersListScope added",
+      "settings:downloadsMirrorUrl added",
+      "exports:HookInput changed-shape",
+      "exports:PreSkillShellCommandHookInput added",
+      "exports:PreSkillShellCommandHookSpecificOutput added",
+      "exports:ResolveSettingsOptions changed-shape",
+      "exports:ResolvedSettings changed-shape",
+      "exports:SDKControlSetPermissionModeResponse added",
+      "exports:SDKMessageOrigin changed-shape",
+      "exports:SDKStartupFailureReason changed-shape",
+      "exports:SyncHookJSONOutput changed-shape"
+    ]
+  }
+}

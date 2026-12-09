@@ -254,7 +254,7 @@ Ignore these Internal subtypes: everything prefixed `ui_`, `remote_control`, `ch
 | --- | --- | --- | --- |
 | `can_use_tool` | `tool_name`, `input`, `tool_use_id`, `permission_suggestions`, `blocked_path`, `decision_reason`, `title`, `description`, `agent_id` | allow / deny result (section 6) | Approval card |
 | `hook_callback` | `callback_id`, `input`, `tool_use_id` | hook output JSON | Host-implemented hooks (e.g. capture a file baseline before `Edit` for diffs) |
-| `mcp_message` | `server_name`, JSON-RPC `message` | `{"mcp_response": <JSON-RPC reply>}`, echoing the request `id` unchanged (a number in 2.1.311, a string from 2.1.326) | In-process MCP servers (section 7) |
+| `mcp_message` | `server_name`, JSON-RPC `message` | `{"mcp_response": <JSON-RPC reply>}`, echoing the request `id` unchanged (a number in 2.1.311, a string in 2.1.326, a number again from 2.1.327; it can exceed 1,048,576) | In-process MCP servers (section 7) |
 | `elicitation` | `mcp_server_name`, `message`, `requested_schema`, `url` | `{action: "accept" \| "decline" \| "cancel", content}`; SDK default when unhandled: `{action: "decline"}` | MCP server input form or URL prompt |
 | `request_user_dialog` | `dialog_kind`, `payload` | dialog-specific; a kind you did not declare: `{behavior: "cancelled"}` | Observed; only kinds you declare in `supportedDialogKinds`. The 2.1.311 reference declares three: `refusal_fallback_prompt`, `fable_overage_consent_prompt`, `auto_mode_server_fallback` (`send_to_project_remote_control_offer` is 2.1.325+) |
 
@@ -322,7 +322,7 @@ The editor joins the conversation in two ways. **Context** (selection, open file
 The reference runs **two different servers**, and the plugin should keep them apart:
 
 1. **In-process chat server.** Passed to the SDK as `mcpServers: {"claude-vscode": {type: "sdk", ...}}` (a raw-protocol host lists the name in `initialize.sdkMcpServers` and answers `mcp_message`). In 2.1.311 and 2.1.325 alike it registers **only `getDiagnostics`**, so the chat's tool is `mcp__claude-vscode__getDiagnostics`. A second server, `claude-vscode-extension`, is added only while a debugger session or Jupyter is active. The chat does **not** get diffs through `openDiff`: they come from the `can_use_tool` approval card plus the host's `PreToolUse` / `PostToolUse` hooks (see "Edits and diffs" below). The plugin may register more tools here, but that is its own choice and not reference behaviour.
-2. **Terminal IDE server (WebSocket).** The 12-tool server below, for a `claude` started in the integrated terminal. Server name `Claude Code VSCode MCP` (or the editor's app name), version = extension version. Contract in "Terminal attach" below.
+2. **Terminal IDE server (WebSocket).** The server below, for a `claude` started in the integrated terminal. In 2.1.311–2.1.326 it has the 12 tools listed; from 2.1.332 the reference keeps only 5 (`openDiff`, `getDiagnostics`, `close_tab`, `closeAllDiffTabs`, `executeCode`) and drops the `diagnostics_changed` notification. Server name `Claude Code VSCode MCP` (or the editor's app name), version = extension version. Contract in "Terminal attach" below.
 
 | Tool (terminal IDE server) | Input | Returns | Notes |
 | --- | --- | --- | --- |
@@ -345,7 +345,7 @@ Contract of the reference's WebSocket server (same in 2.1.311 and 2.1.325):
 - **Port**: random in 10000–65535, up to 50 attempts, each checked by binding `127.0.0.1`. The server listens on `127.0.0.1` only.
 - **Auth**: every WebSocket upgrade must carry `x-claude-code-ide-authorization: <authToken>`, otherwise it is closed with code 1008 "Unauthorized". A new connection replaces the previous client.
 - **Discovery**: put `CLAUDE_CODE_SSE_PORT=<port>` into the integrated terminal environment.
-- **Server → client notifications**: `diagnostics_changed` (`{uris}`), `selection_changed`, `at_mentioned`, and `log_event` only when telemetry is on.
+- **Server → client notifications**: `diagnostics_changed` (`{uris}`; removed in 2.1.332), `selection_changed`, `at_mentioned`, and `log_event` only when telemetry is on.
 
 ### Context attachments
 
@@ -725,7 +725,7 @@ An item can be both R and A (render it now, build proper UI later); the more sev
 ### Release gating
 
 - **min**: computed — the oldest CLI that has every item in the consumption manifest. Enforced at startup (section 3). For this spec's baseline consumption, that is 2.1.311.
-- **recommended**: an exact pinned version; moving it needs a person to approve the report. Currently 2.1.311 (SDK 0.3.311); 2.1.325 and 2.1.326 are tested and Ready (reports below).
+- **recommended**: an exact pinned version; moving it needs a person to approve the report. Currently 2.1.311 (SDK 0.3.311); 2.1.325, 2.1.326 and 2.1.332 are tested and Ready (reports below).
 - **maxTested**: newer CLIs still run, with a non-blocking "untested version" notice.
 - **blocked**: a remote list of known-bad versions that can be changed without shipping the plugin.
 - **Cadence**: nightly `npm view @anthropic-ai/claude-agent-sdk dist-tags`; on a new version run the free signals and triage. Run paid scenarios only when B or U touches CLI → host message shapes, a default changes, or the minor version bumps.
@@ -767,7 +767,7 @@ Real output from running both pipelines on 2.1.278, 2.1.300 and 2.1.325 (no mode
 - 300 → 325: new `system:session_writes_lost`; new control request `set_has_subscribers` (in neither changelog); `reload_plugins` gained `add_plugins` and `refuse_if_busy`; settings gained `autoMode` and `permissions.blockWritesOutsideWorkingDirectories`.
 - Runtime: API errors arrive as `result` with `subtype: "success"` **and** `is_error: true`, plus `terminal_reason` and `api_error_status`; an interrupt ends with `error_during_execution`. Shape diff flagged `commands[].builtin` missing on plugin-provided commands.
 - Probe trick: an unknown subtype returns "Unsupported control request subtype: X", and a bad `set_permission_mode` lists every valid mode, so capability checks need no model call.
-- Runtime diff between two real binaries: done for 2.1.311 → 2.1.325 and 2.1.325 → 2.1.326, below.
+- Runtime diff between two real binaries: done for 2.1.311 → 2.1.325, 2.1.325 → 2.1.326 and 2.1.326 → 2.1.332, below.
 
 ### Adoption report: 2.1.311 → 2.1.325
 
@@ -831,5 +831,30 @@ Noise caught and excluded: 2.1.311 emits a `system/informational` billing notice
 | I | Extension 2.1.326: new setting `claudeCode.promptSuggestions` (default `true`) now feeds `promptSuggestions`; internal session-usage reporting. Control subtypes, flags, environment, trust handling, dialog kinds, commands and keybindings unchanged | Static read of both `extension.js` bundles and `package.json` | Make prompt-suggestion chips a user setting, default on, as the reference now does |
 
 Changelog cross-check: the SDK changelog explains 2 of the 9 SDK surface changes and the CLI changelog 29 of 53 binary changes. Silent ones include the `SetGoal` rename and the three new internal subtypes.
+
+### Adoption report: 2.1.326 → 2.1.332
+
+**Verdict: Ready. Nothing the plugin consumes was removed or renamed; every message shape change is additive except the SDK MCP `id` type (string → number).** Run on 2026-12-09 following `process/version-analysis.md`. The full differential spec is [differentials/claude-2.1.326-to-2.1.332.md](differentials/claude-2.1.326-to-2.1.332.md).
+
+- **Integrity:** SDK and binary tarballs match npm; the binary matches the SDK manifest's SHA-256; the 2.1.332 VSIX bundles the same binary.
+- **Runtime:** probe plus 36 mock scenarios; the CLI's exit codes match 2.1.326 per scenario; three sequence differences are timing races.
+
+| Class | Item | Evidence | Plugin action |
+| --- | --- | --- | --- |
+| R | SDK MCP JSON-RPC `id` is a number again (string only in 2.1.326); it can exceed 1,048,576 | Probe `mcp_message` id `1` vs `"800be771:1"`; SDK changelog 0.3.327, 0.3.330 | Echo `id` exactly as received (table above updated) |
+| R | Mid-turn messages count as the user's from Opus 4.8 on, where feature flags aren't fetched (cloud, telemetry off) | CLI 2.1.332, SDK 0.3.332 changelogs | Set `isSynthetic: true` on mid-turn text the user did not type |
+| R | New `system/informational` warnings `managed_hooks_not_loaded`, `settings_not_in_effect`; `system/task_list_statuses` (internal) | Changelogs; binary schema text | Informational rows; tolerant reader |
+| R | Headless rewind or fork refused while a message is queued ("commands queued") | SDK 0.3.329 | Retry after the queue drains |
+| R | The reference's terminal IDE server dropped 7 of 12 tools and `diagnostics_changed` | Extension bundles | Mirror the 5-tool set ("Editor MCP servers" above) |
+| U | Shell start-up files may run before a command is approved (2.1.327; opt out with `CLAUDE_CODE_DISABLE_SHELL_HEAD_START=1`); working-directory rules tightened (more prompts) | CLI changelog 2.1.327 | Needs a decision: set the variable if a refusal must mean nothing runs |
+| A | `set_permission_mode` reply's `mode` is typed (`SDKControlSetPermissionModeResponse`) | `sdk.d.ts` 0.3.332; probe reply `{"mode":"plan"}` in both versions | Show the returned mode in the mode pill (`manual` = `default`) |
+| A | `prompt_draft_activity` (host → CLI, observed): the official extension now sends it while the user types | Extension 2.1.332 | Optional pre-warm while typing |
+| A | `set_prompt_suggestions_paused` used by the extension when the panel is hidden | Extension 2.1.332 | Pause suggestions while hidden |
+| A | `--initialize-fields settings,disallowedTools` with `--await-initialize` (observed) | Binary help text; `sdk.mjs` 0.3.332 | Once the minimum CLI is 2.1.332, send settings in `initialize`, off the command line |
+| A | `PreSkillShellCommand` hook event; `permissions.workingDirectoriesExclude`; `mcp_call.soft_error_result`; `result.begun_message_ids`; `contextOnly` on PostToolUse matchers | `sdk.d.ts`; recordings; extension | Rank with the other adoption items |
+| I | `system/init.sandbox_enabled` / `served_by_anthropic`; capabilities `withdrawn_tools_v1`, `mcp_call_soft_error_result_v1`, `get_usage_detached_v1`; seven internal host → CLI requests; five hidden flags; `/access`; `/loops` removed (never enabled); 62 / 12 env names | Recordings, binary | None, or feature-detect later |
+| — | `mcpServersDelivery` still defaults to `'argv'` and is still deprecated; `initialize.mcpServers` unchanged | `sdk.d.ts` both versions | The 2.1.326 latent-B advice stands |
+
+Changelog cross-check: counted by hand, the CLI changelog explains 4 of 23 binary entries and the SDK changelog 17 of 29 SDK entries; the automatic substring match overstates and understates both. Silent: `--initialize-fields`, `/loops`, the new `system/init` and `result` fields, the new capabilities and most observed SDK options.
 
 The trial scripts and manifests are in `verification/` and `tools/` in this repo.

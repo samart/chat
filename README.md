@@ -13,27 +13,30 @@ This is independent analysis. It is not affiliated with or endorsed by Anthropic
 
 ## Versions tracked
 
+Checked against npm on 2026-12-09. "Ready" is the verdict of the step that reached that version.
+
 ### Claude Code
 
-| CLI | Agent SDK | Role | Status |
-| --- | --- | --- | --- |
-| 2.1.278 | 0.3.278 | Early snapshot | Manifests and diffs only |
-| 2.1.311 | 0.3.311 | Stable release; **baseline** for the spec and design | Recorded and verified |
-| 2.1.325 | 0.3.325 | Intermediate release, compared with the baseline | Ready to adopt |
-| 2.1.326 | 0.3.326 | Stable release (npm `stable` on 2026-11-25), compared with 2.1.311 and 2.1.325 | Ready to adopt (one SDK setting to pin; see the spec) |
-
-On 2026-12-09 npm tags `stable` 2.1.332, `latest` 2.1.337 and `next` 2.1.340; those are not analyzed yet.
+| CLI | Released | Agent SDK | npm tag (2026-12-09) | Role | Status |
+| --- | --- | --- | --- | --- | --- |
+| 2.1.278 | 2026-09-19 | 0.3.278 | — | Early snapshot | Manifests and diffs only |
+| 2.1.311 | 2026-10-26 | 0.3.311 | — | Stable release; **baseline** for the spec, design and Go client | Recorded and verified |
+| 2.1.325 | 2026-11-13 | 0.3.325 | — | Intermediate release | Ready (adoption report in the spec) |
+| 2.1.326 | 2026-11-16 | 0.3.326 | — | Stable release | Ready, one SDK setting to pin ([2.1.311 → 2.1.326](spec/stable-2.1.311-to-2.1.326.md)) |
+| 2.1.332 | 2026-11-24 | 0.3.332 | `stable` | Stable release; newest analyzed | Ready ([2.1.326 → 2.1.332](spec/differentials/claude-2.1.326-to-2.1.332.md)) |
+| 2.1.337 | 2026-12-04 | 0.3.337 | `latest` | — | Not analyzed yet |
+| 2.1.340 | 2026-12-08 | 0.3.340 | `next` | — | Not analyzed yet |
 
 ### GitHub Copilot CLI
 
-| CLI | SDK (protocol) | Role | Status |
-| --- | --- | --- | --- |
-| 1.0.109 | `@github/copilot-sdk` 1.0.31 (3) | Earlier stable release | Manifest, help pages, handshake |
-| 1.0.116 | `@microsoft/copilot-sdk` 2.0.3 (4) | Intermediate | Manifest, help pages |
-| 1.0.117 | `@microsoft/copilot-sdk` 2.0.4 (4) | First studied in depth | Manifest, help pages, handshake |
-| 1.0.118 | `@microsoft/copilot-sdk` 2.0.5 (4) | **Baseline** for [spec/copilot-cli-spec.md](spec/copilot-cli-spec.md) | Manifest, help pages, handshake; Ready from 1.0.109 |
-
-On 2026-12-09 npm tags `latest` 1.0.123 and `prerelease` 1.0.124-2; those are not analyzed yet.
+| CLI | Released | SDK (protocol) | npm tag (2026-12-09) | Role | Status |
+| --- | --- | --- | --- | --- | --- |
+| 1.0.109 | 2026-11-10 | `@github/copilot-sdk` 1.0.31 (3) | — | Earlier stable release | Manifest, help pages, handshake |
+| 1.0.116 | 2026-11-25 | `@microsoft/copilot-sdk` 2.0.3 (4) | — | Intermediate | Manifest, help pages |
+| 1.0.117 | 2026-11-27 | `@microsoft/copilot-sdk` 2.0.4 (4) | — | First studied in depth | Manifest, help pages, handshake |
+| 1.0.118 | 2026-12-01 | `@microsoft/copilot-sdk` 2.0.5 (4) | — | **Baseline** for [spec/copilot-cli-spec.md](spec/copilot-cli-spec.md); newest analyzed | Ready ([1.0.109 → 1.0.118](spec/differentials/copilot-1.0.109-to-1.0.118.md)) |
+| 1.0.123 | 2026-12-08 | `@microsoft/copilot-sdk` 2.0.10 | `latest` | — | Not analyzed yet |
+| 1.0.124-2 | 2026-12-09 | — | `prerelease` | — | Not analyzed (prereleases only on request) |
 
 "Ready" means nothing a host consumes broke without a documented workaround. The grounds are in each differential spec and, for Claude Code, in the adoption reports in the spec's [CLI change verification](spec/claude-chat-plugin-spec.md#cli-change-verification) section.
 
@@ -44,6 +47,7 @@ One document per version step: what changed, the evidence, and what a host must 
 | Step | Verdict | Document |
 | --- | --- | --- |
 | Copilot CLI 1.0.109 → 1.0.118 | Ready, with two required changes (protocol 3 → 4 with the new SDK; regrouped `session.create`) | [spec/differentials/copilot-1.0.109-to-1.0.118.md](spec/differentials/copilot-1.0.109-to-1.0.118.md) |
+| Claude Code 2.1.326 → 2.1.332 (stable to stable) | Ready; echo SDK MCP ids as received, mark mid-turn text synthetic | [spec/differentials/claude-2.1.326-to-2.1.332.md](spec/differentials/claude-2.1.326-to-2.1.332.md) |
 | Claude Code 2.1.311 → 2.1.326 (stable to stable) | Ready, one SDK setting to pin | [spec/stable-2.1.311-to-2.1.326.md](spec/stable-2.1.311-to-2.1.326.md) |
 
 New differential specs go in [spec/differentials/](spec/differentials/).
@@ -120,7 +124,7 @@ spec/                     specifications and diagrams (each .svg is the source f
   differentials/          one differential spec per version step
 design/                   HTML design overview (Claude Code)
 process/                  version-analysis.md (the process) and version-analysis.html (visual guide)
-research/                 evidence notes: extension, SDK parity, UI, desktop/, copilot/
+research/                 evidence notes: extension, SDK parity, UI, claude-code/, desktop/, copilot/
 verification/             change-verification pipeline, manifests, diffs and recordings
   manifests/              one surface manifest per component and version
   diff-*.md / .json       surface diffs between versions

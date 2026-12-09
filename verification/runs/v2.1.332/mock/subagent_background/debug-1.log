@@ -1,0 +1,247 @@
+2026-12-09T04:17:29.385Z [DEBUG] MDM settings load completed in 0ms
+2026-12-09T04:17:29.386Z [DEBUG] Config file read as missing at start-up: looking again.
+2026-12-09T04:17:29.387Z [DEBUG] Broken symlink or missing file encountered for settings.json at path: /Library/Application Support/ClaudeCode/managed-settings.json
+2026-12-09T04:17:29.388Z [DEBUG] Broken symlink or missing file encountered for settings.json at path: /Library/Application Support/ClaudeCode/managed-settings.json
+2026-12-09T04:17:29.388Z [DEBUG] CA certs: Config fallback - globalEnv keys: , settingsEnv keys: none
+2026-12-09T04:17:29.389Z [DEBUG] [init] configureGlobalMTLS starting
+2026-12-09T04:17:29.389Z [DEBUG] [init] configureGlobalMTLS complete
+2026-12-09T04:17:29.389Z [DEBUG] [init] configureGlobalAgents starting
+2026-12-09T04:17:29.389Z [DEBUG] CA certs: stores=bundled,system, extraCertsPath=undefined
+2026-12-09T04:17:29.389Z [DEBUG] CA certs: Loaded 117 bundled root certificates
+2026-12-09T04:17:29.399Z [DEBUG] CA certs: system store returned empty
+2026-12-09T04:17:29.399Z [DEBUG] mTLS: Creating HTTPS agent with custom certificates
+2026-12-09T04:17:29.400Z [DEBUG] [init] configureGlobalAgents complete
+2026-12-09T04:17:29.401Z [DEBUG] Error log sink initialized
+2026-12-09T04:17:29.401Z [DEBUG] Broken symlink or missing file encountered for settings.json at path: /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/settings.json
+2026-12-09T04:17:29.402Z [ERROR] Failed to save config with lock: Error: ENOENT: no such file or directory, lstat '/Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/.claude.json'
+2026-12-09T04:17:29.402Z [DEBUG] Setting permissions for new file: 600
+2026-12-09T04:17:29.402Z [DEBUG] Writing to temp file: /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/.claude.json.tmp.66533.dabd416edfcc
+2026-12-09T04:17:29.403Z [DEBUG] Temp file written successfully, size: 84 bytes
+2026-12-09T04:17:29.403Z [DEBUG] Created /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/.claude.json
+2026-12-09T04:17:29.403Z [DEBUG] Preserving file permissions: 100600
+2026-12-09T04:17:29.403Z [DEBUG] Writing to temp file: /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/.claude.json.tmp.66533.4d4365b03d9d
+2026-12-09T04:17:29.404Z [DEBUG] Applied original permissions to temp file
+2026-12-09T04:17:29.404Z [DEBUG] Temp file written successfully, size: 167 bytes
+2026-12-09T04:17:29.404Z [DEBUG] Renaming /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/.claude.json.tmp.66533.4d4365b03d9d to /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/.claude.json
+2026-12-09T04:17:29.404Z [DEBUG] File /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/.claude.json written atomically
+2026-12-09T04:17:29.404Z [DEBUG] Preserving file permissions: 100600
+2026-12-09T04:17:29.404Z [DEBUG] Writing to temp file: /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/.claude.json.tmp.66533.481717796077
+2026-12-09T04:17:29.404Z [DEBUG] Applied original permissions to temp file
+2026-12-09T04:17:29.404Z [DEBUG] Temp file written successfully, size: 203 bytes
+2026-12-09T04:17:29.404Z [DEBUG] Renaming /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/.claude.json.tmp.66533.481717796077 to /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/.claude.json
+2026-12-09T04:17:29.404Z [DEBUG] File /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/.claude.json written atomically
+2026-12-09T04:17:29.405Z [DEBUG] Preserving file permissions: 100600
+2026-12-09T04:17:29.405Z [DEBUG] Writing to temp file: /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/.claude.json.tmp.66533.630544e257b2
+2026-12-09T04:17:29.405Z [DEBUG] Applied original permissions to temp file
+2026-12-09T04:17:29.405Z [DEBUG] Temp file written successfully, size: 230 bytes
+2026-12-09T04:17:29.405Z [DEBUG] Renaming /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/.claude.json.tmp.66533.630544e257b2 to /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/.claude.json
+2026-12-09T04:17:29.405Z [DEBUG] File /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/.claude.json written atomically
+2026-12-09T04:17:29.405Z [DEBUG] Preserving file permissions: 100600
+2026-12-09T04:17:29.405Z [DEBUG] Writing to temp file: /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/.claude.json.tmp.66533.d9718c81e862
+2026-12-09T04:17:29.406Z [DEBUG] Applied original permissions to temp file
+2026-12-09T04:17:29.406Z [DEBUG] Temp file written successfully, size: 278 bytes
+2026-12-09T04:17:29.406Z [DEBUG] Renaming /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/.claude.json.tmp.66533.d9718c81e862 to /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/.claude.json
+2026-12-09T04:17:29.406Z [DEBUG] File /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/.claude.json written atomically
+2026-12-09T04:17:29.406Z [DEBUG] Preserving file permissions: 100600
+2026-12-09T04:17:29.406Z [DEBUG] Writing to temp file: /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/.claude.json.tmp.66533.4a5d35314e95
+2026-12-09T04:17:29.406Z [DEBUG] Applied original permissions to temp file
+2026-12-09T04:17:29.406Z [DEBUG] Temp file written successfully, size: 304 bytes
+2026-12-09T04:17:29.406Z [DEBUG] Renaming /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/.claude.json.tmp.66533.4a5d35314e95 to /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/.claude.json
+2026-12-09T04:17:29.406Z [DEBUG] File /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/.claude.json written atomically
+2026-12-09T04:17:29.412Z [DEBUG] [Claude in Chrome] Disabled: OAuth token has no scope accepted by /api/oauth/validate (needs user:profile, user:office, or user:ccr_inference; env-var and setup-token sessions default to user:inference only)
+2026-12-09T04:17:29.413Z [DEBUG] [ToolSearch:optimistic] mode=tst, ENABLE_TOOL_SEARCH=undefined, result=true
+2026-12-09T04:17:29.433Z [DEBUG] [STARTUP] Loading MCP configs...
+2026-12-09T04:17:29.433Z [DEBUG] [STARTUP] Running setup()...
+2026-12-09T04:17:29.436Z [DEBUG] Loading skills from: managed=/Library/Application Support/ClaudeCode/.claude/skills, user=/Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/skills, project=[/Users/user/Development/ai/chat-interface-specs/.claude/skills]
+2026-12-09T04:17:29.436Z [DEBUG] Failed to stat directory /Library/Application Support/ClaudeCode/.claude/agents: ENOENT: no such file or directory, stat '/Library/Application Support/ClaudeCode/.claude/agents'
+2026-12-09T04:17:29.436Z [DEBUG] installed_plugins.json doesn't exist, returning empty V2 object
+2026-12-09T04:17:29.437Z [DEBUG] Found 3 plugins (3 enabled, 0 disabled)
+2026-12-09T04:17:29.437Z [DEBUG] getPluginSkills: Processing 3 enabled plugins
+2026-12-09T04:17:29.437Z [DEBUG] Checking plugin cc-plugin-agents-md: skillsPath=none, skillsPaths=0 paths
+2026-12-09T04:17:29.437Z [DEBUG] Checking plugin cc-plugin-privacy: skillsPath=none, skillsPaths=0 paths
+2026-12-09T04:17:29.437Z [DEBUG] Checking plugin cc-plugin-plugin-authoring: skillsPath=none, skillsPaths=0 paths
+2026-12-09T04:17:29.437Z [DEBUG] Total plugin workflows loaded: 0
+2026-12-09T04:17:29.437Z [DEBUG] Total plugin commands loaded: 0
+2026-12-09T04:17:29.437Z [DEBUG] Total plugin skills loaded: 0 (0 duplicate/user-owned entries skipped)
+2026-12-09T04:17:29.437Z [DEBUG] Total plugin agents loaded: 0
+2026-12-09T04:17:29.438Z [DEBUG] Failed to stat directory /Library/Application Support/ClaudeCode/.claude/commands: ENOENT: no such file or directory, stat '/Library/Application Support/ClaudeCode/.claude/commands'
+2026-12-09T04:17:29.438Z [DEBUG] Loaded 0 unique skills (0 unconditional, 0 conditional, managed: 0, user: 0, project: 0, additional: 0, legacy commands: 0)
+2026-12-09T04:17:29.438Z [INFO] [uds-messaging] Listening: /tmp/cc-socks/66533.sock
+2026-12-09T04:17:29.439Z [DEBUG] [uds-messaging] Inject messages (auth line optional here): { echo '{"type":"auth","token":"[REDACTED]"$CLAUDE_CODE_MESSAGING_TOKEN"'"}'; echo '{"type":"user","message":{"role":"user","content":"hello"}}'; } | socat - UNIX-CONNECT:/tmp/cc-socks/66533.sock
+2026-12-09T04:17:29.439Z [DEBUG] [uds-messaging] Connect when the data is ready (e.g. out=$(cmd); printf '%s\n' "$out" | nc -U "$CLAUDE_CODE_MESSAGING_SOCKET" — or the socat form above): a connection that sends no complete line within 30000 ms is closed
+2026-12-09T04:17:29.440Z [DEBUG] Error log sink initialized
+2026-12-09T04:17:29.440Z [DEBUG] Broken symlink or missing file encountered for settings.json at path: /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/cwd/.claude/settings.json
+2026-12-09T04:17:29.442Z [DEBUG] cc-plugin-sec-default@builtin not seated: no managed settings and not a Team or Enterprise organization (none)
+2026-12-09T04:17:29.443Z [DEBUG] [STARTUP] setup() completed in 10ms
+2026-12-09T04:17:29.443Z [DEBUG] Cleared mTLS configuration cache
+2026-12-09T04:17:29.446Z [DEBUG] Broken symlink or missing file encountered for settings.json at path: /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/cwd/.claude/settings.local.json
+2026-12-09T04:17:29.447Z [DEBUG] [STARTUP] Loading commands and agents...
+2026-12-09T04:17:29.448Z [DEBUG] getSkills returning: 0 skill dir commands, 0 plugin skills, 32 bundled skills, 1 builtin plugin skills
+2026-12-09T04:17:29.450Z [DEBUG] [STARTUP] Commands and agents loaded in 3ms
+2026-12-09T04:17:29.451Z [DEBUG] [LSP MANAGER] initializeLspServerManager() called
+2026-12-09T04:17:29.451Z [DEBUG] [LSP MANAGER] Created manager instance, state=pending
+2026-12-09T04:17:29.451Z [DEBUG] [LSP MANAGER] Starting async initialization (generation 1)
+2026-12-09T04:17:29.451Z [DEBUG] Starting background startup prefetches
+2026-12-09T04:17:29.451Z [DEBUG] [Bootstrap] Skipped: Nonessential traffic disabled
+2026-12-09T04:17:29.452Z [DEBUG] [STARTUP] MCP configs resolved in 0ms (awaited at +19ms)
+2026-12-09T04:17:29.452Z [DEBUG] Artifacts MCP server not added: managed_or_strict_mcp_config (strict_mcp_config)
+2026-12-09T04:17:29.453Z [DEBUG] Total LSP servers loaded: 0
+2026-12-09T04:17:29.453Z [DEBUG] [LSP SERVER MANAGER] getAllLspServers returned 0 server(s)
+2026-12-09T04:17:29.453Z [DEBUG] LSP manager initialized with 0 servers
+2026-12-09T04:17:29.453Z [DEBUG] LSP server manager initialized successfully
+2026-12-09T04:17:29.453Z [DEBUG] LSP notification handlers registered successfully for all 0 server(s)
+2026-12-09T04:17:29.453Z [DEBUG] Cleared mTLS configuration cache
+2026-12-09T04:17:29.454Z [DEBUG] Fast mode unavailable: Fast mode is not available in the Agent SDK
+2026-12-09T04:17:29.454Z [DEBUG] [MCP] --mcp-config servers running fully async (nonblocking)
+2026-12-09T04:17:29.454Z [DEBUG] [MCP] claude.ai connectors running fully async (nonblocking)
+2026-12-09T04:17:29.454Z [DEBUG] [auto-mode] verifyAutoModeGateAccess: enabledState=enabled disabledBySettings=false model=claude-haiku-5-5 modelSupported=true disableFastModeBreakerFires=false carouselAvailable=true canEnterAuto=true
+2026-12-09T04:17:29.454Z [DEBUG] [servedCatalog] off (essential_traffic)
+2026-12-09T04:17:29.458Z [DEBUG] plugin cc-plugin-agents-md: no pluginConfigs["agents-md@builtin" or "cc-plugin-agents-md@builtin"].options in user, --settings or managed settings (project settings are not read); every option is its default
+2026-12-09T04:17:29.459Z [DEBUG] hooks native host made (for the plugins the binary carries)
+2026-12-09T04:17:29.459Z [DEBUG] hooks module cc-plugin-agents-md@builtin loaded (native, environment 1, tier builtin); events: session.start,prompt.context,command.run,session.compact,prompt.submit,turn.start,turn.complete,agent.spawn,tool.call,prompt.mention
+2026-12-09T04:17:29.459Z [DEBUG] hooks module cc-plugin-plugin-authoring@builtin loaded (native, environment 2, tier builtin); events: skill.prompt,tool.check,tool.call
+2026-12-09T04:17:29.459Z [DEBUG] hooks module cc-plugin-privacy@builtin loaded (native, environment 3, tier builtin); events: tool.check,session.identity
+2026-12-09T04:17:29.460Z [DEBUG] engine.create: no plugin-provided interfaces; $ built for cc-plugin-agents-md,cc-plugin-plugin-authoring,cc-plugin-privacy
+2026-12-09T04:17:29.460Z [DEBUG] plugin.register: cc-plugin-agents-md (builtin, cc-plugin-agents-md@builtin), judged by core alone: admitted
+2026-12-09T04:17:29.460Z [DEBUG] plugin.register: cc-plugin-plugin-authoring (builtin, cc-plugin-plugin-authoring@builtin), judged by core alone: admitted
+2026-12-09T04:17:29.460Z [DEBUG] plugin.register: cc-plugin-privacy (builtin, cc-plugin-privacy@builtin), judged by core alone: admitted
+2026-12-09T04:17:29.461Z [DEBUG] Registered 0 hooks from 3 plugins
+2026-12-09T04:17:29.461Z [DEBUG] settings.read: the engine's merge was raised (the loaded plugins changed) in 0.4 ms; 0 keys answered otherwise than the files.
+2026-12-09T04:17:29.461Z [DEBUG] settings.read: the engine's merge is not raised again (the loaded plugins changed): neither the loaded plugins nor the settings changed.
+2026-12-09T04:17:29.465Z [DEBUG] [ScheduledTasks] scheduler start() — enabled=false, hasTasks=false
+2026-12-09T04:17:29.466Z [DEBUG] session.start: raised (surface none, not interactive)
+2026-12-09T04:17:29.466Z [DEBUG] [claudeai-mcp] Disabled: API-key auth precedence active
+2026-12-09T04:17:29.467Z [DEBUG] hooks module cc-plugin-agents-md@builtin session.start settled in 0.7ms (native link, next() included)
+2026-12-09T04:17:29.468Z [DEBUG] installPluginsForHeadless: starting
+2026-12-09T04:17:29.468Z [DEBUG] installPluginsForHeadless: no marketplaces declared
+2026-12-09T04:17:29.468Z [DEBUG] memory index backfill: ENOENT: no such file or directory, scandir '/Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/projects/-Users-user-Development-ai-chat-interface-specs/memory/'
+2026-12-09T04:17:29.470Z [DEBUG] $.fs.ancestors (cc-plugin-agents-md): project memory is off
+2026-12-09T04:17:29.470Z [DEBUG] $.fs.ancestors (cc-plugin-agents-md): project memory is off
+2026-12-09T04:17:29.470Z [DEBUG] hooks module cc-plugin-agents-md@builtin prompt.context settled in 0.5ms (native link, next() included)
+2026-12-09T04:17:29.472Z [DEBUG] [sessionRegistry] sweep permitted (domain darwin)
+2026-12-09T04:17:29.476Z [DEBUG] Failed to stat directory /Library/Application Support/ClaudeCode/.claude/output-styles: ENOENT: no such file or directory, stat '/Library/Application Support/ClaudeCode/.claude/output-styles'
+2026-12-09T04:17:29.476Z [DEBUG] Total plugin output styles loaded: 0
+2026-12-09T04:17:29.476Z [DEBUG] Fast mode unavailable: Fast mode is not available in the Agent SDK
+2026-12-09T04:17:29.477Z [DEBUG] Preserving file permissions: 100600
+2026-12-09T04:17:29.477Z [DEBUG] Writing to temp file: /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/.claude.json.tmp.66533.76cd5e7566ca
+2026-12-09T04:17:29.477Z [DEBUG] [startupWorkGate] open (host_initialized) after 34ms; running 5 held task(s): tengu_init, permission_context_log, plugin_init, telemetry_init, idle_startup_work
+2026-12-09T04:17:29.478Z [DEBUG] $.store.set (cc-plugin-agents-md@builtin): usage-rows-queued
+2026-12-09T04:17:29.478Z [DEBUG] Applied original permissions to temp file
+2026-12-09T04:17:29.483Z [DEBUG] act_dont_rederive_arm_active source=growthbook
+2026-12-09T04:17:29.483Z [DEBUG] Watching /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/cwd for /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/cwd/.claude to appear
+2026-12-09T04:17:29.483Z [DEBUG] Watching for changes in setting files /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/settings.json, /Users/user/Development/ai/chat-interface-specs/.claude/settings.local.json...
+2026-12-09T04:17:29.486Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-12-09T04:17:29.486Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-12-09T04:17:29.486Z [DEBUG] Hooks: checkForNewResponses returning 0 responses, 0 hooks still pending
+2026-12-09T04:17:29.487Z [DEBUG] Sending 13 skills via attachment (initial)
+2026-12-09T04:17:29.491Z [DEBUG] Fast mode unavailable: Fast mode is not available in the Agent SDK
+2026-12-09T04:17:29.491Z [DEBUG] [session-notices] advertise=false mode=default flag=false(disabled) pollChannel=false ownEventsOnly=false remote=false remoteEnv=false nonInteractive=true
+2026-12-09T04:17:29.492Z [DEBUG] [engine] turn 1 start
+2026-12-09T04:17:29.493Z [DEBUG] hooks module cc-plugin-agents-md@builtin turn.start settled in 1.4ms (native link, next() included)
+2026-12-09T04:17:29.493Z [DEBUG] hooks module cc-plugin-agents-md@builtin prompt.submit settled in 3.9ms (native link, next() included)
+2026-12-09T04:17:29.494Z [DEBUG] autocompact: tokens=[REDACTED] level=ok effectiveWindow=980000
+2026-12-09T04:17:29.494Z [DEBUG] Temp file written successfully, size: 384 bytes
+2026-12-09T04:17:29.494Z [DEBUG] Renaming /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/.claude.json.tmp.66533.76cd5e7566ca to /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/.claude.json
+2026-12-09T04:17:29.494Z [DEBUG] [startupWorkGate] a turn started during the idle release; 3 task(s) wait for it
+2026-12-09T04:17:29.495Z [DEBUG] File /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/.claude.json written atomically
+2026-12-09T04:17:29.529Z [DEBUG] Dynamic tool loading: 0/13 deferred tools included
+2026-12-09T04:17:29.530Z [DEBUG] attribution header x-anthropic-billing-header: cc_version=2.1.332.c93; cc_entrypoint=sdk-cli;
+2026-12-09T04:17:29.531Z [DEBUG] Fast mode unavailable: Fast mode is not available in the Agent SDK
+2026-12-09T04:17:29.532Z [DEBUG] Fast mode unavailable: Fast mode is not available in the Agent SDK
+2026-12-09T04:17:29.533Z [DEBUG] [API:timing] dispatching to firstParty model=claude-haiku-5-5
+2026-12-09T04:17:29.533Z [DEBUG] [API REQUEST] /v1/messages source=sdk
+2026-12-09T04:17:29.534Z [DEBUG] [startupWorkGate] draining remainder (turn_started) after 91ms; running 3 held task(s): plugin_init, telemetry_init, idle_startup_work
+2026-12-09T04:17:29.535Z [DEBUG] Initialized versioned plugins system with 0 plugins
+2026-12-09T04:17:29.535Z [DEBUG] Stream started - received first chunk
+2026-12-09T04:17:29.535Z [DEBUG] [API:timing] first byte after 3ms
+2026-12-09T04:17:29.542Z [DEBUG] [Perfetto] initializePerfettoTracing called, env value: undefined
+2026-12-09T04:17:29.542Z [DEBUG] [3P telemetry] isTelemetryEnabled=false (CLAUDE_CODE_ENABLE_TELEMETRY=undefined)
+2026-12-09T04:17:29.542Z [DEBUG] [3P telemetry] Event dropped (no event logger initialized): hook_execution_complete
+2026-12-09T04:17:29.544Z [INFO] [Stall] tool_dispatch_start tool=Agent toolUseId=toolu_mock0064 permissionDecisionMs=1
+2026-12-09T04:17:29.547Z [INFO] [Stall] tool_dispatch_end tool=Agent toolUseId=toolu_mock0064 outcome=ok durationMs=3
+2026-12-09T04:17:29.548Z [DEBUG] Cleared all session hooks for session a56d7a0558bc30540
+2026-12-09T04:17:29.549Z [DEBUG] hooks module cc-plugin-agents-md@builtin turn.start settled in 1.7ms (native link, next() included)
+2026-12-09T04:17:29.549Z [DEBUG] Sending 13 skills via attachment (initial)
+2026-12-09T04:17:29.551Z [DEBUG] autocompact: tokens=[REDACTED] level=ok effectiveWindow=980000
+2026-12-09T04:17:29.553Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-12-09T04:17:29.553Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-12-09T04:17:29.553Z [DEBUG] Hooks: checkForNewResponses returning 0 responses, 0 hooks still pending
+2026-12-09T04:17:29.554Z [DEBUG] autocompact: tokens=[REDACTED] level=ok effectiveWindow=980000
+2026-12-09T04:17:29.555Z [DEBUG] Dynamic tool loading: 0/13 deferred tools included
+2026-12-09T04:17:29.556Z [DEBUG] attribution header x-anthropic-billing-header: cc_version=2.1.332.c93; cc_entrypoint=sdk-cli;
+2026-12-09T04:17:29.556Z [DEBUG] Fast mode unavailable: Fast mode is not available in the Agent SDK
+2026-12-09T04:17:29.557Z [DEBUG] Plugin autoupdate: command-source refresh disabled by tengu_plugin_command_source_refresh (still excluding command-sourced plugins from the regular pass)
+2026-12-09T04:17:29.558Z [DEBUG] Plugin autoupdate: skipped (auto-updater disabled)
+2026-12-09T04:17:29.558Z [DEBUG] Git remote URL: https://github.com/user/chat.git
+2026-12-09T04:17:29.558Z [DEBUG] Parsed repository: github.com/user/chat from URL: https://github.com/user/chat.git
+2026-12-09T04:17:29.558Z [DEBUG] Fast mode unavailable: Fast mode is not available in the Agent SDK
+2026-12-09T04:17:29.558Z [DEBUG] [API:timing] dispatching to firstParty model=claude-haiku-5-5
+2026-12-09T04:17:29.559Z [DEBUG] [API REQUEST] /v1/messages source=sdk
+2026-12-09T04:17:29.560Z [DEBUG] Stream started - received first chunk
+2026-12-09T04:17:29.560Z [DEBUG] [API:timing] first byte after 2ms
+2026-12-09T04:17:29.562Z [DEBUG] [engine] turn 1 end (turns=2 usage in=50 out=9 cost=$0.0000 api=14ms stop=end_turn resultLen=40)
+2026-12-09T04:17:29.562Z [DEBUG] Fast mode unavailable: Fast mode is not available in the Agent SDK
+2026-12-09T04:17:29.563Z [DEBUG] hooks module cc-plugin-agents-md@builtin turn.complete settled in 0.1ms (native link, next() included)
+2026-12-09T04:17:29.564Z [DEBUG] Preserving file permissions: 100600
+2026-12-09T04:17:29.564Z [DEBUG] Writing to temp file: /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/.claude.json.tmp.66533.8803bf712a7a
+2026-12-09T04:17:29.565Z [DEBUG] Applied original permissions to temp file
+2026-12-09T04:17:29.565Z [DEBUG] Temp file written successfully, size: 811 bytes
+2026-12-09T04:17:29.565Z [DEBUG] Renaming /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/.claude.json.tmp.66533.8803bf712a7a to /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/.claude.json
+2026-12-09T04:17:29.565Z [DEBUG] File /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/.claude.json written atomically
+2026-12-09T04:17:29.591Z [DEBUG] Dynamic tool loading: 0/8 deferred tools included
+2026-12-09T04:17:29.591Z [DEBUG] attribution header x-anthropic-billing-header: cc_version=2.1.332.eca; cc_entrypoint=sdk-cli; cc_is_subagent=true;
+2026-12-09T04:17:29.591Z [DEBUG] Fast mode unavailable: Fast mode is not available in the Agent SDK
+2026-12-09T04:17:29.591Z [DEBUG] Fast mode unavailable: Fast mode is not available in the Agent SDK
+2026-12-09T04:17:29.592Z [DEBUG] [API:timing] dispatching to firstParty model=claude-haiku-5-5
+2026-12-09T04:17:29.592Z [DEBUG] [API REQUEST] /v1/messages source=agent:builtin:general-purpose
+2026-12-09T04:17:29.810Z [DEBUG] [fs.watch probe] verdict: delivers
+2026-12-09T04:17:31.094Z [DEBUG] Stream started - received first chunk
+2026-12-09T04:17:31.094Z [DEBUG] [API:timing] first byte after 1503ms
+2026-12-09T04:17:31.102Z [DEBUG] hooks module cc-plugin-privacy@builtin tool.check settled in 1.8ms (native link, next() included)
+2026-12-09T04:17:31.102Z [INFO] [Stall] tool_dispatch_start tool=Bash toolUseId=toolu_mock0069 permissionDecisionMs=2
+2026-12-09T04:17:31.104Z [DEBUG] Creating shell snapshot for zsh (/bin/zsh)
+2026-12-09T04:17:31.104Z [DEBUG] Looking for shell config file: /Users/user/.zshrc
+2026-12-09T04:17:31.105Z [DEBUG] Snapshots directory: /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/shell-snapshots
+2026-12-09T04:17:31.105Z [DEBUG] Creating snapshot at: /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/shell-snapshots/snapshot-zsh-1796789851105-rwu612.sh
+2026-12-09T04:17:31.105Z [DEBUG] Commands wait up to 10000ms
+2026-12-09T04:17:31.109Z [DEBUG] Spawn-env probe captured 60 keys
+2026-12-09T04:17:31.355Z [DEBUG] Shell snapshot created successfully (50792 bytes)
+2026-12-09T04:17:31.355Z [DEBUG] No session environment scripts found
+2026-12-09T04:17:31.356Z [DEBUG] Spawning shell without login (-l flag skipped)
+2026-12-09T04:17:31.364Z [INFO] [Stall] tool_dispatch_end tool=Bash toolUseId=toolu_mock0069 outcome=ok durationMs=262
+2026-12-09T04:17:31.366Z [DEBUG] autocompact: tokens=[REDACTED] level=ok effectiveWindow=980000
+2026-12-09T04:17:31.367Z [DEBUG] Dynamic tool loading: 0/8 deferred tools included
+2026-12-09T04:17:31.367Z [DEBUG] attribution header x-anthropic-billing-header: cc_version=2.1.332.eca; cc_entrypoint=sdk-cli; cc_is_subagent=true;
+2026-12-09T04:17:31.368Z [DEBUG] Fast mode unavailable: Fast mode is not available in the Agent SDK
+2026-12-09T04:17:31.368Z [DEBUG] Fast mode unavailable: Fast mode is not available in the Agent SDK
+2026-12-09T04:17:31.368Z [DEBUG] [API:timing] dispatching to firstParty model=claude-haiku-5-5
+2026-12-09T04:17:31.368Z [DEBUG] [API REQUEST] /v1/messages source=agent:builtin:general-purpose
+2026-12-09T04:17:31.870Z [DEBUG] Stream started - received first chunk
+2026-12-09T04:17:31.870Z [DEBUG] [API:timing] first byte after 503ms
+2026-12-09T04:17:31.873Z [DEBUG] hooks module cc-plugin-agents-md@builtin turn.complete settled in 0.2ms (native link, next() included)
+2026-12-09T04:17:31.873Z [INFO] [Stall] agent_completion agentId=a56d7a0558bc30540 agentType=general-purpose exitPath=completed durationMs=2327 turns=2 finalStopReason=end_turn lastChunkAgeMs=2 lastToolUseId=toolu_mock0069 lastToolResultSeen=toolu_mock0069
+2026-12-09T04:17:31.895Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-12-09T04:17:31.895Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-12-09T04:17:31.895Z [DEBUG] Hooks: checkForNewResponses returning 0 responses, 0 hooks still pending
+2026-12-09T04:17:31.896Z [DEBUG] Fast mode unavailable: Fast mode is not available in the Agent SDK
+2026-12-09T04:17:31.896Z [DEBUG] [session-notices] advertise=false mode=default flag=false(disabled) pollChannel=false ownEventsOnly=false remote=false remoteEnv=false nonInteractive=true
+2026-12-09T04:17:31.896Z [DEBUG] [engine] turn 2 start
+2026-12-09T04:17:31.897Z [DEBUG] hooks module cc-plugin-agents-md@builtin turn.start settled in 0.3ms (native link, next() included)
+2026-12-09T04:17:31.897Z [DEBUG] hooks module cc-plugin-agents-md@builtin prompt.submit settled in 2.2ms (native link, next() included)
+2026-12-09T04:17:31.897Z [DEBUG] autocompact: tokens=[REDACTED] level=ok effectiveWindow=980000
+2026-12-09T04:17:31.898Z [DEBUG] Dynamic tool loading: 0/13 deferred tools included
+2026-12-09T04:17:31.898Z [DEBUG] attribution header x-anthropic-billing-header: cc_version=2.1.332.c93; cc_entrypoint=sdk-cli;
+2026-12-09T04:17:31.898Z [DEBUG] Fast mode unavailable: Fast mode is not available in the Agent SDK
+2026-12-09T04:17:31.899Z [DEBUG] Fast mode unavailable: Fast mode is not available in the Agent SDK
+2026-12-09T04:17:31.899Z [DEBUG] [API:timing] dispatching to firstParty model=claude-haiku-5-5
+2026-12-09T04:17:31.899Z [DEBUG] [API REQUEST] /v1/messages source=sdk
+2026-12-09T04:17:31.900Z [DEBUG] Stream started - received first chunk
+2026-12-09T04:17:31.900Z [DEBUG] [API:timing] first byte after 1ms
+2026-12-09T04:17:31.901Z [DEBUG] [engine] turn 2 end (turns=1 usage in=125 out=20 cost=$0.0000 api=2029ms stop=end_turn resultLen=39)
+2026-12-09T04:17:31.901Z [DEBUG] Fast mode unavailable: Fast mode is not available in the Agent SDK
+2026-12-09T04:17:31.902Z [DEBUG] hooks module cc-plugin-agents-md@builtin turn.complete settled in 0.1ms (native link, next() included)
+2026-12-09T04:17:34.558Z [DEBUG] settings.read: the engine's merge is not raised again (a retention sweep starts): neither the loaded plugins nor the settings changed.
+2026-12-09T04:17:34.558Z [DEBUG] Skipping retention cleanup: userSettings source is disabled (--setting-sources) and no enabled source provides cleanupPeriodDays.
+2026-12-09T04:17:36.905Z [DEBUG] [uds-messaging] Shutting down
+2026-12-09T04:17:36.906Z [DEBUG] LSP server manager shut down successfully
+2026-12-09T04:17:36.906Z [DEBUG] Cleaned up session snapshot: /Users/user/Development/ai/chat-interface-specs/verification/runs/v2.1.332/mock/subagent_background/config/shell-snapshots/snapshot-zsh-1796789851105-rwu612.sh

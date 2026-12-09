@@ -1,0 +1,221 @@
+[
+  {
+    "section": "settings",
+    "key": "allowManagedMcpServersOnly",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "aa30480762"
+      },
+      "to": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "64f03dbdb0"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "allowNestedModelAccessUnderForceLogin",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "boolean",
+      "descHash": "ce32d8b047"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "allowedMcpServers",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "array<object>",
+        "descHash": "660500b1f9"
+      },
+      "to": {
+        "optional": true,
+        "type": "array<object>",
+        "descHash": "69388087f0"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "attributionProject",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "string",
+        "descHash": "25259d4532"
+      },
+      "to": {
+        "optional": true,
+        "type": "string",
+        "descHash": "1dffe91a1e"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "attributionProjectPolicy.default",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "string",
+        "descHash": "0e76a71217"
+      },
+      "to": {
+        "optional": true,
+        "type": "string",
+        "descHash": "87c129070e"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "availableModels",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "array<string>",
+        "descHash": "b9111128c8"
+      },
+      "to": {
+        "optional": true,
+        "type": "array<string>",
+        "descHash": "03ad22d5b0"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "deniedMcpServers",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "array<object>",
+        "descHash": "06d101adb6"
+      },
+      "to": {
+        "optional": true,
+        "type": "array<object>",
+        "descHash": "3d98e1059d"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "desktopMcpServersListScope",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "string",
+      "descHash": "109250c433"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "downloadsMirrorUrl",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "string",
+      "descHash": "1e1919c3be"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "fileCheckpointingEnabled",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "3817035535"
+      },
+      "to": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "1486c8f401"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "managedSourcesBehavior",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "enum(first-wins|merge)",
+        "descHash": "9e35fa110c"
+      },
+      "to": {
+        "optional": true,
+        "type": "enum(first-wins|merge)",
+        "descHash": "f34edfe956"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "permissions.workingDirectoriesExclude",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "array<string>",
+      "descHash": "defdcc83e2"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "prependPlugins",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "array<string>",
+        "descHash": "f0ea37c95f"
+      },
+      "to": {
+        "optional": true,
+        "type": "array<string>",
+        "descHash": "6568c045de"
+      }
+    }
+  }
+]

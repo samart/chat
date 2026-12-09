@@ -1,0 +1,10 @@
+{
+  "scenario": "queued_interrupt",
+  "target": "mock",
+  "sessionId": "75250723-92cf-4943-9052-cc27c91ff2e3",
+  "r1": {
+    "code": 0,
+    "signal": null,
+    "stderr": ""
+  }
+}
