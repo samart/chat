@@ -1,0 +1,11 @@
+Usage: copilot sandbox ca create
+
+Create the certificate authority if none exists, without changing OS trust,
+and print the path of its public certificate.
+
+An existing authority is kept, so this is safe to run repeatedly. Then run
+`copilot sandbox ca trust` to add it to OS trust.
+
+Options:
+  -h, --help
+          Print help (see a summary with '-h')

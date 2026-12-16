@@ -35,7 +35,7 @@ Everything else here is built from that analysis and kept in step with it:
 - Tracked: 2.1.278 (manifests only), 2.1.311, 2.1.325, 2.1.326, 2.1.332. 2.1.311, 2.1.326 and 2.1.332 are stable releases.
 - SDK 0.3.N ships with CLI 2.1.N (`claudeCodeVersion` in the SDK's `package.json`). npm skips numbers, so always diff against what was last tracked, not N−1.
 - When a version is added or the baseline moves, update the "Versions tracked" table in `README.md` and the release-gating line in the spec.
-- **Copilot CLI:** baseline 1.0.118 (`@microsoft/copilot-sdk` 2.0.5, protocol 4); also tracked: 1.0.109 (protocol 3), 1.0.116, 1.0.117. `@microsoft/copilot-sdk` 2.0.N pairs with CLI 1.0.(113+N); `@github/copilot-sdk` pairs with 1.0.112 and earlier. Versions are `1.0.N`; channels are the npm tags `latest`, `prerelease` and `unstable`. Its RPC methods are all `experimental`, so breaking diffs are expected.
+- **Copilot CLI:** baseline 1.0.127 (`@microsoft/copilot-sdk` 2.0.14, protocol 4); also tracked: 1.0.109 (protocol 3), 1.0.116, 1.0.117, 1.0.118. `@microsoft/copilot-sdk` 2.0.N pairs with CLI 1.0.(113+N); `@github/copilot-sdk` pairs with 1.0.112 and earlier. Versions are `1.0.N`; channels are the npm tags `latest`, `prerelease` and `unstable`. Its RPC methods are all `experimental`, so breaking diffs are expected.
 
 ## Running an analysis
 

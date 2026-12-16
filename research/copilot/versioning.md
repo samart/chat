@@ -213,6 +213,18 @@ Run on 2026-12-09 with the process in `process/version-analysis.md`. The differe
 - **Extractor fixes made during the run:** 1.0.118 embeds its help topics differently and carries duplicate tool schemas, so flags, subcommands and topic summaries now come from the saved help pages, identical schemas are kept once, and an unindented last entry in a help page is read. All Copilot manifests were rebuilt; the 1.0.116 → 1.0.117 diff still has 270 entries.
 - **Help pages and handshakes are kept in the repo:** `verification/runs/copilot-<ver>/help/` (all four versions) and `…/handshake/` (1.0.109, 1.0.117, 1.0.118). The handshake scripts are now `tools/copilot-handshake.py` and `tools/copilot-acp-init.py`.
 
+## 4c. 1.0.109 → 1.0.127
+
+Run on 2026-12-16. The differential spec is [spec/differentials/copilot-1.0.109-to-1.0.127.md](../../spec/differentials/copilot-1.0.109-to-1.0.127.md); the 1.0.118 → 1.0.127 analyst reports are `analysis-1.0.118-1.0.127-*.md` in this folder.
+
+- **Diffs:** 1.0.109 → 1.0.127 has 2,950 entries; 1.0.118 → 1.0.127 has 960.
+- **Extractor limits found:**
+  - the slash-command catalogue moved from `cli-main.js` into `cli-native.node`, so all slash-command entries are artifacts;
+  - the JS subcommand heuristic is noise;
+  - `schemas/runtime-contracts.schema.json` is new and not read;
+  - RPC params written as `anyOf` are not expanded.
+- **SDK pairing:** `@microsoft/copilot-sdk` 2.0.14 pairs with 1.0.127.
+
 ## 5. Files
 
 | File | Notes |

@@ -1,0 +1,23 @@
+Usage: copilot skill list [OPTIONS]
+
+List all available skills grouped by source.
+
+Use `--json` for machine-readable output.
+
+Options:
+  -h, --help
+          Print help (see a summary with '-h')
+
+      --json
+          Output as JSON
+
+Examples:
+  # List all skills
+  $ copilot skill list
+
+  # Output as JSON
+  $ copilot skill list --json
+
+Learn More:
+  Use `copilot <command> --help` for more information about a command.
+  Read the documentation at https://docs.github.com/copilot/how-tos/copilot-cli

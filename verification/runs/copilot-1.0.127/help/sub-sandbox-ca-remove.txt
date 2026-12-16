@@ -1,0 +1,10 @@
+Usage: copilot sandbox ca remove
+
+Remove the certificate authority from OS trust.
+
+The stored authority is kept, so the per-process certificate bundle keeps
+working and a later `copilot sandbox ca trust` needs no new key.
+
+Options:
+  -h, --help
+          Print help (see a summary with '-h')

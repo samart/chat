@@ -1,0 +1,71 @@
+Working in Parallel:
+
+  Copilot can work on several things at once in two ways. /fleet splits one task across
+  parallel subagents inside a session. Separate sessions run unrelated tasks side by side
+  without editing the same files when each has its own git worktree (/new worktree).
+
+Subagents with /fleet:
+
+  /fleet <prompt> tells the agent to break the work into todos and run the independent ones as
+  parallel subagents, which report back into the same conversation. No setting turns it on.
+  /fleet with no prompt works through the session's open todos, such as the ones a plan made,
+  and copilot --fleet does the same for a prompt given with -i, -p or piped stdin.
+  /tasks lists running subagents and background shell commands; open one to follow it, and x
+  stops it. /subagents chooses each subagent's model or turns one off.
+  `subagents.maxConcurrency` and `subagents.maxDepth` cap how many subagents run at once and
+  how deeply they nest; they are ignored on Copilot plans without usage-based billing.
+
+Separate sessions side by side:
+
+  /new starts another session and keeps the current one running in the background. With the
+  prompt empty, the Left arrow opens the Sessions sidebar, which lists them and switches
+  between them. Running copilot in another terminal is another independent session.
+
+  Sessions in one checkout edit the same files. To keep them apart, give each its own git
+  worktree: /new worktree starts an empty session in a new worktree, and /fork worktree
+  copies the current conversation into one. /worktree moves the current session into a new
+  worktree and leaves your uncommitted changes behind; /move brings them along.
+
+  New worktrees go in a <repo>.worktrees folder beside the repository unless
+  `worktreePathTemplate` sets another location. `worktreeBaseRef` sets whether /worktree and
+  /new worktree start from your current checkout or the default branch; /fork worktree and
+  /move always start from the current checkout.
+
+  /delegate hands the session to Copilot on GitHub, which works on it there and opens a pull
+  request.
+
+Changing the directory the agent works in:
+
+  The change_session_directory tool lets the agent move the current session into another
+  existing directory, such as another checkout or a worktree, without starting a new session
+  or reloading anything. It is off by default: turn on `sessionDirectoryTool` ("Change
+  session directory tool" under Session management tools in /settings). Then ask the agent
+  to work there, for example "work in ../api-service from now on".
+
+  After the move, file reads and edits, shell commands, search and @ file mentions work in
+  the new directory, and relative paths resolve there. The footer shows its path (and its
+  branch in the project's own worktrees), and /cwd shows it next to the project. The project
+  stays where the session started: custom instructions, skills, custom agents, hooks, MCP
+  servers and language server settings still come from the original folder, and running MCP
+  servers are not restarted. A directory's own instructions, skills or MCP servers are not
+  loaded; start copilot there when you need them.
+
+  How much follows the move depends on whether you trust the directory.
+  A directory you trust gets one move prompt and the project's file access.
+  An untrusted directory gets the usual read prompt: a plain "Yes" covers one read,
+  and later reads ask again unless you allow the directory for the session.
+
+  A directory you trust is the project, a folder inside it, a worktree of the project's
+  repository, or a folder covered by your trusted folders. If Copilot cannot use it yet,
+  each move there asks once ("Change session directory") and then gives the directory's
+  working tree (or the directory itself outside one) the same file access as the project for
+  the rest of the session, never the whole trusted folder above it; file edits still ask for
+  confirmation as they do in the project, and /diff and language servers follow the move.
+  In an untrusted directory edits ask as usual, and /diff and language servers stay with the
+  project, because git and language servers can run programs a repository configures.
+
+  The move is kept when you resume the session in the same project. /cd ends the move: it
+  moves the whole session, conversation included, to the folder you name and loads that
+  folder's instructions, skills and MCP servers; /cd to the original folder takes you back.
+  Turning the setting off keeps a move already made until /cd, and the next resume starts in
+  the project again.

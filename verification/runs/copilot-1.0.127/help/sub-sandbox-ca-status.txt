@@ -1,0 +1,13 @@
+Usage: copilot sandbox ca status
+
+Show whether the OS trusts the certificate authority.
+
+Exits 0 when it is trusted, 3 when it is not, 4 when this platform has no OS
+trust integration, 5 when it must be rotated first (to cover a new credential
+host, to replace an older, less restricted root, or because trust would
+refuse it), and 1 when the status could not be read. It
+changes nothing, so it is safe to run as a compliance check.
+
+Options:
+  -h, --help
+          Print help (see a summary with '-h')

@@ -1,0 +1,998 @@
+# Protocol surface diff 1.0.118 -> 1.0.127
+
+## cliFlags (16)
+- **changed-shape** `--bash-env` [neutral, stable]: hash: `9f6250fb6ef7…` -> `9b6066a4746b…`; type: `unknown…` -> `<no_mouse>…`
+- **added** `--blind` [additive, observed]: `unknown`
+- **added** `--cwd` [additive, stable]: `unknown`
+- **added** `--dl` [additive, observed]: `unknown`
+- **added** `--extension-preload` [additive, observed]: `unknown`
+- **added** `--id` [additive, observed]: `<disconnectingconnection>`
+- **added** `--json` [additive, stable]: `unknown`
+- **added** `--limit` [additive, stable]: `unknown`
+- **added** `--no-remote` [additive, observed]: `unknown`
+- **added** `--on-conflict` [additive, observed]: `unknown`
+- **changed-shape** `--output-format` [neutral, stable]: hash: `9f6250fb6ef…` -> `0ec4dd8e1e8…`; type: `unknown…` -> `<format>…`
+- **changed-shape** `--reasoning-effort` [neutral, observed]: hash: `143903900861…` -> `882e70443d9b…`; sources: `['clap', '…` -> `['…`
+- **added** `--remote` [additive, stable]: `unknown`
+- **changed-shape** `--sandbox` [neutral, stable]: hash: `edd1eaa959ea…` -> `9f6250fb6ef7…`; sources: `['…` -> `['clap', '…`
+- **added** `--tmux` [additive, observed]: `<note>`
+- **changed-shape** `--trust-folder` [neutral, stable]: hash: `9f6250fb6ef7…` -> `d4aaa5b5a0ef…`; type: `unknown…` -> `<environment_idui_server>…`
+
+## slashCommands (81)
+- **changed-shape** `/add-dir` [neutral, stable]: hash: `8ec05f33d4e1…` -> `4ed5a629d219…`; inBundle: `Tru…` -> `Fals…`
+- **changed-shape** `/after` [neutral, stable]: hash: `e47818f0dca…` -> `9c8e205343d…`; helpHash: `47a4d100c5…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'args', 'consumesEmbeddedSlash', 'execute', 'help', 'name', 'preserveMultilineInput', 'schedulable']…` -> `None…`
+- **changed-shape** `/agent` [neutral, stable]: hash: `98d743f42b88…` -> `4208aabbd7a1…`; helpHash: `eeaee72ea2…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'args', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/ahp` [neutral, stable]: hash: `d574b1c8272d…` -> `6ca564eb974a…`; helpHash: `4d6d9d7a7a…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'args', 'execute', 'help', 'name', 'schedulable']…` -> `None…`
+- **changed-shape** `/app` [neutral, stable]: hash: `7b0a66f54129…` -> `ff50b6d2c267…`; helpHash: `d3767e3fb8…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/ask` [neutral, stable]: aliases: `['/btw'…` -> `[…`; hash: `61d301c3fe61…` -> `bdd2a2e893e2…`; helpHash: `ea97776b74…` -> `None…`; objectKeys: `['aliases', 'allowDuringAgentExecution', 'args', 'execute', 'help', 'name', 'preserveMultilineInput']…` -> `None…`
+- **changed-shape** `/autopilot` [neutral, stable]: aliases: `['/goal'…` -> `[…`; hash: `f291984e2eb1…` -> `684d45a9e187…`; helpHash: `e59d754150…` -> `None…`; objectKeys: `['aliases', 'allowDuringAgentExecution', 'args', 'completionDescription', 'completionUsage', 'execute', 'help', 'name', 'preserveMultilineInput']…` -> `None…`
+- **changed-shape** `/changelog` [neutral, stable]: aliases: `['/release-notes'…` -> `[…`; hash: `9775e9128d0a…` -> `75cd197c748d…`; helpHash: `03c36cbebc…` -> `None…`; objectKeys: `['aliases', 'args', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/clear` [neutral, stable]: aliases: `['/reset'…` -> `[…`; hash: `8bf059b5118c…` -> `d8246f001c79…`; helpHash: `bab24435c7…` -> `None…`; objectKeys: `['aliases', 'allowDuringAgentExecution', 'args', 'execute', 'help', 'name', 'preserveMultilineInput', 'schedulable', 'switchesForegroundSession']…` -> `None…`
+- **changed-shape** `/clikit` [neutral, observed]: hash: `33284a0313f4…` -> `1d992074b3c0…`; helpHash: `0c856c4d9f…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'args', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/code` [neutral, observed]: hash: `194f8014b6c4…` -> `1d992074b3c0…`; helpHash: `322ec5ef94…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'execute', 'experimental', 'help', 'name', 'schedulable']…` -> `None…`
+- **changed-shape** `/code-insiders` [neutral, observed]: hash: `948d08706fec…` -> `1d992074b3c0…`; helpHash: `9c120cf9a3…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'execute', 'experimental', 'help', 'name', 'schedulable']…` -> `None…`
+- **changed-shape** `/collect-debug-logs` [neutral, stable]: hash: `048003024d1…` -> `409e9f6a3bb…`; helpHash: `c1a490b1c5…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'args', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/compact` [neutral, stable]: hash: `1e3995cdf00a…` -> `d74f31174f04…`; helpHash: `30c35b1216…` -> `None…`; objectKeys: `['args', 'execute', 'help', 'name', 'preserveMultilineInput', 'schedulable']…` -> `None…`
+- **changed-shape** `/config` [neutral, stable]: hash: `4db13ffc737d…` -> `7eaceffc537e…`; helpHash: `e3b0c44298…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'args', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/context` [neutral, stable]: hash: `da5e09f9d791…` -> `b938d5f82b0c…`; inBundle: `Tru…` -> `Fals…`
+- **changed-shape** `/copy` [neutral, stable]: hash: `e38e69a693a2…` -> `708de149a288…`; helpHash: `066d254176…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/cwd` [neutral, stable]: aliases: `['/cd'…` -> `[…`; hash: `086983e80aa5…` -> `b3824880803c…`; helpHash: `07a645fe9c…` -> `None…`; objectKeys: `['aliases', 'args', 'execute', 'help', 'name', 'preserveMultilineInput', 'schedulable']…` -> `None…`
+- **changed-shape** `/delegate` [neutral, stable]: hash: `de4596bad483…` -> `509bd1380480…`; helpHash: `0420a16a56…` -> `None…`; objectKeys: `['args', 'execute', 'help', 'name', 'preserveMultilineInput']…` -> `None…`
+- **changed-shape** `/diagnose` [neutral, stable]: hash: `480fd5d95c8d…` -> `80f99e052754…`; helpHash: `f2785f0c01…` -> `None…`; objectKeys: `['args', 'execute', 'help', 'name', 'preserveMultilineInput']…` -> `None…`
+- **changed-shape** `/diff` [neutral, stable]: hash: `5630d2072604…` -> `24a431aae076…`; helpHash: `5fd40b1ef5…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/downgrade` [neutral, observed]: hash: `deb454435f59…` -> `1d992074b3c0…`; helpHash: `ec2d663daf…` -> `None…`; objectKeys: `['args', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/environments` [neutral, stable]: hash: `8c2607449ad8…` -> `24b6b3a8b1b6…`; helpHash: `e3b0c44298…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/every` [neutral, stable]: aliases: `['/loop'…` -> `[…`; hash: `99b606d05e00…` -> `cff1834d7a24…`; helpHash: `3a69522d6c…` -> `None…`; objectKeys: `['aliases', 'allowDuringAgentExecution', 'args', 'consumesEmbeddedSlash', 'execute', 'help', 'name', 'preserveMultilineInput', 'schedulable']…` -> `None…`
+- **changed-shape** `/exit` [neutral, stable]: aliases: `['/quit'…` -> `[…`; hash: `465daa61991c…` -> `0e475e598351…`; helpHash: `683a2ea3a7…` -> `None…`; objectKeys: `['aliases', 'args', 'execute', 'help', 'name', 'schedulable']…` -> `None…`
+- **changed-shape** `/experimental` [neutral, stable]: hash: `68568c300b80…` -> `321423b379e1…`; helpHash: `ebdd40248f…` -> `None…`; objectKeys: `['args', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/extensions` [neutral, observed]: aliases: `['/extension'…` -> `[…`; hash: `afedf62034b4…` -> `1d992074b3c0…`; helpHash: `000e49893b…` -> `None…`; objectKeys: `['aliases', 'allowDuringAgentExecution', 'args', 'execute', 'experimental', 'help', 'name']…` -> `None…`
+- **changed-shape** `/feedback` [neutral, stable]: aliases: `['/bug'…` -> `[…`; hash: `54ac559e35c9…` -> `810b78ffd730…`; helpHash: `9b469aa0d3…` -> `None…`; objectKeys: `['aliases', 'allowDuringAgentExecution', 'execute', 'help', 'name']…` -> `None…`
+- **removed** `/find` [breaking, observed]: `undocumented`
+- **changed-shape** `/fleet` [neutral, stable]: hash: `3cf70287c2f1…` -> `a9028b628cb4…`; inBundle: `Tru…` -> `Fals…`
+- **changed-shape** `/fork` [neutral, stable]: aliases: `['/branch'…` -> `[…`; hash: `f4213802df2a…` -> `ddd6db529ec2…`; helpHash: `8b46bac009…` -> `None…`; objectKeys: `['aliases', 'allowDuringAgentExecution', 'args', 'execute', 'help', 'name', 'queuesSubmissionsDuringDirectorySwitch', 'schedulable', 'switchesSessionDirectory']…` -> `None…`
+- **changed-shape** `/help` [neutral, stable]: hash: `25ddf4948d38…` -> `1c6a8878f4a0…`; helpHash: `ae059e5338…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/ide` [neutral, stable]: hash: `5cbfa0675f0b…` -> `5585e34618bd…`; helpHash: `bd219a172f…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/init` [neutral, stable]: hash: `0d4f3759b37f…` -> `ad30210a83b9…`; inBundle: `Tru…` -> `Fals…`
+- **changed-shape** `/instructions` [neutral, stable]: hash: `968cbadb0d6e…` -> `75b15e1b2557…`; helpHash: `46ccce617…` -> `Non…`; objectKeys: `['allowDuringAgentExecution', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/keep-alive` [neutral, stable]: aliases: `['/caffeinate'…` -> `[…`; hash: `5ab685875886…` -> `db173b45596d…`; helpHash: `f9c99356f…` -> `Non…`; objectKeys: `['aliases', 'allowDuringAgentExecution', 'args', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/limits` [neutral, stable]: hash: `822eb8f5d466…` -> `d20b8cd22212…`; helpHash: `50071deb96…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'args', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/list-dirs` [neutral, stable]: hash: `93f789b4fcaf…` -> `d706760f7ba9…`; inBundle: `Tru…` -> `Fals…`
+- **changed-shape** `/login` [neutral, stable]: hash: `44e577065905…` -> `03ee744ed718…`; helpHash: `d66f7b7dd1…` -> `None…`; objectKeys: `['execute', 'help', 'name', 'schedulable']…` -> `None…`
+- **changed-shape** `/logout` [neutral, stable]: hash: `69eda7daa277…` -> `c534895340d3…`; helpHash: `85aca4da48…` -> `None…`; objectKeys: `['execute', 'help', 'name', 'schedulable']…` -> `None…`
+- **changed-shape** `/lsp` [neutral, stable]: hash: `67d36f7a7337…` -> `a1de67ddc27d…`; helpHash: `63c1878b8b…` -> `None…`; objectKeys: `['args', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/mcp` [neutral, stable]: hash: `1b52d8f87002…` -> `91091bf756ea…`; helpHash: `b56e9145fb…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'args', 'details', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/memory` [neutral, stable]: hash: `879dea73d191…` -> `3d601eb7bf39…`; inBundle: `Tru…` -> `Fals…`
+- **changed-shape** `/move` [neutral, stable]: hash: `9b2d4b922e50…` -> `ca46fdac568d…`; helpHash: `b9ff1ca481…` -> `None…`; objectKeys: `['args', 'details', 'execute', 'help', 'name', 'preserveMultilineInput', 'schedulable', 'switchesSessionDirectory']…` -> `None…`
+- **changed-shape** `/new` [neutral, stable]: hash: `4e4ac0b7e08c…` -> `9885c86a914d…`; helpHash: `beae8c136b…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'args', 'execute', 'help', 'name', 'preserveMultilineInput', 'schedulable', 'switchesForegroundSession']…` -> `None…`
+- **changed-shape** `/plugin` [neutral, stable]: hash: `9a8dd000dd8b…` -> `bd142db57933…`; helpHash: `246f17e1e…` -> `Non…`; objectKeys: `['allowDuringAgentExecution', 'args', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/pr` [neutral, stable]: hash: `8cf038e71957…` -> `912adc0da3fb…`; helpHash: `280c98b60f…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'args', 'execute', 'help', 'name', 'schedulable']…` -> `None…`
+- **changed-shape** `/refine` [neutral, stable]: hash: `ae96ef4a49…` -> `6c2a9ed70e…`; helpHash: `7ea7632907…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'args', 'execute', 'help', 'name', 'preserveMultilineInput', 'schedulable']…` -> `None…`
+- **changed-shape** `/remote` [neutral, stable]: hash: `bae514cbb513…` -> `e8f9e9ec7da8…`; helpHash: `26987eef03…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'args', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/rename` [neutral, stable]: hash: `ea90f26b7498…` -> `ef7f8b465c34…`; helpHash: `a4ff3ddc2b…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'args', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/reset-allowed-tools` [neutral, stable]: hash: `f873770034c8…` -> `9aa303f4d8a9…`; helpHash: `4cb2c33920…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/restart` [neutral, stable]: hash: `d2bcadbf75f7…` -> `22458633eac6…`; helpHash: `6d01532ba2…` -> `None…`; objectKeys: `['args', 'execute', 'help', 'name', 'schedulable']…` -> `None…`
+- **changed-shape** `/resume` [neutral, stable]: aliases: `['/continue'…` -> `[…`; hash: `a7aebfccfed3…` -> `9dd0474a50de…`; helpHash: `50118b800f…` -> `None…`; objectKeys: `['aliases', 'args', 'execute', 'help', 'name', 'schedulable', 'switchesForegroundSession']…` -> `None…`
+- **changed-shape** `/review` [neutral, stable]: hash: `120f4ed2231a…` -> `f4bca2ad82eb…`; inBundle: `Tru…` -> `Fals…`
+- **changed-shape** `/rewind` [neutral, stable]: hash: `bf4f3c055bc7…` -> `e02b1b5ac296…`; inBundle: `Tru…` -> `Fals…`
+- **changed-shape** `/rubber-duck` [neutral, stable]: hash: `8304d7baf710…` -> `9de967fee018…`; inBundle: `Tru…` -> `Fals…`
+- **changed-shape** `/sandbox` [neutral, stable]: hash: `fb3677c4c3d3…` -> `f5c7b2b81148…`; helpHash: `5de262e90…` -> `Non…`; objectKeys: `['allowDuringAgentExecution', 'args', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/search` [neutral, stable]: hash: `6481ba075506…` -> `63bdc97c4410…`; helpHash: `2c53ba78f7…` -> `None…`; objectKeys: `['aliases', 'allowDuringAgentExecution', 'args', 'execute', 'experimental', 'help', 'name']…` -> `None…`
+- **changed-shape** `/security-review` [neutral, stable]: hash: `316df44bca5f…` -> `c2c7542a9259…`; inBundle: `Tru…` -> `Fals…`
+- **changed-shape** `/session` [neutral, stable]: hash: `9342199e132…` -> `cae78772e41…`; helpHash: `dcbeaed2b8…` -> `None…`; objectKeys: `['aliases', 'allowDuringAgentExecution', 'args', 'execute', 'help', 'name']…` -> `None…`
+- **removed** `/sessions` [breaking, observed]: `undocumented`
+- **changed-shape** `/settings` [neutral, stable]: hash: `6c9164a0eba7…` -> `e55419e32ec6…`; helpHash: `20f9c94a22…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'args', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/share` [neutral, stable]: aliases: `['/export'…` -> `[…`; hash: `d9e392343dc4…` -> `b25d2986d817…`; helpHash: `07f6cb67a…` -> `Non…`; objectKeys: `['aliases', 'args', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/sidekicks` [neutral, observed]: hash: `f679de5dd0f4…` -> `1d992074b3c0…`; helpHash: `791d10d547…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'execute', 'help', 'name', 'staffOnly']…` -> `None…`
+- **changed-shape** `/skills` [neutral, stable]: aliases: `['/skill'…` -> `[…`; hash: `073493ee20de…` -> `c6d9e03645e4…`; helpHash: `de61cfbfba…` -> `None…`; objectKeys: `['aliases', 'args', 'details', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/statusline` [neutral, stable]: aliases: `['/footer'…` -> `[…`; hash: `c5b8920fc7fd…` -> `ce6d726c12c9…`; helpHash: `f93f45dc32…` -> `None…`; objectKeys: `['aliases', 'allowDuringAgentExecution', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/streamer-mode` [neutral, observed]: aliases: `['/on-air'…` -> `[…`; hash: `7335e6d20c63…` -> `1d992074b3c0…`; helpHash: `6e5b6b1505…` -> `None…`; objectKeys: `['aliases', 'allowDuringAgentExecution', 'execute', 'help', 'name', 'staffOnly']…` -> `None…`
+- **changed-shape** `/subagents` [neutral, stable]: aliases: `['/agents'…` -> `[…`; hash: `e95588044d90…` -> `d86ff3b11e45…`; helpHash: `8069128522…` -> `None…`; objectKeys: `['aliases', 'allowDuringAgentExecution', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/tasks` [neutral, stable]: hash: `f95b6d3f9a86…` -> `60e66a15fd3b…`; helpHash: `cfcc2e92b4…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'details', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/terminal-setup` [neutral, stable]: hash: `637103269855…` -> `c3882afe0456…`; helpHash: `c12a61fd67…` -> `None…`; objectKeys: `['execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/theme` [neutral, stable]: hash: `8e289d678b63…` -> `f970905e09ab…`; helpHash: `70dedeee7c…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'args', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/tuikit` [neutral, observed]: hash: `34d8ffc2fea8…` -> `1d992074b3c0…`; helpHash: `da43bd6726…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'args', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/undo` [neutral, observed]: hash: `f21eb0c54af1…` -> `1d992074b3c0…`; helpHash: `558eea3e0…` -> `Non…`; objectKeys: `['aliases', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/update` [neutral, stable]: aliases: `['/upgrade'…` -> `[…`; hash: `9e8985c1b28f…` -> `a29189f29a15…`; helpHash: `c88716a0c6…` -> `None…`; objectKeys: `['aliases', 'args', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/usage` [neutral, stable]: hash: `c1b2cc465c6e…` -> `4d7ce869bbcd…`; helpHash: `03a963a2f9…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/user` [neutral, stable]: hash: `5693fdddc519…` -> `a05cbe3aa4f2…`; helpHash: `72389a1862…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'args', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/version` [neutral, stable]: hash: `77470ebf1b49…` -> `03fc9f7482b1…`; helpHash: `45356e3cf9…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/vim` [neutral, stable]: hash: `213f860c9c00…` -> `c50de73538d8…`; helpHash: `acb5aa7647…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'details', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/voice` [neutral, stable]: hash: `b3e84a559130…` -> `d00c87d15623…`; helpHash: `b691769473…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'args', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/workflows` [neutral, observed]: hash: `c317aea7932e…` -> `1d992074b3c0…`; helpHash: `a9ee372b47…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'execute', 'help', 'name']…` -> `None…`
+- **changed-shape** `/worktree` [neutral, stable]: hash: `5b076ec0e85a…` -> `3b31e22bc020…`; helpHash: `f187939223…` -> `None…`; objectKeys: `['allowDuringAgentExecution', 'args', 'completionDescription', 'execute', 'help', 'name', 'preserveMultilineInput', 'schedulable', 'switchesSessionDirectory']…` -> `None…`
+
+## builtinAgents (2)
+- **changed-shape** `agent:research` [additive, observed]: @model +[] -[]
+- **removed** `agent:task` [breaking, observed]
+
+## builtinSkills (2)
+- **changed-shape** `discover-resources` [neutral, observed]: @contentHash: `815b8609625…` -> `e1bfb66491a…`; @descHash: `286becf7dc…` -> `7dbc9121fe…`
+- **changed-shape** `pr-stack` [neutral, observed]: @contentHash: `0f9bdf3fe18b…` -> `ff13b6bda873…`
+
+## configKeys (30)
+- **changed-shape** `effortLevel` [neutral, stable]: @descHash: `4399a86f51…` -> `b523a58205…`
+- **changed-shape** `memory` [neutral, stable]: @descHash: `b749224b2…` -> `2d18947fd…`
+- **changed-shape** `model` [neutral, stable]: @descHash: `36bcbaffdc…` -> `9f1e534f82…`
+- **changed-shape** `permissions.disableBypassPermissionsMode` [neutral, stable]: @descHash: `2811e77505…` -> `79ef99c478…`
+- **added** `programmaticToolCalling` [additive, stable]: `setting`
+- **added** `reasoningSummary` [additive, stable]: `setting`
+- **changed-shape** `sandbox.userPolicy.filesystem.deniedPaths` [neutral, stable]: @descHash: `d7c38e1c6e…` -> `682bcffcd3…`
+- **added** `sandbox.userPolicy.filesystem.platforms.linux.deniedPaths` [additive, stable]: `setting`
+- **added** `sandbox.userPolicy.filesystem.platforms.linux.enumeratePaths` [additive, stable]: `setting`
+- **added** `sandbox.userPolicy.filesystem.platforms.linux.readonlyPaths` [additive, stable]: `setting`
+- **added** `sandbox.userPolicy.filesystem.platforms.linux.readwritePaths` [additive, stable]: `setting`
+- **added** `sandbox.userPolicy.filesystem.platforms.macos.deniedPaths` [additive, stable]: `setting`
+- **added** `sandbox.userPolicy.filesystem.platforms.macos.enumeratePaths` [additive, stable]: `setting`
+- **added** `sandbox.userPolicy.filesystem.platforms.macos.readonlyPaths` [additive, stable]: `setting`
+- **added** `sandbox.userPolicy.filesystem.platforms.macos.readwritePaths` [additive, stable]: `setting`
+- **added** `sandbox.userPolicy.filesystem.platforms.windows.deniedPaths` [additive, stable]: `setting`
+- **added** `sandbox.userPolicy.filesystem.platforms.windows.enumeratePaths` [additive, stable]: `setting`
+- **added** `sandbox.userPolicy.filesystem.platforms.windows.readonlyPaths` [additive, stable]: `setting`
+- **added** `sandbox.userPolicy.filesystem.platforms.windows.readwritePaths` [additive, stable]: `setting`
+- **changed-shape** `sandbox.userPolicy.seatbelt.extraMachLookups` [neutral, stable]: @descHash: `2ec9c6daad…` -> `0e15b31488…`
+- **added** `sandbox.userPolicy.seatbelt.extraMachRegisters` [additive, stable]: `setting`
+- **added** `sessionDirectoryTool` [additive, stable]: `setting`
+- **added** `transparentBackground` [additive, stable]: `setting`
+- **added** `voice.language` [additive, stable]: `setting`
+- **changed-shape** `workflows.defaultLimits.maxAiCredits` [neutral, stable]: @descHash: `cfd4eccf04…` -> `f8ae75d5da…`
+- **changed-shape** `workflows.defaultLimits.maxConcurrentSubagents` [neutral, stable]: @descHash: `0c1f0aab…` -> `62ac74a0…`
+- **changed-shape** `workflows.defaultLimits.maxTotalSubagents` [neutral, stable]: @descHash: `7b272003b3…` -> `a7e3af5562…`
+- **changed-shape** `workflows.defaultLimits.timeoutSeconds` [neutral, stable]: @descHash: `55f72a78f9…` -> `d563f7493a…`
+- **changed-shape** `workflows.logPhaseNames` [neutral, stable]: @descHash: `c0b3497a53…` -> `a7145f57ac…`
+- **changed-shape** `workflows.maxConcurrentRuns` [neutral, stable]: @descHash: `92643c170b…` -> `0fb216f3c0…`
+
+## envVars (38)
+- **changed-shape** `COPILOT_BACKGROUND_COMPACTION_THRESHOLD` [neutral, observed]: @descHash: `bda2d17c1a…` -> `444853f93f…`
+- **added** `COPILOT_BLIND_MODEL_LABEL` [additive, observed]: `env`
+- **changed-shape** `COPILOT_BUFFER_EXHAUSTION_THRESHOLD` [neutral, observed]: @descHash: `c84c34cb1d…` -> `ce0ba4e9e0…`
+- **removed** `COPILOT_CAFE_METRICS_URL` [neutral, internal]: `env`
+- **added** `COPILOT_CLI_POLICY_HELPER_DIAGNOSTICS` [additive, observed]: `env`
+- **changed-shape** `COPILOT_CUSTOM_INSTRUCTIONS_DIRS` [breaking, observed]: @sources +[] -['js']
+- **added** `COPILOT_EDITORVISUALEDITOR` [neutral, internal]: `env`
+- **removed** `COPILOT_EDITORVISUALEDITORSHELL` [neutral, internal]: `env`
+- **removed** `COPILOT_FEEDBACK_API_URL` [breaking, observed]: `env`
+- **changed-shape** `COPILOT_GH_HOST` [breaking, observed]: @sources +[] -['js']
+- **removed** `COPILOT_HMAC_KEY` [breaking, observed]: `env`
+- **removed** `COPILOT_INSTALLATION_TELEMETRY` [breaking, observed]: `env`
+- **changed-shape** `COPILOT_MODEL_FAMILY` [breaking, observed]: @sources +[] -['native']
+- **removed** `COPILOT_NATIVE_HTTP_TIMEOUT_MS` [neutral, internal]: `env`
+- **changed-shape** `COPILOT_NOTIFICATION_BATCH_MAX_WAIT_SECONDS` [neutral, observed]: @descHash: `7929adb222…` -> `c315656ee3…`
+- **added** `COPILOT_OSC7577_OWNER_PID` [additive, observed]: `env`
+- **added** `COPILOT_OTEL_FILE_EXPORTER_MAX_BYTES` [additive, observed]: `env`
+- **changed-shape** `COPILOT_PROCESS_LOG_FILE` [additive, observed]: @sources +['native'] -[]
+- **added** `COPILOT_PROTECTED_PGIDS` [neutral, internal]: `env`
+- **added** `COPILOT_PROTECTED_PIDS` [neutral, internal]: `env`
+- **changed-shape** `COPILOT_PROVIDER_GHES_HOST` [additive, observed]: @sources +['native'] -[]
+- **added** `COPILOT_SDK_AUTH_TOKEN` [neutral, internal]: `env`
+- **added** `COPILOT_SERVER_TO_SERVER_TRACKING_ID` [additive, observed]: `env`
+- **changed-shape** `COPILOT_SUBCONSCIOUS` [breaking, observed]: @sources +[] -['native']
+- **changed-shape** `COPILOT_TELEMETRY_DISABLED` [breaking, observed]: @sources +[] -['js']
+- **added** `COPILOT_TEST_AUTOPILOT_SANDBOX_DISABLE_FAILURE_ONCE_FILE` [additive, observed]: `env`
+- **removed** `COPILOT_TEST_EXTENSION_RELOAD_COMPLETE_FILE` [breaking, observed]: `env`
+- **removed** `COPILOT_TEST_INITIAL_EXTENSION_CONFIGURE_RETURN_RELEASE_FILE` [breaking, observed]: `env`
+- **removed** `COPILOT_TEST_INITIAL_EXTENSION_START_RELEASE_FILE` [breaking, observed]: `env`
+- **added** `COPILOT_TEST_SUBMISSION_ORDERING_CHECK_FILE` [additive, observed]: `env`
+- **added** `COPILOT_TEST_SUBMISSION_PREPARATION_GATE_FILE` [additive, observed]: `env`
+- **changed-shape** `GH_HOST` [breaking, observed]: @sources +[] -['js']
+- **added** `GH_REPO` [neutral, internal]: `env`
+- **changed-shape** `GITHUB_ASKPASS` [neutral, internal]: @sources +[] -['js']; @stability: `observed…` -> `internal…`
+- **removed** `GITHUB_COPILOT_API_TOKEN` [breaking, observed]: `env`
+- **changed-shape** `GITHUB_IQ_ENABLED` [additive, observed]: @sources +['native'] -[]
+- **removed** `GITHUB_MCP_SERVER_TOKEN` [breaking, observed]: `env`
+- **added** `OSC7577_TOKEN` [additive, observed]: `env`
+
+## helpFlags (19)
+- **changed-shape** `--assisted-approval` [neutral, stable]: @descHash: `0d885557e3…` -> `1de8394c4e…`
+- **changed-shape** `--bash-env` [neutral, stable]: @descHash: `bf82301ea9…` -> `8313bcff13…`
+- **added** `--blind` [additive, stable]: `boolean`
+- **changed-shape** `--continue` [neutral, stable]: @descHash: `1ff43e61e9…` -> `3cf0d8db83…`
+- **changed-shape** `--decision` [neutral, stable]: @descHash: `1b84f570e8…` -> `704d186449…`
+- **changed-shape** `--experimental` [neutral, stable]: @descHash: `8c8fd4e4fb…` -> `5442a79960…`
+- **added** `--extension-preload` [additive, stable]: `<file>`
+- **changed-shape** `--extension-sdk-path` [neutral, stable]: @descHash: `b3ff1f2c13…` -> `e901598004…`
+- **changed-shape** `--mouse` [neutral, stable]: @descHash: `6712eb2170…` -> `dfa30455ec…`
+- **changed-shape** `--no-bash-env` [neutral, stable]: @descHash: `eafecbd56f…` -> `966d21c3b0…`
+- **changed-shape** `--no-experimental` [neutral, stable]: @descHash: `b50a253c29…` -> `52637562d7…`
+- **changed-shape** `--no-mouse` [neutral, stable]: @descHash: `b3679e627d…` -> `e15abaa767…`
+- **added** `sessions list --cwd` [additive, stable]: `<path>`
+- **added** `sessions list --help` [additive, stable]: `boolean`
+- **added** `sessions list --json` [additive, stable]: `boolean`
+- **added** `sessions list --limit` [additive, stable]: `<N>`
+- **added** `sessions list --local` [additive, stable]: `boolean`
+- **added** `sessions list --remote` [additive, stable]: `boolean`
+- **added** `sessions list --repo` [additive, stable]: `<owner/name>`
+
+## helpSubcommands (1)
+- **added** `sessions list` [additive, stable]: `command`
+
+## helpTopics (15)
+- **changed-shape** `acp` [neutral, stable]: @contentHash: `23592358bc…` -> `647f112c94…`
+- **added** `agents` [additive, stable]
+- **changed-shape** `config` [neutral, stable]: @contentHash: `96e719c62c…` -> `a961260c2f…`
+- **changed-shape** `environment` [neutral, stable]: @contentHash: `2514b9ddda…` -> `7ae714a3a6…`
+- **changed-shape** `extensions` [neutral, stable]: @contentHash: `f621c2536c…` -> `d8d3acd629…`
+- **changed-shape** `input` [neutral, stable]: @contentHash: `51fd50cad9…` -> `21b6e30cb1…`
+- **changed-shape** `limits` [neutral, stable]: @contentHash: `e6705fce63…` -> `352769f165…`
+- **changed-shape** `mcp` [neutral, stable]: @contentHash: `13012ccec0…` -> `a05d99d15c…`
+- **changed-shape** `monitoring` [neutral, stable]: @contentHash: `e089aee4ff…` -> `9b84e151eb…`
+- **changed-shape** `parallel-work` [neutral, stable]: @contentHash: `81828694d0…` -> `478155a2e6…`
+- **changed-shape** `permissions` [neutral, stable]: @contentHash: `3f25b22a18…` -> `e93e3b2a87…`
+- **changed-shape** `providers` [neutral, stable]: @contentHash: `ad4ed5c787…` -> `6809a34620…`
+- **changed-shape** `sandbox` [neutral, stable]: @contentHash: `7b3e8095a…` -> `82cdf0bdd…`
+- **changed-shape** `sessions` [neutral, stable]: @contentHash: `62b66a9871…` -> `bdcfe10e92…`
+- **changed-shape** `timeline` [neutral, stable]: @contentHash: `08bd8cbfe7…` -> `2ec94b7f23…`
+
+## nativeToolSchemas (18)
+- **removed** `Blocks` [neutral, internal]
+- **added** `Blocks/custom/name/function/name` [neutral, internal] (limit, pattern)
+- **added** `Call deferred tool` [neutral, internal] (arguments, name)
+- **added** `Change session directory` [neutral, internal] (path)
+- **changed-shape** `Editing file` [neutral, internal]: @descHash: `6572fb59c5…` -> `15947cfa89…`; @mentions +['new_str', 'old_str'] -[]
+- **removed** `List shells` [neutral, internal]
+- **removed** `Manage session checkpoint artifacts` [neutral, internal]
+- **changed-shape** `Run program` [neutral, internal]: +description
+- **added** `Search tools #2` [neutral, internal] (limit, pattern)
+- **added** `Stop shell` [neutral, internal] ()
+- **removed** `Versionfewer elements in array` [neutral, internal]
+- **changed-shape** `params(-A,-B,-C,-i,-n,glob,head_limit,multiline,output_mode,paths,pattern,type)` [neutral, internal]: @descHash: `ac84b0c675…` -> `b9a9ac3abf…`; @mentions: `['edit']…` -> `None…`
+- **added** `params(content,destination,expected_revision,operation,path,recursive)` [neutral, internal] (content, destination, expected_revision, operation, path, recursive)
+- **changed-shape** `params(name)` [neutral, internal]: @descHash: `63e213c363…` -> `4839a4d54b…`; @mentions: `['run_program']…` -> `None…`
+- **added** `params(paths,pattern)` [neutral, internal] (paths, pattern)
+- **changed-shape** `params(query,repo)` [neutral, internal]: @descHash: `e7dd70ddb9…` -> `9dbcb34d95…`; @mentions +['repo'] -['model']
+- **changed-shape** `params(query,repo) #2` [neutral, internal]: @descHash: `90fe54721c…` -> `0b92bf02f8…`; @mentions: `None…` -> `['model']…`
+- **added** `params(query,repo) #3` [neutral, internal] (query, repo)
+
+## package (3)
+- **changed-shape** `buildMetadata` [neutral, stable]: @value: `{'gitCommit': '24482e5a…` -> `{'gitCommit': 'ab9eb1fe…`
+- **changed-shape** `optionalDependencies` [neutral, stable]: @value: `{'@github/copilot-darwin-arm64': '1.0.118', '@github/copilot-darwin-x64': '1.0.118', '@github/copilot-linux-arm64': '1.0.118', '@github/copilot-linux-x64': '1.0…` -> `{'@github/copilot-darwin-arm64': '1.0.127', '@github/copilot-darwin-x64': '1.0.127', '@github/copilot-linux-arm64': '1.0.127', '@github/copilot-linux-x64': '1.0.127', '@github/copilot-linuxmusl-arm64'…`
+- **changed-shape** `version` [neutral, stable]: @value: `1.0.118…` -> `1.0.127…`
+
+## plugins (2)
+- **changed-shape** `browser-use` [breaking, observed]: @fileCount: `20…` -> `18…`; @hookEvents +[] -['agentStop', 'preMcpToolCall']; @version: `0.2.1…` -> `0.4.0…`
+- **changed-shape** `computer-use` [neutral, observed]: @version: `0.1.97…` -> `0.1.102…`
+
+## rpcMethods (152)
+- **added** `account.authChanged` [neutral, internal] (AccountAuthChangedNotification: )
+- **added** `account.authProvider.list` [additive, experimental] ()
+- **added** `account.authenticate.advance` [additive, experimental] (AccountAuthenticateAdvanceRequest: allowPlaintext, flowId)
+- **added** `account.authenticate.begin` [additive, experimental] (AccountAuthenticateBeginRequest: )
+- **added** `account.authenticate.cancel` [additive, experimental] (AccountAuthenticateFlow: flowId)
+- **removed** `account.deviceCodeLogin.advance` [neutral, internal]
+- **removed** `account.deviceCodeLogin.begin` [neutral, internal]
+- **removed** `account.deviceCodeLogin.cancel` [neutral, internal]
+- **removed** `account.deviceCodeLogin.openBrowser` [neutral, internal]
+- **changed-shape** `account.getGitHubApiUrlIfAuthenticated` [neutral, internal]: @descHash: `3bd14562e1…` -> `2eb0eeafab…`; @typeName: `None…` -> `AccountCredentialSessionRequest…`
+- **changed-shape** `account.getRelayBootstrapConfig` [neutral, internal]: @descHash: `911c6fb561…` -> `1b6fbe80fe…`; @typeName: `None…` -> `AccountCredentialSessionRequest…`
+- **added** `account.list` [additive, experimental] ()
+- **changed-shape** `account.logout` [neutral, experimental]: +accountId; ~authInfo; @result: `AccountLogoutResult…` -> `null…`
+- **added** `account.resolveCurrentState` [neutral, internal] ()
+- **added** `account.webReauthorize.advance` [neutral, internal] (AccountWebReauthorizeAdvanceRequest: )
+- **added** `account.webReauthorize.begin` [neutral, internal] (AccountWebReauthorizeBeginRequest: )
+- **added** `account.webReauthorize.cancel` [neutral, internal] (AccountWebReauthorizeRequest: )
+- **added** `account.webReauthorize.openBrowser` [neutral, internal] (AccountWebReauthorizeRequest: )
+- **added** `agents.parseMarkdown` [neutral, internal] (AgentsParseMarkdownRequest: )
+- **changed-shape** `ahp.connections.create` [neutral, internal]: +sessionId; @descHash: `b78febef33…` -> `5fbbacdd3b…`
+- **added** `catalog.releaseHandles` [neutral, internal] (CatalogReleaseHandlesRequest: )
+- **added** `cloudTasks.assembleSessionEvents` [neutral, internal] (CloudTasksAssembleSessionEventsParams: )
+- **added** `cloudTasks.buildSessionMetadata` [neutral, internal] (CloudTasksBuildSessionMetadataParams: )
+- **added** `cloudTasks.lookupCloudHistoryId` [neutral, internal] (CloudTasksLookupCloudHistoryIdParams: )
+- **added** `cloudTasks.planSessionLogs` [neutral, internal] (CloudTasksPlanSessionLogsParams: )
+- **added** `cloudTasks.replaySessionEvents` [neutral, internal] (CloudTasksReplaySessionEventsParams: )
+- **added** `cloudTasks.resolveResumeTarget` [neutral, internal] (CloudTasksResolveResumeTargetParams: )
+- **added** `cloudTasks.resolveSessionFacets` [neutral, internal] (CloudTasksResolveSessionFacetsParams: )
+- **added** `debug.collectLogsForHost` [neutral, internal] (DebugCollectLogsForHostRequest: )
+- **added** `extensions.beginProcessShutdown` [neutral, internal] ()
+- **added** `feedback.upload.getConfiguration` [neutral, internal] ()
+- **added** `feedback.upload.startForAccount` [neutral, internal] (FeedbackUploadStartForAccountRequest: )
+- **added** `hooks.listResources` [neutral, internal] (HooksListResourcesRequest: )
+- **changed-shape** `host.configureSessionDefaults` [neutral, internal]: +additionalEnvVarNamesToFilterFromShellsAndMcp; +expectManagedMcpPolicy; +powerShellPromptPrewarm; +useCliSessionCapabilities
+- **added** `host.events.flush` [neutral, internal] ()
+- **changed-shape** `host.setForegroundSession` [neutral, internal]: @descHash: `57576a125e…` -> `e064161bac…`; @result: `null…` -> `HostSetForegroundSessionResult…`
+- **changed-shape** `host.start` [additive, experimental]: +homeWorkingRoots; +workspaces
+- **changed-shape** `llmInference.httpRequestStart` [additive, experimental]: +traceparent; +tracestate
+- **added** `logging.file.ahpPath` [neutral, internal] (FileLogResource: logId)
+- **added** `logging.runtime.forward` [neutral, internal] (RuntimeLogForwardRequest: )
+- **added** `mcp.registry.filterConfig` [neutral, internal] (McpRegistryFilterConfigRequest: )
+- **added** `mcp.registry.resolvePolicy` [neutral, internal] (McpRegistryResolvePolicyRequest: )
+- **added** `models.hostAutoAvailability` [neutral, internal] (ModelHostAutoAvailabilityRequest: )
+- **added** `models.resolveHeadlessConfiguration` [neutral, internal] (ModelsResolveHeadlessConfigurationRequest: )
+- **added** `models.resolveSelection` [neutral, internal] (ModelResolveSelectionRequest: autoAvailable, cliModel, current, environment, gptDefaultEnabled, isStaff, models, providerContextId, providerDiscoveredModelIds, sessionModelOverride, settings)
+- **added** `models.resolveStartupConfiguration` [neutral, internal] (ModelsResolveStartupConfigurationRequest: )
+- **changed-shape** `plugins.builtin.set` [additive, experimental]: +requireLaunchApproval
+- **added** `providers.resolveContext` [neutral, internal] (ProviderContextResolveRequest: )
+- **added** `runtimeHost.drainSessionTelemetry` [neutral, internal] (HostRetainSessionRequest: )
+- **added** `sandbox.checkRequirements` [additive, experimental] ()
+- **changed-shape** `sandbox.settings.update` [neutral, internal]: +filesystemEdits; +validationSessionId
+- **added** `sandbox.verifyRequirements` [additive, experimental] ()
+- **added** `session.account.getActive` [additive, experimental] (sessionId)
+- **added** `session.account.lastErrors` [additive, experimental] (sessionId)
+- **added** `session.account.logout` [additive, experimental] (sessionId)
+- **added** `session.account.setActive` [additive, experimental] (accountId, sessionId)
+- **removed** `session.accounts.getActive` [breaking, experimental]
+- **removed** `session.accounts.lastErrors` [breaking, experimental]
+- **removed** `session.accounts.list` [breaking, experimental]
+- **removed** `session.accounts.login.advance` [breaking, experimental]
+- **removed** `session.accounts.login.begin` [breaking, experimental]
+- **removed** `session.accounts.login.cancel` [breaking, experimental]
+- **removed** `session.accounts.logout` [breaking, experimental]
+- **removed** `session.accounts.setCredentials` [breaking, experimental]
+- **removed** `session.accounts.switchActive` [breaking, experimental]
+- **added** `session.agent.cancelMetadataGeneration` [neutral, internal] (generationId, sessionId)
+- **added** `session.agent.getAvailableSnapshot` [neutral, internal] (sessionId)
+- **added** `session.agent.getMetadataGenerationResult` [neutral, internal] (generationId, sessionId)
+- **added** `session.agent.startMetadataGeneration` [neutral, internal] (availableModels, description, sessionId)
+- **removed** `session.authProviders.list` [breaking, experimental]
+- **added** `session.capabilities.getLocal` [neutral, internal] (sessionId)
+- **added** `session.connectors.gitHubCliAuthorization.abandon` [neutral, internal] (flowId, sessionId)
+- **added** `session.connectors.gitHubCliAuthorization.apply` [neutral, internal] (flowId, sessionId)
+- **added** `session.connectors.gitHubCliAuthorization.begin` [neutral, internal] (selectionId, sessionId)
+- **added** `session.connectors.gitHubCliAuthorization.cancel` [neutral, internal] (flowId, sessionId)
+- **added** `session.connectors.gitHubCliAuthorization.complete` [neutral, internal] (flowId, sessionId)
+- **added** `session.connectors.gitHubCliAuthorization.readOutput` [neutral, internal] (flowId, sessionId)
+- **added** `session.customizations.getPolicy` [neutral, internal] (sessionId)
+- **added** `session.eventLog.evict` [additive, experimental] (sessionId)
+- **changed-shape** `session.extensions.reconcile` [breaking, experimental]: -sessionId
+- **changed-shape** `session.extensions.reload` [breaking, experimental]: -sessionId
+- **added** `session.gitHubAuth.applyCurrentState` [neutral, internal] (sessionId)
+- **added** `session.gitHubAuth.applySelection` [neutral, internal] (selectionId, sessionId, sourceSessionId)
+- **added** `session.gitHubAuth.clearCredentials` [neutral, internal] (sessionId)
+- **removed** `session.gitHubAuth.lastAuthErrors` [neutral, internal]
+- **removed** `session.gitHubAuth.logout` [neutral, internal]
+- **changed-shape** `session.gitHubAuth.refreshCopilotUser` [neutral, internal]: +apply; +host; +userAgent; @descHash: `ea3b98972e…` -> `8babda093c…`; @result: `SessionAuthInfo…` -> `SessionGitHubAuthRefreshCopilotUser…`
+- **added** `session.gitHubAuth.waitForStaffModeActivation` [neutral, internal] (sessionId)
+- **added** `session.history.disableFileChangeTracking` [neutral, internal] (sessionId)
+- **added** `session.history.enableFileChangeTracking` [neutral, internal] (sessionId)
+- **added** `session.history.getChatMessages` [neutral, internal] (outputDir, pathSeparator, sessionId)
+- **added** `session.history.wasFileChangeTrackingActive` [neutral, internal] (sessionId)
+- **added** `session.host.getCallbackFileSinks` [neutral, internal] (sessionId)
+- **added** `session.managedSettings.emitResolvedSnapshot` [neutral, internal] (sessionId)
+- **added** `session.mcp.getConfigState` [neutral, internal] (awaitReload, sessionId)
+- **added** `session.mcp.getThirdPartyPolicy` [additive, experimental] (sessionId)
+- **changed-shape** `session.mcp.oauth.authenticate` [neutral, internal]: +configuredScope; +serverName
+- **added** `session.memoryPressure.finishCompaction` [neutral, internal] (attempt, failureKind, outcome, sessionId)
+- **added** `session.memoryPressure.reportRelief` [neutral, internal] (outcome, releasedCount, sessionId)
+- **added** `session.memoryPressure.respond` [neutral, internal] (criticalPressure, sessionId)
+- **added** `session.metadata.getLiveMetadata` [neutral, internal] (sessionId)
+- **added** `session.model.applyRequestedSessionLimits` [neutral, internal] (maxAiCredits, sessionId)
+- **added** `session.model.claimStartupDeprecationWarnings` [neutral, internal] (sessionId)
+- **changed-shape** `session.model.clearStartupSeed` [neutral, internal]: +configProviderId; +gptDefaultModelEnabled; +isStaff; +sessionModelOverride; @descHash: `e08401d4cf…` -> `14a3dbec9e…`
+- **added** `session.model.enablePolicy` [neutral, internal] (modelId, sessionId)
+- **added** `session.model.getComplementaryCritic` [neutral, internal] (sessionId)
+- **changed-shape** `session.model.getCurrent` [breaking, experimental]: -sessionId
+- **added** `session.model.getProviderReasoningDefault` [neutral, internal] (agentModel, altProvidersEnabled, modelFamily, providerConfigured, sessionId)
+- **added** `session.model.getRepositoryPolicy` [neutral, internal] (cwd, sessionId)
+- **changed-shape** `session.model.getSelectionPolicy` [breaking, experimental]: -sessionId
+- **added** `session.model.initializeReasoningSummaries` [neutral, internal] (persistedShowReasoning, sessionId, settingsContext)
+- **added** `session.model.isAutoAvailableForPicker` [neutral, internal] (sessionId)
+- **added** `session.model.listWatch.close` [neutral, internal] (sessionId, watchId)
+- **added** `session.model.listWatch.nextActivationStatus` [neutral, internal] (sessionId, watchId)
+- **added** `session.model.listWatch.nextOutcome` [neutral, internal] (sessionId, watchId)
+- **added** `session.model.listWatch.open` [neutral, internal] (sessionId)
+- **added** `session.model.listWatch.refresh` [neutral, internal] (expectedSelectionId, preserveExistingOnFailure, sessionId, skipCache, watchId)
+- **added** `session.model.listWatch.startCopilotFreeActivation` [neutral, internal] (sessionId, watchId)
+- **added** `session.model.listWatch.updateContext` [neutral, internal] (cliModel, providerContextId, sessionId, watchId)
+- **added** `session.model.resolveSelection` [neutral, internal] (autoAvailable, cliModel, current, environment, gptDefaultEnabled, isStaff, models, providerContextId, providerDiscoveredModelIds, sessionId, sessionModelOverride, settings)
+- **added** `session.model.setServiceTier` [additive, experimental] (serviceTier, sessionId)
+- **added** `session.nextActionPrediction.reportInteraction` [additive, experimental] (action, messageId, reason, requestId, sessionId, suggestedText, suggestionId)
+- **added** `session.nextActionPrediction.reportSessions` [additive, experimental] (sessionId, sessions)
+- **added** `session.nextActionPrediction.suggest` [additive, experimental] (sessionId)
+- **added** `session.nextActionPrediction.updateInput` [additive, experimental] (focused, inputId, length, questionId, requestId, sessionId, text, version)
+- **added** `session.permissions.checkSamplingApproval` [additive, experimental] (serverName, sessionId)
+- **changed-shape** `session.permissions.configure` [neutral, experimental]: +approveReadOnlyShellPermissionRequests; +boundTargets; +delegatedUserMessages; @descHash: `1138497f15…` -> `fee799dbbd…`
+- **added** `session.permissions.evaluateManagedDenial` [neutral, internal] (request, sessionId)
+- **added** `session.permissions.locations.checkSamplingApproval` [neutral, internal] (serverName, sessionId)
+- **added** `session.permissions.recordPreServiceDecision` [neutral, internal] (agentMode, decidedBy, permissionMode, request, result, sessionId)
+- **added** `session.permissions.setRuntimeOwnedCustomTools` [neutral, internal] (enabled, sessionId)
+- **added** `session.prAuto.start` [neutral, internal] (goal, host, instructions, number, owner, repo, sessionId)
+- **added** `session.prAuto.status` [neutral, internal] (sessionId)
+- **added** `session.prAuto.stop` [neutral, internal] (sessionId)
+- **added** `session.provider.getSelectedModelUsageStatus` [neutral, internal] (sessionId)
+- **added** `session.providers.models.listDiscovered` [additive, experimental] (sessionId)
+- **added** `session.sandbox.grantPathWithoutRerunForRequest` [additive, experimental] (decisionContext, requestId, sessionId)
+- **changed-shape** `session.sandbox.resetSessionChoices` [additive, experimental]: +expectedChoice
+- **changed-shape** `session.sendMessages` [neutral, experimental]: +sendAdmissionId; @descHash: `35eb319862…` -> `e17137d836…`
+- **changed-shape** `session.shutdown` [additive, experimental]: +recordFirst
+- **added** `session.skills.getLoadedSnapshot` [neutral, internal] (sessionId)
+- **changed-shape** `session.suspend` [breaking, experimental]: -sessionId
+- **added** `session.taskAnalytics.flushBeforeExit` [neutral, internal] (sessionId)
+- **removed** `session.tools.getBuiltinAgentFlagOverrides` [breaking, experimental]
+- **added** `sessions.forgeProposals.begin` [neutral, internal] (ForgeProposalBeginRequest: )
+- **added** `sessions.forgeProposals.binaryBefore` [neutral, internal] (ForgeProposalBinaryBeforeRequest: )
+- **added** `sessions.forgeProposals.list` [neutral, internal] (ForgeProposalListRequest: )
+- **added** `sessions.forgeProposals.transition` [neutral, internal] (ForgeProposalTransitionRequest: )
+- **added** `sessions.reserveNew` [neutral, internal] (SessionsReserveNewRequest: )
+- **added** `user.settings.loadForConfigDirJson` [neutral, internal] (UserSettingsForContextRequest: )
+- **changed-shape** `user.settings.loadRepo` [neutral, internal]: +context; +hookSourcesOnly
+- **added** `user.settings.writeAllIfUnchanged` [neutral, internal] (UserSettingsWriteAllIfUnchangedRequest: context, expectedFileText, settings)
+
+## schemaEnums (38)
+- **added** `api/AccountAuthenticateFailure` [additive, experimental]
+- **removed** `api/AuthLoginMethod` [breaking, experimental]
+- **removed** `api/AuthLoginMode` [breaking, experimental]
+- **added** `api/AuthenticateInteraction` [additive, experimental]
+- **added** `api/AuthenticateMethod` [additive, experimental]
+- **changed-shape** `api/CatalogCapability` [additive, stable]: @values +['"catalog-reference-mcp-installation"'] -[]
+- **changed-shape** `api/CatalogReferenceInstallationFailureReason` [additive, stable]: @values +['"invalid-mcp-server"', '"planning-unavailable"', '"unsupported-choice"'] -[]
+- **added** `api/CatalogReleasableHandleKind` [neutral, internal]
+- **changed-shape** `api/CatalogUnavailableReason` [additive, stable]: @values +['"policy-unavailable"'] -[]
+- **removed** `api/DecisionErrorKind` [breaking, experimental]
+- **added** `api/ExtensionHostMode` [neutral, internal]
+- **changed-shape** `api/GitHubSecretGistUseCase` [neutral, internal]: @values +['"export"'] -[]
+- **added** `api/McpRegistryPolicyFilterKind` [neutral, internal]
+- **added** `api/McpRegistryPolicyLogLevel` [neutral, internal]
+- **added** `api/McpToolIconTheme` [additive, stable]
+- **added** `api/MemoryPressureCompactionOutcome` [neutral, internal]
+- **added** `api/MemoryPressureFailureKind` [neutral, internal]
+- **added** `api/MemoryPressureRecordedOutcome` [neutral, internal]
+- **added** `api/MemoryPressureReliefOutcome` [neutral, internal]
+- **added** `api/ModelEnablePolicyResultType` [neutral, internal]
+- **added** `api/ModelListWatchActivationStatusType` [neutral, internal]
+- **added** `api/ModelListWatchOutcomeType` [neutral, internal]
+- **added** `api/NextActionInteractionAction` [additive, experimental]
+- **added** `api/PrAutoGoal` [additive, experimental]
+- **added** `api/PrAutoState` [additive, experimental]
+- **added** `api/PrAutoTransportMode` [additive, experimental]
+- **added** `api/ProtocolExternalToolBoundTarget` [additive, experimental]
+- **added** `api/SandboxExecutionTarget` [additive, stable]
+- **added** `api/SandboxPathBranch` [additive, stable]
+- **added** `api/SandboxPathListKey` [additive, stable]
+- **added** `api/SandboxRequirementFix` [additive, experimental]
+- **added** `api/SandboxRequirementKind` [additive, experimental]
+- **added** `api/SandboxRequirementStatus` [additive, experimental]
+- **added** `api/SendMessageRole` [additive, stable]
+- **added** `api/TargetProvider` [additive, experimental]
+- **added** `events/HostInstructionRole` [additive, stable]
+- **added** `events/NextActionSuggestionKind` [additive, experimental]
+- **added** `extension/ProtocolExternalToolBoundTarget` [additive, experimental]
+
+## schemaTypes (366)
+- **changed-shape** `api/Account` [breaking, experimental]: -active; -switchable
+- **changed-shape** `api/AccountAllUsers` [neutral, stable]: ~authInfo
+- **added** `api/AccountAuthChangedNotification` [neutral, internal] (authInfo, selectionId)
+- **added** `api/AccountAuthenticateAdvanceRequest` [additive, experimental] (allowPlaintext, flowId)
+- **added** `api/AccountAuthenticateBeginRequest` [additive, experimental]
+- **added** `api/AccountAuthenticateFlow` [additive, experimental] (flowId)
+- **added** `api/AccountAuthenticateStep` [additive, experimental]
+- **added** `api/AccountCredentialSessionRequest` [neutral, internal] (sessionId)
+- **removed** `api/AccountDeviceCodeLoginAdvanceRequest` [breaking, stable]
+- **removed** `api/AccountDeviceCodeLoginBeginRequest` [breaking, stable]
+- **removed** `api/AccountDeviceCodeLoginRequest` [breaking, stable]
+- **added** `api/AccountGetActiveResult` [additive, experimental]
+- **changed-shape** `api/AccountGetCurrentAuthResult` [neutral, stable]: ~authInfo
+- **changed-shape** `api/AccountGetQuotaRequest` [neutral, stable]: @alias: `any | { …` -> `any | { accountId?: string; …`
+- **changed-shape** `api/AccountGetWebUrlRequest` [neutral, internal]: -authOwnerId
+- **added** `api/AccountList` [additive, experimental]
+- **changed-shape** `api/AccountLogoutRequest` [neutral, stable]: +accountId; ~authInfo
+- **removed** `api/AccountLogoutResult` [breaking, stable]
+- **added** `api/AccountSetActiveRequest` [additive, experimental] (accountId)
+- **added** `api/AccountWebReauthorizeAdvanceRequest` [neutral, internal] (allowPlaintext, flowId)
+- **added** `api/AccountWebReauthorizeBeginRequest` [neutral, internal] (selectionId)
+- **added** `api/AccountWebReauthorizeRequest` [neutral, internal] (flowId)
+- **removed** `api/AccountsGetActiveResult` [breaking, experimental]
+- **removed** `api/AccountsList` [breaking, experimental]
+- **removed** `api/AccountsListRequest` [breaking, experimental]
+- **removed** `api/AccountsLogoutRequest` [breaking, experimental]
+- **removed** `api/AccountsSetCredentialsRequest` [breaking, experimental]
+- **removed** `api/AccountsSwitchActiveRequest` [breaking, experimental]
+- **added** `api/AgentAvailableSnapshotResult` [neutral, internal] (agents, selectedAgent)
+- **added** `api/AgentGeneratedMetadata` [neutral, internal] (description, instructions, name)
+- **added** `api/AgentMetadataGeneration` [neutral, internal] (generationId)
+- **added** `api/AgentMetadataGenerationRequest` [neutral, internal] (generationId)
+- **added** `api/AgentMetadataGenerationResult` [neutral, internal]
+- **added** `api/AgentMetadataModel` [neutral, internal] (adaptiveThinking, billingMultiplier, family, id, name, reasoningEfforts, supportedEndpoints, vendor)
+- **added** `api/AgentStartMetadataGenerationRequest` [neutral, internal] (availableModels, description)
+- **added** `api/AgentsParseMarkdownRequest` [neutral, internal] (markdown)
+- **added** `api/AgentsParseMarkdownResult` [neutral, internal]
+- **changed-shape** `api/AhpConnectionCreateRequest` [additive, stable]: +sessionId
+- **changed-shape** `api/AhpConnectionTransport` [neutral, stable]: @alias: `…: null | string; environmentId: string; …` -> `…: null | string; environmentId: string; gitHubAccountId?: null | string; …`
+- **removed** `api/AuthLoginAdvanceRequest` [breaking, experimental]
+- **removed** `api/AuthLoginBeginRequest` [breaking, experimental]
+- **removed** `api/AuthLoginCancelRequest` [breaking, experimental]
+- **added** `api/BoundTargets` [additive, experimental] (pullRequest)
+- **added** `api/BoundTargetsUpdate` [additive, experimental] (targets)
+- **changed-shape** `api/CatalogReferenceInstallationOutcome` [neutral, stable]: @alias: `{ kind: "…` -> `{ kind: "mcp-install-planned"; plan: McpInstallPlan; source: McpServerCardReference } | { kind: "…`
+- **added** `api/CatalogReleasableHandle` [neutral, internal] (handle, kind)
+- **added** `api/CatalogReleaseHandlesRequest` [neutral, internal] (handles)
+- **added** `api/CloudTasksAssembleSessionEventsParams` [neutral, internal] (sessions)
+- **added** `api/CloudTasksAssembleSessionEventsResult` [neutral, internal] (eventsJson)
+- **added** `api/CloudTasksBuildSessionMetadataParams` [neutral, internal] (owner, repository, task)
+- **added** `api/CloudTasksBuildSessionMetadataResult` [neutral, internal] (environmentId, metadata)
+- **added** `api/CloudTasksLookupCloudHistoryIdParams` [neutral, internal] (authContextId, authInfo, authSessionId, copilotApiUrl, integrationId, sessionId)
+- **added** `api/CloudTasksLookupCloudHistoryIdResult` [neutral, internal] (diagnostic, kind, sessionId, taskId)
+- **added** `api/CloudTasksPlanSessionLogsParams` [neutral, internal] (resourceId, sessionIds, task)
+- **added** `api/CloudTasksPlanSessionLogsResult` [neutral, internal] (debugMessage, found, sessionIds, sessionLogs, sessionName)
+- **added** `api/CloudTasksReplaySessionEventsParams` [neutral, internal] (eventsJson)
+- **added** `api/CloudTasksReplaySessionEventsResult` [neutral, internal] (events)
+- **added** `api/CloudTasksResolveResumeTargetParams` [neutral, internal] (allowEmptyCliTask, authContextId, authInfo, debugGithubApiUrl, hasRemoteSessionManager, id, ignoredLocalSessionIds, integrationId, sessionsHome, skipExactLocal, skipTaskLocal, workingDirectory)
+- **added** `api/CloudTasksResolveResumeTargetResult` [neutral, internal] (createLocal, current, diagnostic, errorKind, errorMessage, errorPayloadJson, errorStatusCode, existingMcSessionId, expected, kind, mcTaskId, metadataJson, resolvedToExisting, sessionId, sessionSource, warning)
+- **added** `api/CloudTasksResolveSessionFacetsParams` [neutral, internal] (state, task, taskType)
+- **added** `api/CloudTasksResolveSessionFacetsResult` [neutral, internal] (staleAt, state, taskType)
+- **added** `api/CloudTasksResumeWorkingDirectory` [neutral, internal] (branch, hostType, repository)
+- **added** `api/CloudTasksSessionLog` [neutral, internal] (prompt, sessionId)
+- **added** `api/CloudTasksSessionLogsInput` [neutral, internal] (logsJson, prompt)
+- **changed-shape** `api/ConnectorCatalogEntry` [additive, experimental]: +documentation; +endpoints
+- **changed-shape** `api/ConnectorDiscoveryCatalogEntry` [additive, experimental]: +documentation; +endpoints
+- **added** `api/ConnectorEndpoints` [additive, experimental]
+- **added** `api/ConnectorGitHubCliAuthorizationBeginRequest` [additive, experimental] (selectionId)
+- **added** `api/ConnectorGitHubCliAuthorizationBegun` [additive, experimental] (flowId)
+- **added** `api/ConnectorGitHubCliAuthorizationOutput` [additive, experimental] (output)
+- **added** `api/ConnectorGitHubCliAuthorizationRequest` [additive, experimental] (flowId)
+- **changed-shape** `api/CurrentModel` [additive, stable]: +serviceTier
+- **added** `api/CustomizationPolicy` [neutral, internal] (allowManagedHooksOnly, allowManagedMcpServersOnly, lockedSurfaces, managedForceEnabledPluginKeys)
+- **added** `api/DebugCollectLogsForHostRequest` [neutral, internal] (additionalEntries, additionalEnvironments, destination, environment, include, sessionId)
+- **changed-shape** `api/DecisionAnswer` [neutral, experimental]: @alias: `…isionLevelProbability[]; score: number; …` -> `…isionLevelProbability[]; score: number; tied: boolean; …`
+- **added** `api/DecisionErrorKind` [additive, experimental]
+- **changed-shape** `api/DecisionLevel` [neutral, experimental]: ~description
+- **changed-shape** `api/DecisionOption` [neutral, experimental]: ~description
+- **added** `api/DelegatedUserMessagesUpdate` [additive, experimental] (messages, revision)
+- **changed-shape** `api/DiscoveredExtension` [additive, stable]: +declaredCanvases
+- **added** `api/DiscoveredExtensionCanvas` [additive, experimental] (actions, canvasId, description, displayName, icon, inputSchema)
+- **changed-shape** `api/DiscoveredHook` [additive, stable]: +managedDesiredEnabled
+- **added** `api/ExtensionsHostReadiness` [neutral, internal] (deferReload, permissionsReady, trusted)
+- **added** `api/ExtensionsHostReconciliation` [neutral, internal] (configurationRevision, mode, pending, runningCount)
+- **added** `api/ExtensionsHostReloadOptions` [neutral, internal] (disabledIds, globalConfigUnchanged, mode, retainProcessesIfUnchanged)
+- **changed-shape** `api/ExtensionsHostState` [neutral, internal]: +reconciliation
+- **added** `api/ExtensionsReconcileRequest` [additive, experimental] (hostReadiness)
+- **added** `api/ExtensionsReloadRequest` [additive, experimental] (hostOptions)
+- **changed-shape** `api/FeatureFlagsResolveStartupGatesRequest` [neutral, internal]: -authOwnerId
+- **added** `api/FeedbackUploadConfigurationResult` [neutral, internal] (apiUrl, errorMessage)
+- **added** `api/FeedbackUploadStartForAccountRequest` [neutral, internal] (affirmativeConsent, archivePath, selectionId)
+- **added** `api/FileLogAhpPathResult` [neutral, internal] (path)
+- **added** `api/ForgeProposalBeginRequest` [neutral, internal] (scope, triggerMode, workspaceBeforeByPath, workspaceBinaryBeforeByPath)
+- **added** `api/ForgeProposalBeginResult` [neutral, internal] (proposal)
+- **added** `api/ForgeProposalBinaryBeforeRequest` [neutral, internal] (id)
+- **added** `api/ForgeProposalBinaryBeforeResult` [neutral, internal] (contents)
+- **added** `api/ForgeProposalListRequest` [neutral, internal] (scope, statuses)
+- **added** `api/ForgeProposalListResult` [neutral, internal] (proposals)
+- **added** `api/ForgeProposalTransitionRequest` [neutral, internal] (expectedStatuses, failureReason, id, status)
+- **added** `api/ForgeProposalTransitionResult` [neutral, internal] (transitioned)
+- **changed-shape** `api/GitHubFetchOperationRequest` [neutral, internal]: -authOwnerId
+- **changed-shape** `api/GitHubFetchRequest` [neutral, internal]: -authOwnerId
+- **changed-shape** `api/GitHubReleaseDownloadAssetRequest` [neutral, internal]: +connectionAccount
+- **changed-shape** `api/GitHubReleaseLookupRequest` [neutral, internal]: +connectionAccount
+- **added** `api/HistoryGetChatMessagesRequest` [neutral, internal] (outputDir, pathSeparator)
+- **added** `api/HistoryGetChatMessagesResult` [neutral, internal] (messages)
+- **added** `api/HistoryWasFileChangeTrackingActiveResult` [neutral, internal] (active)
+- **added** `api/HookResourceRow` [neutral, internal] (description, disableKey, enabled, event, id, index, isPolicy, name, source)
+- **added** `api/HooksListResourcesRequest` [neutral, internal] (configDir, workingDirectory)
+- **added** `api/HooksListResourcesResult` [neutral, internal] (hooks)
+- **added** `api/HostAttachmentAgentOptions` [neutral, internal] (context, default, definitions, directories, excludedBuiltinAgents, includedBuiltinAgents, localDiscoveryOnly, selected)
+- **added** `api/HostAttachmentEventOptions` [neutral, internal] (includeSubAgentStreamingEvents, streaming)
+- **added** `api/HostAttachmentExecutionOptions` [neutral, internal] (autopilot, autopilotContinuation, continueOnAutoMode, limits, maxToolTurns)
+- **added** `api/HostAttachmentExperimentOptions` [neutral, internal] (assignments, configuration, enableExperimentalMode, flags)
+- **added** `api/HostAttachmentFilesystemOptions` [neutral, internal] (additionalDirectories, trackFileChanges, workingDirectoryContext)
+- **added** `api/HostAttachmentGitHubOptions` [neutral, internal] (authInfo, autoTierIsExplicit, capi, copilotUrl, fetchManagedSettings, interactiveUser, mcp, selectionId, telemetryEnabled, telemetryForwarding, token, tokenProviderRegistrationId)
+- **added** `api/HostAttachmentGitOptions` [neutral, internal] (coauthorEnabled, enableHostGitOperations)
+- **added** `api/HostAttachmentHookOptions` [neutral, internal] (directories, enableHostHooks, enableRepositoryHooks, hasHandlers)
+- **added** `api/HostAttachmentInferenceOptions` [neutral, internal] (allowMultipleToolCalls, capabilities, contextTier, defaultProvider, enableCitations, models, providers, reasoningEffort, reasoningSummary, serviceTier, verbosity)
+- **added** `api/HostAttachmentInstructionOptions` [neutral, internal] (directories, disabledSources, onDemandDiscovery, organizationText, refreshCustomInstructions, skipCustomInstructions)
+- **added** `api/HostAttachmentInteractionOptions` [neutral, internal] (askUserDisabled, askUserVariant, commands, requestAutoModeRecovery, requestAutoModeSwitch, requestElicitation, requestExitPlanMode, requestShellAuthentication, requestUserInput, runningInInteractiveMode)
+- **added** `api/HostAttachmentMcpOptions` [neutral, internal] (allowAllServerInstructions, authClientIdMetadataUrl, disabledServers, enableApps, envValueMode, managedServers, oauthTokenStorage, servers)
+- **added** `api/HostAttachmentPermissionOptions` [neutral, internal] (mode, request, sandbox, sandboxSource)
+- **added** `api/HostAttachmentPluginOptions` [neutral, internal] (directories, installed)
+- **added** `api/HostAttachmentPolicyOptions` [neutral, internal] (additionalContentExclusionPolicies, allowedModels, enforceManagedModelDefaults, excludedManagedSettings, managedSettings)
+- **added** `api/HostAttachmentSkillOptions` [neutral, internal] (directories, disabledSkills, enabled, hasProvider, ignoredLocations, includedBuiltinSkills)
+- **added** `api/HostAttachmentStateOptions` [neutral, internal] (embeddingCacheStorage, enableCrossSessionStore, eventsLogDirectory, eventsLogIncludesSubagents, hasMemoryStore, infiniteSessions, memory, skipEmbeddingRetrieval, trajectoryFile)
+- **added** `api/HostAttachmentToolOptions` [neutral, internal] (availableTools, definitions, excludedTools, imageGeneration, largeOutput, logInteractiveShells, manageScheduleEnabled, maxInlineBinaryBytes, programmaticToolCalling, search, shell, shellProcessFlags, webSearch)
+- **added** `api/HostCallbackFileSinksResult` [neutral, internal] (eventsLogDirectory, trajectoryFile)
+- **added** `api/HostDetachAttachmentRequest` [neutral, internal] (attachmentId, sessionId)
+- **added** `api/HostForegroundSessionPublication` [neutral, internal] (selectionId, sessionGeneration, sessionId)
+- **added** `api/HostForegroundSessionUpdate` [neutral, internal] (applied, publication)
+- **added** `api/HostResumeForAttachmentRequest` [neutral, internal] (agents, allowTranscriptRecovery, attachmentId, authContextId, canvases, clientKind, clientName, configDirectory, continuePendingWork, detachedFromSpawningParentEngagementId, detachedFromSpawningParentSessionId, diagnostics, enableConfigDiscovery, events, execution, experiments, extensionPaths, extensionSources, extensions, filesystem, git, github, hasGitHubToken, hooks, inference, instructions, integrationId, interaction, internalCorrelationIds, lifecycleDiagnostics, lspClientName, mcp, model, name, observePromptEvents, permissions, plugins, policy, providerContextId, providerPresent, remoteDefaultedOn, remoteExporting, remoteSession, remoteSteerable, requestedEnvironmentVariables, sessionCapabilities, sessionId, sessionLifecycleMode, skills, state, suppressResumeEvent, systemMessage, tools, traceparent, tracestate, workflows, workingDirectory)
+- **changed-shape** `api/HostSetForegroundSessionRequest` [neutral, internal]: +expectedPublication; +returnPublication
+- **added** `api/HostSetForegroundSessionResult` [neutral, internal]
+- **changed-shape** `api/HostStartRequest` [additive, experimental]: +homeWorkingRoots; +workspaces
+- **changed-shape** `api/HostTelemetryConfiguration` [neutral, internal]: +nativeErrorBacktraces
+- **changed-shape** `api/LlmInferenceHttpRequestStartRequest` [additive, stable]: +traceparent; +tracestate
+- **added** `api/LocalSessionCapabilities` [neutral, internal] (ui)
+- **added** `api/LocalSessionUICapabilities` [neutral, internal] (canvases, elicitation, mcpApps)
+- **changed-shape** `api/ManagedSettingsIngestResult` [neutral, internal]: +policyHelperDiagnostics; +serverSandboxFloorAdvisory
+- **changed-shape** `api/ManagedSettingsResolveStartupPolicyResult` [neutral, internal]: +policyHelperDiagnostics
+- **changed-shape** `api/ManagedSettingsResolvedData` [additive, experimental]: +policyHelperDiagnostics
+- **changed-shape** `api/McpConfigMergeSourcesResult` [neutral, internal]: +pluginConfigErrors
+- **added** `api/McpConfigState` [neutral, internal] (ensured, githubMcpToolConfig, githubMcpUserOverride, mcpServers, ownsHost, reloadRevision)
+- **added** `api/McpGetConfigStateRequest` [neutral, internal] (awaitReload)
+- **changed-shape** `api/McpOauthAuthenticateRequest` [neutral, internal]: +configuredScope; +serverName
+- **added** `api/McpRegistryFilterConfigRequest` [neutral, internal] (config, policy)
+- **added** `api/McpRegistryFilterConfigResult` [neutral, internal] (allowedServers, config, filteredServers, logs)
+- **added** `api/McpRegistryPolicy` [neutral, internal] (filterKind, outcome, registryUrls)
+- **added** `api/McpRegistryPolicyLog` [neutral, internal] (level, message)
+- **added** `api/McpRegistryResolvePolicyRequest` [neutral, internal] (authInfo, cwd, mcp3pEnabled, sessionId, userAgent)
+- **added** `api/McpRegistryResolvePolicyResult` [neutral, internal] (durationMs, errorMessage, errorType, hasGitHubToken, logs, orgCount, policy, registryCount, statusCode)
+- **changed-shape** `api/McpResolveGitHubConfigRequest` [neutral, internal]: -authOwnerId
+- **changed-shape** `api/McpServerConfigStdio` [additive, stable]: +workspaceIndependent
+- **added** `api/McpToolAnnotations` [additive, stable] (destructiveHint, idempotentHint, openWorldHint, readOnlyHint, title)
+- **added** `api/McpToolIcon` [additive, stable] (mimeType, sizes, src, theme)
+- **changed-shape** `api/McpTools` [additive, stable]: +_meta; +additionalProperties; +annotations; +icons; +inputSchema; +outputSchema; +title
+- **added** `api/MemoryPressureFinishCompactionRequest` [neutral, internal] (attempt, failureKind, outcome)
+- **added** `api/MemoryPressureFinishCompactionResult` [neutral, internal] (recordedOutcome)
+- **added** `api/MemoryPressureReportReliefRequest` [neutral, internal] (outcome, releasedCount)
+- **added** `api/MemoryPressureRespondRequest` [neutral, internal] (criticalPressure)
+- **added** `api/MemoryPressureRespondResult` [neutral, internal] (attempt)
+- **added** `api/MetadataGetLiveMetadataResult` [neutral, internal] (authoritativeWorkspaceTrust, clientName, detachedFromSpawningParentSessionId, enableConfigDiscovery, repositoryName, startTime, summary)
+- **changed-shape** `api/Model` [additive, stable]: +customModel; +issues; +supportedServiceTiers; +utility
+- **added** `api/ModelApplyRequestedSessionLimitsRequest` [neutral, internal] (maxAiCredits)
+- **added** `api/ModelApplyRequestedSessionLimitsResult` [neutral, internal] (rejection)
+- **added** `api/ModelClaimStartupDeprecationWarningsResult` [neutral, internal] (warnings)
+- **changed-shape** `api/ModelClearStartupSeedRequest` [neutral, internal]: +configProviderId; +gptDefaultModelEnabled; +isStaff; +sessionModelOverride
+- **added** `api/ModelCustomModel` [additive, stable] (keyName, ownerName, ownerType, provider)
+- **added** `api/ModelEnablePolicyRequest` [neutral, internal] (modelId)
+- **added** `api/ModelEnablePolicyResult` [neutral, internal] (canBeEnabled, error, type)
+- **added** `api/ModelGetComplementaryCriticResult` [neutral, internal] (modelId)
+- **added** `api/ModelGetCurrentRequest` [additive, experimental] (applyManagedDefaults)
+- **added** `api/ModelGetProviderReasoningDefaultRequest` [neutral, internal] (agentModel, altProvidersEnabled, modelFamily, providerConfigured)
+- **added** `api/ModelGetProviderReasoningDefaultResult` [neutral, internal] (reasoningEffort)
+- **added** `api/ModelGetRepositoryPolicyRequest` [neutral, internal] (cwd)
+- **added** `api/ModelGetRepositoryPolicyResult` [neutral, internal] (policy, warning)
+- **added** `api/ModelGetSelectionPolicyRequest` [additive, experimental] (snapshot)
+- **added** `api/ModelHostAutoAvailabilityRequest` [neutral, internal] (sessionId)
+- **added** `api/ModelInitializeReasoningSummariesRequest` [neutral, internal] (persistedShowReasoning, settingsContext)
+- **added** `api/ModelInitializeReasoningSummariesResult` [neutral, internal] (configCleared, ready)
+- **added** `api/ModelListWatchActivationStatus` [neutral, internal] (attempts, durationMs, modelId, settingsUrl, type)
+- **added** `api/ModelListWatchError` [neutral, internal] (message, wireErrorJson)
+- **added** `api/ModelListWatchNextActivationStatusResult` [neutral, internal] (status)
+- **added** `api/ModelListWatchNextOutcomeResult` [neutral, internal] (publication)
+- **added** `api/ModelListWatchOpenResult` [neutral, internal] (watchId)
+- **added** `api/ModelListWatchOutcome` [neutral, internal] (auto, awaitingCopilotAuth, dynamicAutoTiers, error, list, modelPriceCategories, quotaSnapshots, resolvedAuthLogin, type)
+- **added** `api/ModelListWatchPublication` [neutral, internal] (generation, outcome)
+- **added** `api/ModelListWatchRefreshRequest` [neutral, internal] (expectedSelectionId, preserveExistingOnFailure, skipCache, watchId)
+- **added** `api/ModelListWatchRefreshResult` [neutral, internal] (generation, outcome)
+- **added** `api/ModelListWatchRequest` [neutral, internal] (watchId)
+- **added** `api/ModelListWatchStartCopilotFreeActivationResult` [neutral, internal] (started)
+- **added** `api/ModelListWatchUpdateContextRequest` [neutral, internal] (cliModel, providerContextId, watchId)
+- **added** `api/ModelProviderDiscoveredModelsResult` [additive, experimental] (selectionIds)
+- **added** `api/ModelResolveSelectionCatalogEntry` [additive, stable] (billing, custom_model, id, issues, modelProviderId, model_picker_enabled, name, policy, preview, provider)
+- **added** `api/ModelResolveSelectionCurrent` [additive, stable] (modelId, providerId, reasoningEffort)
+- **added** `api/ModelResolveSelectionEnvironment` [additive, stable] (agentModel, altProvidersEnabled, model)
+- **added** `api/ModelResolveSelectionRequest` [additive, experimental] (autoAvailable, cliModel, current, environment, gptDefaultEnabled, isStaff, models, providerContextId, providerDiscoveredModelIds, sessionModelOverride, settings)
+- **added** `api/ModelResolveSelectionResult` [additive, stable] (modelId, providerId, source)
+- **added** `api/ModelResolveSelectionSettings` [additive, stable] (effortLevel, model, modelProviderId)
+- **added** `api/ModelSelectionSnapshot` [neutral, internal] (catalog, modelId)
+- **added** `api/ModelSetServiceTierRequest` [additive, experimental] (serviceTier)
+- **added** `api/ModelSetServiceTierResult` [additive, experimental] (serviceTier)
+- **changed-shape** `api/ModelSwitchConfirmation` [additive, stable]: +historyConversionModelDisplayName
+- **added** `api/ModelsHeadlessConfigurationMessage` [neutral, internal] (level, text)
+- **changed-shape** `api/ModelsListRequest` [neutral, stable]: @alias: `any | { gitHubToken?: string; …` -> `any | { gitHubToken?: string; includeUtilityModels?: boolean; …`
+- **added** `api/ModelsResolveHeadlessConfigurationRequest` [neutral, internal] (agentModel, altProvidersEnabled, cliModel, cliReasoningEffort, configReasoningEffort, initialAgentMode, initialModel, modelFamily, models, planContextTier, planModel, planReasoningEffort, providerConfigured, selectedModel, sessionId, sessionReasoningEffort, tokenBasedBilling)
+- **added** `api/ModelsResolveHeadlessConfigurationResult` [neutral, internal] (effectiveModel, fatalError, messages, planContextTier, planModel, planReasoningEffort, reasoningEffort, switchModel)
+- **added** `api/ModelsResolveStartupConfigurationRequest` [neutral, internal] (agentModel, altProvidersEnabled, cliAutoTier, cliContextTier, cliModel, cliReasoningEffort, configAutoTier, configContextTier, configFusionTier, configModel, configProviderId, configReasoningEffort, dynamicAutoTiersEnabled, environmentAutoTier, environmentModel, modelFamily, providerConfigured)
+- **added** `api/ModelsResolveStartupConfigurationResult` [neutral, internal] (autoTierFallbackNotice, initialAutoTier, initialAutoTierIsExplicit, initialContextTier, initialModel, initialProviderId, initialReasoningEffort, usesProviderDefinedReasoningEffort)
+- **changed-shape** `api/NamedProviderConfig` [additive, stable]: +allowRequestRewrites
+- **added** `api/NextActionPredictionOptions` [additive, experimental] (answerQuestions, applySteers, enabled, suggestAnswers, suggestPlanReviews, suggestRedrafts, suggestReplies, suggestSteers, workIq)
+- **added** `api/NextActionPredictionReportInteractionRequest` [additive, experimental] (action, messageId, reason, requestId, suggestedText, suggestionId)
+- **added** `api/NextActionPredictionReportSessionsRequest` [additive, experimental] (sessions)
+- **added** `api/NextActionPredictionSuggestResult` [additive, experimental] (reason, suggestionId)
+- **added** `api/NextActionPredictionUpdateInputRequest` [additive, experimental] (focused, inputId, length, questionId, requestId, text, version)
+- **added** `api/NextActionReportedSession` [additive, experimental] (branch, id, repository, title, turns, updatedAt)
+- **added** `api/NextActionReportedTurn` [additive, experimental] (assistantResponse, at, userMessage)
+- **added** `api/ParsedAgentMarkdown` [neutral, internal] (deferredToolLoading, description, disableModelInvocation, displayName, github, hooks, includeCustomInstructions, mcpServers, model, modelPolicy, models, name, prompt, reasoningEffort, skills, strictToolsList, tools, userInvocable)
+- **added** `api/PermissionLocationCheckSamplingApprovalParams` [neutral, internal] (serverName)
+- **changed-shape** `api/PermissionRecoveryRunState` [additive, experimental]: +recentOutcomes
+- **changed-shape** `api/PermissionSandboxPathGrant` [additive, experimental]: +rerunMayRepeatSideEffects
+- **changed-shape** `api/PermissionsCapabilities` [additive, experimental]: +boundTargets; +delegatedUserMessages
+- **added** `api/PermissionsCheckSamplingApprovalRequest` [additive, experimental] (serverName)
+- **added** `api/PermissionsCheckSamplingApprovalResult` [additive, experimental] (approved)
+- **changed-shape** `api/PermissionsConfigureParams` [additive, experimental]: +approveReadOnlyShellPermissionRequests; +boundTargets; +delegatedUserMessages
+- **added** `api/PermissionsEvaluateManagedDenialRequest` [neutral, internal] (request)
+- **added** `api/PermissionsEvaluateManagedDenialResult` [neutral, internal] (denial)
+- **changed-shape** `api/PermissionsEvaluateManagedPolicyParams` [neutral, internal]: +settings
+- **changed-shape** `api/PermissionsEvaluateManagedPolicyResult` [additive, stable]: +assistedPermissionsDisabled
+- **changed-shape** `api/PermissionsGetAllowAllResult` [additive, experimental]: +approveAllTools
+- **changed-shape** `api/PermissionsPathsAddResult` [additive, stable]: +directoryGranted
+- **added** `api/PermissionsRecordPreServiceDecisionRequest` [neutral, internal] (agentMode, decidedBy, permissionMode, request, result)
+- **added** `api/PermissionsSetRuntimeOwnedCustomToolsRequest` [neutral, internal] (enabled)
+- **changed-shape** `api/PluginUpdateAllEntry` [additive, stable]: +changed
+- **changed-shape** `api/PluginUpdateResult` [additive, stable]: +changed
+- **changed-shape** `api/PluginsBuiltinSetRequest` [additive, stable]: +requireLaunchApproval
+- **changed-shape** `api/PolicyHelperCapabilities` [additive, stable]: +diagnostics
+- **added** `api/PolicyHelperDiagnostic` [additive, stable] (code, helpLink, message, remediation, severity)
+- **added** `api/PrAutoStartRequest` [additive, experimental] (goal, host, instructions, number, owner, repo)
+- **added** `api/PrAutoStatusResult` [additive, experimental] (active, blockedReason, goal, headSha, number, owner, repo, state, summary, transportMode)
+- **added** `api/PrAutoStopResult` [additive, experimental] (status, stopped)
+- **changed-shape** `api/ProtocolExternalToolDefinition` [additive, experimental]: +targetBinding
+- **added** `api/ProtocolExternalToolTargetArguments` [additive, experimental] (number, repository)
+- **added** `api/ProtocolExternalToolTargetBinding` [additive, experimental] (arguments, target)
+- **added** `api/ProtocolProgrammaticToolCallingOptions` [additive, stable] (enabled)
+- **added** `api/ProviderContextResolveRequest` [neutral, internal] (cliModel, environment, isExplicitSource, path)
+- **added** `api/ProviderContextResolveResult` [neutral, internal] (configured, contextId, errors, ghesCredentialsIgnoredOfflineOff, isGhes, modelId, warnings)
+- **added** `api/PullRequestTarget` [additive, experimental] (number, repository, url)
+- **changed-shape** `api/RemoteSessionPageEntry` [neutral, internal]: +hasSession
+- **added** `api/RepositoryAllowedModelPolicy` [neutral, internal] (fallbackModel, globs, source, sourceLabel)
+- **added** `api/RepositoryTarget` [additive, experimental] (fullName, host, provider, url)
+- **changed-shape** `api/RuntimeHostConfiguration` [additive, experimental]: +additionalEnvVarNamesToFilterFromShellsAndMcp; +expectManagedMcpPolicy; +powerShellPromptPrewarm; +useCliSessionCapabilities
+- **added** `api/RuntimeLogForwardRequest` [neutral, internal] (maxLevel)
+- **added** `api/SandboxAuthoredFilesystem` [additive, stable] (deniedPaths, enumeratePaths, platforms, readonlyPaths, readwritePaths)
+- **added** `api/SandboxAuthoredFilesystemPlatform` [additive, stable] (deniedPaths, enumeratePaths, readonlyPaths, readwritePaths)
+- **added** `api/SandboxAuthoredFilesystemPlatforms` [additive, stable] (linux, macos, windows)
+- **changed-shape** `api/SandboxConfigUserPolicyFilesystem` [additive, stable]: +platforms
+- **added** `api/SandboxConfigUserPolicyFilesystemPlatform` [additive, stable] (deniedPaths, enumeratePaths, readonlyPaths, readwritePaths)
+- **added** `api/SandboxConfigUserPolicyFilesystemPlatforms` [additive, stable] (linux, macos, windows)
+- **changed-shape** `api/SandboxConfigUserPolicySeatbelt` [additive, stable]: +extraMachRegisters
+- **added** `api/SandboxFixCommand` [additive, experimental] (argv, lowersSecurity)
+- **added** `api/SandboxInstallPlan` [additive, experimental] (argv, packageManager, packages)
+- **added** `api/SandboxPathListEdit` [additive, stable] (add, branch, list, remove)
+- **added** `api/SandboxRequirement` [additive, experimental] (actual, detail, expected, fix, fixCommand, id, kind, label, package, status)
+- **added** `api/SandboxRequirementsReport` [additive, experimental] (blockedReason, install, requirements)
+- **added** `api/SandboxRequirementsVerification` [additive, experimental] (checks, passed, restartRequired)
+- **changed-shape** `api/SandboxResetSessionChoicesRequest` [additive, experimental]: +expectedChoice
+- **added** `api/SandboxSessionChoice` [additive, stable] (incarnation, revision)
+- **changed-shape** `api/SandboxSessionState` [additive, stable]: +choiceRevision
+- **changed-shape** `api/SandboxSettingsLoadResult` [additive, stable]: +authoredFilesystem; +executionTarget
+- **changed-shape** `api/SandboxSettingsUpdateRequest` [additive, stable]: +filesystemEdits; +validationSessionId
+- **added** `api/SandboxVerificationCheck` [additive, experimental] (detail, id, passed)
+- **changed-shape** `api/SendMessageItem` [additive, stable]: +role
+- **changed-shape** `api/SendMessagesRequest` [additive, experimental]: +sendAdmissionId
+- **added** `api/SensitivityLabel` [additive, experimental] (color, id, isEncrypted, name, tooltip)
+- **added** `api/ServiceTier` [additive, stable]
+- **added** `api/ServiceTierOptions` [additive, experimental] (tier, timeoutSeconds)
+- **changed-shape** `api/SessionActivity` [additive, stable]: +needsCompute
+- **added** `api/SessionAuthApplySelectionRequest` [additive, experimental] (selectionId, sourceSessionId)
+- **added** `api/SessionAuthApplySelectionResult` [additive, experimental] (applied)
+- **changed-shape** `api/SessionAuthStatus` [additive, stable]: +copilotUser
+- **added** `api/SessionGitHubAuthRefreshCopilotUserRequest` [additive, experimental] (apply, host, userAgent)
+- **added** `api/SessionGitHubAuthRefreshCopilotUserResult` [additive, experimental]
+- **added** `api/SessionLoadedSkillSnapshotEntry` [neutral, internal] (allowedTools, argumentHint, baseDir, commandName, content, description, disableModelInvocation, enabled, filePath, invocationName, isCommand, mcpOrigin, name, originalName, pluginId, pluginName, pluginVersion, relativeDir, relativePath, repositoryBoundary, source, userInvocable)
+- **added** `api/SessionManagedBypassPermissionsMode` [additive, stable]
+- **changed-shape** `api/SessionManagedPermissions` [neutral, stable]: ~disableBypassPermissionsMode
+- **added** `api/SessionManagedSandbox` [additive, stable] (permissions)
+- **added** `api/SessionManagedSandboxPermissions` [additive, stable] (disableBypassPermissionsMode)
+- **changed-shape** `api/SessionManagedSettings` [additive, stable]: +sandbox
+- **changed-shape** `api/SessionMetadataSnapshot` [additive, stable]: +authoritativeWorkspaceTrust; +enableConfigDiscovery; +executionWorkingDirectory; +mcp3pEnabled
+- **changed-shape** `api/SessionSettingsSnapshot` [additive, stable]: +copilotUrl; +eventsLogIncludesSubagents
+- **added** `api/SessionSkillsLoadedSnapshotResult` [neutral, internal] (skills)
+- **added** `api/SessionSuspendRequest` [additive, experimental] (preservePendingPermissions)
+- **changed-shape** `api/SessionUpdateExecutionOptions` [additive, stable]: +nextActionPrediction
+- **changed-shape** `api/SessionUpdateInferenceOptions` [additive, stable]: +serviceTier
+- **changed-shape** `api/SessionUpdateToolOptions` [additive, stable]: +programmaticToolCalling
+- **added** `api/SessionsListActiveActivity` [additive, stable] (hasActiveResumeWork, sessionId, turnControllerActive)
+- **added** `api/SessionsListActiveRequest` [additive, experimental] (includeActivity)
+- **changed-shape** `api/SessionsListActiveResult` [additive, stable]: +activity
+- **added** `api/SessionsReserveNewRequest` [neutral, internal] (sessionId)
+- **added** `api/SessionsReserveNewResult` [neutral, internal] (reserved)
+- **changed-shape** `api/ShutdownRequest` [additive, experimental]: +recordFirst
+- **changed-shape** `api/Skill` [additive, stable]: +isCommand
+- **changed-shape** `api/SkillsRemoveSourceInventory` [additive, stable]: +projectSkillsDirs
+- **changed-shape** `api/SlashCommandTextResult` [additive, stable]: +directoryGranted
+- **changed-shape** `api/ToolResultExpanded` [additive, experimental]: +sensitivityLabel
+- **removed** `api/ToolsGetBuiltinAgentFlagOverridesResult` [breaking, experimental]
+- **changed-shape** `api/UISnapshot` [additive, stable]: +metadata; +repoHookRoots
+- **changed-shape** `api/UserSettingsLoadRepoRequest` [additive, stable]: +context; +hookSourcesOnly
+- **changed-shape** `api/UserSettingsLoadRepoResult` [additive, stable]: +hookSources
+- **changed-shape** `api/UserSettingsMergeRepoValueParams` [neutral, internal]: +repoRoot
+- **added** `api/UserSettingsRepoHookSources` [additive, stable] (directories, hasInlineHooks)
+- **added** `api/UserSettingsWriteAllIfUnchangedRequest` [additive, stable] (context, expectedFileText, settings)
+- **changed-shape** `api/WorkflowAgentOptions` [additive, experimental]: +serviceTier
+- **added** `events/AssistantServiceTierWaitData` [additive, stable] (attempt, discardedMessageIds, discardedReasoningIds, model, remainingBudgetSeconds, retryAfterSeconds, serviceTier, turnId)
+- **added** `events/AssistantServiceTierWaitEvent` [additive, experimental] (agentId, checkpoint, data, ephemeral, id, occurredAt, parentId, timestamp, type)
+- **changed-shape** `events/AssistantUsageData` [additive, stable]: +routedAutoTier
+- **changed-shape** `events/CompactionCompleteAttemptMetrics` [neutral, internal]: +admissionInputTokens; +admissionLimitTokens; +admissionOutputReserveTokens; +contextLimitOmittedToolOutputs; +contextLimitShrinkCount
+- **changed-shape** `events/CompactionCompleteData` [additive, stable]: +reasoningPruned
+- **changed-shape** `events/ErrorData` [additive, stable]: +retryAfterSeconds
+- **added** `events/FusionFollowUpStartedData` [neutral, internal] (fusionId, model, policy, previousPattern, syntheticModel, turnKind)
+- **added** `events/FusionFollowUpStartedEvent` [neutral, internal] (agentId, checkpoint, data, ephemeral, id, occurredAt, parentId, timestamp, type)
+- **changed-shape** `events/FusionResolvedData` [additive, experimental]: +routerArm
+- **added** `events/FusionRouteContextPreparedData` [neutral, internal] (constituentsMs, fusionId, routeCompactionMs, routeContextMeasureMs)
+- **added** `events/FusionRouteContextPreparedEvent` [neutral, internal] (agentId, checkpoint, data, ephemeral, id, occurredAt, parentId, timestamp, type)
+- **added** `events/HostInstructionData` [additive, stable] (content, messageId, role)
+- **changed-shape** `events/InfoData` [additive, stable]: +reasoningReplayRemovals
+- **changed-shape** `events/ManagedSettingsResolvedData` [additive, experimental]: +policyHelperDiagnostics
+- **changed-shape** `events/McpOauthRequiredData` [additive, stable]: +configuredScope
+- **changed-shape** `events/ModelCallFailureData` [additive, stable]: +responseIdsFromGitHub; +runtimeRequestId; +transportConnectStage; +transportErrorKind; +transportErrorPhase; +transportFailureClass; +transportNetworkErrorCode; +websocketAttemptDisposition; +websocketConnectionReused; +websocketSawResponseCreated; +websocketStreamedToConsumer
+- **changed-shape** `events/ModelChangeData` [additive, stable]: +serviceTier
+- **added** `events/NextActionPredictionChangedEvent` [additive, experimental] (agentId, checkpoint, data, ephemeral, id, occurredAt, parentId, timestamp, type)
+- **added** `events/NextActionPredictionSnapshot` [additive, experimental] (epoch, revision, suggestions)
+- **added** `events/NextActionSuggestion` [additive, experimental] (answers, applied, continues, externalInstruction, id, kind, text)
+- **added** `events/NextActionSuggestionAnswerField` [additive, experimental] (field, selectedOptions, text)
+- **added** `events/NextActionSuggestionAnswers` [additive, experimental] (fields, requestId)
+- **added** `events/NextActionSuggestionContinues` [additive, experimental] (inputId, version)
+- **changed-shape** `events/PermissionPromptRequestCommands` [additive, stable]: +readOnly
+- **changed-shape** `events/PermissionPromptRequestExtensionLaunch` [additive, stable]: +rememberedConsent
+- **changed-shape** `events/PermissionPromptRequestExtensionPermissionAccess` [neutral, internal]: +rememberedConsent
+- **changed-shape** `events/PermissionPromptRequestPath` [additive, stable]: +fullCommandText; +intention
+- **changed-shape** `events/PermissionPromptRequestWorkflow` [additive, stable]: +args
+- **changed-shape** `events/PermissionRecoveryRunState` [additive, experimental]: +recentOutcomes
+- **changed-shape** `events/PermissionRequestShell` [additive, stable]: +readOnly
+- **changed-shape** `events/PermissionRequestWorkflow` [additive, stable]: +args
+- **changed-shape** `events/PermissionSandboxPathGrant` [additive, experimental]: +rerunMayRepeatSideEffects
+- **changed-shape** `events/PolicyHelperCapabilities` [additive, stable]: +diagnostics
+- **added** `events/PolicyHelperDiagnostic` [additive, stable] (code, helpLink, message, remediation, severity)
+- **changed-shape** `events/ResumeData` [additive, stable]: +serviceTier
+- **changed-shape** `events/SandboxStateChangedData` [additive, stable]: +choiceRevision
+- **added** `events/ServiceTier` [additive, stable]
+- **added** `events/ServiceTierChangedData` [additive, experimental] (serviceTier)
+- **added** `events/ServiceTierChangedEvent` [additive, experimental] (agentId, checkpoint, data, ephemeral, id, occurredAt, parentId, timestamp, type)
+- **added** `events/ServiceTierOptions` [additive, experimental] (tier, timeoutSeconds)
+- **changed-shape** `events/SessionEvent` [neutral, stable]: @alias: `…tantServerToolProgressEvent | AssistantStreamingDeltaEvent | AssistantToolCallDeltaEvent | AssistantTurnEndEvent | AssistantTurnRetryEvent | AssistantTurnStartE…` -> `…tantServerToolProgressEvent | AssistantServiceTierWaitEvent | AssistantStreamingDeltaEvent | AssistantToolCallDeltaEvent | AssistantTurnEndEvent | AssistantTurnRetryEvent | AssistantTurnStartEvent | A…`
+- **changed-shape** `events/SkillsLoadedData` [additive, stable]: +truncation
+- **changed-shape** `events/SkillsLoadedSkill` [additive, stable]: +truncated
+- **added** `events/SkillsTruncation` [additive, stable] (charBudget, totalChars, truncatedCount)
+- **changed-shape** `events/StartData` [additive, stable]: +serviceTier
+- **changed-shape** `events/ToolExecutionCompleteResult` [additive, stable]: +sensitivityLabel
+- **changed-shape** `events/UserMessageData` [additive, stable]: +hostInstructionsAfter; +hostInstructionsBefore
+- **changed-shape** `extension/ProtocolExternalToolDefinition` [additive, experimental]: +targetBinding
+- **added** `extension/ProtocolExternalToolTargetArguments` [additive, experimental] (number, repository)
+- **added** `extension/ProtocolExternalToolTargetBinding` [additive, experimental] (arguments, target)
+
+## sdkExports (148)
+- **changed-shape** `Account` [neutral, stable]: @shapeHash: `8555ac9497d1…` -> `235f8121d4aa…`
+- **added** `AccountAuthenticateAdvanceRequest` [additive, stable]
+- **added** `AccountAuthenticateBeginRequest` [additive, stable]
+- **added** `AccountAuthenticateFailure` [additive, stable]
+- **added** `AccountAuthenticateFlow` [additive, stable]
+- **added** `AccountAuthenticateStep` [additive, stable]
+- **added** `AccountGetActiveResult` [additive, stable]
+- **added** `AccountList` [additive, stable]
+- **added** `AccountLogoutRequest` [additive, stable]
+- **added** `AccountSetActiveRequest` [additive, stable]
+- **removed** `AccountsGetActiveResult` [breaking, stable]
+- **removed** `AccountsList` [breaking, stable]
+- **removed** `AccountsListRequest` [breaking, stable]
+- **removed** `AccountsLogoutRequest` [breaking, stable]
+- **removed** `AccountsSetCredentialsRequest` [breaking, stable]
+- **removed** `AccountsSwitchActiveRequest` [breaking, stable]
+- **changed-shape** `AhpHostOptions` [neutral, stable]: +homeWorkingRoots; +workspaces; @shapeHash: `5fdc7b688ec1…` -> `1270ae2faa65…`
+- **added** `AssistantServiceTierWaitData` [additive, stable]
+- **added** `AssistantServiceTierWaitEvent` [additive, stable]
+- **removed** `AuthLoginAccount` [breaking, stable]
+- **removed** `AuthLoginAdvanceRequest` [breaking, stable]
+- **removed** `AuthLoginBeginRequest` [breaking, stable]
+- **removed** `AuthLoginBegun` [breaking, stable]
+- **removed** `AuthLoginCancelRequest` [breaking, stable]
+- **removed** `AuthLoginMethod` [breaking, stable]
+- **removed** `AuthLoginMode` [breaking, stable]
+- **removed** `AuthLoginResultDto` [breaking, stable]
+- **removed** `AuthLoginResultStatus` [breaking, stable]
+- **removed** `AuthLoginStep` [breaking, stable]
+- **added** `AuthenticateInteraction` [additive, stable]
+- **added** `AuthenticateMethod` [additive, stable]
+- **changed-shape** `CanvasAction` [neutral, stable]: ~handler; @shapeHash: `e35bc09abdd4…` -> `e9c737b406bb…`
+- **added** `CanvasActionContext` [additive, stable] (session, workingDirectory)
+- **added** `CanvasCallbackSession` [additive, stable]
+- **added** `CanvasCloseContext` [additive, stable] (session, workingDirectory)
+- **added** `CanvasOpenContext` [additive, stable] (session, workingDirectory)
+- **changed-shape** `CanvasOptions` [neutral, stable]: ~onClose; ~open; @shapeHash: `c232f94057b7…` -> `00b98705ee21…`
+- **added** `CanvasSessionContext` [additive, stable]
+- **changed-shape** `ConnectorCatalogEntry` [neutral, stable]: @shapeHash: `557477b2043b…` -> `3b3ad7e17093…`
+- **added** `ConnectorEndpoints` [additive, stable]
+- **changed-shape** `CopilotClient` [breaking, stable]: -decisions; @shapeHash: `53f364fb2642…` -> `af077843ba0c…`
+- **removed** `CopilotDecisions` [breaking, stable]
+- **changed-shape** `CopilotRequestContext` [neutral, stable]: +traceparent; +tracestate; @shapeHash: `47f2cde2f925…` -> `a8800ac1efcb…`
+- **changed-shape** `CopilotSession` [neutral, stable]: ~setModel; +setServiceTier; +switchModel; @shapeHash: `23a98c3638b0…` -> `886d1a1ce16a…`
+- **changed-shape** `CurrentModel` [neutral, stable]: @shapeHash: `55c7458c166…` -> `a66ad1a3c72…`
+- **changed-shape** `DecisionAnswer` [neutral, stable]: @shapeHash: `85fced7328cc…` -> `e24a3b92c43b…`
+- **removed** `DecisionCallOptions` [breaking, stable]
+- **changed-shape** `DecisionErrorKind` [neutral, stable]: @shapeHash: `b1f88c049cb6…` -> `2787fe9ac0ad…`
+- **changed-shape** `DecisionLevel` [neutral, stable]: @shapeHash: `aff685a79c74…` -> `82718f27cd2b…`
+- **changed-shape** `DecisionOption` [neutral, stable]: @shapeHash: `dc6db3094cfc…` -> `c3e4f13cf4ad…`
+- **removed** `DecisionsAskResultWithNames` [breaking, stable]
+- **added** `DiscoveredExtensionCanvas` [additive, stable]
+- **changed-shape** `ErrorData` [neutral, stable]: @shapeHash: `e7ca716120a2…` -> `406a179841df…`
+- **changed-shape** `FusionResolvedData` [neutral, stable]: @shapeHash: `1d86e252ed49…` -> `b6c8d130e951…`
+- **added** `HostInstructionData` [additive, stable]
+- **added** `HostInstructionRole` [additive, stable]
+- **changed-shape** `ManagedSettings` [neutral, stable]: +sandbox; @shapeHash: `678886e22703…` -> `b77fb0aab947…`
+- **changed-shape** `ManagedSettingsPermissions` [neutral, stable]: ~disableBypassPermissionsMode; @shapeHash: `6708e1ff1174…` -> `c9ff92c2827c…`
+- **changed-shape** `ManagedSettingsResolvedData` [neutral, stable]: @shapeHash: `7a5161bf5a48…` -> `f6ef02eb7320…`
+- **changed-shape** `McpOauthRequiredData` [neutral, stable]: @shapeHash: `1c89799d520b…` -> `57d2a7d51eb2…`
+- **changed-shape** `McpServerConfigStdio` [neutral, stable]: @shapeHash: `f4f85fbc9724…` -> `50681cf0ccef…`
+- **changed-shape** `Model` [neutral, stable]: @shapeHash: `a3fb6bbf3df0…` -> `d36c1cd5ec7b…`
+- **changed-shape** `ModelCallFailureData` [neutral, stable]: @shapeHash: `3145f5f4ab69…` -> `5c3c3a982876…`
+- **changed-shape** `ModelChangeData` [neutral, stable]: @shapeHash: `2fbf1c2a56e3…` -> `57807f011aea…`
+- **added** `ModelCustomModel` [additive, stable]
+- **added** `ModelSetServiceTierResult` [additive, stable]
+- **added** `ModelSwitchCompactionDecision` [additive, stable]
+- **added** `ModelSwitchConfirmation` [additive, stable]
+- **added** `ModelSwitchConfirmationRequiredError` [additive, stable] (constructor, result)
+- **added** `ModelSwitchToResult` [additive, stable]
+- **changed-shape** `NamedProviderConfig` [neutral, stable]: +allowRequestRewrites; @shapeHash: `6884b9d098c7…` -> `33931ce5add1…`
+- **added** `NextActionInteractionAction` [additive, stable]
+- **added** `NextActionPredictionChangedEvent` [additive, stable]
+- **added** `NextActionPredictionOptions` [additive, stable]
+- **added** `NextActionPredictionReportInteractionRequest` [additive, stable]
+- **added** `NextActionPredictionReportSessionsRequest` [additive, stable]
+- **added** `NextActionPredictionSnapshot` [additive, stable]
+- **added** `NextActionPredictionSuggestResult` [additive, stable]
+- **added** `NextActionPredictionUpdateInputRequest` [additive, stable]
+- **added** `NextActionReportedSession` [additive, stable]
+- **added** `NextActionReportedTurn` [additive, stable]
+- **added** `NextActionSuggestion` [additive, stable]
+- **added** `NextActionSuggestionAnswerField` [additive, stable]
+- **added** `NextActionSuggestionAnswers` [additive, stable]
+- **added** `NextActionSuggestionContinues` [additive, stable]
+- **added** `NextActionSuggestionKind` [additive, stable]
+- **changed-shape** `PermissionPromptRequestCommands` [neutral, stable]: @shapeHash: `5fad9bd52131…` -> `3136391e4a2b…`
+- **changed-shape** `PermissionPromptRequestExtensionLaunch` [neutral, stable]: @shapeHash: `c86708241e90…` -> `29e3e2e0c22f…`
+- **changed-shape** `PermissionPromptRequestPath` [neutral, stable]: @shapeHash: `d2b008a297d…` -> `176b8a1506e…`
+- **changed-shape** `PermissionPromptRequestWorkflow` [neutral, stable]: @shapeHash: `d67a93fc0192…` -> `8e5a1ace1df3…`
+- **changed-shape** `PermissionRecoveryRunState` [neutral, stable]: @shapeHash: `f90e42a37505…` -> `ad29959527f1…`
+- **changed-shape** `PermissionRequestShell` [neutral, stable]: @shapeHash: `05a10fb676a3…` -> `18c5800bbc0e…`
+- **changed-shape** `PermissionRequestWorkflow` [neutral, stable]: @shapeHash: `fdf20a935e65…` -> `9576b97d4681…`
+- **changed-shape** `PermissionSandboxPathGrant` [neutral, stable]: @shapeHash: `ac2e3b1bc49a…` -> `67ce1d83d0be…`
+- **changed-shape** `PolicyHelperCapabilities` [neutral, stable]: @shapeHash: `dbafaa496f3…` -> `7d7edf499e4…`
+- **added** `PolicyHelperDiagnostic` [additive, stable]
+- **added** `ProgrammaticToolCallingConfig` [additive, stable] (enabled)
+- **changed-shape** `ResumeData` [neutral, stable]: @shapeHash: `044dc33434d7…` -> `21ff21571a6d…`
+- **added** `ResumeSessionFilesystemOptions` [additive, stable] (trustWorkingDirectory)
+- **changed-shape** `ResumeSessionOptions` [neutral, stable]: +filesystem; @shapeHash: `e3e2d2e9d5be…` -> `72273e7c50c0…`
+- **added** `SandboxFixCommand` [additive, stable]
+- **added** `SandboxHostCapability` [additive, stable]
+- **added** `SandboxHostCapabilityName` [additive, stable]
+- **added** `SandboxHostSupport` [additive, stable]
+- **added** `SandboxInstallPlan` [additive, stable]
+- **added** `SandboxRequirement` [additive, stable]
+- **added** `SandboxRequirementFix` [additive, stable]
+- **added** `SandboxRequirementKind` [additive, stable]
+- **added** `SandboxRequirementStatus` [additive, stable]
+- **added** `SandboxRequirementsReport` [additive, stable]
+- **added** `SandboxRequirementsVerification` [additive, stable]
+- **changed-shape** `SandboxStateChangedData` [neutral, stable]: @shapeHash: `d39e523f48ce…` -> `792a5e88cbc9…`
+- **added** `SandboxVerificationCheck` [additive, stable]
+- **added** `ServiceTier` [additive, stable]
+- **added** `ServiceTierChangedData` [additive, stable]
+- **added** `ServiceTierChangedEvent` [additive, stable]
+- **added** `ServiceTierOptions` [additive, stable]
+- **removed** `SessionAccountsLogoutResult` [breaking, stable]
+- **changed-shape** `SessionExtensionOptions` [neutral, stable]: +requireRepositoryTrust; @shapeHash: `81347d2ad34c…` -> `bf0cfa0c4285…`
+- **changed-shape** `SessionInferenceOptions` [neutral, stable]: +serviceTier; @shapeHash: `6b835e00734a…` -> `9c29eeb59b01…`
+- **added** `SessionSuspendRequest` [additive, stable]
+- **changed-shape** `SessionToolOptions` [neutral, stable]: +programmaticToolCalling; @shapeHash: `4a0686a09bc0…` -> `33c4d47937c4…`
+- **changed-shape** `SkillsLoadedData` [neutral, stable]: @shapeHash: `976e50d1248d…` -> `d8e50593f72c…`
+- **changed-shape** `SkillsLoadedSkill` [neutral, stable]: @shapeHash: `4fb6d3662624…` -> `28116f2cf485…`
+- **changed-shape** `SkillsRemoveSourceInventory` [neutral, stable]: @shapeHash: `6a7ffe31f2e4…` -> `958e927ff82c…`
+- **added** `SkillsTruncation` [additive, stable]
+- **changed-shape** `StartData` [neutral, stable]: @shapeHash: `84b3c97a6801…` -> `71e2a31dfb9a…`
+- **changed-shape** `Tool` [neutral, stable]: +targetBinding; @shapeHash: `dc2398ce028c…` -> `d075f02c9a09…`
+- **changed-shape** `ToolExecutionCompleteResult` [neutral, stable]: @shapeHash: `4ed3b8aeb4d…` -> `b93d7aef43a…`
+- **added** `ToolTargetBinding` [additive, stable]
+- **changed-shape** `UserMessageData` [neutral, stable]: @shapeHash: `d3d82e0007ab…` -> `66864c6f8d7e…`
+- **changed-shape** `WORKFLOW_AGENT_OPTION_KEYS` [neutral, stable]: @shapeHash: `19eb620e2dc2…` -> `ed2291cd2024…`
+- **changed-shape** `WorkflowAgentOptions` [neutral, stable]: +serviceTier; @shapeHash: `4d3511cfb9e5…` -> `8af285c395b9…`
+- **removed** `YesNoOptions` [breaking, stable]
+- **removed** `YesNoResult` [breaking, stable]
+- **removed** `decisionErrorData` [breaking, stable]
+- **removed** `decisionErrorKind` [breaking, stable]
+- **changed-shape** `defineTool` [neutral, stable]: @shapeHash: `dbdc6cb30008…` -> `f88fef5b4c75…`
+- **changed-shape** `extension:CanvasAction` [neutral, stable]: ~handler; @shapeHash: `e35bc09abdd4…` -> `e9c737b406bb…`
+- **added** `extension:CanvasActionContext` [additive, stable] (session, workingDirectory)
+- **added** `extension:CanvasCallbackSession` [additive, stable]
+- **added** `extension:CanvasCloseContext` [additive, stable] (session, workingDirectory)
+- **added** `extension:CanvasHostContextCapabilities` [additive, stable]
+- **added** `extension:CanvasOpenContext` [additive, stable] (session, workingDirectory)
+- **changed-shape** `extension:CanvasOptions` [neutral, stable]: ~onClose; ~open; @shapeHash: `c232f94057b7…` -> `00b98705ee21…`
+- **added** `extension:CanvasSessionContext` [additive, stable]
+- **changed-shape** `extension:JoinSessionOptions` [neutral, stable]: @shapeHash: `4f11e7e4aa3b…` -> `09150a9c1656…`
+- **changed-shape** `extension:WorkflowAgentOptions` [neutral, stable]: +serviceTier; @shapeHash: `4d3511cfb9e5…` -> `8af285c395b9…`
+
+## sessionEvents (19)
+- **added** `assistant.service_tier_wait` [additive, experimental] (AssistantServiceTierWaitEvent: attempt, discardedMessageIds, discardedReasoningIds, model, remainingBudgetSeconds, retryAfterSeconds, serviceTier, turnId)
+- **changed-shape** `assistant.usage` [additive, stable]: +routedAutoTier
+- **changed-shape** `mcp.oauth_required` [additive, stable]: +configuredScope
+- **changed-shape** `model.call_failure` [additive, stable]: +responseIdsFromGitHub; +runtimeRequestId; +transportConnectStage; +transportErrorKind; +transportErrorPhase; +transportFailureClass; +transportNetworkErrorCode; +websocketAttemptDisposition; +websocketConnectionReused; +websocketSawResponseCreated; +websocketStreamedToConsumer
+- **added** `next_action_prediction.changed` [additive, experimental] (NextActionPredictionChangedEvent: epoch, revision, suggestions)
+- **changed-shape** `session.compaction_complete` [additive, stable]: +reasoningPruned
+- **changed-shape** `session.error` [additive, stable]: +retryAfterSeconds
+- **added** `session.fusion_follow_up_started` [neutral, internal] (FusionFollowUpStartedEvent: fusionId, model, policy, previousPattern, syntheticModel, turnKind)
+- **changed-shape** `session.fusion_resolved` [additive, experimental]: +routerArm
+- **added** `session.fusion_route_context_prepared` [neutral, internal] (FusionRouteContextPreparedEvent: constituentsMs, fusionId, routeCompactionMs, routeContextMeasureMs)
+- **changed-shape** `session.info` [additive, stable]: +reasoningReplayRemovals
+- **changed-shape** `session.managed_settings_resolved` [additive, experimental]: +policyHelperDiagnostics
+- **changed-shape** `session.model_change` [additive, stable]: +serviceTier
+- **changed-shape** `session.resume` [additive, stable]: +serviceTier
+- **changed-shape** `session.sandbox_state_changed` [additive, stable]: +choiceRevision
+- **added** `session.service_tier_changed` [additive, experimental] (ServiceTierChangedEvent: serviceTier)
+- **changed-shape** `session.skills_loaded` [additive, stable]: +truncation
+- **changed-shape** `session.start` [additive, stable]: +serviceTier
+- **changed-shape** `user.message` [additive, stable]: +hostInstructionsAfter; +hostInstructionsBefore
+
+## subcommands (10)
+- **removed** `app` [breaking, observed]: `command`
+- **changed-shape** `config` [breaking, observed]: @sources +[] -['jsDispatch']
+- **changed-shape** `help` [breaking, observed]: @sources +[] -['jsDispatch', 'jsLiteral']
+- **removed** `memories import` [breaking, observed]: `command`
+- **changed-shape** `plugin` [breaking, observed]: @sources +[] -['jsLiteral']
+- **removed** `plugin list` [breaking, observed]: `command`
+- **removed** `sessions import` [breaking, observed]: `command`
+- **removed** `update` [breaking, observed]: `command`
+- **removed** `version` [breaking, observed]: `command`
+- **removed** `workflow run` [breaking, observed]: `command`
+
