@@ -1,0 +1,11 @@
+Usage: copilot sandbox ca rotate
+
+Replace the certificate authority with a new one constrained to the
+currently configured credential hosts.
+
+A trusted authority stays trusted; an untrusted one stays untrusted. Restart
+running sandboxed tools afterwards.
+
+Options:
+  -h, --help
+          Print help (see a summary with '-h')

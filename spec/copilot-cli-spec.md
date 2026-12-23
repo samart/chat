@@ -1,6 +1,6 @@
 # GitHub Copilot CLI: surface specification
 
-This document specifies the surface of the **GitHub Copilot CLI** (`copilot`, npm `@github/copilot`) at **version 1.0.127** on macOS arm64 (first written for 1.0.117; updated by the [1.0.109 → 1.0.118](differentials/copilot-1.0.109-to-1.0.118.md) and [1.0.109 → 1.0.127](differentials/copilot-1.0.109-to-1.0.127.md) differentials):
+This document specifies the surface of the **GitHub Copilot CLI** (`copilot`, npm `@github/copilot`) at **version 1.0.127** on macOS arm64 (first written for 1.0.117; updated by the [1.0.109 → 1.0.118](differentials/copilot-1.0.109-to-1.0.118.md) and [1.0.109 → 1.0.127](differentials/copilot-1.0.109-to-1.0.127.md) differentials). Statements dated 1.0.129 or 1.0.130 come from the [1.0.127 → 1.0.130-6](differentials/copilot-1.0.127-to-1.0.130-6.md) differential; everything else describes 1.0.127. It covers:
 
 - the command line;
 - the programmatic protocol;
@@ -10,7 +10,7 @@ This document specifies the surface of the **GitHub Copilot CLI** (`copilot`, np
 
 It is written for people who build on or alongside the Copilot CLI. Section 6 compares it with the Claude Code CLI documented in the rest of this repo.
 
-This is independent analysis of observed behaviour, not a GitHub document. Everything was checked on 2026-11-30 (1.0.117), 2026-12-09 (1.0.118) and 2026-12-16 (1.0.127):
+This is independent analysis of observed behaviour, not a GitHub document. Everything was checked on 2026-11-30 (1.0.117), 2026-12-09 (1.0.118), 2026-12-16 (1.0.127) and 2026-12-23 (1.0.130-6):
 
 - **Static reads** of the npm packages, verified against npm's integrity hashes.
 - **Help text:** the binary was run only for `--help`, `--version` and `help <topic>`, hermetically.
@@ -25,7 +25,7 @@ Each claim's evidence is in the research notes:
 | Built-in tools, agents, skills, plugins, extensions, MCP, instructions, hooks, sessions | [research/copilot/runtime.md](../research/copilot/runtime.md) |
 | Terminal UI layout, timeline, working indicator, prompts, slash commands, keys, themes | [research/copilot/tui-layout.md](../research/copilot/tui-layout.md) |
 | Channels, package layout, extraction and diff tooling, 1.0.116 → 1.0.117 | [research/copilot/versioning.md](../research/copilot/versioning.md) |
-| 1.0.109 → 1.0.118 and 1.0.118 → 1.0.127, by surface | `research/copilot/analysis-1.0.109-1.0.118-*.md`, `research/copilot/analysis-1.0.118-1.0.127-*.md` |
+| 1.0.109 → 1.0.118, 1.0.118 → 1.0.127 and 1.0.127 → 1.0.130-6, by surface | `research/copilot/analysis-1.0.109-1.0.118-*.md`, `research/copilot/analysis-1.0.118-1.0.127-*.md`, `research/copilot/analysis-1.0.127-1.0.130-6-*.md` |
 
 ## Key caveats
 
@@ -42,8 +42,8 @@ Each claim's evidence is in the research notes:
 | First run | Unpacks the app to the package cache (macOS `~/Library/Caches/copilot/pkg/darwin-arm64/<version>/`, override with `COPILOT_PKG_CACHE_HOME` / `COPILOT_CACHE_HOME`) |
 | App contents | `cli-main.js` (about 8 MB, mostly the terminal UI); `prebuilds/<platform>/cli-native.node` (23 MB: argument parser and help text); `prebuilds/<platform>/runtime.node` (149 MB: the agent runtime in Rust); JSON schemas; built-in agents, skills and plugins; ripgrep, tgrep; tree-sitter grammars for highlighting |
 | Auto-update | A **newer version already in the cache can run instead of the binary you launched**. Pass `--no-auto-update` (or `COPILOT_AUTO_UPDATE=false`) for reproducible runs. It is off by default in CI |
-| Channels (npm dist-tags) | On 2026-12-16: `latest` 1.0.127, `prerelease` 1.0.128-2, plus `unstable` builds; there is no `stable` tag. Releases come every few days; `changelog.json` ships inside the app |
-| SDK | `@microsoft/copilot-sdk` **2.0.14** pairs with CLI 1.0.127 (`copilotCliVersion` 1.0.127, protocol 4); 2.0.N pairs with 1.0.(113+N). The CLI bundles the same SDK. `@github/copilot-sdk` (up to 1.0.34, CLI 1.0.112) is the older line on protocol 3, and its own version check refuses 1.0.113 and later. The SDK defaults to the in-process transport; `COPILOT_SDK_DEFAULT_CONNECTION=stdio` spawns a child instead |
+| Channels (npm dist-tags) | On 2026-12-23: `latest` 1.0.129, `prerelease` 1.0.130-6, plus `unstable` builds; there is no `stable` tag. Releases come every few days; `changelog.json` ships inside the app |
+| SDK | `@microsoft/copilot-sdk` **2.0.14** pairs with CLI 1.0.127 (`copilotCliVersion` 1.0.127, protocol 4); 2.0.N pairs with 1.0.(113+N), and prerelease 2.0.N-preview.K with 1.0.(113+N)-K. The CLI bundles the same SDK. `@github/copilot-sdk` (up to 1.0.34, CLI 1.0.112) is the older line on protocol 3, and its own version check refuses 1.0.113 and later. The SDK defaults to the in-process transport; `COPILOT_SDK_DEFAULT_CONNECTION=stdio` spawns a child instead |
 
 ## 2. Command line
 
@@ -53,7 +53,7 @@ Each claim's evidence is in the research notes:
 | --- | --- |
 | `copilot` | Interactive session (terminal UI) |
 | `login [--device-code\|--web-flow\|--with-token] [--host]` | Sign in (browser loopback on desktops, device code on remote machines and CI) |
-| `help [topic]` | 23 help topics: `acp`, `billing`, `commands`, `config`, `environment`, `extensions`, `hooks`, `input`, `limits`, `logging`, `lsp`, `mcp`, `monitoring`, `network`, `parallel-work`, `permissions`, `providers`, `providers-env`, `providers-local`, `sandbox`, `sessions`, `skills`, `timeline` |
+| `help [topic]` | 24 help topics: `acp`, `agents`, `billing`, `commands`, `config`, `environment`, `extensions`, `hooks`, `input`, `limits`, `logging`, `lsp`, `mcp`, `monitoring`, `network`, `parallel-work`, `permissions`, `providers`, `providers-env`, `providers-local`, `sandbox`, `sessions`, `skills`, `timeline` |
 | `init` | Write `.github/copilot-instructions.md` |
 | `config [key] [value] [--global\|--repo\|--local] [--list\|--json\|--rm]` | Read and write settings |
 | `update [stable\|prerelease]`, `version` | Updates and version |
@@ -67,25 +67,25 @@ Each claim's evidence is in the research notes:
 
 ### 2.2 Root flags
 
-`--help` lists 77 root flags, and the parser accepts 43 more that are hidden. The main groups:
+`--help` lists 79 root flags (83 in 1.0.130-6), and the parser accepts about 44 more that are hidden. The main groups:
 
 | Group | Flags |
 | --- | --- |
-| Run mode | `-p/--prompt <text>`, `-i/--interactive <prompt>`, `-s/--silent`, `--output-format text\|json`, `--stream on\|off`, `--attachment`, `--share`, `--usage-output-file`, `--fleet` |
+| Run mode | `-p/--prompt <text>`, `-i/--interactive <prompt>`, `-s/--silent`, `--output-format text\|json`, `--stream on\|off`, `--attachment`, `--share`, `--usage-output-file`, `--fleet`; `--service-tier flex\|default` with `--service-tier-timeout` and `--service-tier-fallback` (1.0.130-6, prerelease; `-p` only) |
 | Model | `--model <id\|auto>`, `--reasoning-effort none\|minimal\|low\|medium\|high\|xhigh\|max` (alias `--effort`), `--context default\|long_context`, `--agent`, `--mode interactive\|plan\|autopilot`, `--plan`, `--autopilot`, `--max-autopilot-continues`, `--max-ai-credits` |
-| Sessions | `-r/--resume [id\|prefix\|name]`, `--continue`, `--session-id`, `-n/--name`, `--connect`, `-C <dir>` |
+| Sessions | `-r/--resume [id\|prefix\|name]`, `--continue`, `--session-id`, `-n/--name`, `--connect`, `-C <dir>`, `--resume-all` (1.0.130-6, prerelease) |
 | Permissions | `--allow-tool`, `--deny-tool`, `--allow-all-tools`, `--allow-url`, `--deny-url`, `--allow-all-urls`, `--allow-all-paths`, `--add-dir`, `--allow-all` / `--yolo`, `--assisted-approval`, `--available-tools`, `--excluded-tools`, `--no-ask-user`, `--secret-env-vars`, `--sandbox` / `--no-sandbox` |
 | MCP and plugins | `--additional-mcp-config <json\|@file>`, `--disable-mcp-server`, `--enable-mcp-server`, `--disable-builtin-mcps`, `--add-github-mcp-tool(set)`, `--plugin-dir`, `--no-custom-instructions` |
 | Programmatic (hidden) | `--headless` / `--server`, `--stdio`, `--port`, `--host`, `--ui-server`, `--managed-server`, `--auth-token-env <var>`, `--no-auto-login`, `--session-idle-timeout`, `--new-session-id`. Plus `--acp` (public), and the experimental `--host-ahp`, `--ahp`, `--host-environment`, `--environment`, `--cloud` |
 | Housekeeping | `--no-auto-update`, `--prefer-version`, `--log-dir`, `--log-level`, `--disable-client-telemetry`, `--config-dir` (deprecated, use `COPILOT_HOME`), `--print-debug-info` |
 
-Four old flags now fail with a message: `--environment-compute-id`, `--environment-host`, `--remote-export` and `--no-remote`.
+Two old flags fail with a message: `--environment-compute-id` and `--environment-host`. `--remote-export` and `--no-remote` did too in 1.0.117 and 1.0.118, but are accepted again from 1.0.120.
 
 ### 2.3 Non-interactive mode
 
 - **Starting it.** `-p <text>`, or a prompt piped on stdin.
 - **Output.** `--output-format json` writes JSONL to stdout. It has one line per persisted session event (a list of ephemeral and UI event types is filtered out) and ends with `{"type":"result","sessionId","exitCode","usage":{premiumRequests,totalApiDurationMs,sessionDurationMs,codeChanges}}`. Secret values are masked.
-- **Exit codes.** `0` on success. `1` on an error, abort, blocked task, empty answer, or failed export or usage write. From 1.0.120 an empty answer after tool work first gets one summary prompt, and from 1.0.127 it no longer fails the run after successful tool use. On a signal: `129` (HUP), `130` (INT), `131` (QUIT), `143` (TERM).
+- **Exit codes.** `0` on success. `1` on an error, abort, blocked task, empty answer, or failed export or usage write. From 1.0.120 an empty answer after tool work first gets one summary prompt, and from 1.0.127 it no longer fails the run after successful tool use. From 1.0.129, a user `settings.json` that isn't a valid JSON object also exits `1`, with an error on stderr; `--headless` and `--acp` do the same before answering anything. On a signal: `129` (HUP), `130` (INT), `131` (QUIT), `143` (TERM).
 - **Permissions.** Any request that would prompt is **denied** unless an allow rule, `--allow-all-tools` / `--yolo` or `--assisted-approval` covers it.
 - **Untrusted folders.** Workspace MCP servers and repository hooks are skipped unless `--trust-folder` is given.
 - **Memory.** Off unless `--enable-memory`.
@@ -100,7 +100,7 @@ Four old flags now fail with a message: `--environment-compute-id`, `--environme
   - `<mcp-server>(tool)`.
 - **Precedence.** **Deny beats every allow**, including `--yolo`. Organisation policy (`permissions.deny/ask/allow`, `disableBypassPermissionsMode`) also applies in allow-all mode.
 - **Paths.** Access is limited to the working directory and temp unless `--add-dir` or `--allow-all-paths` is given.
-- **Saved approvals.** They go to `~/.copilot/permissions-config.json` for each repository or directory. Session approvals survive a resume (1.0.117+).
+- **Saved approvals.** They go to `~/.copilot/permissions-config.json` for each repository or directory. Session approvals survive a resume (1.0.117+). From 1.0.129 the file also holds folders saved with `/add-dir <dir> --save`, which grant file access to later sessions; `/remove-dir` revokes them.
 - **Modes.** Permission modes are `manual` (default), `assisted` (an LLM safety reviewer) and `allow-all`. Agent modes, a separate axis, are `interactive`, `plan` and `autopilot`.
 
 ### 2.5 Configuration, environment and auth
@@ -120,7 +120,7 @@ Four old flags now fail with a message: `--environment-compute-id`, `--environme
 
   The binary contains about 400 `COPILOT_*` names in all, many of them test or cloud-agent internals.
 - **Auth precedence.** `COPILOT_GITHUB_TOKEN` > `GH_TOKEN` > `GITHUB_TOKEN` > stored login (keychain, or plain text in `config.json`) > `gh auth token`. Classic `ghp_` tokens are not supported.
-- **Models.** They come from a server catalog, and `copilot help config` lists 32 IDs in 1.0.117 and 1.0.118, and 36 in 1.0.127. Selection order: `--model` > `COPILOT_MODEL` > the `model` setting.
+- **Models.** They come from a server catalog, and `copilot help config` lists 32 IDs in 1.0.117 and 1.0.118, 36 in 1.0.127, and 35 in 1.0.130-6 (five dropped, four added), so don't hard-code them. Selection order: `--model` > `COPILOT_MODEL` > the `model` setting.
 
 ## 3. Programmatic protocol
 
@@ -201,6 +201,7 @@ session.idle                    whole session quiet   (or session.error / abort)
 ### 3.5 Permissions, host tools, questions, hooks
 
 - **Approvals.** The CLI emits the **event** `permission.requested`. It has 13 request kinds (`shell`, `write`, `read`, `mcp`, `url`, `memory`, `custom-tool`, `hook`, `extension-*`, `workflow`) and a UI-ready `promptRequest`. The host answers with the **method** `session.permissions.handlePendingPermissionRequest {requestId, result: {kind}}`. There are 16 result kinds, such as `approve-once`, `approve-for-session`, `approve-for-location`, `reject` and `user-not-available`. Then `permission.completed` closes the prompt.
+- **Approving without a person** (1.0.130-6, prerelease). The event can carry `approvalPolicy {hostAutoApprovalAllowed, canAcceptAssistedApproval}`. Apply your own auto-approval only when `hostAutoApprovalAllowed` is true. When `canAcceptAssistedApproval` is true you may accept the CLI's recommendation. When both are false, ask a person. If the field is missing, auto-approve only when neither `managedApprovalRequired` nor `requestSandboxBypass` is set; the SDK does the same.
 - **Host tools** are first-class:
   1. The host declares them in `session.create.tools.definitions`, with a JSON Schema and `hasHandler`.
   2. The CLI emits `external_tool.requested`.
@@ -234,7 +235,7 @@ session.idle                    whole session quiet   (or session.error / abort)
   - Custom agents are `<name>.agent.md` files with frontmatter, in `.github/agents/`, `~/.copilot/agents/` or `.claude/agents/`.
 - **Skills.**
   - Four built-in skills.
-  - Discovery order: `.github/skills/`, then `.agents/skills/`, then `.claude/skills/`, then personal `~/.copilot/skills/` and `~/.agents/skills/`. The first name found wins.
+  - Discovery order: `.github/skills/`, then `.agents/skills/`, then `.claude/skills/`, then personal `~/.copilot/skills/` and `~/.agents/skills/`. The first name found wins. From 1.0.129, trusted workspaces also load `.copilot/skills/`; its place in the order is not documented.
   - Each skill is a `SKILL.md` with frontmatter (`name`, `description`, `allowed-tools`, `user-invocable`, …) and is also a `/<name>` command.
 - **Plugins and extensions.**
   - Plugins use `plugin.json`, which can also sit at `.claude-plugin/plugin.json`. The marketplace is `awesome-copilot`.
@@ -244,12 +245,12 @@ session.idle                    whole session quiet   (or session.error / abort)
     - `autoimprove`.
   - Extensions are Node processes that join the session through `@microsoft/copilot-sdk/extension` (experimental). A lazy `extension.json` declares tools, canvases and commands.
 - **MCP.**
-  - Config files: `~/.copilot/mcp-config.json`, `.mcp.json`, `.github/mcp.json` and `--additional-mcp-config`. `.vscode/mcp.json` is not read.
+  - Config files: `~/.copilot/mcp-config.json`, `.mcp.json`, `.github/mcp.json` and `--additional-mcp-config`. `.vscode/mcp.json` is not read. From 1.0.129, trusted workspaces also load `.copilot/mcp-config.json`.
   - Transports: stdio, HTTP and SSE.
   - A per-server `tools` filter limits what each server exposes.
   - The built-in `github-mcp-server` starts read-only.
 - **Instructions.** The CLI reads `CLAUDE.md`, `.claude/CLAUDE.md`, `GEMINI.md`, `AGENTS.md`, `.claude/rules/**`, `.github/instructions/**/*.instructions.md` and `.github/copilot-instructions.md`, plus personal files in `~/.copilot/`. Nested `AGENTS.md` files are listed for the model to open, not inlined.
-- **Hooks.** 15 events. File hooks use `{"version":1,"hooks":{…}}`, and a `preToolUse` hook can return `permissionDecision: deny|ask`.
+- **Hooks.** 15 events. File hooks use `{"version":1,"hooks":{…}}`, and a `preToolUse` hook can return `permissionDecision: deny|ask`. MCP tools appear as `<server>-<tool>` in `preToolUse`, `permissionRequest` and `postToolUse`, and as `<server>/<tool>` in `preMcpToolCall`. Before 1.0.130-0, `permissionRequest` used `<server>/<tool>` too.
 - **Sessions.**
   - Stored in `~/.copilot/session-state/<id>/`: `events.jsonl`, `workspace.yaml`, `plan.md`, `session.db`, `checkpoints/`, `files/`.
   - Commands: `/resume`, `/fork`, `/rewind` (conversation only, or conversation and files), `/compact`.
@@ -361,6 +362,13 @@ Also: `tool.execution_partial_result` removed and `parentToolCallId` dropped fro
 **1.0.109 → 1.0.127** ([differential spec](differentials/copilot-1.0.109-to-1.0.127.md), [diff](../verification/diff-copilot-1.0.109-1.0.127.md)): 2,950 changes (1,465 additive, 1,358 neutral, 127 labelled breaking); the 1.0.118 → 1.0.127 step alone has [960](../verification/diff-copilot-1.0.118-1.0.127.md). Ready, with three required changes: the protocol-4 SDK, the grouped `session.create`, and the accounts API rewritten again in 1.0.127 (`account.list`, `account.authenticate.*`, `session.account.*`). The `task` agent was removed. ACP clients that name themselves now count as automation.
 
 In 1.0.127 the slash-command catalogue moved into native code, so the extractor no longer sees slash commands; read those diff entries as artifacts. The new `schemas/runtime-contracts.schema.json` is not read by the extractor yet.
+
+**1.0.127 → 1.0.130-6** ([differential spec](differentials/copilot-1.0.127-to-1.0.130-6.md), [diff](../verification/diff-copilot-1.0.127-1.0.130-6.md)): a prerelease, so the baseline stays at 1.0.127. 579 changes (189 additive, 341 neutral, 49 labelled breaking, of which 36 are the quota rework). Ready, with two things to check:
+
+- a malformed user `settings.json` now stops headless, ACP and `-p` runs with exit 1 before any reply (1.0.129);
+- `permissionRequest` hooks see MCP tools as `server-tool` instead of `server/tool` (1.0.130-0).
+
+The protocol stays at 4, with 1,136 methods (513 internal) and 195 events. `session.quota.*` and `session.quota_observation` were removed in favour of `session.account.getQuota` and `quota` on `assistant.usage`; this spec never used them. `session.create` and `session.resume` only gained optional keys.
 
 ## 8. Open questions
 

@@ -1,0 +1,28 @@
+Usage: copilot plugin marketplace browse [OPTIONS] <name>
+
+Browse plugins in a marketplace.
+
+Lists all available plugins in the specified marketplace along with their
+descriptions.
+
+Arguments:
+  <name>
+          Marketplace name
+
+Options:
+  -h, --help
+          Print help (see a summary with '-h')
+
+      --json
+          Output as JSON
+
+Examples:
+  # Browse plugins in a marketplace
+  $ copilot plugin marketplace browse awesome-copilot
+
+  # Machine-readable output
+  $ copilot plugin marketplace browse awesome-copilot --json
+
+Learn More:
+  Use `copilot <command> --help` for more information about a command.
+  Read the documentation at https://docs.github.com/copilot/how-tos/copilot-cli

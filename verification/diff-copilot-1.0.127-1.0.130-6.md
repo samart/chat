@@ -1,0 +1,613 @@
+# Protocol surface diff 1.0.127 -> 1.0.130-6
+
+## cliFlags (16)
+- **removed** `--dl` [breaking, observed]: `unknown`
+- **added** `--host-environment` [additive, observed]: `unknown`
+- **removed** `--id` [breaking, observed]: `<disconnectingconnection>`
+- **added** `--install-prefix` [additive, observed]: `<absolute-target-directory>`
+- **added** `--multiplayer` [additive, observed]: `unknown`
+- **removed** `--on-conflict` [breaking, observed]: `unknown`
+- **changed-shape** `--output-format` [neutral, stable]: hash: `0ec4dd8e1e8…` -> `9f6250fb6ef…`; type: `<format>…` -> `unknown…`
+- **added** `--resume-all` [additive, stable]: `unknown`
+- **changed-shape** `--sandbox` [neutral, stable]: hash: `9f6250fb6ef7…` -> `edd1eaa959ea…`; sources: `['clap', '…` -> `['…`
+- **added** `--save` [additive, stable]: `unknown`
+- **added** `--service-tier` [additive, observed]: `unknown`
+- **added** `--service-tier-fallback` [additive, observed]: `unknown`
+- **added** `--service-tier-timeout` [additive, observed]: `<seconds>`
+- **changed-shape** `--session-idle-timeout` [neutral, observed]: hash: `3824a0524a5a…` -> `41d9add3cde0…`; type: `<seconds>…` -> `unknown…`
+- **added** `--start-if-needed` [additive, observed]: `unknown`
+- **removed** `--tmux` [breaking, observed]: `<note>`
+
+## slashCommands (6)
+- **changed-shape** `/add-dir` [neutral, stable]: descHash: `1c5e2e6141…` -> `45bde8f6c2…`; hash: `4ed5a629d219…` -> `10862a2c0998…`
+- **added** `/escalate` [additive, observed]: `undocumented`
+- **changed-shape** `/index` [neutral, stable]: descHash: `aae7116ae6…` -> `0a54c2a34e…`; hash: `560e64d3d0bb…` -> `b2e7093b0879…`
+- **changed-shape** `/list-dirs` [neutral, stable]: descHash: `d692fc8787…` -> `deef48da80…`; hash: `d706760f7ba9…` -> `3b32cadcfd14…`
+- **added** `/remove-dir` [additive, stable]: `Permissions`
+- **changed-shape** `/resume` [neutral, stable]: descHash: `50118b800f…` -> `ea9ae3c95b…`; hash: `9dd0474a50de…` -> `27299e0208dc…`
+
+## builtinAgents (5)
+- **changed-shape** `sidekick:cloud-session-search` [breaking, observed]: @model +[] -['claude-haiku-4.5']
+- **changed-shape** `sidekick:github-context` [breaking, observed]: @model +[] -['claude-haiku-4.5']
+- **removed** `sidekick:github-context-memory` [breaking, observed]
+- **changed-shape** `sidekick:session-search` [breaking, observed]: @model +[] -['claude-haiku-4.5']
+- **changed-shape** `sidekick:subconscious-agent` [breaking, observed]: @model +[] -['claude-haiku-4.5']
+
+## configKeys (3)
+- **changed-shape** `model` [neutral, stable]: @descHash: `9f1e534f82…` -> `296488e7b4…`
+- **added** `sandbox.computerUseBypass` [additive, stable]: `setting`
+- **changed-shape** `sandbox.sandboxMcpServers` [neutral, stable]: @descHash: `2c5e5bf3b8…` -> `b4720da10b…`
+
+## envVars (11)
+- **changed-shape** `COPILOT_AGENT_MODEL` [breaking, observed]: @sources +[] -['native']
+- **added** `COPILOT_AGENT_REASONING_EFFORT` [neutral, internal]: `env`
+- **removed** `COPILOT_MANAGED_SETTINGS_CACHE` [neutral, internal]: `env`
+- **changed-shape** `COPILOT_PLUGIN_ROOT` [neutral, observed]: @descHash: `c9022e37f5…` -> `bb28bc00b3…`
+- **added** `COPILOT_SERVER_TO_SERVER_TELEMETRY` [additive, observed]: `env`
+- **changed-shape** `COPILOT_SERVER_TO_SERVER_TRACKING_ID` [neutral, internal]: @descHash: `5852e73a46…` -> `None…`; @sources +[] -['documented']; @stability: `None…` -> `internal…`
+- **added** `COPILOT_SESSION_CWDMCP` [neutral, internal]: `env`
+- **added** `COPILOT_SSH_INSTALL_V1` [neutral, internal]: `env`
+- **added** `COPILOT_SUBCONSCIOUSNESTED_BACKGROUND_AGENTS` [neutral, internal]: `env`
+- **removed** `COPILOT_TEST_MANAGED_MCP_SETTLEMENT_AWAITING_FILE` [breaking, observed]: `env`
+- **changed-shape** `TGREP_SHARED_CONFIG` [neutral, observed]: @descHash: `1a9aa78182…` -> `dedd24247e…`
+
+## helpFlags (5)
+- **changed-shape** `--attachment` [neutral, stable]: @descHash: `92444f7dc5…` -> `3c48ee4557…`
+- **added** `--resume-all` [additive, stable]: `boolean`
+- **added** `--service-tier` [additive, stable]: `<tier>`
+- **added** `--service-tier-fallback` [additive, stable]: `<tier>`
+- **added** `--service-tier-timeout` [additive, stable]: `<seconds>`
+
+## helpTopics (9)
+- **changed-shape** `commands` [neutral, stable]: @contentHash: `f0b3a1d646…` -> `2a743622b1…`
+- **changed-shape** `config` [neutral, stable]: @contentHash: `a961260c2f…` -> `f7b8f302b9…`
+- **changed-shape** `environment` [neutral, stable]: @contentHash: `7ae714a3a6…` -> `95f6173248…`
+- **changed-shape** `hooks` [neutral, stable]: @contentHash: `f3f0ab8f0b…` -> `bf824f9cac…`
+- **changed-shape** `input` [neutral, stable]: @contentHash: `21b6e30cb1…` -> `8ce2bed249…`
+- **changed-shape** `permissions` [neutral, stable]: @contentHash: `e93e3b2a87…` -> `25f16b9c7d…`
+- **changed-shape** `providers-env` [neutral, stable]: @contentHash: `b0e3050ba2…` -> `ee526a858c…`
+- **changed-shape** `sandbox` [neutral, stable]: @contentHash: `82cdf0bddb…` -> `af5797415f…`
+- **changed-shape** `sessions` [neutral, stable]: @contentHash: `bdcfe10e92…` -> `e254a570a0…`
+
+## nativeToolSchemas (13)
+- **added** `Authoritative` [neutral, internal] (constraints, intent, invariants, observations, rationale, relevantFiles, successCriteria, targets, verify)
+- **added** `Blocks` [neutral, internal] (limit, pattern)
+- **removed** `Blocks/custom/name/function/name` [neutral, internal]
+- **added** `Curating resource offers` [neutral, internal] (reason, selectionRefs)
+- **removed** `Invoking canvas action #2` [neutral, internal]
+- **added** `params(answer_for_user,kind,notes_for_primary)` [neutral, internal] (answer_for_user, kind, notes_for_primary)
+- **removed** `params(canvasId,extensionId) #4` [neutral, internal]
+- **removed** `params(canvasId,extensionId,input,instanceId) #3` [neutral, internal]
+- **added** `params(decision,feedback)` [neutral, internal] (decision, feedback)
+- **added** `params(id,offset)` [neutral, internal] (id, offset)
+- **added** `params(message)` [neutral, internal] (message)
+- **added** `params(request)` [neutral, internal] (request)
+- **added** `params(task)` [neutral, internal] (task)
+
+## package (3)
+- **changed-shape** `buildMetadata` [neutral, stable]: @value: `{'gitCommit': 'ab9eb1fe…` -> `{'gitCommit': 'ecd6ce00…`
+- **changed-shape** `optionalDependencies` [neutral, stable]: @value: `{'@github/copilot-darwin-arm64': '1.0.127', '@github/copilot-darwin-x64': '1.0.127', '@github/copilot-linux-arm64': '1.0.127', '@github/copilot-linux-x64': '1.0…` -> `{'@github/copilot-darwin-arm64': '1.0.130-6', '@github/copilot-darwin-x64': '1.0.130-6', '@github/copilot-linux-arm64': '1.0.130-6', '@github/copilot-linux-x64': '1.0.130-6', '@github/copilot-linuxmus…`
+- **changed-shape** `version` [neutral, stable]: @value: `1.0.127…` -> `1.0.130-6…`
+
+## plugins (1)
+- **changed-shape** `computer-use` [neutral, observed]: @version: `0.1.102…` -> `0.1.104…`
+
+## rpcMethods (27)
+- **changed-shape** `account.getQuota` [neutral, experimental]: @descHash: `6f681ea551…` -> `77321606b4…`; @typeName: `AccountGetQuotaRequest…` -> `None…`
+- **added** `cloudTasks.getMultiplayerEligibility` [neutral, internal] (CloudTasksGetMultiplayerEligibilityParams: )
+- **changed-shape** `host.ready` [neutral, internal]: +encryptionKeys
+- **added** `models.resolveDefault` [neutral, internal] (ModelResolveDefaultRequest: attachId, autoAvailable, cliModel, gptDefaultEnabled, isStaff, models, settingsContext)
+- **changed-shape** `models.resolveSelection` [neutral, internal]: +managedModelDefaultMode
+- **added** `remote.getRegisteredFrontendUrl` [neutral, internal] (RemoteGetRegisteredFrontendUrlRequest: )
+- **added** `session.account.getQuota` [additive, experimental] ()
+- **added** `session.escalate` [additive, experimental] (sessionId, userMessage)
+- **changed-shape** `session.eventLog.read` [additive, experimental]: +binaryReferences
+- **added** `session.extensions.setDisabled` [additive, experimental] (ids, sessionId)
+- **added** `session.index.request` [additive, experimental] (index, sessionId)
+- **changed-shape** `session.mcp.oauth.authenticate` [neutral, internal]: +redirectPath
+- **changed-shape** `session.model.applyStartupOverlay` [neutral, internal]: +modelDefaultMode; +savedModel; +savedModelProviderId; +startupModelPolicyPending
+- **added** `session.model.getSelectionCatalog` [neutral, internal] (excludeAutoTierModels, excludedAzureRegistries, excludedModelIds, excludedModelKinds, sessionId)
+- **added** `session.model.getStatus` [neutral, internal] ()
+- **added** `session.model.initializeSelection` [neutral, internal] (cliContextTier, cliModel, cliReasoningEffort, fallbackContextTier, fallbackReasoningEffort, sessionId, stateStaff, streamerMode)
+- **changed-shape** `session.model.resolveSelection` [neutral, internal]: +managedModelDefaultMode
+- **changed-shape** `session.permissions.configure` [neutral, experimental]: +authorityGrants; @descHash: `fee799dbbd…` -> `fe075593a0…`
+- **changed-shape** `session.prAuto.stop` [neutral, internal]: -sessionId
+- **removed** `session.quota.get` [breaking, experimental]
+- **removed** `session.quota.refresh` [breaking, experimental]
+- **removed** `session.quota.takeWarnings` [breaking, experimental]
+- **added** `session.ui.handlePendingFusionFeedback` [additive, experimental] (detail, requestId, response, sessionId)
+- **added** `session.ui.submitFusionFeedbackDetail` [additive, experimental] (detail, requestId, sessionId)
+- **added** `sessions.listLocal` [neutral, internal] (SessionsListLocalRequest: )
+- **added** `sessions.readBinaryAsset` [additive, experimental] (SessionsReadBinaryAssetRequest: assetId, sessionId)
+- **changed-shape** `sessions.readPersistedEvents` [neutral, experimental]: +binaryReferences; @descHash: `2785ebe1a7…` -> `364e5b4e89…`
+
+## schemaEnums (34)
+- **added** `api/AttestationOrigin` [additive, experimental]
+- **added** `api/ConnectorSsoOwnerType` [additive, experimental]
+- **added** `api/ConnectorSsoRecovery` [additive, experimental]
+- **added** `api/EventsBinaryReferences` [additive, experimental]
+- **added** `api/FusionFeedbackResponse` [additive, stable]
+- **added** `api/IndexKind` [additive, stable]
+- **added** `api/IndexRequestOutcome` [additive, stable]
+- **added** `api/M365QuotaAcquisitionStatus` [additive, stable]
+- **added** `api/ManagedModelDefaultMode` [additive, stable]
+- **added** `api/ModelSelectionBillingIdentity` [neutral, internal]
+- **changed-shape** `api/PrAutoGoal` [additive, experimental]: @values +['"changed"'] -[]
+- **changed-shape** `api/ProviderMonthlyUsageScope` [neutral, internal]: @stability: `None…` -> `internal…`
+- **changed-shape** `api/ProviderMonthlyUsageState` [neutral, internal]: @stability: `None…` -> `internal…`
+- **changed-shape** `api/ProviderQuotaAccessState` [neutral, internal]: @stability: `None…` -> `internal…`
+- **removed** `api/ProviderQuotaAcquisitionStatus` [breaking, stable]
+- **changed-shape** `api/ProviderQuotaCapacityState` [neutral, internal]: @stability: `None…` -> `internal…`
+- **changed-shape** `api/ProviderQuotaObservationKind` [neutral, internal]: @stability: `None…` -> `internal…`
+- **changed-shape** `api/ProviderQuotaQuantityKind` [neutral, internal]: @stability: `None…` -> `internal…`
+- **changed-shape** `api/ProviderQuotaUnit` [neutral, internal]: @stability: `None…` -> `internal…`
+- **added** `api/QuotaCachePolicy` [additive, stable]
+- **added** `api/SendMessageLifetime` [additive, stable]
+- **added** `api/SendMessagePosition` [additive, stable]
+- **added** `api/SessionsBinaryAssetType` [additive, experimental]
+- **added** `events/FusionFeedbackReason` [additive, stable]
+- **added** `events/FusionFeedbackResponse` [additive, stable]
+- **added** `events/M365QuotaAcquisitionStatus` [additive, stable]
+- **removed** `events/ProviderMonthlyUsageScope` [breaking, stable]
+- **removed** `events/ProviderMonthlyUsageState` [breaking, stable]
+- **removed** `events/ProviderQuotaAccessState` [breaking, stable]
+- **removed** `events/ProviderQuotaAcquisitionStatus` [breaking, stable]
+- **removed** `events/ProviderQuotaCapacityState` [breaking, stable]
+- **removed** `events/ProviderQuotaObservationKind` [breaking, stable]
+- **removed** `events/ProviderQuotaQuantityKind` [breaking, stable]
+- **removed** `events/ProviderQuotaUnit` [breaking, stable]
+
+## schemaTypes (128)
+- **changed-shape** `api/AccountGetQuotaRequest` [neutral, experimental]: +accountId; +cachePolicy; +gitHubToken; @additional: `Non…` -> `Fals…`; @alias: `any | { accountId?: string; gitHubToken?: string; selectionId?: string }…` -> `None…`; @stability: `None…` -> `experimental…`
+- **changed-shape** `api/AccountGetQuotaResult` [additive, stable]: +details; +meters
+- **changed-shape** `api/AccountLoginProcessRequest` [neutral, internal]: @alias: `…tring; token: string } | { operation: "c…` -> `…tring; token: string } | { operation: "cancelFlow"; ownerId: string } | { operation: "c…`
+- **changed-shape** `api/AhpConnectionSessionOptions` [additive, stable]: +sessionId
+- **changed-shape** `api/AhpConnectionTransport` [neutral, stable]: @alias: `…?: null | string; kind: "missionControl"…` -> `…?: null | string; kind: "missionControl"; multiplayer?: boolean; sessionId?: null | string…`
+- **changed-shape** `api/AttachmentExtensionContext` [additive, stable]: +sensitivityLabel
+- **added** `api/AuthorityGrant` [additive, experimental] (caveats, effect, grantId, matcher)
+- **added** `api/AuthorityGrantsUpdate` [additive, experimental] (grants, revision)
+- **changed-shape** `api/CloudTasksCreateParams` [neutral, internal]: +multiplayer
+- **added** `api/CloudTasksGetMultiplayerEligibilityParams` [neutral, internal] (authContextId, authInfo, baseUrl, integrationId, repositoryName, repositoryOwner)
+- **added** `api/CloudTasksGetMultiplayerEligibilityResult` [neutral, internal] (eligible, errorMessage, ok, reason, repositoryFound, statusCode)
+- **changed-shape** `api/CloudTasksListParams` [neutral, internal]: +joined
+- **changed-shape** `api/ConnectResult` [neutral, internal]: +sessionModelSelectionCatalog
+- **added** `api/ConnectorPayerSelectionRequirement` [additive, experimental] (accountId, settingsUrl)
+- **added** `api/ConnectorSsoOwner` [additive, experimental] (id, login, type)
+- **added** `api/ConnectorSsoRequirement` [additive, experimental] (accountId, owner, recovery, ssoUrl)
+- **changed-shape** `api/ConnectorStatus` [additive, experimental]: +payerSelectionRequirement; +ssoRequirement
+- **added** `api/CopilotQuotaSnapshot` [additive, stable] (entitlementRequests, hasQuota, isUnlimitedEntitlement, overage, overageAllowedWithExhaustedQuota, overageEntitlement, remainingPercentage, resetDateEpochMs, resetDateEstimated, tokenBasedBilling, usageAllowedWithExhaustedQuota, usedRequests)
+- **added** `api/EscalateRequest` [additive, experimental] (userMessage)
+- **added** `api/EscalateResult` [additive, experimental] (fromModel, messageId, target)
+- **added** `api/EscalationTarget` [additive, experimental] (modelId, pattern, reasoningEffort, steps)
+- **added** `api/EscalationTargetStep` [additive, experimental] (modelId, reasoningEffort, role)
+- **changed-shape** `api/EventLogReadRequest` [additive, experimental]: +binaryReferences
+- **added** `api/ExactArgValue` [additive, experimental]
+- **added** `api/ExtensionsSetDisabledRequest` [additive, experimental] (ids)
+- **added** `api/GrantCaveats` [additive, experimental] (expiresAt, invalidateOnSteering, maxUses, turnId)
+- **added** `api/GrantEffect` [additive, experimental]
+- **added** `api/GrantMatcher` [additive, experimental]
+- **changed-shape** `api/HostAttachmentInstructionOptions` [neutral, internal]: +includeAdditionalDirectories
+- **changed-shape** `api/HostAttachmentInteractionOptions` [neutral, internal]: +requestFusionFeedback
+- **changed-shape** `api/HostAttachmentPermissionOptions` [neutral, internal]: +parkOnAutopilotBlock
+- **changed-shape** `api/HostAttachmentStateOptions` [neutral, internal]: +maxImagesRetained
+- **added** `api/HostPublicIdentity` [additive, experimental] (address, computeId, encryptionKeys, generation)
+- **changed-shape** `api/HostReadyRequest` [additive, experimental]: +encryptionKeys
+- **added** `api/HostSealingKey` [additive, experimental] (algorithm, keyId, publicKey, use)
+- **changed-shape** `api/HostStartResult` [additive, experimental]: +publicIdentity
+- **added** `api/IndexRequestParams` [additive, experimental] (index)
+- **added** `api/IndexRequestResult` [additive, experimental] (outcome, repository)
+- **changed-shape** `api/InstalledPluginInfo` [additive, stable]: +displayName
+- **changed-shape** `api/LocalSessionCapabilities` [neutral, internal]: +entitlements; +providerQuotas; +snapshots
+- **added** `api/M365QuotaSnapshot` [additive, stable] (accessState, availableQuantity, capacityState, consumedQuantity, entitledQuantity, hasQuota, reason, service, source, usageCycleStart, usageQueriedAt, usageResetOn, usageScope, usageState, usageUnit)
+- **changed-shape** `api/ManagedSettingsMeta` [additive, experimental]: +modelDefaultMode
+- **changed-shape** `api/ManagedSettingsResolveStartupPolicyResult` [neutral, internal]: +deviceEffectiveSandboxFloor; +deviceSandboxEnabledByUndeterminedPolicy
+- **changed-shape** `api/ManagedSettingsValues` [additive, experimental]: +modelDefaultMode
+- **changed-shape** `api/McpOauthAuthenticateRequest` [neutral, internal]: +redirectPath
+- **changed-shape** `api/McpServerAuthConfigRedirectPort` [additive, stable]: +redirectPath
+- **changed-shape** `api/ModelApplyStartupOverlayRequest` [additive, experimental]: +modelDefaultMode; +savedModel; +savedModelProviderId; +startupModelPolicyPending
+- **added** `api/ModelGetSelectionCatalogRequest` [neutral, internal] (excludeAutoTierModels, excludedAzureRegistries, excludedModelIds, excludedModelKinds)
+- **added** `api/ModelGetStatusRequest` [neutral, internal] (streamerMode)
+- **added** `api/ModelInitializeSelectionRequest` [neutral, internal] (cliContextTier, cliModel, cliReasoningEffort, fallbackContextTier, fallbackReasoningEffort, stateStaff, streamerMode)
+- **changed-shape** `api/ModelResolveSelectionRequest` [additive, experimental]: +managedModelDefaultMode
+- **added** `api/ModelSelectionCatalog` [neutral, internal] (autoAvailable, autoDiscountPercent, autoTierMetadata, available, billingIdentity, canUpgradePlan, customModels, defaultModelId, dynamicAutoTiers, invalidCustomModels, managedModelId, models, planTier, policyBlocked, ready, settingsLink, subscriptionUnavailable, tokenBasedBilling)
+- **added** `api/ModelSelectionCatalogEntry` [neutral, internal] (admitted, defaultReasoningEffort, fusion, includedInCatalog, metadata, modelId, multiplier, needsEnablement, providerId, reasoningEfforts, reasoningPickerType, routing, showOneHourCacheWritePriceDefault, showOneHourCacheWritePriceLong)
+- **added** `api/ModelSelectionCatalogUnavailable` [neutral, internal] (catalogIndex, id, multiplier, name, priceCategory, reason, reasonLabel)
+- **added** `api/ModelStatus` [neutral, internal] (autoModeAvailable, autoModeBillingAuthIdentity, autoModeDiscountLookupFailed, autoModeDiscountPercent, autoModeDiscountRate, autoModeDiscountResolved, autoModeResolvedModel, autoTier, contextTier, fallbackMessage, invalidReasoningEffortMessage, isAuto, missingModelMessage, modelDisplay, pendingAutoTier, ready, reasoningEffort, selectedModel, selectedProviderId)
+- **changed-shape** `api/PendingPermissionRequest` [additive, stable]: +approvalPolicy; +commandSummary
+- **changed-shape** `api/PermissionsCapabilities` [additive, experimental]: +authorityGrants; +authorityGrantsOpenCanvas
+- **changed-shape** `api/PermissionsConfigureParams` [additive, experimental]: +authorityGrants
+- **changed-shape** `api/Plugin` [additive, stable]: +displayName
+- **changed-shape** `api/PrAutoStatusResult` [additive, experimental]: +instructions
+- **added** `api/PrAutoStopRequest` [additive, experimental] (expectedGoal)
+- **changed-shape** `api/ProviderMonthlyUsage` [neutral, internal]: @stability: `experiment…` -> `intern…`
+- **changed-shape** `api/ProviderQuotaBudgetMetadata` [neutral, internal]: @stability: `None…` -> `internal…`
+- **changed-shape** `api/ProviderQuotaState` [neutral, internal]: ~acquisitionStatus; @stability: `experiment…` -> `intern…`
+- **added** `api/Quota` [additive, stable] (details, meters)
+- **added** `api/QuotaDetails` [additive, stable]
+- **added** `api/QuotaMeter` [additive, stable] (id, percentRemaining, resetsAt, unlimited, windowDisplayName, windowDuration)
+- **removed** `api/QuotaTakeWarningsResult` [breaking, stable]
+- **removed** `api/QuotaWarningProjection` [breaking, stable]
+- **added** `api/RemoteGetRegisteredFrontendUrlRequest` [neutral, internal] (publicSessionId)
+- **changed-shape** `api/SandboxConfig` [additive, experimental]: +computerUseBypass
+- **changed-shape** `api/SendMessageItem` [additive, stable]: +lifetime; +position
+- **changed-shape** `api/ServiceTierOptions` [additive, experimental]: +fallbackTier
+- **added** `api/SessionAccountGetQuotaRequest` [additive, experimental] (cachePolicy)
+- **added** `api/SessionEntitlements` [additive, stable] (canSignupForCopilotFree, dynamicWorkflowsEnabled, dynamicWorkflowsUiVisible, isFreeUser, isTbbUser, planTier, upgradeUrl)
+- **changed-shape** `api/SessionOpenInstructionOptions` [additive, stable]: +includeAdditionalDirectories
+- **changed-shape** `api/SessionOpenInteractionOptions` [additive, stable]: +requestFusionFeedback
+- **changed-shape** `api/SessionOpenStateOptions` [additive, stable]: +maxImagesRetained
+- **removed** `api/SessionQuotaDelegateWarning` [breaking, stable]
+- **removed** `api/SessionQuotaProjection` [breaking, stable]
+- **removed** `api/SessionQuotaSnapshot` [breaking, stable]
+- **changed-shape** `api/SessionUpdateInstructionOptions` [additive, stable]: +includeAdditionalDirectories
+- **changed-shape** `api/SessionUpdateStateOptions` [additive, stable]: +maxImagesRetained
+- **added** `api/SessionsBinaryAsset` [additive, experimental] (assetId, byteLength, data, description, metadata, mimeType, type)
+- **added** `api/SessionsListLocalRequest` [neutral, internal] (cwd, includeDetached, limit, repository)
+- **added** `api/SessionsReadBinaryAssetRequest` [additive, experimental] (assetId, sessionId)
+- **added** `api/SessionsReadBinaryAssetResult` [additive, experimental] (asset)
+- **changed-shape** `api/SessionsReadPersistedEventsRequest` [additive, stable]: +binaryReferences
+- **added** `api/UIFusionFeedbackRequest` [additive, experimental] (detail, requestId, response)
+- **added** `api/UISubmitFusionFeedbackDetailRequest` [additive, experimental] (detail, requestId)
+- **changed-shape** `events/AbortData` [additive, stable]: +originatingMessageId
+- **changed-shape** `events/AssistantUsageData` [additive, stable]: +quota
+- **changed-shape** `events/AttachmentExtensionContext` [additive, stable]: +sensitivityLabel
+- **changed-shape** `events/AutoModeResolvedData` [additive, experimental]: +escalation
+- **changed-shape** `events/CompactionCompleteAttemptMetrics` [neutral, internal]: +summarizerSetupStage
+- **added** `events/CopilotQuotaSnapshot` [additive, stable] (entitlementRequests, hasQuota, isUnlimitedEntitlement, overage, overageAllowedWithExhaustedQuota, overageEntitlement, remainingPercentage, resetDateEpochMs, resetDateEstimated, tokenBasedBilling, usageAllowedWithExhaustedQuota, usedRequests)
+- **added** `events/EscalationAvailability` [additive, experimental] (available, target, unavailableReason)
+- **added** `events/EscalationTarget` [additive, experimental] (modelId, pattern, reasoningEffort, steps)
+- **added** `events/EscalationTargetStep` [additive, experimental] (modelId, reasoningEffort, role)
+- **added** `events/FusionFeedbackCompletedData` [additive, experimental] (autoTier, modelChangeEventId, newModel, previousAutoTier, reason, requestId, resolvedModel, response)
+- **added** `events/FusionFeedbackCompletedEvent` [additive, experimental] (agentId, checkpoint, data, ephemeral, id, occurredAt, parentId, timestamp, type)
+- **added** `events/FusionFeedbackDetailSubmittedData` [additive, experimental] (autoTier, detail, modelChangeEventId, newModel, previousAutoTier, reason, requestId, resolvedModel)
+- **added** `events/FusionFeedbackDetailSubmittedEvent` [additive, experimental] (agentId, checkpoint, data, ephemeral, id, occurredAt, parentId, timestamp, type)
+- **added** `events/FusionFeedbackRequestedData` [additive, experimental] (autoTier, modelChangeEventId, newModel, previousAutoTier, reason, requestId, resolvedModel)
+- **added** `events/FusionFeedbackRequestedEvent` [additive, experimental] (agentId, checkpoint, data, ephemeral, id, occurredAt, parentId, timestamp, type)
+- **changed-shape** `events/FusionResolvedData` [additive, experimental]: +escalation
+- **changed-shape** `events/HumanResponseRecordedData` [additive, stable]: +predicted
+- **added** `events/M365QuotaSnapshot` [additive, stable] (accessState, availableQuantity, capacityState, consumedQuantity, entitledQuantity, hasQuota, reason, service, source, usageCycleStart, usageQueriedAt, usageResetOn, usageScope, usageState, usageUnit)
+- **changed-shape** `events/ModelCallFailureData` [additive, stable]: +quota; +transportErrorOrigin; +transportFailureOperation; +transportProtocolReason
+- **added** `events/PermissionApprovalPolicy` [additive, stable] (canAcceptAssistedApproval, hostAutoApprovalAllowed)
+- **changed-shape** `events/PermissionRequestedData` [additive, stable]: +approvalPolicy; +commandSummary
+- **removed** `events/ProviderMonthlyUsage` [breaking, experimental]
+- **removed** `events/ProviderQuotaBudgetMetadata` [breaking, stable]
+- **removed** `events/ProviderQuotaObservationData` [breaking, experimental]
+- **removed** `events/ProviderQuotaObservationEvent` [breaking, experimental]
+- **removed** `events/ProviderQuotaState` [breaking, experimental]
+- **added** `events/Quota` [additive, stable] (details, meters)
+- **added** `events/QuotaDetails` [additive, stable]
+- **added** `events/QuotaMeter` [additive, stable] (id, percentRemaining, resetsAt, unlimited, windowDisplayName, windowDuration)
+- **changed-shape** `events/ServiceTierOptions` [additive, experimental]: +fallbackTier
+- **added** `events/SessionEscalatedData` [additive, experimental] (fromModel, hydraScores, target)
+- **added** `events/SessionEscalatedEvent` [additive, experimental] (agentId, checkpoint, data, ephemeral, id, occurredAt, parentId, timestamp, type)
+- **added** `events/SessionEscalationResetData` [additive, experimental] (reason)
+- **added** `events/SessionEscalationResetEvent` [additive, experimental] (agentId, checkpoint, data, ephemeral, id, occurredAt, parentId, timestamp, type)
+- **changed-shape** `events/SessionEvent` [neutral, stable]: @alias: `…edEvent | FusionCompletedEvent | FusionFollowUpStartedEvent | FusionHandoffEvent | FusionResolvedEvent | FusionRouteContextPreparedEvent | FusionRouteFailedEven…` -> `…edEvent | FusionCompletedEvent | FusionFeedbackCompletedEvent | FusionFeedbackDetailSubmittedEvent | FusionFeedbackRequestedEvent | FusionFollowUpStartedEvent | FusionHandoffEvent | FusionResolvedEven…`
+- **changed-shape** `events/ToolExecutionCompleteData` [additive, stable]: +sandboxEnforcement
+- **added** `events/ToolExecutionCompleteSandboxEnforcement` [additive, experimental] (decisionCount, deniedCount, engagedCount, failedCount, inactiveCount, outcomeObserved, permissiveCount)
+- **changed-shape** `events/UserMessageData` [additive, stable]: +actorLogin
+
+## sdkExports (295)
+- **changed-shape** `AbortData` [neutral, stable]: @shapeHash: `17908171bfbc…` -> `ddd66464682a…`
+- **changed-shape** `AbortEvent` [neutral, stable]: @shapeHash: `3264bd0ec7b6…` -> `2d39c2a7aa8c…`
+- **changed-shape** `AhpHost` [neutral, stable]: +publicIdentity; @shapeHash: `708ff2132949…` -> `18d1a3860120…`
+- **changed-shape** `AssistantFusionPhaseActivityEvent` [neutral, stable]: @shapeHash: `c71b9d5fa5ca…` -> `93fd5bd9cf0e…`
+- **changed-shape** `AssistantFusionPhaseCompletedEvent` [neutral, stable]: @shapeHash: `6d06054d72b5…` -> `3cc53289e151…`
+- **changed-shape** `AssistantFusionPhaseFailedEvent` [neutral, stable]: @shapeHash: `842f4b99108a…` -> `f6aa3255e253…`
+- **changed-shape** `AssistantFusionPhaseStartedEvent` [neutral, stable]: @shapeHash: `ee3d7c4076ed…` -> `05ddad2d27dc…`
+- **changed-shape** `AssistantIdleEvent` [neutral, stable]: @shapeHash: `109df3cb24c6…` -> `ccce64d94ccc…`
+- **changed-shape** `AssistantIntentEvent` [neutral, stable]: @shapeHash: `aaae5a98bc54…` -> `f5c3f5ce3d6e…`
+- **changed-shape** `AssistantMessageDeltaEvent` [neutral, stable]: @shapeHash: `0f14fd68718b…` -> `653107686455…`
+- **changed-shape** `AssistantMessageStartEvent` [neutral, stable]: @shapeHash: `e6ce641e7c1c…` -> `2e10578ad6c0…`
+- **changed-shape** `AssistantReasoningDeltaEvent` [neutral, stable]: @shapeHash: `15608eabc4e9…` -> `1ff2ad1106d8…`
+- **changed-shape** `AssistantReasoningEvent` [neutral, stable]: @shapeHash: `107c643a7bd6…` -> `dd0632cddc2c…`
+- **changed-shape** `AssistantServerToolProgressEvent` [neutral, stable]: @shapeHash: `a6dae8125f46…` -> `c9b01893b392…`
+- **changed-shape** `AssistantServiceTierWaitEvent` [neutral, stable]: @shapeHash: `8b3ec77140b1…` -> `f5e04ba4356b…`
+- **changed-shape** `AssistantStreamingDeltaEvent` [neutral, stable]: @shapeHash: `89a478b943c2…` -> `ca76caece5d8…`
+- **changed-shape** `AssistantToolCallDeltaEvent` [neutral, stable]: @shapeHash: `0377e5d9ecdf…` -> `9c87988d9b42…`
+- **changed-shape** `AssistantTurnEndEvent` [neutral, stable]: @shapeHash: `1b73fb2058f9…` -> `310cd4c4cf37…`
+- **changed-shape** `AssistantTurnStartEvent` [neutral, stable]: @shapeHash: `7abac1ddc833…` -> `d50abeca4cc9…`
+- **changed-shape** `AssistantUsageData` [neutral, stable]: @shapeHash: `8d4992325b5c…` -> `bc56bbbcd549…`
+- **changed-shape** `AssistantUsageEvent` [neutral, stable]: @shapeHash: `bd6e5afa292d…` -> `56f290190ece…`
+- **changed-shape** `AttachmentExtensionContext` [neutral, stable]: @shapeHash: `d733608b04f2…` -> `1c6e46ada095…`
+- **changed-shape** `AutoModeRecoveryConsentCompletedEvent` [neutral, stable]: @shapeHash: `8e1b86167164…` -> `85f6e7f445a0…`
+- **changed-shape** `AutoModeRecoveryConsentRequestedEvent` [neutral, stable]: @shapeHash: `605cc24b4143…` -> `986f86e8aac6…`
+- **changed-shape** `AutoModeRecoveryOutcomeEvent` [neutral, stable]: @shapeHash: `2d4e23a97ba1…` -> `c7d02f04dd20…`
+- **changed-shape** `AutoModeResolvedData` [neutral, stable]: @shapeHash: `837997272992…` -> `a425a1fc0841…`
+- **changed-shape** `AutoModeResolvedEvent` [neutral, stable]: @shapeHash: `426baf313668…` -> `5bfb376b2980…`
+- **changed-shape** `AutoModeSwitchCompletedEvent` [neutral, stable]: @shapeHash: `997397f29d29…` -> `cd5ffc258ac2…`
+- **changed-shape** `AutoModeSwitchRequestedEvent` [neutral, stable]: @shapeHash: `0cd0a351d4cb…` -> `c418afdd6648…`
+- **changed-shape** `AutoTierRecommendationEvent` [neutral, stable]: @shapeHash: `3561b278c5a3…` -> `c01849c27fd7…`
+- **changed-shape** `AutoTierSwitchFailedEvent` [neutral, stable]: @shapeHash: `ec3aad32be60…` -> `16ce84bb7809…`
+- **changed-shape** `AutopilotObjectiveChangedEvent` [neutral, stable]: @shapeHash: `00c1489debc5…` -> `f9e64f2639ed…`
+- **changed-shape** `AutopilotStoppedEvent` [neutral, stable]: @shapeHash: `f12461e9365f…` -> `a6af445f9bf4…`
+- **changed-shape** `AzureMlAcquireFamilyRequest` [neutral, stable]: @shapeHash: `f5a456bbf97e…` -> `c0887866119f…`
+- **changed-shape** `BackgroundTasksChangedEvent` [neutral, stable]: @shapeHash: `443d3056ee66…` -> `2ba1bb1e92d1…`
+- **changed-shape** `BinaryAssetEvent` [neutral, stable]: @shapeHash: `e655a86e625d…` -> `5209f00d7aff…`
+- **changed-shape** `CanvasCallbackSession` [neutral, stable]: @shapeHash: `3c21ef3dead6…` -> `9f9c30cb76a7…`
+- **changed-shape** `CanvasClosedEvent` [neutral, stable]: @shapeHash: `f2e4e48cf79e…` -> `28964ceb39a9…`
+- **changed-shape** `CanvasOpenedEvent` [neutral, stable]: @shapeHash: `b358ba2b29a0…` -> `6fa0c845bb21…`
+- **changed-shape** `CanvasRecordedEvent` [neutral, stable]: @shapeHash: `cf7ce16a4ebc…` -> `3408d96f60f4…`
+- **changed-shape** `CanvasRegistryChangedEvent` [neutral, stable]: @shapeHash: `60efc5110dd8…` -> `79c4d25ccd2b…`
+- **changed-shape** `CanvasRemovedEvent` [neutral, stable]: @shapeHash: `e891e919e881…` -> `739359b9a694…`
+- **changed-shape** `CanvasUnavailableEvent` [neutral, stable]: @shapeHash: `37e5d40c1749…` -> `6747dd726c08…`
+- **changed-shape** `CapabilitiesChangedEvent` [neutral, stable]: @shapeHash: `fd9d6b6d9d99…` -> `a88f1c2f0ead…`
+- **changed-shape** `CommandCompletedEvent` [neutral, stable]: @shapeHash: `a145b06a3b93…` -> `0d6b9d8ccc49…`
+- **changed-shape** `CommandExecuteEvent` [neutral, stable]: @shapeHash: `67cbcf42ac35…` -> `8302d4a032fa…`
+- **changed-shape** `CommandQueuedEvent` [neutral, stable]: @shapeHash: `04884df2c92c…` -> `84a53fb2dd35…`
+- **changed-shape** `CommandsChangedEvent` [neutral, stable]: @shapeHash: `de3f0e1bb07e…` -> `56501f0795cb…`
+- **changed-shape** `CompactionCompleteEvent` [neutral, stable]: @shapeHash: `e10d5d9814d0…` -> `89dbb56cea6e…`
+- **changed-shape** `CompactionStartEvent` [neutral, stable]: @shapeHash: `b5eba490cf8b…` -> `d9c9fc0b1fdf…`
+- **changed-shape** `CompactionSummarizedEvent` [neutral, stable]: @shapeHash: `98a60df8c63a…` -> `3f2007c28d43…`
+- **changed-shape** `CompletionReceiptEvent` [neutral, stable]: @shapeHash: `5d9bd6aa5e2f…` -> `177186f6ed23…`
+- **added** `ConnectorPayerSelectionRequirement` [additive, stable]
+- **added** `ConnectorSsoOwner` [additive, stable]
+- **added** `ConnectorSsoOwnerType` [additive, stable]
+- **added** `ConnectorSsoRecovery` [additive, stable]
+- **added** `ConnectorSsoRequirement` [additive, stable]
+- **changed-shape** `ConnectorStatus` [neutral, stable]: @shapeHash: `a056e004847e…` -> `08caf648f3cc…`
+- **changed-shape** `ContextChangedEvent` [neutral, stable]: @shapeHash: `313e73485d32…` -> `47a2e91669c1…`
+- **changed-shape** `ContextClearedEvent` [neutral, stable]: @shapeHash: `b7fecc622104…` -> `ad9a661f4ee0…`
+- **changed-shape** `CopilotClient` [neutral, stable]: +decisions; +listDecisionModels; @shapeHash: `af077843ba0c…` -> `bab8e355af1a…`
+- **added** `CopilotDecisions` [additive, stable] (ask)
+- **added** `CopilotQuotaSnapshot` [additive, stable]
+- **changed-shape** `CustomAgentsUpdatedEvent` [neutral, stable]: @shapeHash: `d73b73b60029…` -> `2497d116abd0…`
+- **changed-shape** `CustomNotificationEvent` [neutral, stable]: @shapeHash: `467506937f3a…` -> `1b325d29a532…`
+- **added** `DecisionError` [additive, stable] (constructor, data, kind)
+- **changed-shape** `ElicitationCompletedEvent` [neutral, stable]: @shapeHash: `b106da8fcc35…` -> `999f73042973…`
+- **changed-shape** `ElicitationRequestedEvent` [neutral, stable]: @shapeHash: `f2a619e517bc…` -> `a75fc65fd820…`
+- **changed-shape** `ErrorEvent` [neutral, stable]: @shapeHash: `5c1b07bb8aa0…` -> `8d8a458bb6f3…`
+- **added** `EscalationAvailability` [additive, stable]
+- **added** `EscalationTarget` [additive, stable]
+- **added** `EscalationTargetStep` [additive, stable]
+- **changed-shape** `ExitPlanModeCompletedEvent` [neutral, stable]: @shapeHash: `0337eb709186…` -> `94da80fbc57b…`
+- **changed-shape** `ExitPlanModeRequestedEvent` [neutral, stable]: @shapeHash: `c072e08992b3…` -> `ef28a2a7372c…`
+- **changed-shape** `ExtensionsAttachmentsPushedEvent` [neutral, stable]: @shapeHash: `5634719f3e15…` -> `ea4e0b77d374…`
+- **changed-shape** `ExtensionsLoadedEvent` [neutral, stable]: @shapeHash: `8650261979e…` -> `67e609d1be0…`
+- **changed-shape** `ExternalToolCompletedEvent` [neutral, stable]: @shapeHash: `531c055e2b46…` -> `85786c38e1ef…`
+- **changed-shape** `ExternalToolRequestedEvent` [neutral, stable]: @shapeHash: `8b6c7a675257…` -> `624eabda9286…`
+- **changed-shape** `FeedbackNudgeEvent` [neutral, stable]: @shapeHash: `a4a0db427db9…` -> `ec71a5024b17…`
+- **changed-shape** `FetchCancelRequest` [neutral, stable]: @shapeHash: `b88a2f3f6584…` -> `61d9fa0e5b4f…`
+- **changed-shape** `FetchReadRequest` [neutral, stable]: @shapeHash: `48fdb21721dd…` -> `04ffb385c7a7…`
+- **changed-shape** `FetchRequestId` [neutral, stable]: @shapeHash: `ff9af05fb534…` -> `575e2bc7eb67…`
+- **changed-shape** `FetchSendParams` [neutral, stable]: @shapeHash: `b2fd40b2e6ba…` -> `1d20c9a041e8…`
+- **changed-shape** `FetchSendRequest` [neutral, stable]: @shapeHash: `357914635674…` -> `8f3b7bd8c4d9…`
+- **changed-shape** `FileLogOpenRequest` [neutral, stable]: @shapeHash: `865f00277367…` -> `de9a5b46df2e…`
+- **changed-shape** `FileLogResource` [neutral, stable]: @shapeHash: `65b70ddae3cb…` -> `bb2b992524f4…`
+- **changed-shape** `FileLogWriteRequest` [neutral, stable]: @shapeHash: `48de1278fc95…` -> `922c3e6df5e6…`
+- **changed-shape** `FusionCompletedEvent` [neutral, stable]: @shapeHash: `2732f0f6d79a…` -> `ec6e13c8621f…`
+- **added** `FusionFeedbackCompletedData` [additive, stable]
+- **added** `FusionFeedbackCompletedEvent` [additive, stable]
+- **added** `FusionFeedbackDetailSubmittedData` [additive, stable]
+- **added** `FusionFeedbackDetailSubmittedEvent` [additive, stable]
+- **added** `FusionFeedbackReason` [additive, stable]
+- **added** `FusionFeedbackRequestedData` [additive, stable]
+- **added** `FusionFeedbackRequestedEvent` [additive, stable]
+- **added** `FusionFeedbackResponse` [additive, stable]
+- **changed-shape** `FusionResolvedData` [neutral, stable]: @shapeHash: `b6c8d130e951…` -> `2ab21660acde…`
+- **changed-shape** `FusionResolvedEvent` [neutral, stable]: @shapeHash: `7f9b989434f6…` -> `65857b77c69f…`
+- **changed-shape** `FusionRouteFailedEvent` [neutral, stable]: @shapeHash: `2862d6d2144a…` -> `621bc776bc16…`
+- **changed-shape** `FusionRouteStartedEvent` [neutral, stable]: @shapeHash: `e46825c52f63…` -> `ab7191217479…`
+- **changed-shape** `HandoffEvent` [neutral, stable]: @shapeHash: `6d5e1b5f92c0…` -> `25d27dbc5f5c…`
+- **changed-shape** `HookEndEvent` [neutral, stable]: @shapeHash: `e7ef57eb261b…` -> `cc4130aa0a27…`
+- **changed-shape** `HookProgressEvent` [neutral, stable]: @shapeHash: `e000d5e9bab7…` -> `e7a428341729…`
+- **changed-shape** `HookStartEvent` [neutral, stable]: @shapeHash: `5593aa1df434…` -> `523fc1358eb8…`
+- **added** `HostPublicIdentity` [additive, stable]
+- **added** `HostSealingKey` [additive, stable]
+- **changed-shape** `HumanResponseRecordedData` [neutral, stable]: @shapeHash: `cda2ace75ca…` -> `c0275fef90d…`
+- **changed-shape** `HumanResponseRecordedEvent` [neutral, stable]: @shapeHash: `1ea69811283f…` -> `32ca58a5a509…`
+- **changed-shape** `IdeAddFileReferenceEvent` [neutral, stable]: @shapeHash: `3e3316ec76df…` -> `68067bb31268…`
+- **changed-shape** `IdeConnectionChangedEvent` [neutral, stable]: @shapeHash: `b6e2abc26352…` -> `8141f354cffb…`
+- **changed-shape** `IdeElicitationCompleteEvent` [neutral, stable]: @shapeHash: `0d70b19cb8cc…` -> `688c94c1a3be…`
+- **changed-shape** `IdeSelectionChangedEvent` [neutral, stable]: @shapeHash: `81e6606825e2…` -> `21b7955044b8…`
+- **changed-shape** `IdleEvent` [neutral, stable]: @shapeHash: `9f9ceed1c5c3…` -> `3dfd2e921656…`
+- **added** `IndexKind` [additive, stable]
+- **added** `IndexRequestOutcome` [additive, stable]
+- **added** `IndexRequestParams` [additive, stable]
+- **added** `IndexRequestResult` [additive, stable]
+- **changed-shape** `IndexedSearchEvent` [neutral, stable]: @shapeHash: `7e82384e08cf…` -> `dbea6dd3ba6a…`
+- **changed-shape** `InfoEvent` [neutral, stable]: @shapeHash: `eb85c6f2ee9c…` -> `ab8df623408a…`
+- **changed-shape** `InstallationConfirmationRequest` [neutral, stable]: @shapeHash: `93dbd6dc503…` -> `07a552af936…`
+- **changed-shape** `InstallationConfirmationResponse` [neutral, stable]: @shapeHash: `6460e98fbe0b…` -> `a8d7b7347695…`
+- **changed-shape** `InstructionUpdateEvent` [neutral, stable]: @shapeHash: `155141470b91…` -> `227c478f6a7c…`
+- **changed-shape** `JournalLinkEvent` [neutral, stable]: @shapeHash: `96e38d87c8e6…` -> `41c3b4df1a39…`
+- **changed-shape** `LocalModelDescriptor` [neutral, stable]: @shapeHash: `cbbd272b35c2…` -> `8b1544f925f4…`
+- **changed-shape** `LocalModelsCancelRequest` [neutral, stable]: @shapeHash: `4dcfa22bf3de…` -> `3a22da011aa5…`
+- **changed-shape** `LocalModelsConfigureResult` [neutral, stable]: @shapeHash: `eb61fd011d27…` -> `ff0f2ab7e9fb…`
+- **changed-shape** `LocalModelsDeleteModelRequest` [neutral, stable]: @shapeHash: `b8aa91c8e918…` -> `fc1eab38801d…`
+- **changed-shape** `LocalModelsDismissNoticeRequest` [neutral, stable]: @shapeHash: `0963250a11b3…` -> `608074a5ef92…`
+- **changed-shape** `LocalModelsInspectResult` [neutral, stable]: @shapeHash: `6d21e2e30f3e…` -> `5a94c302f638…`
+- **changed-shape** `LocalModelsModelIdRequest` [neutral, stable]: @shapeHash: `310f5a2648d5…` -> `86a463baa300…`
+- **changed-shape** `LocalModelsModelRequest` [neutral, stable]: @shapeHash: `19e69a76f52a…` -> `2afe1742b84e…`
+- **changed-shape** `LocalModelsPrepareRequest` [neutral, stable]: @shapeHash: `60941a543004…` -> `8fe0ffa2595f…`
+- **changed-shape** `LocalModelsPrepareResult` [neutral, stable]: @shapeHash: `83295ae7b142…` -> `6b7d2f639441…`
+- **changed-shape** `LocalModelsSnapshot` [neutral, stable]: @shapeHash: `093b264847cd…` -> `eeba9119a86a…`
+- **changed-shape** `LocalModelsWatchResult` [neutral, stable]: @shapeHash: `1c2121c0b894…` -> `e006dab43cb3…`
+- **changed-shape** `LocalSkillDefinitionList` [neutral, stable]: @shapeHash: `8f0c0686f831…` -> `051e7fea2dfa…`
+- **changed-shape** `LspConfigurationSnapshot` [neutral, stable]: @shapeHash: `8d3b99bb3dd6…` -> `0eb607e5b5fa…`
+- **changed-shape** `LspGlobalConfigurationRequest` [neutral, stable]: @shapeHash: `4a6ac3ae02e…` -> `ebe48a3bf8b…`
+- **changed-shape** `LspListRequest` [neutral, stable]: @shapeHash: `99be394e34c4…` -> `9cbfb57909b1…`
+- **changed-shape** `LspListResult` [neutral, stable]: @shapeHash: `6c699c2c8c79…` -> `8653a3056c2f…`
+- **changed-shape** `LspProbeResult` [neutral, stable]: @shapeHash: `55b4316828df…` -> `c59b7395446d…`
+- **changed-shape** `LspWarmupResult` [neutral, stable]: @shapeHash: `f3034e7268fe…` -> `43fa5636f0a3…`
+- **added** `M365QuotaAcquisitionStatus` [additive, stable]
+- **added** `M365QuotaSnapshot` [additive, stable]
+- **changed-shape** `ManagedPluginProgressEvent` [neutral, stable]: @shapeHash: `0106eb801c78…` -> `0af97ca46f4c…`
+- **changed-shape** `ManagedSettingsEnforcedEvent` [neutral, stable]: @shapeHash: `40122255dfe4…` -> `813cb6e30b43…`
+- **changed-shape** `ManagedSettingsResolvedEvent` [neutral, stable]: @shapeHash: `390634d95a36…` -> `4af0f44e3d90…`
+- **changed-shape** `McpAppToolCallCompleteEvent` [neutral, stable]: @shapeHash: `7c595ee2b7fb…` -> `2c77e9933680…`
+- **changed-shape** `McpHeadersRefreshCompletedEvent` [neutral, stable]: @shapeHash: `6a3f29ee4fe…` -> `1bf88f566e6…`
+- **changed-shape** `McpHeadersRefreshRequiredEvent` [neutral, stable]: @shapeHash: `a8886d8042…` -> `d003591ddb…`
+- **changed-shape** `McpOauthCompletedEvent` [neutral, stable]: @shapeHash: `a3c34d47531a…` -> `abf76760ca7c…`
+- **changed-shape** `McpOauthRecoveryCompletedEvent` [neutral, stable]: @shapeHash: `044f0c9e001c…` -> `a7e114bb785f…`
+- **changed-shape** `McpOauthRequiredEvent` [neutral, stable]: @shapeHash: `493d5b9ac4f8…` -> `7c6e4a029ad6…`
+- **changed-shape** `McpPromptsListChangedEvent` [neutral, stable]: @shapeHash: `5b2c2aab07a1…` -> `259898fd9f29…`
+- **changed-shape** `McpResourcesListChangedEvent` [neutral, stable]: @shapeHash: `ea67e92c14d2…` -> `842892ac6507…`
+- **changed-shape** `McpSecretDeleteRequest` [neutral, stable]: @shapeHash: `d1d4be792fb0…` -> `3da077486717…`
+- **changed-shape** `McpSecretDeleteServerRequest` [neutral, stable]: @shapeHash: `05f7a48603…` -> `9853fe30a7…`
+- **changed-shape** `McpSecretSaveRequest` [neutral, stable]: @shapeHash: `b14174bf31cd…` -> `bde837ab6a96…`
+- **changed-shape** `McpSecretSaveResult` [neutral, stable]: @shapeHash: `7bc6473c4f61…` -> `03aba297a5a6…`
+- **changed-shape** `McpSecretsDeleteRequest` [neutral, stable]: @shapeHash: `5439a513d2cc…` -> `e328c4c859fb…`
+- **changed-shape** `McpSecretsDeleteServerRequest` [neutral, stable]: @shapeHash: `ae7978c28e34…` -> `85dd1c20a278…`
+- **changed-shape** `McpSecretsSaveRequest` [neutral, stable]: @shapeHash: `21d301b6d4b3…` -> `c17a1cea374a…`
+- **changed-shape** `McpSecretsSaveResult` [neutral, stable]: @shapeHash: `4a1338254aef…` -> `883681d80344…`
+- **changed-shape** `McpServerAuthConfigRedirectPort` [neutral, stable]: @shapeHash: `6c8a12b083fe…` -> `f17c4ada7388…`
+- **changed-shape** `McpServerNeedsReconnectEvent` [neutral, stable]: @shapeHash: `6660a2066565…` -> `c2896224b8fe…`
+- **changed-shape** `McpServerRemovedEvent` [neutral, stable]: @shapeHash: `f93edcb9be89…` -> `a0ab69cf20c7…`
+- **changed-shape** `McpServerStatusChangedEvent` [neutral, stable]: @shapeHash: `86de40f17226…` -> `ac217038e3f9…`
+- **changed-shape** `McpServerToolsLoadedEvent` [neutral, stable]: @shapeHash: `a78ca82da49c…` -> `ac89f9310544…`
+- **changed-shape** `McpServersLoadedEvent` [neutral, stable]: @shapeHash: `5aad12caf037…` -> `9f74aea84523…`
+- **changed-shape** `McpToolsListChangedEvent` [neutral, stable]: @shapeHash: `051f4d063772…` -> `7fa8b8eef75f…`
+- **changed-shape** `MemoryImportRequest` [neutral, stable]: @shapeHash: `03eb8d523e4a…` -> `7cbb8024f0f5…`
+- **changed-shape** `MemoryImportResult` [neutral, stable]: @shapeHash: `364281cb03a…` -> `177252a2db7…`
+- **changed-shape** `ModeChangedEvent` [neutral, stable]: @shapeHash: `7705dc6334a9…` -> `f3e7b9c0fbef…`
+- **changed-shape** `ModeNoticeDeliveredEvent` [neutral, stable]: @shapeHash: `f026d4b610e1…` -> `6ce381d9197e…`
+- **changed-shape** `ModelCallFailureData` [neutral, stable]: @shapeHash: `5c3c3a982876…` -> `d0de6c370631…`
+- **changed-shape** `ModelCallFailureEvent` [neutral, stable]: @shapeHash: `d2199cae5dfa…` -> `aad91676a9ce…`
+- **changed-shape** `ModelCallFinishedEvent` [neutral, stable]: @shapeHash: `badbec2be142…` -> `a55a190a3b85…`
+- **changed-shape** `ModelChangeEvent` [neutral, stable]: @shapeHash: `93a37fa75a83…` -> `213c502f24d9…`
+- **changed-shape** `ModelDeselectedEvent` [neutral, stable]: @shapeHash: `ed0533df95a4…` -> `1fbb863efd7e…`
+- **changed-shape** `NextActionPredictionChangedEvent` [neutral, stable]: @shapeHash: `864e04e2cbf5…` -> `1869b88ded6d…`
+- **changed-shape** `PendingMessagesModifiedEvent` [neutral, stable]: @shapeHash: `25e681c1a852…` -> `d4624252a724…`
+- **added** `PermissionApprovalPolicy` [additive, stable]
+- **changed-shape** `PermissionAssentDetectedEvent` [neutral, stable]: @shapeHash: `bdfdc1f51dfe…` -> `705afdd3b4d9…`
+- **changed-shape** `PermissionCarriedForwardEvent` [neutral, stable]: @shapeHash: `4d2b1ebb79f2…` -> `e1ce2c4e1388…`
+- **changed-shape** `PermissionCompletedEvent` [neutral, stable]: @shapeHash: `89bed7f001dd…` -> `cda318143fea…`
+- **changed-shape** `PermissionContextualAuthorizationEvent` [neutral, stable]: @shapeHash: `bc16a80b3d5b…` -> `e8ba912e7f96…`
+- **added** `PermissionHandlerInvocation` [additive, stable] (assistedApprovalAssessment, canAcceptAssistedApproval, commandSummary, hostAutoApprovalAllowed, managedSettingsEnabled, programToolCallId, promptRequest, requestId, requiresHumanApproval, sessionId)
+- **changed-shape** `PermissionMessageAuthorizationDegradedEvent` [neutral, stable]: @shapeHash: `3cefe6c9b7b…` -> `cdeb301b20d…`
+- **changed-shape** `PermissionMessageAuthorizationEvent` [neutral, stable]: @shapeHash: `2fd609ff4313…` -> `66de3e37ac04…`
+- **changed-shape** `PermissionMessageAuthorizationReadEvent` [neutral, stable]: @shapeHash: `2c0615191c5b…` -> `8d6b858f7062…`
+- **changed-shape** `PermissionRecoveryEvent` [neutral, stable]: @shapeHash: `06c877cda35f…` -> `c309a705c023…`
+- **changed-shape** `PermissionsChangedEvent` [neutral, stable]: @shapeHash: `2eabcb145441…` -> `bfafac288290…`
+- **changed-shape** `PlanChangedEvent` [neutral, stable]: @shapeHash: `2790828b65d7…` -> `31fe101d1916…`
+- **removed** `ProviderMonthlyUsage` [breaking, stable]
+- **removed** `ProviderMonthlyUsageScope` [breaking, stable]
+- **removed** `ProviderMonthlyUsageState` [breaking, stable]
+- **removed** `ProviderQuotaAccessState` [breaking, stable]
+- **removed** `ProviderQuotaAcquisitionStatus` [breaking, stable]
+- **removed** `ProviderQuotaBudgetMetadata` [breaking, stable]
+- **removed** `ProviderQuotaCapacityState` [breaking, stable]
+- **removed** `ProviderQuotaObservationData` [breaking, stable]
+- **removed** `ProviderQuotaObservationEvent` [breaking, stable]
+- **removed** `ProviderQuotaObservationKind` [breaking, stable]
+- **removed** `ProviderQuotaQuantityKind` [breaking, stable]
+- **removed** `ProviderQuotaState` [breaking, stable]
+- **removed** `ProviderQuotaUnit` [breaking, stable]
+- **added** `Quota` [additive, stable]
+- **added** `QuotaCachePolicy` [additive, stable]
+- **added** `QuotaDetails` [additive, stable]
+- **added** `QuotaMeter` [additive, stable]
+- **changed-shape** `RemoteSteerableChangedEvent` [neutral, stable]: @shapeHash: `75fbd136115f…` -> `6978cc308fd8…`
+- **changed-shape** `ResumeEvent` [neutral, stable]: @shapeHash: `08fe193bf7b8…` -> `a261fda9bab2…`
+- **changed-shape** `SamplingCompletedEvent` [neutral, stable]: @shapeHash: `05105c19d730…` -> `be584bb63ae9…`
+- **changed-shape** `SamplingRequestedEvent` [neutral, stable]: @shapeHash: `ede292888867…` -> `0db41e949f55…`
+- **changed-shape** `SandboxConfig` [neutral, stable]: @shapeHash: `1dc90a895086…` -> `f408ef0affcb…`
+- **changed-shape** `SandboxStateChangedData` [neutral, stable]: @shapeHash: `792a5e88cbc9…` -> `871ba600d70a…`
+- **changed-shape** `SandboxStateChangedEvent` [neutral, stable]: @shapeHash: `64cb00f7d319…` -> `988fc5b544b5…`
+- **changed-shape** `SavedProviderConfigurationAddModelRequest` [neutral, stable]: @shapeHash: `df31efdf41c0…` -> `5f64ef87f8ef…`
+- **changed-shape** `SavedProviderConfigurationAddModelResult` [neutral, stable]: @shapeHash: `f136829d05fd…` -> `095574bce8f5…`
+- **changed-shape** `ScheduleCancelledEvent` [neutral, stable]: @shapeHash: `36ae4cbe333a…` -> `42b5de423a00…`
+- **changed-shape** `ScheduleCreatedEvent` [neutral, stable]: @shapeHash: `9026abf33e4…` -> `2deaffc0039…`
+- **changed-shape** `ScheduleRearmedEvent` [neutral, stable]: @shapeHash: `e5c32dd3f4df…` -> `3af31bcb1d28…`
+- **changed-shape** `SecretsFilterRequest` [neutral, stable]: @shapeHash: `b1e68e97ce4c…` -> `42b464ceaed4…`
+- **changed-shape** `SecretsFilterResult` [neutral, stable]: @shapeHash: `fc35712c36f1…` -> `f326ba63c7e9…`
+- **changed-shape** `SensitivityLabelObservationEvent` [neutral, stable]: @shapeHash: `605570ebcafc…` -> `3fb510df25ce…`
+- **changed-shape** `ServiceTierChangedEvent` [neutral, stable]: @shapeHash: `657c515a136b…` -> `d6177667c7ec…`
+- **changed-shape** `ServiceTierOptions` [neutral, stable]: @shapeHash: `3822c65f3f4a…` -> `e9dfad58ac55…`
+- **added** `SessionAccountGetQuotaRequest` [additive, stable]
+- **added** `SessionEscalatedData` [additive, stable]
+- **added** `SessionEscalatedEvent` [additive, stable]
+- **added** `SessionEscalationResetData` [additive, stable]
+- **added** `SessionEscalationResetEvent` [additive, stable]
+- **changed-shape** `SessionExtensionOptions` [neutral, stable]: +disabledExtensions; @shapeHash: `bf0cfa0c4285…` -> `4da6f571b2b7…`
+- **changed-shape** `SessionFilesystemOptions` [neutral, stable]: +trustedRoots; @shapeHash: `257f860feb96…` -> `1fa2cea7d0f1…`
+- **changed-shape** `SessionImportRequest` [neutral, stable]: @shapeHash: `f765265f5a1a…` -> `e1f822e83e25…`
+- **changed-shape** `SessionImportResult` [neutral, stable]: @shapeHash: `c0c293dd7176…` -> `bdd53ea07a5d…`
+- **changed-shape** `SessionInstructionOptions` [neutral, stable]: +includeAdditionalDirectories; @shapeHash: `2a7ba7783078…` -> `eced57c57e8c…`
+- **changed-shape** `SessionInteractionOptions` [neutral, stable]: +fusionFeedback; @shapeHash: `03150e903488…` -> `2df84502aa19…`
+- **changed-shape** `SessionLimitsChangedEvent` [neutral, stable]: @shapeHash: `76a515fb62b0…` -> `6e9d326b177b…`
+- **changed-shape** `SessionLimitsExhaustedCompletedEvent` [neutral, stable]: @shapeHash: `852bafd78f5e…` -> `624a33de19e5…`
+- **changed-shape** `SessionLimitsExhaustedRequestedEvent` [neutral, stable]: @shapeHash: `8d54f6f7e550…` -> `140135b07d1d…`
+- **changed-shape** `SessionLspDiagnoseResult` [neutral, stable]: @shapeHash: `6a96db15ba87…` -> `f82e4b4e53ca…`
+- **changed-shape** `SessionLspListResult` [neutral, stable]: @shapeHash: `d24b0548d4dc…` -> `68d5c927290d…`
+- **changed-shape** `SessionLspStartResult` [neutral, stable]: @shapeHash: `b9876c08afdf…` -> `efd3a4b95bf9…`
+- **changed-shape** `SessionModelGetSelectionPolicyResult` [neutral, stable]: @shapeHash: `2595b8d69b42…` -> `4d8940450a13…`
+- **changed-shape** `SessionPermissionOptions` [neutral, stable]: +parkOnAutopilotBlock; @shapeHash: `45e4c5a7032d…` -> `634a40cd8194…`
+- **changed-shape** `SessionProvidersModelsDiagnoseResult` [neutral, stable]: @shapeHash: `1f164c505f5e…` -> `f75af455129f…`
+- **changed-shape** `SessionStateOptions` [neutral, stable]: +maxImagesRetained; @shapeHash: `5bfcf0df1b3f…` -> `f44fb278e94b…`
+- **changed-shape** `ShutdownEvent` [neutral, stable]: @shapeHash: `2f7227785d2e…` -> `1900ce7d0e2b…`
+- **changed-shape** `SkillInvokedEvent` [neutral, stable]: @shapeHash: `745ccfcf4ccb…` -> `7bb22caf4f0d…`
+- **changed-shape** `SkillsCacheGeneration` [neutral, stable]: @shapeHash: `706dda41b531…` -> `759daba82697…`
+- **changed-shape** `SkillsLoadedEvent` [neutral, stable]: @shapeHash: `bd2f13226141…` -> `f24cd7f700f5…`
+- **changed-shape** `SnapshotRewindEvent` [neutral, stable]: @shapeHash: `28b9944884e…` -> `ab0757fb29d…`
+- **changed-shape** `StartEvent` [neutral, stable]: @shapeHash: `14aca255d44f…` -> `426e895ed70a…`
+- **changed-shape** `SubagentCompletedEvent` [neutral, stable]: @shapeHash: `08c87f161b29…` -> `9bb300eda81f…`
+- **changed-shape** `SubagentConfiguredEvent` [neutral, stable]: @shapeHash: `d4becc553236…` -> `d9fc0b6a7932…`
+- **changed-shape** `SubagentDeselectedEvent` [neutral, stable]: @shapeHash: `747b60776606…` -> `6285220efe91…`
+- **changed-shape** `SubagentFailedEvent` [neutral, stable]: @shapeHash: `5ebc0bd612e8…` -> `6612b81e0e3b…`
+- **changed-shape** `SubagentSelectedEvent` [neutral, stable]: @shapeHash: `83f9e86a96d7…` -> `9cc31f351b01…`
+- **changed-shape** `SubagentStartedEvent` [neutral, stable]: @shapeHash: `cfd501b04922…` -> `7e766544cc7e…`
+- **changed-shape** `SystemMessageEvent` [neutral, stable]: @shapeHash: `53ef7d379a3e…` -> `72ac3cd1c842…`
+- **changed-shape** `SystemNotificationEvent` [neutral, stable]: @shapeHash: `140ebf6522a9…` -> `1bb3002cb692…`
+- **changed-shape** `TaskCompleteEvent` [neutral, stable]: @shapeHash: `911949f8da…` -> `de2d9447dd…`
+- **changed-shape** `TitleChangedEvent` [neutral, stable]: @shapeHash: `5e92ec46605…` -> `8b2e2c79b4e…`
+- **changed-shape** `TodosChangedEvent` [neutral, stable]: @shapeHash: `48c55e190cdb…` -> `18c5e88250d5…`
+- **changed-shape** `ToolExecutionCompleteData` [neutral, stable]: @shapeHash: `aa940360060e…` -> `d89dc98ce691…`
+- **changed-shape** `ToolExecutionCompleteEvent` [neutral, stable]: @shapeHash: `abb47741645a…` -> `6f77fbf04e6c…`
+- **added** `ToolExecutionCompleteSandboxEnforcement` [additive, stable]
+- **changed-shape** `ToolExecutionProgressEvent` [neutral, stable]: @shapeHash: `e5ad9a6510d1…` -> `1eb0d895908b…`
+- **changed-shape** `ToolExecutionStartEvent` [neutral, stable]: @shapeHash: `c396f607d5ae…` -> `d1ecf87bae06…`
+- **changed-shape** `ToolSearchActivatedEvent` [neutral, stable]: @shapeHash: `df8cf69bd673…` -> `b5dd75a3349a…`
+- **changed-shape** `ToolShellOutputEvent` [neutral, stable]: @shapeHash: `b26f99c902e1…` -> `29ee7554f6d9…`
+- **changed-shape** `ToolUserRequestedEvent` [neutral, stable]: @shapeHash: `2dcfdb916e0b…` -> `ad458077921c…`
+- **changed-shape** `ToolsUpdatedEvent` [neutral, stable]: @shapeHash: `adb364ffcf15…` -> `40048a355518…`
+- **changed-shape** `TruncationEvent` [neutral, stable]: @shapeHash: `5ec13426bd65…` -> `e62b3c5b0a18…`
+- **added** `TrustedRoot` [additive, stable] (path, scope)
+- **added** `TrustedRootScope` [additive, stable]
+- **changed-shape** `UIEphemeralQueryEvent` [neutral, stable]: @shapeHash: `60eafb611985…` -> `a6102061922d…`
+- **changed-shape** `UsageCheckpointEvent` [neutral, stable]: @shapeHash: `05d9ed6ab6f9…` -> `3750c6ec0c40…`
+- **changed-shape** `UsageInfoEvent` [neutral, stable]: @shapeHash: `eef99c7b751d…` -> `e2cdd46b9d29…`
+- **changed-shape** `UserInputCompletedEvent` [neutral, stable]: @shapeHash: `4bc344a1d30c…` -> `4a70f7246641…`
+- **changed-shape** `UserInputRequestedEvent` [neutral, stable]: @shapeHash: `0ff76dfe9030…` -> `0406015317cb…`
+- **changed-shape** `UserMessageData` [neutral, stable]: @shapeHash: `66864c6f8d7e…` -> `74b2d3363d23…`
+- **changed-shape** `UserMessageEvent` [neutral, stable]: @shapeHash: `c4f9541232b6…` -> `3740412addfb…`
+- **changed-shape** `WarningEvent` [neutral, stable]: @shapeHash: `b2ed66dd806b…` -> `dc745614e9c6…`
+- **changed-shape** `WorkflowContext` [neutral, stable]: ~session; @shapeHash: `b764993bfb8a…` -> `65293f8d0e95…`
+- **changed-shape** `WorkflowRunSettledEvent` [neutral, stable]: @shapeHash: `3d28203176ba…` -> `de69c8308c98…`
+- **changed-shape** `WorkflowRunStartedEvent` [neutral, stable]: @shapeHash: `b45e5c67a8d8…` -> `96c70af14a26…`
+- **changed-shape** `WorkflowRunUpdatedEvent` [neutral, stable]: @shapeHash: `483ff6381a8d…` -> `864baa2a88a2…`
+- **changed-shape** `WorkspaceFileChangedEvent` [neutral, stable]: @shapeHash: `509451b9aed6…` -> `4164d35ce777…`
+- **added** `acceptAssistedApproval` [additive, stable]
+- **changed-shape** `extension:CanvasCallbackSession` [neutral, stable]: @shapeHash: `3c21ef3dead6…` -> `9f9c30cb76a7…`
+- **changed-shape** `extension:JoinSessionOptions` [neutral, stable]: @shapeHash: `09150a9c1656…` -> `d87a4537ba9f…`
+- **changed-shape** `extension:JoinedSession` [neutral, stable]: +sandbox; @shapeHash: `d55251038148…` -> `f93f654e1935…`
+- **changed-shape** `extension:WorkflowContext` [neutral, stable]: ~session; @shapeHash: `b764993bfb8a…` -> `65293f8d0e95…`
+
+## sessionEvents (17)
+- **changed-shape** `abort` [additive, stable]: +originatingMessageId
+- **changed-shape** `assistant.usage` [additive, stable]: +quota
+- **changed-shape** `human_response.recorded` [additive, stable]: +predicted
+- **changed-shape** `model.call_failure` [additive, stable]: +quota; +transportErrorOrigin; +transportFailureOperation; +transportProtocolReason
+- **changed-shape** `permission.requested` [additive, stable]: +approvalPolicy; +commandSummary
+- **changed-shape** `program.permission_requested` [neutral, internal]: +approvalPolicy; +commandSummary
+- **changed-shape** `program.tool_execution_complete` [neutral, internal]: +sandboxEnforcement
+- **changed-shape** `session.auto_mode_resolved` [neutral, experimental]: +escalation; @descHash: `6984283ad8…` -> `0c8adda7a1…`
+- **added** `session.escalated` [additive, experimental] (SessionEscalatedEvent: fromModel, hydraScores, target)
+- **added** `session.escalation_reset` [additive, experimental] (SessionEscalationResetEvent: reason)
+- **added** `session.fusion_feedback_completed` [additive, experimental] (FusionFeedbackCompletedEvent: autoTier, modelChangeEventId, newModel, previousAutoTier, reason, requestId, resolvedModel, response)
+- **added** `session.fusion_feedback_detail_submitted` [additive, experimental] (FusionFeedbackDetailSubmittedEvent: autoTier, detail, modelChangeEventId, newModel, previousAutoTier, reason, requestId, resolvedModel)
+- **added** `session.fusion_feedback_requested` [additive, experimental] (FusionFeedbackRequestedEvent: autoTier, modelChangeEventId, newModel, previousAutoTier, reason, requestId, resolvedModel)
+- **changed-shape** `session.fusion_resolved` [additive, experimental]: +escalation
+- **removed** `session.quota_observation` [breaking, experimental]
+- **changed-shape** `tool.execution_complete` [additive, stable]: +sandboxEnforcement
+- **changed-shape** `user.message` [neutral, stable]: +actorLogin; @descHash: `61de511e81…` -> `b0c6a1fe4c…`
+
+## subcommands (6)
+- **added** `host` [additive, observed]: `command`
+- **added** `host install` [additive, observed]: `command`
+- **added** `host resolve` [additive, observed]: `command`
+- **added** `host start` [additive, observed]: `command`
+- **removed** `init` [breaking, observed]: `command`
+- **changed-shape** `login` [breaking, observed]: @sources +[] -['jsDispatch']
+

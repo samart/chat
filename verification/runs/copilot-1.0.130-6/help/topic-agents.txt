@@ -1,0 +1,56 @@
+Custom Agents:
+
+  A custom agent is a Markdown file that gives Copilot a specialist role: its own instructions, and
+  optionally its own tools and model. You can switch to one, and Copilot can hand one a task on its
+  own when the task fits the agent's description.
+
+Writing a custom agent:
+
+  Save it as .github/agents/<name>.agent.md in a project, or as ~/.copilot/agents/<name>.agent.md
+  ($COPILOT_HOME/agents when set) for yourself in every project; a plain <name>.md works too.
+  <name> is what you type after /agent or --agent. Start with frontmatter, then write the agent's
+  instructions:
+
+    ---
+    description: Reviews changes for security problems.
+    tools: [read, search]
+    ---
+    You are a security reviewer. Read the changed files and report risky code. Do not edit files.
+
+Custom agent frontmatter fields:
+
+  description is required: Copilot reads it to decide when to hand the agent a task.
+  tools limits what the agent can use, such as read, edit, search, shell and web, or an MCP
+  server's name for all of its tools; leave it out to allow every tool. model picks the model the
+  agent runs on, or a list of models to try in order.
+
+  disable-model-invocation: true means only you can start the agent; user-invocable: false keeps
+  it out of /agent, so only Copilot hands it tasks.
+
+  name sets the name shown in /agent. The other fields Copilot reads are reasoning-effort,
+  model-policy, mcp-servers, skills, hooks, include-custom-instructions, strict-tools-list,
+  deferred-tool-loading and github, and the older infer: false, which means
+  disable-model-invocation: true. Any other field is ignored with a warning.
+
+Using a custom agent:
+
+  /agent lists your agents to switch to, /agent <name> switches directly, and Default goes back to
+  Copilot's own agent. copilot --agent <name> starts a session with one.
+
+Where Copilot discovers custom agents:
+
+  Copilot discovers custom agents in the folder you start it in and in its parent folders, not in
+  subfolders. In a monorepo, start in the package folder or add it with --add-dir <package folder>.
+
+  Project       .github/agents/ or .claude/agents/, in the folder you start Copilot in and each
+                parent up to the repository root (up to your home folder outside a repository).
+                ~/.claude/agents/ is never read.
+  Personal      ~/.copilot/agents/ ($COPILOT_HOME/agents when set).
+
+  Plugins       Agents from installed plugins, named <plugin>:<file name>.
+  Organization  Your organization's or enterprise's agents on GitHub for this repository;
+                customAgents.defaultLocalOnly skips them.
+
+  Files with the same file name are one agent (the name field does not count); the first found
+  wins: personal, then the start folder and its parents (all .github/agents/ first, nearest
+  first), then each --add-dir folder, .github/agents/ first.

@@ -1,0 +1,43 @@
+Usage: copilot sandbox ca trust [OPTIONS] [certificate]
+
+Add a certificate authority that `copilot sandbox ca create` wrote to OS
+trust. Without a file, trusts your own.
+
+It trusts the file only when it is a Copilot certificate authority whose name
+constraints permit nothing beyond github.com, api.github.com,
+uploads.github.com, your saved credential hosts, and the hosts given with
+--allow-host.
+
+On Windows it adds the file to the machine root store: without a prompt when
+run elevated or as SYSTEM, otherwise after administrator approval. On macOS
+it adds the file to your login Keychain and asks for your login password.
+
+When SYSTEM trusts another user's file, run it from a Copilot installation
+that standard users cannot modify.
+
+Arguments:
+  [certificate]
+          Certificate file that `copilot sandbox ca create` printed
+          (default: your own)
+
+Options:
+      --allow-host <host>
+          Also allow a host the certificate may be constrained to (can
+          be used multiple times)
+
+  -h, --help
+          Print help (see a summary with '-h')
+
+Examples:
+  # Trust your own certificate authority
+  $ copilot sandbox ca trust
+
+  # Trust a user's certificate authority from a SYSTEM script
+  $ copilot sandbox ca trust C:\Users\octocat\.copilot\credential-proxy-ca\ca.pem
+
+  # Also allow a masked credential host
+  $ copilot sandbox ca trust ca.pem --allow-host api.example.com
+
+Learn More:
+  Use `copilot <command> --help` for more information about a command.
+  Read the documentation at https://docs.github.com/copilot/how-tos/copilot-cli

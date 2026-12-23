@@ -225,6 +225,21 @@ Run on 2026-12-16. The differential spec is [spec/differentials/copilot-1.0.109-
   - RPC params written as `anyOf` are not expanded.
 - **SDK pairing:** `@microsoft/copilot-sdk` 2.0.14 pairs with 1.0.127.
 
+## 4d. 1.0.127 → 1.0.130-6 (prerelease)
+
+Run on 2026-12-23, at the user's request; prereleases are otherwise skipped. The differential spec is [spec/differentials/copilot-1.0.127-to-1.0.130-6.md](../../spec/differentials/copilot-1.0.127-to-1.0.130-6.md); the analyst reports are `analysis-1.0.127-1.0.130-6-*.md` in this folder.
+
+- **Diff:** 579 entries (189 additive, 341 neutral, 49 labelled breaking).
+- **SDK pairing:** preview SDKs follow the CLI's prerelease number. 2.0.17-preview.6 declares `copilotCliVersion` 1.0.130-6.
+- **Tools:** the extractor, diff and changelog scripts accept a `-K` version unchanged. The changelog script counts each prerelease of an unreleased version as its own release.
+- **Extractor limits found:**
+  - `anyOf` params again: `session.prAuto.stop` shows a false "`sessionId` removed", and the lost `selectionId` on `account.getQuota` doesn't show as a field;
+  - 213 of the 240 changed `sdkExports` are cosmetic, because the SDK's type files now share base interfaces;
+  - changes that reach a method or event only through a `$ref` are not listed (61 methods, 7 events);
+  - the Node version and new files such as `myna/` are not in the manifest.
+- **New recording:** `verification/runs/copilot-1.0.130-6/malformed-settings/` repeats the offline handshakes with a broken `settings.json`, on both versions.
+- **When 1.0.130 is released,** diff it against 1.0.127 too. This prerelease does not replace the last plain release as the comparison point.
+
 ## 5. Files
 
 | File | Notes |

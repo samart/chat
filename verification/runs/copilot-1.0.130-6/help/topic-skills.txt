@@ -1,0 +1,64 @@
+Skills:
+
+  A skill is a folder with a SKILL.md file: instructions, plus any scripts or files they use, that
+  Copilot loads when a task needs them. Every skill is also a slash command, /<name>, so a skill is
+  how you define your own slash command or reusable prompt.
+
+Writing a skill:
+
+  Create .github/skills/<name>/SKILL.md in a project, or ~/.copilot/skills/<name>/SKILL.md for
+  yourself in every project. Start it with frontmatter, then write the instructions:
+
+    ---
+    name: release-notes
+    description: Draft release notes from the commits since the last tag.
+    ---
+    List the commits since the last tag and group them into features and fixes.
+
+  The name defaults to the folder name. The agent picks a skill by its description, so say what the
+  skill does and when to use it. Add disable-model-invocation: true to keep the agent from using it
+  on its own, or user-invocable: false to give it no slash command.
+
+Running a skill yourself:
+
+  You don't have to wait for the agent to pick a skill: type /<name> and any text, as in
+  /release-notes v2.3. The text replaces $ARGUMENTS in the instructions, and $0, $1 and so on are
+  its words, starting at $0; with no placeholder, the text is added after the instructions. A
+  plugin's skill is usually /<plugin>:<name>.
+
+  /skills lists your skills and shows, adds, removes or reloads one. In a shell, `copilot skill`
+  lists, adds, removes, enables and disables them.
+
+Skills and agents from plugins:
+
+  An installed plugin's skills are listed in /skills list and its agents in the /agent picker.
+  Run a plugin skill as /<plugin>:<skill> (just /<plugin> when the skill has the plugin's name).
+  A plugin agent is named <plugin>:<agent>: pick it with /agent, or start with
+  copilot --agent <plugin>:<agent>.
+
+  /plugin install in a session loads the plugin's skills and agents right away. A plugin you
+  install or turn on in a shell with `copilot plugin` loads in the sessions you start after that.
+  If one is still missing, /plugin list marks a plugin that is turned off as (disabled); turn it
+  on with `copilot plugin enable <name>` and start a new session.
+
+Where Copilot finds skills:
+
+  Project   .github/skills/, .agents/skills/ or .claude/skills/, in the current folder and each
+            parent up to the repository root.
+  Personal  ~/.copilot/skills/ ($COPILOT_HOME/skills when set), and ~/.agents/skills/ unless
+            COPILOT_HOME points elsewhere.
+  Plugins   Skills that installed plugins bring.
+  Added     Directories from `copilot skill add <directory>`, the `skillDirectories` setting or
+            COPILOT_SKILLS_DIRS.
+
+  When two skills share a name, the first one found wins. Within the project, every .github/skills/
+  folder is searched before .agents/skills/, and those before .claude/skills/; the nearest folder
+  wins only among folders of the same kind.
+
+Commands and prompt files:
+
+  A Markdown file in a project's .claude/commands/ folder is a slash command named after the file:
+  .claude/commands/custom-review.md is /custom-review. Frontmatter is optional, and the text is the
+  prompt. A built-in command with the same name wins, so avoid names like /review.
+  Copilot does not read VS Code prompt files (.github/prompts/*.prompt.md); to reuse one, move its
+  text into a skill.

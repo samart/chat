@@ -1,0 +1,12 @@
+Usage: copilot memories import [OPTIONS] <memories.jsonl>
+
+Import semantic memories through the native memory service
+
+Arguments:
+  <memories.jsonl>  Semantic memory JSONL file
+
+Options:
+      --dry-run                 Validate without submitting memories
+  -h, --help                    Print help
+      --on-conflict <behavior>  Conflict behavior [default: error] [possible values: skip, error]
+      --output <format>         Output format [possible values: json]

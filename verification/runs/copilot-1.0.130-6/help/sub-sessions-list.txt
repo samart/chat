@@ -1,0 +1,27 @@
+Usage: copilot sessions list [OPTIONS]
+
+List local or remote Copilot sessions
+
+Options:
+      --cwd <path>         Filter local sessions by exact working directory
+  -h, --help               Print help
+      --json               Output results as JSON
+      --limit <N>          Maximum number of sessions to return (1-100) [default: 20]
+      --local              List local sessions from the selected profile (default)
+      --remote             List remote Mission Control sessions for the signed-in account
+      --repo <owner/name>  Filter sessions by exact repository (owner/name)
+
+
+Lists local sessions from the selected profile by default, or remote Mission Control
+sessions for the signed-in account with --remote. Never starts an interactive session
+or login flow.
+
+Examples:
+  copilot sessions list
+  copilot sessions list --json --cwd . --limit 5
+  copilot sessions list --remote --repo owner/name --json
+
+Exit codes:
+  0  Success (including an empty list)
+  1  Operational or authentication error
+  2  Invalid command usage

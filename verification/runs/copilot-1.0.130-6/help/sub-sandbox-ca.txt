@@ -1,0 +1,39 @@
+Usage: copilot sandbox ca <COMMAND>
+
+Manage the certificate authority that the credential-masking proxy uses.
+
+Masked sandboxed commands already receive a certificate bundle through
+SSL_CERT_FILE, NODE_EXTRA_CA_CERTS, REQUESTS_CA_BUNDLE, CURL_CA_BUNDLE, and
+GIT_SSL_CAINFO, so most tools need no OS trust. Installing the authority into OS
+trust is a compatibility fallback for clients that ignore those variables.
+
+To add the authority to OS trust, run create and then trust. Run create as the
+user who runs Copilot, not elevated or as SYSTEM or root: the authority is
+stored in that user's Copilot home. trust asks for administrator approval on
+Windows and for the login password on macOS.
+
+For unattended Windows setup, run trust as SYSTEM or elevated instead, on the
+certificate file that create printed. It then changes the machine store
+without a prompt.
+
+Commands:
+  status  Show whether the OS trusts the certificate authority
+  rotate  Replace the certificate authority
+  remove  Remove the certificate authority from OS trust
+  create  Create the certificate authority without trusting it
+  trust   Add the certificate authority to OS trust
+
+Options:
+  -h, --help
+          Print help (see a summary with '-h')
+
+Exit status for `copilot sandbox ca status`:
+  0  The certificate authority is trusted by the OS
+  1  The status could not be read, or the command line is invalid
+  3  The certificate authority is not trusted by the OS
+  4  OS trust is not supported on this platform
+  5  The certificate authority must be rotated first; the output says why
+
+Learn More:
+  Use `copilot <command> --help` for more information about a command.
+  Read the documentation at https://docs.github.com/copilot/how-tos/copilot-cli

@@ -1,0 +1,5 @@
+{"meta": {"argv": ["<copilot-binary>", "--headless", "--no-auto-update", "--stdio", "--no-auto-login"], "env_keys": ["COPILOT_AUTO_UPDATE", "COPILOT_DISABLE_KEYTAR", "COPILOT_MODEL", "COPILOT_OFFLINE", "COPILOT_PROVIDER_BASE_URL", "HOME", "PATH", "TERM"], "exit": 1, "stderr_tail": "Error: User settings file <scratch>/home/.copilot/settings.json could not be parsed (Invalid JSON: Expected string for object property on line 1 column 17). Fix <scratch>/home/.copilot/settings.json so it contains a valid JSON object and try again.\n", "stdout_nonframed_prefix": ""}}
+{"t": 0.0, "dir": "client->cli", "headers": "Content-Length: 112", "msg": {"jsonrpc": "2.0", "id": 1, "method": "connect", "params": {"supportedTaskKinds": ["agent", "client", "shell"]}}}
+{"t": 1.908, "note": "no response to connect within timeout"}
+{"t": 1.908, "dir": "client->cli", "headers": "Content-Length: 87", "msg": {"jsonrpc": "2.0", "id": 2, "method": "ping", "params": {"message": "handshake-check"}}}
+{"note": "broken pipe sending ping"}

@@ -217,7 +217,7 @@ Commit and push only when the user asks.
 
 Use this section instead of steps 0–8 when the versions are Copilot CLI versions (`1.0.N`, or `copilot latest` / `copilot prerelease`). The current baseline is in `CLAUDE.md`. Compare with the newest `verification/manifests/copilot-*.json`.
 
-1. **Resolve.** Run `npm view @github/copilot dist-tags`. For the SDK that pairs with a version, check `npm view @microsoft/copilot-sdk version copilotCliVersion`.
+1. **Resolve.** Run `npm view @github/copilot dist-tags`. For the SDK that pairs with a version, check `npm view @microsoft/copilot-sdk version copilotCliVersion`. A prerelease `1.0.N-K` pairs with an SDK preview, `2.0.(N-113)-preview.K`; the commands below work with it unchanged. Compare the next plain release with the last plain one, not only with a prerelease.
 2. **Fetch and verify.**
 
    ```sh

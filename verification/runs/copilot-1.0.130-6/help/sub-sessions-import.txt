@@ -1,0 +1,13 @@
+Usage: copilot sessions import [OPTIONS] <transcript.jsonl>
+
+Import a semantic session from JSONL
+
+Arguments:
+  <transcript.jsonl>  Semantic session JSONL file
+
+Options:
+      --dry-run                   Validate without writing a session
+  -h, --help                      Print help
+      --name <name>               Override the imported session name
+      --output <format>           Output format [possible values: json]
+      --working-directory <path>  Override the imported working directory

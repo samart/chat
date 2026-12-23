@@ -32,15 +32,15 @@ Checked against npm on 2026-12-22. "Ready" is the verdict of the step that reach
 
 ### GitHub Copilot CLI
 
-| CLI | Released | SDK (protocol) | npm tag (2026-12-22) | Role | Status |
+| CLI | Released | SDK (protocol) | npm tag (2026-12-23) | Role | Status |
 | --- | --- | --- | --- | --- | --- |
 | 1.0.109 | 2026-11-10 | `@github/copilot-sdk` 1.0.31 (3) | — | Earlier stable release | Manifest, help pages, handshake |
 | 1.0.116 | 2026-11-25 | `@microsoft/copilot-sdk` 2.0.3 (4) | — | Intermediate | Manifest, help pages |
 | 1.0.117 | 2026-11-27 | `@microsoft/copilot-sdk` 2.0.4 (4) | — | First studied in depth | Manifest, help pages, handshake |
 | 1.0.118 | 2026-12-01 | `@microsoft/copilot-sdk` 2.0.5 (4) | — | Analyzed step | Ready ([1.0.109 → 1.0.118](spec/differentials/copilot-1.0.109-to-1.0.118.md)) |
-| 1.0.127 | 2026-12-15 | `@microsoft/copilot-sdk` 2.0.14 (4) | — | **Baseline** for [spec/copilot-cli-spec.md](spec/copilot-cli-spec.md); newest analyzed | Ready ([1.0.109 → 1.0.127](spec/differentials/copilot-1.0.109-to-1.0.127.md)) |
-| 1.0.129 | 2026-12-18 | `@microsoft/copilot-sdk` 2.0.16 | `latest` | — | Not analyzed yet |
-| 1.0.130-5 | 2026-12-22 | — | `prerelease` | — | Not analyzed (prereleases only on request) |
+| 1.0.127 | 2026-12-15 | `@microsoft/copilot-sdk` 2.0.14 (4) | — | **Baseline** for [spec/copilot-cli-spec.md](spec/copilot-cli-spec.md) | Ready ([1.0.109 → 1.0.127](spec/differentials/copilot-1.0.109-to-1.0.127.md)) |
+| 1.0.129 | 2026-12-18 | `@microsoft/copilot-sdk` 2.0.16 | `latest` | — | Not analyzed on its own; its changes are inside the 1.0.130-6 step |
+| 1.0.130-6 | 2026-12-23 | `@microsoft/copilot-sdk` 2.0.17-preview.6 (4) | `prerelease` | Newest analyzed; a prerelease, so 1.0.130 may differ | Ready, with two things to check ([1.0.127 → 1.0.130-6](spec/differentials/copilot-1.0.127-to-1.0.130-6.md)) |
 
 ### OpenCode
 
@@ -57,6 +57,7 @@ One document per version step: what changed, the evidence, and what a host must 
 
 | Step | Verdict | Document |
 | --- | --- | --- |
+| Copilot CLI 1.0.127 → 1.0.130-6 (prerelease) | Ready, with two things to check (a malformed `settings.json` stops the CLI; MCP tool names in `permissionRequest` hooks) | [spec/differentials/copilot-1.0.127-to-1.0.130-6.md](spec/differentials/copilot-1.0.127-to-1.0.130-6.md) |
 | Copilot CLI 1.0.109 → 1.0.127 | Ready, with three required changes (protocol-4 SDK; grouped `session.create`; accounts API rewritten again in 1.0.127) | [spec/differentials/copilot-1.0.109-to-1.0.127.md](spec/differentials/copilot-1.0.109-to-1.0.127.md) |
 | Copilot CLI 1.0.109 → 1.0.118 | Ready, with two required changes (protocol 3 → 4 with the new SDK; regrouped `session.create`) | [spec/differentials/copilot-1.0.109-to-1.0.118.md](spec/differentials/copilot-1.0.109-to-1.0.118.md) |
 | Claude Code 2.1.331 → 2.1.353 | Ready, with required host changes (more permission requests, unchecked-action errors, resume across accounts, smaller auto-compact window) | [spec/differentials/claude-2.1.331-to-2.1.353.md](spec/differentials/claude-2.1.331-to-2.1.353.md) |
