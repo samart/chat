@@ -1,10 +1,10 @@
 ---
 name: analyze-cli-versions
-description: Analyze one or more Claude Code CLI or GitHub Copilot CLI versions against the tracked baseline. Fetches and verifies the CLI binary, Agent SDK and VS Code extension; builds surface manifests; diffs them; cross-checks changelogs; records the free mock-API scenarios and probe; scrubs the recordings; triages every change; and writes the adoption report, stable differential and doc updates. Use when asked to compare, analyze, track or catalog a new `claude` or `copilot` CLI version, or to diff two versions' command, argument or protocol surface.
+description: Analyze one or more Claude Code CLI, GitHub Copilot CLI or OpenCode versions against the tracked baseline. Fetches and verifies the CLI binary, Agent SDK and VS Code extension; builds surface manifests; diffs them; cross-checks changelogs; records the free mock-API scenarios and probe; scrubs the recordings; triages every change; and writes the adoption report, stable differential and doc updates. Use when asked to compare, analyze, track or catalog a new `claude`, `copilot` or `opencode` CLI version, or to diff two versions' command, argument or protocol surface.
 argument-hint: "<new-version>... [--against <old-version>]"
 ---
 
-# Analyze CLI versions (Claude Code; Copilot CLI in section 10)
+# Analyze CLI versions (Claude Code; Copilot CLI in section 10; OpenCode in section 11)
 
 Arguments:
 
@@ -243,3 +243,61 @@ Use this section instead of steps 0–8 when the versions are Copilot CLI versio
    - the Copilot table in `README.md`;
    - the Copilot line in `CLAUDE.md` if the baseline moves.
 8. **Validate** as in step 9.
+
+## 11. OpenCode
+
+Use this section instead of steps 0–8 when the versions are OpenCode versions (`2.6.N`, or `opencode latest`). The baseline is in `CLAUDE.md`. Compare with the newest `verification/manifests/opencode-*.json`. Never run the binary except through the two tools below: run directly, it can start or replace the user's background service.
+
+1. **Resolve.** `npm view @opencode/cli dist-tags`. Use the `@opencode` scope; `opencode-ai` is the old 1.x line. The source is `github.com/anomalyco/opencode`, tag `v<version>`.
+2. **Fetch and verify.** `reference/opencode-*/` is gitignored.
+
+   ```sh
+   V=2.6.N R=reference/opencode-$V; mkdir -p $R/bin/app $R/npm
+   git clone --depth 1 --branch v$V https://github.com/anomalyco/opencode $R/src
+   gh release download v$V -R anomalyco/opencode -p opencode-darwin-arm64.zip -p SHA256SUMS -D $R/bin
+   (cd $R/bin && shasum -a 256 opencode-darwin-arm64.zip && /usr/bin/grep darwin-arm64.zip SHA256SUMS)   # must match
+   unzip -q $R/bin/opencode-darwin-arm64.zip -d $R/bin/app
+   (cd $R/npm && for p in cli cli-darwin-arm64 client protocol sdk; do npm pack @opencode/$p@$V --json > $p.json; done)
+   npm view @opencode/cli@$V dist.integrity                                                             # and the other four
+   ```
+
+   Unpack each tarball into its own folder. The npm darwin-arm64 binary and the GitHub one must have the same SHA-256.
+3. **Help pages and recordings.** Both are hermetic and free. The recorder takes absolute paths to the binary.
+
+   ```sh
+   O=verification/runs/opencode-$V
+   tools/collect-opencode-help.sh $PWD/$R/bin/app/opencode $O/help
+   python3 -I tools/opencode-record.py $PWD/$R/bin/app/opencode $O/server
+   python3 -I tools/opencode-record.py $PWD/$R/bin/app/opencode <scratchpad>/second     # same results expected
+   # optional, with the user's agreement: a real model served by Ollama; scrub the result, never diff it
+   RECORD_LOCAL_MODEL=<model> python3 -I tools/opencode-record.py $PWD/$R/bin/app/opencode $O/live
+   python3 -I tools/scrub-run.py $O/live
+   python3 -I tools/scrub-run.py --check $(find $O -type f)
+   ```
+
+   - Every scenario must pass in both runs. All 67 did for 2.6.3. Event sequences may differ only in the number of text deltas.
+   - Check that `/api/model` in the recordings lists only `mock/mock`. Anything else means a local model server leaked in.
+4. **Manifest.** Build it twice; the files must be identical.
+
+   ```sh
+   python3 -I tools/extract-opencode.py $R/src --version $V --help-dir $O/help \
+     --model-tools $O/server/model-tools.json -o verification/manifests/opencode-$V.json
+   ```
+5. **Diff.** Run `diff-manifest.py` on the two manifests into `verification/diff-opencode-<old>-$V.{md,json}`. Confirm with a second signal: `diff -r` of the help pages, and a diff of `packages/protocol/openapi.json` between the two tags.
+6. **Analyze, triage and write up.** Use the four OpenCode analyst rows in the process document.
+   - Class B only what a driver following `spec/opencode-spec.md` calls or reads.
+   - Re-check these each time, because the spec depends on them: the terminal `session.execution.*` events, `persist` in `packages/core/src/bus.ts` (whether the log route replays), the default permission rules, and how the terminal UI replaces a background service of another version.
+
+   Then write `spec/differentials/opencode-<old>-to-$V.md`, and update `spec/opencode-spec.md`, `README.md` and, if the baseline moves, `CLAUDE.md`.
+
+   If the baseline moves, also regenerate the API reference and try the example driver against the new binary, with a throwaway `HOME` and either a mock or the agreed local model:
+
+   ```sh
+   python3 -I tools/opencode-reference.py --fetch $PWD/$R/bin/app/opencode $R/openapi.json
+   python3 -I tools/opencode-reference.py $R/openapi.json --version $V \
+     --model-tools $O/server/model-tools.json -o spec/opencode-api-reference.md
+   (cd spec/opencode-driver-example && go vet . && go build -o <scratchpad>/driver .)
+   ```
+
+   The spec must stay sufficient without the source. After a large rewrite, test that: give a fresh agent only the spec, the reference and a sandboxed binary, have it build a driver, and fix every gap it reports.
+7. **Validate** as in step 9.

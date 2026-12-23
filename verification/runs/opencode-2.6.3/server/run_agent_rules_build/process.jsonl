@@ -1,0 +1,1 @@
+{"argv": ["<opencode>", "run", "--standalone", "--format", "json", "SCN:edit it"], "exit": 0, "stderr": "\u001b[93m\u001b[1m! \u001b[0mpermission requested: edit (hello.txt); auto-rejecting\n"}

@@ -1,0 +1,4 @@
+{"after": "edit", "hello.txt": "goodbye world\n"}
+{"after": "stage", "hello.txt": "hello world\n"}
+{"after": "clear", "hello.txt": "goodbye world\n"}
+{"after": "commit", "hello.txt": "hello world\n"}

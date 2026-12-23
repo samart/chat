@@ -1,0 +1,6 @@
+{"case": "no key", "providers": [], "models": 0, "default": null, "session": "failed", "messages": [{"id": "msg_2a05eeaca001VyOnRZZeyafJ5m", "time": {"created": 1797986904786}, "text": "hi", "type": "user"}, {"id": "msg_2a05eead5001tluKKBatWqmMN5", "time": {"created": 1797986904789}, "type": "idle", "outcome": "failed", "error": {"type": "provider.no-route", "message": "No model is available for session ses_d5fa11550ffeWV0wmNJnAQ8wE2"}}]}
+{"case": "environment variable", "providers": ["anthropic"], "models": 17, "default": "claude-fable-5-2"}
+{"case": "stored credential", "providers": ["anthropic"], "models": 17, "default": "claude-fable-5-2"}
+{"case": "config", "providers": ["anthropic"], "models": 17, "default": "claude-fable-5-2"}
+{"case": "no policy", "providers": ["opencode"], "models": 11, "default": "big-pickle"}
+{"case": "no policy, free models off", "providers": [], "models": 0, "default": null}

@@ -1,0 +1,1 @@
+{"argv": ["<opencode>", "run", "--standalone", "--format", "json", "--agent", "plan", "SCN:edit it"], "exit": 0, "stderr": ""}

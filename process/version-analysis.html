@@ -117,7 +117,7 @@ h2 .n { font-family: var(--font-mono); font-size: 13px; color: var(--lead); font
 .role { border-radius: 12px; padding: 14px; background: var(--soft); border: 1px solid transparent; display: grid; gap: 6px; align-content: start; }
 .role h4 { font-size: 16.5px; color: var(--c); }
 .role p { margin: 0; font-size: 13.5px; color: var(--muted); }
-.lanes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.lanes { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 @media (max-width: 520px) { .lanes { grid-template-columns: minmax(0, 1fr); } }
 .lane { background: var(--surface); border-radius: 8px; padding: 8px 10px; }
 .lane b { font-size: 12.5px; font-family: var(--font-mono); color: var(--muted); font-weight: 500; display: block; margin-bottom: 6px; }
@@ -158,7 +158,7 @@ h2 .n { font-family: var(--font-mono); font-size: 13px; color: var(--lead); font
 .gate li { padding-left: 22px; position: relative; }
 .gate li::before { content: "✓"; position: absolute; left: 2px; color: var(--ok); font-weight: 600; }
 .foot { border-top: 1px solid var(--line); padding: 9px 16px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12.5px; color: var(--muted); }
-.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 8px; }
 @media (max-width: 520px) { .split { grid-template-columns: minmax(0, 1fr); } }
 .split div { border: 1px dashed var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13.5px; }
 .split b { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); font-weight: 500; display: block; }
@@ -203,18 +203,18 @@ footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line);
 
 <div class="wrap">
 <header class="masthead">
-  <div class="eyebrow">Process · Claude Code and GitHub Copilot CLI · visual guide</div>
+  <div class="eyebrow">Process · Claude Code, GitHub Copilot CLI and OpenCode · visual guide</div>
   <h1>Version analysis process</h1>
   <p class="lede">How an agent team turns a new CLI, SDK or extension release into a differential spec: what changed since the last tracked version, the evidence for it, and what a host program must do. This page is the picture; <a href="version-analysis.md">version-analysis.md</a> is the authority, and the <code>analyze-cli-versions</code> skill holds the commands.</p>
   <nav class="jump" aria-label="Sections">
     <a href="#glance">At a glance</a><a href="#pipeline">Pipeline</a><a href="#team">Team</a><a href="#signals">Two signals</a><a href="#flow">Detailed flow</a><a href="#triage">Triage</a><a href="#spec">Differential spec</a><a href="#rules">Principles</a><a href="#wrong">When it goes wrong</a>
   </nav>
   <div class="stats">
-    <div class="stat"><b>2</b><span>products tracked</span></div>
-    <div class="stat"><b>5</b><span>surfaces: 3 for Claude, 2 for Copilot</span></div>
+    <div class="stat"><b>3</b><span>products tracked</span></div>
+    <div class="stat"><b>8</b><span>surfaces: 3 Claude, 2 Copilot, 3 OpenCode</span></div>
     <div class="stat"><b>11</b><span>phases, numbered 0 to 10</span></div>
     <div class="stat"><b>10</b><span>gates that must hold</span></div>
-    <div class="stat"><b>9</b><span>analyst roles in parallel</span></div>
+    <div class="stat"><b>13</b><span>analyst roles across products</span></div>
     <div class="stat"><b>1</b><span>differential spec per version step</span></div>
   </div>
 </header>
@@ -229,7 +229,9 @@ footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line);
         <div class="chips"><span class="chip">CLI 2.1.N</span><span class="chip">Agent SDK 0.3.N</span><span class="chip">VS Code extension</span></div></div>
       <div class="prod"><h4>GitHub Copilot CLI</h4>
         <div class="chips"><span class="chip">CLI 1.0.N</span><span class="chip">SDK 2.0.M</span></div></div>
-      <p class="cap">Compared with the newest version already tracked, never simply N−1. Both vendors skip numbers.</p>
+      <div class="prod"><h4>OpenCode</h4>
+        <div class="chips"><span class="chip">Source 2.6.N</span><span class="chip">CLI binary</span><span class="chip">HTTP API and events</span></div></div>
+      <p class="cap">Compared with the newest version already tracked, never simply N−1. Version numbers are skipped.</p>
     </div>
     <div class="arrow" aria-hidden="true"></div>
     <div class="col core">
@@ -292,6 +294,8 @@ footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line);
           <span class="chip fan">SDK types and behaviour</span><span class="chip fan">CLI binary, flags, settings</span><span class="chip fan">VS Code extension</span><span class="chip fan">Runtime recordings</span><span class="chip fan">Changelog</span></div></div>
         <div class="lane"><b>Copilot CLI</b><div class="chips">
           <span class="chip fan">Command line and help text</span><span class="chip fan">Protocol and SDK</span><span class="chip fan">Runtime: tools, agents, plugins</span><span class="chip fan">Changelog</span></div></div>
+        <div class="lane"><b>OpenCode</b><div class="chips">
+          <span class="chip fan">Transport</span><span class="chip fan">Sessions and events</span><span class="chip fan">Command line</span><span class="chip fan">Runtime</span></div></div>
       </div>
       <p>One agent per row. Each writes one report: summary, claims tagged Verified or Inferred, and a "Not determined" list.</p></div>
     <div class="arrow" aria-hidden="true"></div>
@@ -324,7 +328,7 @@ footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line);
 
 <section id="flow">
   <h2><span class="n">05</span>Detailed flow</h2>
-  <p class="point">Each card is one phase: what happens on the left, the gate on the right. Where the two products differ, they are shown side by side.</p>
+  <p class="point">Each card is one phase: what happens on the left, the gate on the right. Where the products differ, they are shown side by side.</p>
   <div class="flow">
 
     <article class="phase k-lead" id="p0"><div class="num">0</div><div class="card">
@@ -333,9 +337,9 @@ footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line);
         <li>Read the npm dist-tags and record them with today's date.</li>
         <li>Pick the comparison version: the newest one already in <code>verification/manifests/</code>.</li>
         <li>Several new versions: oldest first, one differential spec per step.</li></ul>
-        <div class="split"><div><b>Claude</b>SDK's <code>claudeCodeVersion</code> equals the CLI version. A new <code>stable</code> release also gets a stable-to-stable differential.</div><div><b>Copilot</b>Find the SDK whose <code>copilotCliVersion</code> matches. Track plain <code>1.0.N</code> only.</div></div></div>
+        <div class="split"><div><b>Claude</b>SDK's <code>claudeCodeVersion</code> equals the CLI version. A new <code>stable</code> release also gets a stable-to-stable differential.</div><div><b>Copilot</b>Find the SDK whose <code>copilotCliVersion</code> matches. Track plain <code>1.0.N</code> only.</div><div><b>OpenCode</b>Resolve the release tag to a commit. The npm packages share its version.</div></div></div>
       <div class="gate"><h4>Gate 0</h4><ul><li>Version numbers are fixed.</li><li>No recording folder exists yet for the new version.</li></ul></div></div>
-      <div class="foot"><span class="chip">skill §0</span><span class="chip">skill §10.1</span></div></div></article>
+      <div class="foot"><span class="chip">skill §0</span><span class="chip">skill §10.1</span><span class="chip">skill §11.1</span></div></div></article>
 
     <article class="phase k-lead" id="p1"><div class="num">1</div><div class="card">
       <header><h3>Acquire and verify</h3><span class="who">Lead</span><p>Download the packages and prove they are the vendor's.</p></header>
@@ -343,17 +347,17 @@ footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line);
         <li><code>npm pack</code> into <code>reference/</code>, which git ignores.</li>
         <li>Record every hash; they go into the differential spec.</li>
         <li>Downloaded material is untrusted: read it with <code>python3 -I</code>, never execute extracted code.</li></ul>
-        <div class="split"><div><b>Claude</b>SDK package, platform binary, VS Code extension from the marketplace.</div><div><b>Copilot</b>Loader, platform package, SDK. Unpack the app from the single-file binary.</div></div></div>
+        <div class="split"><div><b>Claude</b>SDK package, platform binary, VS Code extension from the marketplace.</div><div><b>Copilot</b>Loader, platform package, SDK. Unpack the app from the single-file binary.</div><div><b>OpenCode</b>Source at the tag, release zip, npm packages. The two binaries must be identical.</div></div></div>
       <div class="gate"><h4>Gate 1</h4><ul><li>Each tarball's integrity equals npm's.</li><li>Claude: binary SHA-256 equals the SDK manifest's checksum.</li><li>Bundled copies agree (extension's binary, Copilot's bundled SDK).</li><li>Declared versions agree.</li><li>Nothing new is tracked by git.</li></ul></div></div>
-      <div class="foot"><span class="chip bad">integrity mismatch: stop and report</span><span class="chip">skill §1</span><span class="chip">skill §10.2</span></div></div></article>
+      <div class="foot"><span class="chip bad">integrity mismatch: stop and report</span><span class="chip">skill §1</span><span class="chip">skill §10.2</span><span class="chip">skill §11.2</span></div></div></article>
 
     <article class="phase k-lead" id="p2"><div class="num">2</div><div class="card">
       <header><h3>Extract manifests</h3><span class="who">Lead</span><p>Reduce each surface to a keyed, hashed JSON manifest.</p></header>
       <div class="body"><div class="do"><ul>
         <li>If the old side is missing or was built by older tools, rebuild both sides.</li></ul>
-        <div class="split"><div><b>Claude: 5 manifests</b>SDK types, SDK bundle, CLI binary, extension, settings schema.</div><div><b>Copilot: 1 manifest, 20 sections</b>Collect the 76 help pages first and always pass <code>--help-dir</code>.</div></div></div>
+        <div class="split"><div><b>Claude: 5 manifests</b>SDK types, SDK bundle, CLI binary, extension, settings schema.</div><div><b>Copilot: 1 manifest, 20 sections</b>Collect the 76 help pages first and always pass <code>--help-dir</code>.</div><div><b>OpenCode</b>One manifest, built from the source, help pages and recorded tool list.</div></div></div>
       <div class="gate"><h4>Gate 2</h4><ul><li>Every manifest parses.</li><li>Each extractor, run twice, gives identical bytes.</li><li>Section counts are plausible against the last version.</li><li>If a tool changed: two old diffs regenerate identically.</li></ul></div></div>
-      <div class="foot"><span class="chip">verification/manifests/</span><span class="chip">skill §2</span><span class="chip">skill §10.3–10.4</span></div></div></article>
+      <div class="foot"><span class="chip">verification/manifests/</span><span class="chip">skill §2</span><span class="chip">skill §10.3–10.4</span><span class="chip">skill §11.3–11.4</span></div></div></article>
 
     <article class="phase k-lead" id="p3"><div class="num">3</div><div class="card">
       <header><h3>Diff</h3><span class="who">Lead</span><p>Compare manifests, then confirm with a raw diff of the same source.</p></header>
@@ -362,15 +366,15 @@ footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line);
         <li>Raw diffs: both <code>--help</code> outputs, every saved help page, schema name lists, extension contributions.</li>
         <li>Changelog cross-check: which changes it explains, which are silent.</li></ul></div>
       <div class="gate"><h4>Gate 3</h4><ul><li>Every "zero changes" section is confirmed by the raw diff.</li><li>Every raw change appears in the manifest diff, or is a recorded gap.</li><li>Impact counts come from the JSON.</li></ul></div></div>
-      <div class="foot"><span class="chip">verification/diff-*</span><span class="chip">verification/changelog-*</span><span class="chip">skill §3–4</span><span class="chip">skill §10.5</span></div></div></article>
+      <div class="foot"><span class="chip">verification/diff-*</span><span class="chip">verification/changelog-*</span><span class="chip">skill §3–4</span><span class="chip">skill §10.5</span><span class="chip">skill §11.5</span></div></div></article>
 
     <article class="phase k-run" id="p4"><div class="num">4</div><div class="card">
       <header><h3>Runtime</h3><span class="who">Lead · binary runs</span><p>Record what the binary actually emits, without spending money or touching real accounts.</p></header>
       <div class="body"><div class="do">
-        <div class="split" style="margin-top:0"><div><b>Claude</b>36 scenarios plus a control-only probe against a local fake of the Messages API. Diff message shapes and sequences over the scenarios both versions have.</div><div><b>Copilot</b>Offline handshake only: <code>connect</code>, <code>ping</code>, <code>status.get</code>, <code>session.list</code>, <code>runtime.shutdown</code>, and the ACP <code>initialize</code>.</div></div>
+        <div class="split" style="margin-top:0"><div><b>Claude</b>36 scenarios plus a control-only probe against a local fake of the Messages API. Diff message shapes and sequences over the scenarios both versions have.</div><div><b>Copilot</b>Offline handshake only: <code>connect</code>, <code>ping</code>, <code>status.get</code>, <code>session.list</code>, <code>runtime.shutdown</code>, and the ACP <code>initialize</code>.</div><div><b>OpenCode</b>67 chat scenarios against a scripted local model, recorded twice, with outside network blocked. Optionally, 7 more with a real local model.</div></div>
         <ul style="margin-top:10px"><li>Empty environment, throwaway <code>HOME</code>, no credentials, auto-update off.</li><li>Scrub the recordings, then check them.</li></ul></div>
       <div class="gate"><h4>Gate 4</h4><ul><li>Claude: every scenario exits 0, or the failure is explained.</li><li>Sequence differences are classed as protocol or timing.</li><li>Copilot: handshake shows the expected version and protocol, exit 0.</li><li>Identity check reports 0 hits; recordings still parse.</li></ul></div></div>
-      <div class="foot"><span class="chip run">any other way of running the binary needs the user's say-so</span><span class="chip">skill §5–6</span><span class="chip">skill §10.6</span></div></div></article>
+      <div class="foot"><span class="chip run">any other way of running the binary needs the user's say-so</span><span class="chip">skill §5–6</span><span class="chip">skill §10.6</span><span class="chip">skill §11.3</span></div></div></article>
 
     <article class="phase k-fan" id="p5"><div class="num">5</div><div class="card">
       <header><h3>Analyze</h3><span class="who">Analysts · parallel</span><p>One analyst per surface explains every change in its diff.</p></header>
@@ -397,7 +401,7 @@ footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line);
       <div class="body"><div class="do"><ul>
         <li>Classes B, R, A, I, U: see the next section.</li>
         <li>Stability: Stable, Observed or Internal.</li></ul>
-        <div class="split"><div><b>Claude</b>Judge against what the spec consumes. What the official extension starts using moves up to Adoption.</div><div><b>Copilot</b>Every method is marked experimental. An item is Breaking only if a host following our spec would use it.</div></div></div>
+        <div class="split"><div><b>Claude</b>Judge against what the spec consumes. What the official extension starts using moves up to Adoption.</div><div><b>Copilot</b>Every method is marked experimental. An item is Breaking only if a host following our spec would use it.</div><div><b>OpenCode</b>Routes under <code>/api/experimental</code> can change at any time. Judge against what the driver uses.</div></div></div>
       <div class="gate"><h4>Gate 7</h4><ul><li>Every diff entry and runtime finding has a class.</li><li>The verdict follows from the classes.</li></ul></div></div>
       <div class="foot"><span class="chip">verification/triage.md</span><span class="chip">skill §7</span></div></div></article>
 
@@ -406,9 +410,9 @@ footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line);
       <div class="body"><div class="do"><ul>
         <li>The differential spec, from the fixed template. It must stand alone.</li>
         <li>Research notes only when a surface needed study beyond the diff.</li></ul>
-        <div class="split"><div><b>Claude</b>Adoption report and tagged rules in the spec, the design's drift section, README, CLAUDE.md.</div><div><b>Copilot</b>The Copilot spec (section 7 and any changed facts), the versioning note, README, CLAUDE.md.</div></div></div>
+        <div class="split"><div><b>Claude</b>Adoption report and tagged rules in the spec, the design's drift section, README, CLAUDE.md.</div><div><b>Copilot</b>The Copilot spec (section 7 and any changed facts), the versioning note, README, CLAUDE.md.</div><div><b>OpenCode</b>The OpenCode spec, README, CLAUDE.md. A first version gets a product spec, not a differential.</div></div></div>
       <div class="gate"><h4>Gate 8</h4><ul><li>Every template section is present; an empty one says so.</li><li>Every item cites evidence.</li><li>The standing docs name the new version.</li></ul></div></div>
-      <div class="foot"><span class="chip">spec/differentials/</span><span class="chip">skill §8</span><span class="chip">skill §10.7</span></div></div></article>
+      <div class="foot"><span class="chip">spec/differentials/</span><span class="chip">skill §8</span><span class="chip">skill §10.7</span><span class="chip">skill §11.6</span></div></div></article>
 
     <article class="phase k-ok" id="p9"><div class="num">9</div><div class="card">
       <header><h3>Validate</h3><span class="who">Lead</span><p>Mechanical checks on everything about to be handed over.</p></header>
@@ -467,6 +471,8 @@ footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line);
         <div class="chips" style="margin-top:8px"><span class="chip fan">Command line</span><span class="chip fan">stream-json output</span><span class="chip fan">Control protocol</span><span class="chip fan">Agent SDK</span><span class="chip fan">Settings</span><span class="chip fan">VS Code extension</span></div></div>
       <div class="box"><b>Copilot CLI surfaces</b>
         <div class="chips" style="margin-top:8px"><span class="chip fan">Command line</span><span class="chip fan">Settings and environment</span><span class="chip fan">Help text</span><span class="chip fan">JSON-RPC methods</span><span class="chip fan">Session events</span><span class="chip fan">SDK</span><span class="chip fan">Tools, agents, skills, plugins</span></div></div>
+      <div class="box"><b>OpenCode surfaces</b>
+        <div class="chips" style="margin-top:8px"><span class="chip fan">Command line</span><span class="chip fan">Configuration and environment</span><span class="chip fan">HTTP operations</span><span class="chip fan">Events</span><span class="chip fan">run and ACP output</span><span class="chip fan">Tools, agents, skills, plugins</span></div></div>
       <div class="box"><b>How evidence is cited</b>Quoted literals in named files, diff entries by file and key, recordings by run and scenario, help text by page. Anything outside the public surface is marked <i>observed</i> or <i>internal</i>.</div>
     </div>
   </div>
@@ -512,7 +518,7 @@ footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line);
     <li>The differential spec exists and is linked from the README.</li>
     <li>Every Breaking and Unclassified item has a decision or a documented workaround.</li>
     <li>The standing spec for the product describes the new version.</li>
-    <li>Manifests, diffs, changelog cross-checks and scrubbed recordings are in <code>verification/</code>.</li>
+    <li><span>Manifests, diffs, changelog cross-checks and scrubbed recordings are in <code>verification/</code>.</span></li>
     <li>The independent review's findings are resolved.</li>
     <li>The user has the report.</li>
   </ul>
@@ -525,11 +531,12 @@ footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line);
     <span class="chip run">Copilot: tool schemas keyed by display title</span>
     <span class="chip run">Copilot: nested RPC and event changes need a schema diff</span>
     <span class="chip run">Copilot: native env names and policy keys partly missed</span>
+    <span class="chip run">OpenCode: mock model only</span>
     <span class="chip run">Claude: paid real-API scenarios off by default</span>
     <span class="chip run">macOS arm64 only</span>
     <span class="chip run">Extension behaviour read by hand</span>
   </div>
 </section>
 
-<footer>Source of truth: <a href="version-analysis.md">process/version-analysis.md</a>. Commands: <code>.claude/skills/analyze-cli-versions/SKILL.md</code>. Independent analysis; not affiliated with Anthropic or GitHub.</footer>
+<footer>Source of truth: <a href="version-analysis.md">process/version-analysis.md</a>. Commands: <code>.claude/skills/analyze-cli-versions/SKILL.md</code>. Independent analysis; not affiliated with Anthropic, GitHub or the OpenCode project.</footer>
 </div>

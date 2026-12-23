@@ -1,0 +1,88 @@
+{
+ "argv": [
+  "<opencode>",
+  "serve",
+  "--stdio",
+  "--port",
+  "0"
+ ],
+ "env": [
+  "GIT_CONFIG_GLOBAL",
+  "GIT_CONFIG_NOSYSTEM",
+  "HOME",
+  "OPENCODE_CLIENT",
+  "OPENCODE_CONFIG_CONTENT",
+  "OPENCODE_CONFIG_PROJECT_DISABLE",
+  "OPENCODE_DISABLE_CLAUDE_CODE",
+  "OPENCODE_DISABLE_MODELS_FETCH",
+  "OPENCODE_PASSWORD",
+  "PATH",
+  "SHELL",
+  "TERM"
+ ],
+ "networkSandbox": true,
+ "localModel": "muse-glimmer-1.5:1m",
+ "stdoutFirstLine": "{\"url\":\"http://127.0.0.1:<port>\"}\n",
+ "readySeconds": 0.11,
+ "info": {
+  "version": "2.6.3",
+  "pid": 0,
+  "hostname": "<hostname>",
+  "urls": [
+   "http://127.0.0.1:<port>"
+  ],
+  "paths": {
+   "tmp": "/private/tmp/opencode"
+  },
+  "capabilities": {
+   "persistentPty": true
+  }
+ },
+ "sseFirstLines": [
+  "data: {\"id\":\"evt_2a045cb6b001rfnJ8cucfVFd2n\",\"type\":\"server.connected\",\"data\":{\"stream\":\"13d934bf-777c-407e-b6a3-fa176dd8b032\"}}",
+  "",
+  ": heartbeat",
+  "",
+  "data: {\"id\":\"evt_2a045cb7f001tbrtxTfORdtx0u\",\"created\":1797985258367,\"type\":\"worktree.resolved\",\"data\":{\"projectID\":\"245af51a73d2bc7b67c47eb4af3657c524c10bc1\",\"directory\":\"<cwd>\",\"previous\":\"e17dc91b89c8268542376df6346a1602bc443888\"},\"durable\":{\"aggregateID\":\"245af51a73d2bc7b67c47eb4af3657c524c10bc1\",\"seq\":0,\"version\":1}}",
+  "",
+  "data: {\"id\":\"evt_2a045cb80001EHvYHVu2HCMStR\",\"created\":1797985258368,\"type\":\"session.created\",\"location\":{\"directory\":\"<cwd>\"},\"data\":{\"sessionID\":\"ses_d5fba3492ffekvK3YRKTgGMlqH\",\"slug\":\"kind-nebula\",\"version\":\"2.6.3\",\"projectID\":\"245af51a73d2bc7b67c47eb4af3657c524c10bc1\",\"location\":{\"directory\":\"<cwd>\"},\"subpath\":\"\"},\"durable\":{\"aggregateID\":\"ses_d5fba3492ffekvK3YRKTgGMlqH\",\"seq\":0,\"version\":1}}",
+  "",
+  "data: {\"id\":\"evt_2a045cb91001T3I580UExEbqkl\",\"created\":1797985258385,\"type\":\"project.updated\",\"location\":{\"directory\":\"<cwd>\"},\"data\":{\"id\":\"245af51a73d2bc7b67c47eb4af3657c524c10bc1\",\"canonical\":\"<cwd>\",\"vcs\":\"git\",\"time\":{\"created\":1797985258366,\"updated\":1797985258366,\"active\":1797985258385},\"sandboxes\":[]}}",
+  "",
+  "data: {\"id\":\"evt_2a045cc08001aQx4beKSDSG07R\",\"created\":1797985258504,\"type\":\"integration.updated\",\"location\":{\"directory\":\"<cwd>\"},\"data\":{}}",
+  ""
+ ],
+ "exitAfterStdinClose": 0,
+ "shutdownSeconds": 0.02,
+ "stderrTail": "",
+ "scenarios": {
+  "text": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "tool_read": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "edit_approved": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "shell_rejected_message": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "question": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "subagent": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "interrupt": {
+   "ok": true,
+   "end": "session.execution.interrupted"
+  }
+ }
+}

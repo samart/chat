@@ -1,0 +1,1 @@
+{"argv": ["<opencode>", "run", "--standalone", "--format", "json", "say hello"], "exit": 0, "stderr": ""}

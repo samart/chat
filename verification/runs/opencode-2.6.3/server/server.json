@@ -1,0 +1,310 @@
+{
+ "argv": [
+  "<opencode>",
+  "serve",
+  "--stdio",
+  "--port",
+  "0"
+ ],
+ "env": [
+  "GIT_CONFIG_GLOBAL",
+  "GIT_CONFIG_NOSYSTEM",
+  "HOME",
+  "OPENCODE_CLIENT",
+  "OPENCODE_CONFIG_CONTENT",
+  "OPENCODE_CONFIG_PROJECT_DISABLE",
+  "OPENCODE_DISABLE_CLAUDE_CODE",
+  "OPENCODE_DISABLE_MODELS_FETCH",
+  "OPENCODE_PASSWORD",
+  "PATH",
+  "SHELL",
+  "TERM"
+ ],
+ "networkSandbox": true,
+ "stdoutFirstLine": "{\"url\":\"http://127.0.0.1:<port>\"}\n",
+ "readySeconds": 0.11,
+ "info": {
+  "version": "2.6.3",
+  "pid": 0,
+  "hostname": "<hostname>",
+  "urls": [
+   "http://127.0.0.1:<port>"
+  ],
+  "paths": {
+   "tmp": "/private/tmp/opencode"
+  },
+  "capabilities": {
+   "persistentPty": true
+  }
+ },
+ "sseFirstLines": [
+  "data: {\"id\":\"evt_2a05e4c16001ne7FySnxiH4u37\",\"type\":\"server.connected\",\"data\":{\"stream\":\"013f71ab-4c88-4c42-be42-edd540e6d979\"}}",
+  "",
+  ": heartbeat",
+  "",
+  "data: {\"id\":\"evt_2a05e4c2a001O66DjbbflOHf31\",\"created\":1797986864170,\"type\":\"worktree.resolved\",\"data\":{\"projectID\":\"25d144583a94261fd9e7b5e5c9e14b8d259ef184\",\"directory\":\"<cwd>\",\"previous\":\"292f30d0cda4221fa8359cc13bbedd9c718019de\"},\"durable\":{\"aggregateID\":\"25d144583a94261fd9e7b5e5c9e14b8d259ef184\",\"seq\":0,\"version\":1}}",
+  "",
+  "data: {\"id\":\"evt_2a05e4c2b001nsq5gxVaF1FZHu\",\"created\":1797986864171,\"type\":\"session.created\",\"location\":{\"directory\":\"<cwd>\"},\"data\":{\"sessionID\":\"ses_d5fa1b3e7ffeGubWpnhk8S080E\",\"slug\":\"eager-knight\",\"version\":\"2.6.3\",\"projectID\":\"25d144583a94261fd9e7b5e5c9e14b8d259ef184\",\"location\":{\"directory\":\"<cwd>\"},\"subpath\":\"\"},\"durable\":{\"aggregateID\":\"ses_d5fa1b3e7ffeGubWpnhk8S080E\",\"seq\":0,\"version\":1}}",
+  "",
+  "data: {\"id\":\"evt_2a05e4c3d001icGQg1u5WyobWN\",\"created\":1797986864189,\"type\":\"project.updated\",\"location\":{\"directory\":\"<cwd>\"},\"data\":{\"id\":\"25d144583a94261fd9e7b5e5c9e14b8d259ef184\",\"canonical\":\"<cwd>\",\"vcs\":\"git\",\"time\":{\"created\":1797986864169,\"updated\":1797986864169,\"active\":1797986864189},\"sandboxes\":[]}}",
+  "",
+  "data: {\"id\":\"evt_2a05e4cbf001Pv11kHVKZFIAo4\",\"created\":1797986864319,\"type\":\"integration.updated\",\"location\":{\"directory\":\"<cwd>\"},\"data\":{}}",
+  ""
+ ],
+ "exitAfterStdinClose": 0,
+ "shutdownSeconds": 0.03,
+ "stderrTail": "",
+ "scenarios": {
+  "text": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "multi_turn": {
+   "ok": true,
+   "end": null
+  },
+  "reasoning": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "tool_read": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "tool_edit": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "tool_parallel": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "tool_error": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "permission_once": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "permission_reject": {
+   "ok": true,
+   "end": "session.execution.interrupted"
+  },
+  "permission_reject_message": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "question_answer": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "question_cancel": {
+   "ok": true,
+   "end": "session.execution.interrupted"
+  },
+  "interrupt": {
+   "ok": true,
+   "end": "session.execution.interrupted"
+  },
+  "steer": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "queue": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "subagent": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "user_shell": {
+   "ok": true,
+   "end": "session.shell.ended"
+  },
+  "idempotent_prompt": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "error_auth": {
+   "ok": true,
+   "end": "session.execution.failed"
+  },
+  "error_bad_request": {
+   "ok": true,
+   "end": "session.execution.failed"
+  },
+  "retry_429": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "http_errors": {
+   "ok": true,
+   "end": null
+  },
+  "run_text": {
+   "ok": true
+  },
+  "run_reasoning": {
+   "ok": true
+  },
+  "run_tool": {
+   "ok": true
+  },
+  "run_permission": {
+   "ok": true
+  },
+  "run_permission_auto": {
+   "ok": true
+  },
+  "run_question": {
+   "ok": true
+  },
+  "run_error": {
+   "ok": true
+  },
+  "acp": {
+   "ok": true
+  },
+  "client_mcp": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "plan_edit": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "plan_edit_session_ask": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "plan_edit_session_deny_last": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "plan_shell": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "stop_parent": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "run_agent_rules_build": {
+   "ok": true
+  },
+  "run_agent_rules_plan": {
+   "ok": true
+  },
+  "run_agent_rules_plan_shell": {
+   "ok": true
+  },
+  "permission_always": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "attachments": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "command": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "compact": {
+   "ok": true,
+   "end": "session.compaction.ended"
+  },
+  "fork": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "revert": {
+   "ok": true,
+   "end": null
+  },
+  "switch_agent_model": {
+   "ok": true,
+   "end": "session.execution.failed"
+  },
+  "session_admin": {
+   "ok": true,
+   "end": null
+  },
+  "inbox": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "bad_answers": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "side_calls": {
+   "ok": true,
+   "end": "session.inbox.delivered"
+  },
+  "catalog": {
+   "ok": true,
+   "end": null
+  },
+  "credential": {
+   "ok": true,
+   "end": null
+  },
+  "provider_setup": {
+   "ok": true
+  },
+  "tool_env": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "mcp_elicitation": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "stop_all_busy": {
+   "ok": true,
+   "end": "session.execution.interrupted"
+  },
+  "stop_all_idle": {
+   "ok": true,
+   "end": "session.execution.interrupted"
+  },
+  "stream_cut": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "interrupt_permission": {
+   "ok": true,
+   "end": "session.execution.interrupted"
+  },
+  "command_inline_shell": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "host_socket_exit": {
+   "ok": true
+  },
+  "run_mcp_direct": {
+   "ok": true
+  },
+  "run_mcp_execute_rejected": {
+   "ok": true
+  },
+  "interrupt_pending": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "read_mid_turn": {
+   "ok": true,
+   "end": "session.execution.succeeded"
+  },
+  "shared_db_two_servers": {
+   "ok": true
+  },
+  "shared_db_stdin_closed": {
+   "ok": true
+  }
+ }
+}

@@ -23,6 +23,8 @@ SECTION_STABILITY = {  # default stability per section; per-entry 'stability' fi
     "builtinTools": "observed", "nativeToolSchemas": "internal", "builtinAgents": "observed",
     "builtinSkills": "observed", "plugins": "observed", "sdkExports": "stable", "package": "stable",
     "nodeRuntime": "internal", "helpFlags": "stable", "helpSubcommands": "stable",
+    # OpenCode manifests (extract-opencode.py)
+    "httpOperations": "stable", "events": "stable", "modelTools": "observed",
 }
 KNOWN = {"manifestVersion", "source", "stability", "counts", "sdkMessages", "stdoutWire", "controlRequests",
          "controlResponses", "tools", "options", "queryMethods", "exports", "stringEnums", "observedWire",
@@ -30,7 +32,7 @@ KNOWN = {"manifestVersion", "source", "stability", "counts", "sdkMessages", "std
 
 
 # Sections whose payloads the HOST writes (a new required field there breaks an old host).
-HOST_PRODUCED = {"controlRequests", "options", "settings", "rpcMethods"}
+HOST_PRODUCED = {"controlRequests", "options", "settings", "rpcMethods", "httpOperations"}
 
 
 def field_changes(old_f, new_f, host_produced=False):

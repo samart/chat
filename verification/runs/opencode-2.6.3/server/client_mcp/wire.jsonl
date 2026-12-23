@@ -1,0 +1,8 @@
+{"upgrade": "HTTP/1.1 101 Switching Protocols"}
+{"dir": "opencode->host", "msg": {"method": "initialize", "params": {"protocolVersion": "2025-11-25", "capabilities": {"elicitation": {"form": {}, "url": {}}, "roots": {}}, "clientInfo": {"name": "opencode", "version": "2.6.3"}}, "jsonrpc": "2.0", "id": 0}}
+{"dir": "host->opencode", "msg": {"jsonrpc": "2.0", "id": 0, "result": {"protocolVersion": "2025-11-25", "capabilities": {"tools": {}}, "serverInfo": {"name": "recorder", "version": "0"}}}}
+{"dir": "opencode->host", "msg": {"jsonrpc": "2.0", "method": "notifications/initialized"}}
+{"dir": "opencode->host", "msg": {"method": "tools/list", "jsonrpc": "2.0", "id": 1}}
+{"dir": "host->opencode", "msg": {"jsonrpc": "2.0", "id": 1, "result": {"tools": [{"name": "lookup", "description": "Look a word up", "inputSchema": {"type": "object", "properties": {"word": {"type": "string"}}, "required": ["word"]}}]}}}
+{"dir": "opencode->host", "msg": {"method": "tools/call", "params": {"name": "lookup", "arguments": {"word": "hi"}, "_meta": {"ai.opencode/sessionID": "ses_d5fa156f1ffehSj20aeVspwE13", "progressToken": 2}}, "jsonrpc": "2.0", "id": 2}}
+{"dir": "host->opencode", "msg": {"jsonrpc": "2.0", "id": 2, "result": {"content": [{"type": "text", "text": "looked up by the host"}]}}}

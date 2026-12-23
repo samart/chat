@@ -1,0 +1,2 @@
+{"upgrade": "HTTP/1.1 101 Switching Protocols", "closeFrame": {"code": 1012, "reason": "location shut down"}, "hostAnswersClose": false, "stillRunningAfterSeconds": 8}
+{"upgrade": "HTTP/1.1 101 Switching Protocols", "closeFrame": {"code": 1012, "reason": "location shut down"}, "hostAnswersClose": true, "exitCode": 0, "exitSeconds": 0.0}

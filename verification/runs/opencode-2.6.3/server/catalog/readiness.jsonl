@@ -1,0 +1,3 @@
+{"ms": 60, "count": {"agent": 0, "model": 0, "command": 3, "provider": 1, "skill": 2}}
+{"ms": 78, "count": {"agent": 7, "model": 1, "command": 6, "provider": 1, "skill": 3}}
+{"eventsForFolder": [{"ms": 4, "type": "project.updated"}, {"ms": 66, "type": "integration.updated"}, {"ms": 67, "type": "provider.updated"}, {"ms": 68, "type": "model.updated"}, {"ms": 71, "type": "agent.updated"}, {"ms": 72, "type": "command.updated"}, {"ms": 72, "type": "skill.updated"}, {"ms": 73, "type": "artifact.updated"}, {"ms": 73, "type": "websearch.updated"}, {"ms": 74, "type": "reference.updated"}, {"ms": 74, "type": "plugin.updated"}]}
