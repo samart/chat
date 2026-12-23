@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"slices"
 	"testing"
 	"time"
 )
@@ -20,6 +21,14 @@ func TestMain(m *testing.M) {
 }
 
 func runFakeCLI(scenario string) {
+	if scenario == "mcp-server" {
+		runFakeMcpServer()
+		return
+	}
+	if scenario == "old-cli" && slices.Contains(os.Args, "--await-initialize") {
+		fmt.Fprintln(os.Stderr, "error: unknown option '--await-initialize'")
+		os.Exit(1)
+	}
 	out := bufio.NewWriter(os.Stdout)
 	emit := func(s string) { fmt.Fprintln(out, s); out.Flush() }
 	var rec *os.File
@@ -44,10 +53,26 @@ func runFakeCLI(scenario string) {
 		_ = json.Unmarshal([]byte(line), &f)
 		switch {
 		case f.Type == "control_request" && f.Request.Subtype == "initialize":
+			var launch struct {
+				Request struct {
+					McpServers json.RawMessage `json:"mcpServers"`
+					Settings   json.RawMessage `json:"settings"`
+				} `json:"request"`
+			}
+			_ = json.Unmarshal([]byte(line), &launch)
+			applied := ""
+			if scenario != "ignores-launch" {
+				if launch.Request.McpServers != nil {
+					applied += `,"mcp_servers_applied":true`
+				}
+				if launch.Request.Settings != nil {
+					applied += `,"settings_applied":true`
+				}
+			}
 			emit("not json at all") // must be skipped
 			emit("")
 			emit(`{"type":"keep_alive","startup_mark":"ready"}`)
-			emit(`{"type":"control_response","response":{"subtype":"success","request_id":"` + f.RequestID + `","response":{"commands":[{"name":"compact","description":"d","argumentHint":""}],"models":[{"value":"default"}],"account":{"email":"x"},"pid":1}}}`)
+			emit(`{"type":"control_response","response":{"subtype":"success","request_id":"` + f.RequestID + `","response":{"commands":[{"name":"compact","description":"d","argumentHint":""}],"models":[{"value":"default"}],"account":{"email":"x"},"pid":1` + applied + `}}}`)
 		case f.Type == "control_request" && f.Request.Subtype == "interrupt":
 			emit(`{"type":"control_response","response":{"subtype":"success","request_id":"` + f.RequestID + `","response":{"still_queued":[]}}}`)
 			emit(`{"type":"result","subtype":"error_during_execution","is_error":true,"errors":[" aborted "],"session_id":"s1","uuid":"r2"}`)
@@ -110,5 +135,31 @@ func runFakeCLI(scenario string) {
 		emit(`{"type":"result","subtype":"success","is_error":true,"result":"API Error: 529 overloaded","session_id":"s1","uuid":"r9"}`)
 		fmt.Fprintln(os.Stderr, "fatal: something broke")
 		os.Exit(3)
+	}
+}
+
+// runFakeMcpServer is a stdio MCP server with one tool, for the tests that give
+// a real CLI an external server.
+func runFakeMcpServer() {
+	in := bufio.NewScanner(os.Stdin)
+	for in.Scan() {
+		var m struct {
+			ID     json.RawMessage `json:"id"`
+			Method string          `json:"method"`
+			Params struct {
+				ProtocolVersion string `json:"protocolVersion"`
+			} `json:"params"`
+		}
+		if json.Unmarshal(in.Bytes(), &m) != nil || len(m.ID) == 0 {
+			continue
+		}
+		result := `{}`
+		switch m.Method {
+		case "initialize":
+			result = `{"protocolVersion":"` + m.Params.ProtocolVersion + `","capabilities":{"tools":{}},"serverInfo":{"name":"fake","version":"1"}}`
+		case "tools/list":
+			result = `{"tools":[{"name":"ping","description":"d","inputSchema":{"type":"object"}}]}`
+		}
+		fmt.Printf(`{"jsonrpc":"2.0","id":%s,"result":%s}`+"\n", m.ID, result)
 	}
 }

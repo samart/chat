@@ -4,14 +4,12 @@ import (
 	"bufio"
 	"encoding/json"
 	"os"
-	"path/filepath"
 	"testing"
 )
 
-func TestCaptures(t *testing.T) {
-	files, _ := filepath.Glob(capturesRoot() + "/*/*/transcript.ndjson")
-	more, _ := filepath.Glob(capturesRoot() + "/*/transcript.ndjson")
-	files = append(files, more...)
+func TestCaptures(t *testing.T) { eachCapture(t, testCaptures) }
+
+func testCaptures(t *testing.T, files []string) {
 	kinds := map[string]int{}
 	unknown := map[string]int{}
 	n := 0

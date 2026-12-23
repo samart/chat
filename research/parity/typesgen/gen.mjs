@@ -1,15 +1,29 @@
 // Generates Go wire types from sdk.d.ts (syntactic TS AST walk, no type checker).
 // Base version = 0.3.311; additions from the newer d.ts are merged in and marked
 // "// since 0.3.3xx (not in 0.3.311)".
-// Usage: node gen.mjs <ts-dir> <base sdk.d.ts> <newer sdk.d.ts> <extern.d.ts> <since-log.json> > types_gen.go
+// Usage: node gen.mjs <ts-dir> <base sdk.d.ts> <newer sdk.d.ts> <extern.d.ts> <since-log.json> <newer version> [<version>=<log> …] > types_gen.go
+// The optional logs come from earlier runs against the tracked SDKs between the two, oldest first. They narrow each
+// "since" marker to the step in which the item first appeared; see build.sh.
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 const require = createRequire(process.argv[2] + '/');
 const ts = require('typescript');
-const [, , , baseFile, newFile, externFile, logFile] = process.argv;
+const [, , , baseFile, newFile, externFile, logFile, NEW_V, ...stepLogs] = process.argv;
 const parse = (f) => ts.createSourceFile(f, fs.readFileSync(f, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
 const sfBase = parse(baseFile), sfNew = parse(newFile), sfExt = parse(externFile);
 const BASE_V = '0.3.311';
+if (!/^0\.3\.\d+$/.test(NEW_V ?? '')) throw new Error('give the newer SDK version as 0.3.N');
+const patch = (v) => Number(v.split('.')[2]);
+const itemKey = (x) => `${x.kind}|${x.owner}|${x.name}`;
+const steps = stepLogs.map((a) => { const [version, file] = a.split('='); return { version, items: new Set(JSON.parse(fs.readFileSync(file, 'utf8')).map(itemKey)) }; });
+// "0.3.326-0.3.331": absent from the tracked version before that range, present in the one at its end.
+function firstSeen(item) {
+  let prev = BASE_V;
+  for (const s of [...steps, { version: NEW_V, items: null }]) {
+    if (!s.items || s.items.has(itemKey(item))) return patch(prev) + 1 === patch(s.version) ? s.version : `0.3.${patch(prev) + 1}-${s.version}`;
+    prev = s.version;
+  }
+}
 
 function index(sf) {
   const m = new Map();
@@ -35,26 +49,14 @@ const SINCE_EXACT = {
   credential_expires_at: '0.3.318', invalid_config_file: '0.3.325', SDKSessionWritesLostMessage: '0.3.317',
   refuse_if_busy: '0.3.325', refuseIfBusy: '0.3.325', hook_on_failure_supported: '0.3.317', onFailure: '0.3.317', lossy: '0.3.317',
   archived: '0.3.325', DeniedModelsMatch: '0.3.323', machinePolicy: '0.3.323', managed_lock: '0.3.325',
-  sandbox_required_unavailable: '0.3.314', initialize_not_first: '0.3.317', config_file_invalid: '0.3.318',
+  'PermissionDenial.auto_mode_unchecked': '0.3.337', sandbox_required_unavailable: '0.3.314', initialize_not_first: '0.3.317', config_file_invalid: '0.3.318',
 };
 const sinceLog = [];
 function since(key, kind, owner) {
-  const v = SINCE_EXACT[key] || '0.3.312-0.3.325';
+  const v = SINCE_EXACT[`${owner}.${key}`] || SINCE_EXACT[key] || firstSeen({ kind, owner, name: key });
   sinceLog.push({ kind, owner, name: key, version: v });
   return `since ${v} (not in ${BASE_V})`;
 }
-
-// Single fields from SDKs newer than the second input, added by hand (2.1.353 step). Everything else new since then
-// is only in Raw until the inputs move. Drop an entry once both inputs are newer than it.
-const LATER_FIELDS = {
-  SDKControlPermissionRequest: [
-    { name: 'non_blocking', typ: 'bool', since: '0.3.333-0.3.353', comment: "Set when Claude doesn't wait for the answer: the turn may already have ended. A host can leave its message box in place." },
-    { name: 'auto_mode_unchecked', typ: 'bool', since: '0.3.333-0.3.353', comment: "Auto mode's safety check did not run for this call. Show it to a person. An allow covers this call only: permission updates sent with it are dropped." },
-  ],
-  SDKPermissionDenial: [
-    { name: 'auto_mode_unchecked', typ: 'string', since: '0.3.337', comment: "Set when the call was refused without auto mode's safety check. It was not judged unsafe. (one of \"no_check_in_session\", \"no_verdict\", \"nobody_to_ask\"; new values are additive)" },
-  ],
-};
 
 // ---------- naming ----------
 const RENAME = {
@@ -388,14 +390,13 @@ function emitStruct(g, tsName, p, doc, hostOnly, src, pNew, sinceLine) {
     if (r.trueLit) notes.push('TS literal `true`');
     if (r.note) notes.push(r.note);
     if (r.nullable) notes.push(opt ? 'optional, nullable' : 'nullable');
-    if (nm && txt(nm.type) !== txt(m.type) && !['struct', 'slice', 'map', 'union'].includes(r.kind) && !r.enumAdded?.length) notes.push(`0.3.325 declares: ${txt(nm.type).slice(0, 120)}`);
+    if (nm && txt(nm.type) !== txt(m.type) && !['struct', 'slice', 'map', 'union'].includes(r.kind) && !r.enumAdded?.length) notes.push(`${NEW_V} declares: ${txt(nm.type).slice(0, 120)}`);
     const comment = [docOf(m), notes.length ? '(' + notes.join('; ') + ')' : ''].filter(Boolean).join(' ');
     fields.push({ go: fieldGoName(name), typ, tag, comment, since: sinceMark });
   };
   const baseNames = new Set(p.props.map(propName));
   for (const m of p.props) addField(m, pNew?.props.find((x) => propName(x) === propName(m)) || null, '');
   for (const m of pNew?.props || []) if (!baseNames.has(propName(m))) addField(m, null, since(propName(m), 'field', g));
-  for (const f of LATER_FIELDS[tsName] || []) if (!fields.some((x) => x.tag.split(',')[0] === f.name)) fields.push({ go: fieldGoName(f.name), typ: f.typ, tag: f.name + ',omitempty', comment: f.comment, since: `since ${f.since} (not in ${BASE_V})` });
   const seenF = new Set();
   for (const f of fields) { while (seenF.has(f.go)) f.go += 'X'; seenF.add(f.go); }
   const L = [];
@@ -494,4 +495,4 @@ const roots = [...new Set([...declsExt.keys(), ...declsBase.keys(), ...declsNew.
 for (const n of roots) ensureDecl(n);
 renderUnions();
 fs.writeFileSync(logFile, JSON.stringify(sinceLog, null, 1));
-process.stdout.write('// Code generated by gen.mjs from @anthropic-ai/claude-agent-sdk sdk.d.ts (base 0.3.311, merged with 0.3.325). DO NOT EDIT.\n\npackage claude\n\nimport "encoding/json"\n\n' + out.join('\n'));
+process.stdout.write('// Code generated by gen.mjs from @anthropic-ai/claude-agent-sdk sdk.d.ts (base ' + BASE_V + ', merged with ' + NEW_V + '). DO NOT EDIT.\n\npackage claude\n\nimport "encoding/json"\n\n' + out.join('\n'));

@@ -23,15 +23,14 @@ func TestIntegrationEntrypointParity(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 90*time.Second)
 	defer cancel()
 
+	profile := integrationProfile(t, bin)
 	probe := func(entrypoint string) (initKeys, sysKeys, commands, tools string) {
 		dir := t.TempDir()
 		cwd := filepath.Join(dir, "cwd")
 		_ = os.MkdirAll(cwd, 0o755)
 		q, err := Start(ctx, Options{
-			PathToClaudeCodeExecutable: bin, Cwd: cwd, Entrypoint: entrypoint,
-			Env: map[string]string{"PATH": os.Getenv("PATH"), "HOME": dir, "CLAUDE_CONFIG_DIR": filepath.Join(dir, "config"),
-				"ANTHROPIC_API_KEY": "sk-ant-mock-not-a-real-key", "ANTHROPIC_BASE_URL": mock,
-				"DISABLE_AUTOUPDATER": "1", "DISABLE_TELEMETRY": "1", "DISABLE_ERROR_REPORTING": "1", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"},
+			Profile: profile, PathToClaudeCodeExecutable: bin, Cwd: cwd, Entrypoint: entrypoint,
+			Env:   hermeticEnv(dir, mock),
 			Model: "haiku", SettingSources: []string{}, SystemPrompt: PresetSystemPrompt(""),
 			ExtraArgs: []ExtraArg{Flag("no-session-persistence")}, InitializeTimeout: 60 * time.Second,
 		})

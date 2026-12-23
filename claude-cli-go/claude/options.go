@@ -6,11 +6,11 @@ import (
 	"time"
 )
 
-// Version targets. The client is written against Claude Code CLI 2.1.311,
-// which ships with Agent SDK 0.3.311 (SDK 0.3.N <-> CLI 2.1.N).
+// Version targets: the baseline, which DefaultProfile copies. Agent SDK 0.3.N
+// ships with CLI 2.1.N. For the other supported version see Profile.
 const (
-	TargetCLIVersion = "2.1.311"
-	TargetSDKVersion = "0.3.311"
+	TargetCLIVersion = "2.1.353"
+	TargetSDKVersion = "0.3.353"
 	// DefaultEntrypoint is sent as CLAUDE_CODE_ENTRYPOINT when the environment
 	// does not set one. The TypeScript SDK sends "sdk-ts". The CLI keeps a
 	// closed list of known entrypoints and separately treats any value that
@@ -23,6 +23,11 @@ const (
 // CLI. Field docs name the SDK option and where it goes: argv, env, or the
 // initialize request. Zero values mean "not set" unless stated otherwise.
 type Options struct {
+	// Profile selects the CLI version to speak to. The zero value is
+	// DefaultProfile (CLI 2.1.353). It must fit the binary: with a CLI older
+	// than 2.1.326, the default profile fails at startup when McpServers is set.
+	Profile Profile
+
 	// ---- Process -------------------------------------------------------
 
 	// PathToClaudeCodeExecutable is the CLI to run (SDK: pathToClaudeCodeExecutable).
@@ -46,11 +51,13 @@ type Options struct {
 	OnProcessSpawned func(pid int)
 
 	// Entrypoint and SDKVersion are the values for CLAUDE_CODE_ENTRYPOINT and
-	// CLAUDE_AGENT_SDK_VERSION when the environment has none.
+	// CLAUDE_AGENT_SDK_VERSION when the environment has none. SDKVersion
+	// defaults to the profile's.
 	Entrypoint string
 	SDKVersion string
 
-	// MaxLineBytes caps one stdout line; 0 = unlimited (the SDK's behaviour).
+	// MaxLineBytes caps one stdout line; a longer line is skipped. 0 means the
+	// profile's limit, as in the SDK: 500 MiB for 2.1.353, none for 2.1.311.
 	MaxLineBytes int
 	// InitializeTimeout bounds the wait for the initialize response. Zero
 	// means no timeout, like the SDK's query(). The SDK's startup() uses 60 s
@@ -96,16 +103,31 @@ type Options struct {
 	// CanUseTool answers can_use_tool requests. Setting it adds
 	// --permission-prompt-tool=stdio.
 	CanUseTool CanUseToolFunc
+	// AskWhenAutoModeCannotCheck: where auto mode's safety check is not
+	// available, call CanUseTool with AutoModeUnchecked set instead of refusing
+	// the action. Set it only if a person answers. Profiles without it (2.1.311)
+	// do not send it, so such actions stay refused.
+	AskWhenAutoModeCannotCheck *bool
 
 	// ---- Configuration -------------------------------------------------
 
 	// SettingSources: nil emits no flag; a non-nil empty slice emits the
 	// literal "--setting-sources=" (load no settings files).
 	SettingSources        []string
-	Settings              string   // --settings <path or JSON> (sent in the extra-args section)
+	Settings              string   // --settings <path or JSON> (sent in the extra-args section); see SettingsDelivery
 	AdditionalDirectories []string // --add-dir=<d>, repeated
-	// McpServers are external servers (stdio, sse, http) for --mcp-config.
+	// McpServers are external servers (stdio, sse, http).
 	McpServers []McpServerConfig
+	// McpServersDelivery (SDK: mcpServersDelivery) is how McpServers reach the
+	// CLI. Empty means the profile's default: DeliverInitialize for 2.1.353, which
+	// keeps each server's env and headers off the command line; DeliverArgv
+	// (--mcp-config) for 2.1.311. If the initialize response then has
+	// mcp_servers_applied false, the session may be running without them.
+	McpServersDelivery Delivery
+	// SettingsDelivery (SDK: settingsDelivery) does the same for inline Settings
+	// JSON. Empty means DeliverArgv for every profile. A settings file path
+	// always goes on the command line.
+	SettingsDelivery Delivery
 	// SdkMcpServers are served by this process over the control channel.
 	SdkMcpServers           []SdkMcpServer
 	StrictMcpConfig         bool

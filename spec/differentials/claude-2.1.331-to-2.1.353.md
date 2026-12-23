@@ -297,6 +297,7 @@ Checked after the analysis, for items 2 and 3 at the top. No recording has eithe
 - **Added:** `NonBlocking` and `AutoModeUnchecked` on the permission request, `Message.UncheckedDenials()`, and the same list on `ErrorResultError`.
 - **Fixed:** the demo sent the typed answer to a late request to the chat, so the approval was never answered.
 - The client's integration tests pass against the real 2.1.353 binary.
+- **Baseline since moved:** the client now targets 2.1.353 by default and keeps 2.1.311 as a second [profile](../../claude-cli-go/PARITY.md#profiles). [transport-0.3.353.md](../../research/parity/transport-0.3.353.md) lists the SDK rules it follows.
 
 ## Not determined
 

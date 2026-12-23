@@ -61,8 +61,11 @@ func types(ms []Message) string {
 	return strings.Join(s, " ")
 }
 
-func TestTurnWithApprovalHookAndMcp(t *testing.T) {
+func TestTurnWithApprovalHookAndMcp(t *testing.T) { eachProfile(t, testTurnWithApprovalHookAndMcp) }
+
+func testTurnWithApprovalHookAndMcp(t *testing.T, p Profile) {
 	opts, rec := fakeOptions(t, "basic")
+	opts.Profile = p
 	var seen PermissionRequest
 	opts.CanUseTool = func(ctx context.Context, req PermissionRequest) (*PermissionResult, error) {
 		seen = req
@@ -145,8 +148,11 @@ func TestTurnWithApprovalHookAndMcp(t *testing.T) {
 	}
 }
 
-func TestUnknownAndDefaultReplies(t *testing.T) {
+func TestUnknownAndDefaultReplies(t *testing.T) { eachProfile(t, testUnknownAndDefaultReplies) }
+
+func testUnknownAndDefaultReplies(t *testing.T, p Profile) {
 	opts, rec := fakeOptions(t, "unknown")
+	opts.Profile = p
 	q, err := Start(context.Background(), opts)
 	if err != nil {
 		t.Fatal(err)
@@ -158,7 +164,11 @@ func TestUnknownAndDefaultReplies(t *testing.T) {
 	time.Sleep(200 * time.Millisecond)
 	q.Close()
 	all := strings.Join(readRecord(t, rec), "\n")
-	if w := `{"type":"control_response","response":{"subtype":"error","request_id":"u1","error":"Unsupported control request subtype: mystery_request"}}`; !strings.Contains(all, w) {
+	code := ""
+	if p.CLIVersion == "2.1.353" {
+		code = `,"error_code":"unsupported_request"`
+	}
+	if w := `{"type":"control_response","response":{"subtype":"error","request_id":"u1","error":"Unsupported control request subtype: mystery_request"` + code + `}}`; !strings.Contains(all, w) {
 		t.Errorf("unknown subtype reply missing:\n%s", all)
 	}
 	if strings.Contains(all, `"request_id":"u2"`) {

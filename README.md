@@ -21,12 +21,12 @@ Checked against npm on 2026-12-22. "Ready" is the verdict of the step that reach
 | CLI | Released | Agent SDK | npm tag (2026-12-22) | Role | Status |
 | --- | --- | --- | --- | --- | --- |
 | 2.1.278 | 2026-09-19 | 0.3.278 | — | Early snapshot | Manifests and diffs only |
-| 2.1.311 | 2026-10-26 | 0.3.311 | — | Stable release; **baseline** for the spec, design and Go client | Recorded and verified |
+| 2.1.311 | 2026-10-26 | 0.3.311 | — | Stable release; **baseline** for the spec and design; also supported by the Go client | Recorded and verified |
 | 2.1.325 | 2026-11-13 | 0.3.325 | — | Intermediate release | Ready (adoption report in the spec) |
 | 2.1.326 | 2026-11-16 | 0.3.326 | — | Stable release | Ready, one SDK setting to pin ([2.1.311 → 2.1.326](spec/stable-2.1.311-to-2.1.326.md)) |
 | 2.1.331 | 2026-11-23 | 0.3.331 | — | Starting point of the 2.1.353 step | Recorded and verified |
 | 2.1.332 | 2026-11-24 | 0.3.332 | — | Stable release | Ready ([2.1.326 → 2.1.332](spec/differentials/claude-2.1.326-to-2.1.332.md)) |
-| 2.1.353 | 2026-12-18 | 0.3.353 | — | Newest analyzed | Ready, with required host changes ([2.1.331 → 2.1.353](spec/differentials/claude-2.1.331-to-2.1.353.md)) |
+| 2.1.353 | 2026-12-18 | 0.3.353 | — | Newest analyzed; **baseline** for the Go client | Ready, with required host changes ([2.1.331 → 2.1.353](spec/differentials/claude-2.1.331-to-2.1.353.md)) |
 | 2.1.352 | 2026-12-17 | 0.3.352 | `stable` | — | Not analyzed yet |
 | 2.1.356 | 2026-12-22 | 0.3.356 | `latest`, `next` | — | Not analyzed yet |
 
@@ -142,7 +142,7 @@ python3 -I tools/opencode-reference.py $R/openapi.json --version $V \
 
 The recorder uses a scripted local model and a throwaway home folder, and blocks every non-loopback connection with the macOS sandbox. To repeat a few scenarios with a real model served by Ollama, set `RECORD_LOCAL_MODEL=<model>` and write to `$O/live`, then run `tools/scrub-run.py` on it: a real model may print file owners or paths.
 
-**Go client tests:** unit tests, a fake CLI (also for the demo), and a replay of every 2.1.311 recording.
+**Go client tests:** unit tests, a fake CLI (also for the demo), and a replay of every 2.1.311 and 2.1.353 recording.
 
 ```sh
 cd claude-cli-go && go test -race ./...
@@ -193,4 +193,4 @@ reference/
 - OpenCode: recorded with a mock model and one local model, on macOS arm64. Hosted providers are unrecorded.
 - `chat.proto` was designed for Claude Code. [Section 10 of the OpenCode spec](spec/opencode-spec.md#10-building-the-third-driver) lists what a multi-harness version would need.
 - `chat.proto` has not been compiled yet; run `buf lint` / `protoc` before generating code.
-- The Go client sends `CLAUDE_CODE_ENTRYPOINT=sdk-go` and `CLAUDE_AGENT_SDK_VERSION=0.3.311`. Both are settings; see `claude-cli-go/PARITY.md`.
+- The Go client sends `CLAUDE_CODE_ENTRYPOINT=sdk-go` and `CLAUDE_AGENT_SDK_VERSION=0.3.353` (`0.3.311` with the 2.1.311 profile). Both are settings; see `claude-cli-go/PARITY.md`.

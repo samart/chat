@@ -1,11 +1,11 @@
-// Package wire holds the wire types and API-surface types of the Claude Agent
+// Package claude holds the wire types and API-surface types of the Claude Agent
 // SDK (TypeScript @anthropic-ai/claude-agent-sdk), re-expressed in Go.
 //
-// Target: Agent SDK 0.3.311 / Claude Code CLI 2.1.311. Declarations added after
-// 0.3.311 (up to 0.3.325) are kept so a newer CLI decodes fully; each one is
-// marked "since 0.3.3xx (not in 0.3.311)". Where the changelog does not name
-// the release, the marker gives the range 0.3.312-0.3.325. A few single fields
-// from SDKs up to 0.3.353 are included too, marked the same way.
+// One set of types serves both CLI versions this module supports. The base is
+// Agent SDK 0.3.311 (CLI 2.1.311), merged with everything 0.3.353 (CLI 2.1.353)
+// adds. An addition is marked "since X (not in 0.3.311)", where X is a release,
+// or a range such as 0.3.326-0.3.331 when only that step is known: the item is
+// in the SDK at the end of the range and not in the tracked one before it.
 //
 // Conventions
 //
@@ -54,10 +54,13 @@ import (
 	"sync"
 )
 
-// SDKVersion and CLIVersion are the versions these types target.
+// SDKVersion and CLIVersion are the newest versions these types cover;
+// BaseSDKVersion and BaseCLIVersion are the oldest.
 const (
-	SDKVersion = "0.3.311"
-	CLIVersion = "2.1.311"
+	SDKVersion     = "0.3.353"
+	CLIVersion     = "2.1.353"
+	BaseSDKVersion = "0.3.311"
+	BaseCLIVersion = "2.1.311"
 )
 
 // ---------------------------------------------------------------------------
@@ -375,23 +378,6 @@ func (v SetMcpPermissionModeOverrideResponse) MarshalJSON() ([]byte, error) {
 	return marshalKeep(plain(v), v.Raw)
 }
 
-// McpStatusResponse is the success payload for mcp_status. Query.mcpServerStatus
-// returns response.mcpServers.
-type McpStatusResponse struct {
-	McpServers []McpServerStatus `json:"mcpServers"`
-	// Raw is the JSON this value was decoded from.
-	Raw json.RawMessage `json:"-"`
-}
-
-func (v *McpStatusResponse) UnmarshalJSON(b []byte) error {
-	type plain McpStatusResponse
-	return unmarshalKeep(b, (*plain)(v), &v.Raw)
-}
-func (v McpStatusResponse) MarshalJSON() ([]byte, error) {
-	type plain McpStatusResponse
-	return marshalKeep(plain(v), v.Raw)
-}
-
 // BackgroundTasksResponse is the success payload for background_tasks.
 // Query.backgroundTasks returns `backgrounded ?? true`.
 type BackgroundTasksResponse struct {
@@ -487,24 +473,6 @@ func (v GetSettingsResponse) MarshalJSON() ([]byte, error) {
 	return marshalKeep(plain(v), v.Raw)
 }
 
-// SetPermissionModeResponse is the success payload for set_permission_mode:
-// the mode now in force (observed; not declared in sdk.d.ts, and the TS SDK
-// ignores it).
-type SetPermissionModeResponse struct {
-	Mode PermissionMode `json:"mode"`
-	// Raw is the JSON this value was decoded from.
-	Raw json.RawMessage `json:"-"`
-}
-
-func (v *SetPermissionModeResponse) UnmarshalJSON(b []byte) error {
-	type plain SetPermissionModeResponse
-	return unmarshalKeep(b, (*plain)(v), &v.Raw)
-}
-func (v SetPermissionModeResponse) MarshalJSON() ([]byte, error) {
-	type plain SetPermissionModeResponse
-	return marshalKeep(plain(v), v.Raw)
-}
-
 // ErrorCode returns the machine-readable error_code of a control error
 // (e.g. "reload_plugins_busy"). The CLI sends it and sdk.mjs reads it, but
 // sdk.d.ts does not declare it, so it is read from Raw.
@@ -516,10 +484,10 @@ func (v ControlErrorResponse) ErrorCode() string {
 	return m.ErrorCode
 }
 
-// ControlRequestSubtypes lists every control-request subtype in the
-// 0.3.311 sdk.d.ts union (ControlRequestInner), by direction. "host" means
-// the SDK host sends it to the CLI, and "cli" means the CLI sends it to the
-// host. set_has_subscribers is a later addition and is not listed.
+// ControlRequestSubtypes lists every control-request subtype in the sdk.d.ts
+// union (ControlRequestInner), by direction. "host" means the SDK host sends it
+// to the CLI, and "cli" means the CLI sends it to the host. set_has_subscribers
+// is not in 0.3.311; the rest are in both 0.3.311 and 0.3.353.
 var ControlRequestSubtypes = map[string]string{
 	"initialize": "host", "interrupt": "host", "set_permission_mode": "host", "set_model": "host",
 	"set_max_thinking_tokens": "host", "rename_session": "host", "set_color": "host", "mcp_status": "host",
@@ -527,7 +495,7 @@ var ControlRequestSubtypes = map[string]string{
 	"get_binary_version": "host", "mcp_call": "host", "file_suggestions": "host", "rewind_files": "host",
 	"cancel_async_message": "host", "read_file": "host", "seed_read_state": "host", "mcp_set_servers": "host",
 	"register_repo_root": "host", "reload_plugins": "host", "reload_skills": "host", "reload_output_styles": "host",
-	"mcp_reconnect": "host", "mcp_toggle": "host", "stop_task": "host", "background_tasks": "host",
+	"mcp_reconnect": "host", "mcp_toggle": "host", "set_has_subscribers": "host", "stop_task": "host", "background_tasks": "host",
 	"get_task_output": "host", "apply_flag_settings": "host", "get_settings": "host", "get_hooks_listing": "host",
 	"update_settings": "host", "list_permission_rules": "host", "mcp_read_resource": "host",
 	"can_use_tool": "cli", "hook_callback": "cli", "mcp_message": "cli", "elicitation": "cli", "request_user_dialog": "cli",
@@ -726,6 +694,23 @@ func (v BaseHookInputEffort) MarshalJSON() ([]byte, error) {
 	return marshalKeep(plain(v), v.Raw)
 }
 
+// BaseHookInputContextWindow - inline object (field context_window of BaseHookInput)
+type BaseHookInputContextWindow struct {
+	// Size of the model's context window, in tokens
+	ContextWindowSize int `json:"context_window_size"`
+	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
+	Raw json.RawMessage `json:"-"`
+}
+
+func (v *BaseHookInputContextWindow) UnmarshalJSON(b []byte) error {
+	type plain BaseHookInputContextWindow
+	return unmarshalKeep(b, (*plain)(v), &v.Raw)
+}
+func (v BaseHookInputContextWindow) MarshalJSON() ([]byte, error) {
+	type plain BaseHookInputContextWindow
+	return marshalKeep(plain(v), v.Raw)
+}
+
 // BaseHookInput (TS: BaseHookInput)
 type BaseHookInput struct {
 	SessionID      string `json:"session_id"`
@@ -740,6 +725,12 @@ type BaseHookInput struct {
 	AgentType string `json:"agent_type,omitempty"`
 	// Reasoning effort applied to the current turn.
 	Effort *BaseHookInputEffort `json:"effort,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -1586,6 +1577,12 @@ type ConfigChangeHookInput struct {
 	// (one of "user_settings", "project_settings", "local_settings", "policy_settings", "skills")
 	Source   string `json:"source"`
 	FilePath string `json:"file_path,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -1638,6 +1635,9 @@ type McpServerProvenance struct {
 	Name string `json:"name"`
 	// sdk | plugin | user | project | local | dynamic | managed | enterprise | claudeai | agent — an open set; treat unknown values as an unrecognized configured source, never as sdk.
 	Source string `json:"source"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Only on tool hook inputs. (TS literal `true`)
+	BuiltIn bool `json:"built_in,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -1870,10 +1870,10 @@ type CanUseToolRequest struct {
 	// True when one-tap Approve/Deny must not be offered: the tool's approval card IS the user-interaction surface (Tool.requiresUserInteraction(): the user responds on the card itself), OR the pending ask is...
 	RequiresUserInteraction *bool `json:"requires_user_interaction,omitempty"`
 	// since 0.3.333-0.3.353 (not in 0.3.311)
-	// Set when Claude doesn't wait for the answer: the turn may already have ended. A host can leave its message box in place.
+	// Set when Claude doesn't wait for the answer, as for a call that auto mode blocked in a turn that has ended. (TS literal `true`)
 	NonBlocking bool `json:"non_blocking,omitempty"`
 	// since 0.3.333-0.3.353 (not in 0.3.311)
-	// Auto mode's safety check did not run for this call. Show it to a person. An allow covers this call only: permission updates sent with it are dropped.
+	// Auto mode's safety check did not run for this call. (TS literal `true`)
 	AutoModeUnchecked bool `json:"auto_mode_unchecked,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
@@ -1995,6 +1995,112 @@ func (v PluginConfig) MarshalJSON() ([]byte, error) {
 	return marshalKeep(plain(v), v.Raw)
 }
 
+// McpStdioServerConfig (TS: McpStdioServerConfig)
+type McpStdioServerConfig struct {
+	// (always "stdio")
+	Type    string            `json:"type,omitempty"`
+	Command string            `json:"command"`
+	Args    []string          `json:"args,omitempty"`
+	Env     map[string]string `json:"env,omitempty"`
+	// Per-server tool-call timeout in milliseconds.
+	Timeout *float64 `json:"timeout,omitempty"`
+	// When true, all tools from this server are always included in the prompt and never deferred behind tool search, except a tool the server itself lists with _meta anthropic/alwaysLoad set to false.
+	AlwaysLoad *bool `json:"alwaysLoad,omitempty"`
+	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
+	Raw json.RawMessage `json:"-"`
+}
+
+func (v *McpStdioServerConfig) UnmarshalJSON(b []byte) error {
+	type plain McpStdioServerConfig
+	return unmarshalKeep(b, (*plain)(v), &v.Raw)
+}
+func (v McpStdioServerConfig) MarshalJSON() ([]byte, error) {
+	type plain McpStdioServerConfig
+	return marshalKeep(plain(v), v.Raw)
+}
+
+// McpSSEServerConfig (TS: McpSSEServerConfig)
+type McpSSEServerConfig struct {
+	// (always "sse")
+	Type    string                `json:"type"`
+	URL     string                `json:"url"`
+	Headers map[string]string     `json:"headers,omitempty"`
+	Tools   []McpServerToolPolicy `json:"tools,omitempty"`
+	// Per-server tool-call timeout in milliseconds.
+	Timeout *float64 `json:"timeout,omitempty"`
+	// When true, all tools from this server are always included in the prompt and never deferred behind tool search, except a tool the server itself lists with _meta anthropic/alwaysLoad set to false.
+	AlwaysLoad *bool `json:"alwaysLoad,omitempty"`
+	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
+	Raw json.RawMessage `json:"-"`
+}
+
+func (v *McpSSEServerConfig) UnmarshalJSON(b []byte) error {
+	type plain McpSSEServerConfig
+	return unmarshalKeep(b, (*plain)(v), &v.Raw)
+}
+func (v McpSSEServerConfig) MarshalJSON() ([]byte, error) {
+	type plain McpSSEServerConfig
+	if v.Type == "" {
+		v.Type = "sse"
+	}
+	return marshalKeep(plain(v), v.Raw)
+}
+
+// McpHttpServerConfig (TS: McpHttpServerConfig)
+type McpHttpServerConfig struct {
+	// (always "http")
+	Type    string                `json:"type"`
+	URL     string                `json:"url"`
+	Headers map[string]string     `json:"headers,omitempty"`
+	Tools   []McpServerToolPolicy `json:"tools,omitempty"`
+	// Per-server tool-call timeout in milliseconds.
+	Timeout *float64 `json:"timeout,omitempty"`
+	// When true, all tools from this server are always included in the prompt and never deferred behind tool search, except a tool the server itself lists with _meta anthropic/alwaysLoad set to false.
+	AlwaysLoad *bool `json:"alwaysLoad,omitempty"`
+	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
+	Raw json.RawMessage `json:"-"`
+}
+
+func (v *McpHttpServerConfig) UnmarshalJSON(b []byte) error {
+	type plain McpHttpServerConfig
+	return unmarshalKeep(b, (*plain)(v), &v.Raw)
+}
+func (v McpHttpServerConfig) MarshalJSON() ([]byte, error) {
+	type plain McpHttpServerConfig
+	if v.Type == "" {
+		v.Type = "http"
+	}
+	return marshalKeep(plain(v), v.Raw)
+}
+
+// McpSdkServerConfig (TS: McpSdkServerConfig)
+type McpSdkServerConfig struct {
+	// (always "sdk")
+	Type string `json:"type"`
+	Name string `json:"name"`
+	// Per-server tool-call timeout in milliseconds.
+	Timeout *float64 `json:"timeout,omitempty"`
+	// Per-tool permission policy the host declares for this server's tools (not the tool definitions passed to createSdkMcpServer). always_ask: the CLI asks the host (canUseTool or the permission prompt tool) before each...
+	Tools []McpServerToolPolicy `json:"tools,omitempty"`
+	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
+	Raw json.RawMessage `json:"-"`
+}
+
+func (v *McpSdkServerConfig) UnmarshalJSON(b []byte) error {
+	type plain McpSdkServerConfig
+	return unmarshalKeep(b, (*plain)(v), &v.Raw)
+}
+func (v McpSdkServerConfig) MarshalJSON() ([]byte, error) {
+	type plain McpSdkServerConfig
+	if v.Type == "" {
+		v.Type = "sdk"
+	}
+	return marshalKeep(plain(v), v.Raw)
+}
+
+// McpServerConfigForProcessTransport aliases McpServerConfig. (hand-modelled stand-in for TS McpServerConfigForProcessTransport)
+type McpServerConfigForProcessTransport = McpServerConfig
+
 // InitializeRequest - Initializes the SDK session with hooks, MCP servers, and agent configuration. (TS: SDKControlInitializeRequest, not exported (wire type))
 type InitializeRequest struct {
 	// (always "initialize")
@@ -2032,6 +2138,15 @@ type InitializeRequest struct {
 	PerTaskStopAffordance *bool `json:"perTaskStopAffordance,omitempty"`
 	// Plugins to load for the session, in the same shape as the SDK `plugins` option: the stdin form of one --plugin-dir flag per entry (--plugin-dir-no-mcp when skipMcpDiscovery is set), so the launch command line does...
 	Plugins []PluginConfig `json:"plugins,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Where auto mode's safety check isn't available, such as behind a gateway that drops it, send the call to can_use_tool, marked auto_mode_unchecked, instead of refusing it.
+	AskWhenAutoModeCannotCheck *bool `json:"askWhenAutoModeCannotCheck,omitempty"`
+	// since 0.3.326 (not in 0.3.311)
+	// MCP servers for Claude Code to run or connect to, keyed by server name: the serializable entries of the SDK `mcpServers` option (host-resident servers go in sdkMcpServers), as the stdin form of one --mcp-config item,...
+	MCPServers map[string]McpServerConfigForProcessTransport `json:"mcpServers,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// The settings of the host that starts Claude Code, in the same shape as an SDK `settings` object: the stdin form of an inline --settings, which keeps them off that Claude Code process's command line.
+	Settings map[string]any `json:"settings,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -2121,7 +2236,7 @@ type RenameSessionRequest struct {
 	// (always "rename_session")
 	Subtype string `json:"subtype"`
 	Title   string `json:"title"`
-	// Who chose the title: 'remote' (the default) for a rename made on claude.ai and relayed to this process, 'host' for one the user made in the hosting application (an IDE), which the CLI counts as a user rename. (one of "remote", "host")
+	// Who chose the title: 'remote' (the default) for a rename made on claude.ai and relayed to this process, 'host' for one the user made in the hosting application (an IDE), which the CLI counts as a user rename. (one of "remote", "host"; "model" since 0.3.333-0.3.353 (not in 0.3.311))
 	Source string `json:"source,omitempty"`
 	// The session the title is for.
 	SessionID string `json:"session_id,omitempty"`
@@ -2345,8 +2460,11 @@ type McpCallRequest struct {
 	// Declaring input_files or output_files makes this a STAGED call: rows are fetched from the synced-file lane into a private per-request temp dir the WORKER chooses (random, per-UID — the caller never sees or computes...
 	InputFiles  []McpCallRequestInputFile  `json:"input_files,omitempty"`
 	OutputFiles []McpCallRequestOutputFile `json:"output_files,omitempty"`
+	// since 0.3.327-0.3.331 (not in 0.3.311)
+	// Asks for the tool's own error result (CallToolResult.isError) and not its text alone.
+	SoftErrorResult *bool `json:"soft_error_result,omitempty"`
 	// since 0.3.312-0.3.325 (not in 0.3.311)
-	// The call is someone else's (a page a host renders), so it is decided as the model's own call to this tool is, except that a slash command's allowed-tools and connector card answers never allow it, even during a turn:...
+	// The call is someone else's (a page a host renders), so it is decided as the model's own call to this tool is, except that a slash command's allowed-tools never allow it, even during a turn: permission rules under...
 	CheckPermissions *bool `json:"check_permissions,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
@@ -2405,6 +2523,12 @@ type PreToolUseHookInput struct {
 	ToolInput     json.RawMessage      `json:"tool_input"`
 	ToolUseID     string               `json:"tool_use_id"`
 	MCPServer     *McpServerProvenance `json:"mcp_server,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -2444,6 +2568,12 @@ type PostToolUseHookInput struct {
 	// Tool execution time in milliseconds.
 	DurationMs *float64             `json:"duration_ms,omitempty"`
 	MCPServer  *McpServerProvenance `json:"mcp_server,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -2484,6 +2614,12 @@ type PostToolUseFailureHookInput struct {
 	// Tool execution time in milliseconds.
 	DurationMs *float64             `json:"duration_ms,omitempty"`
 	MCPServer  *McpServerProvenance `json:"mcp_server,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -2536,6 +2672,12 @@ type PostToolBatchHookInput struct {
 	// (always "PostToolBatch")
 	HookEventName string                  `json:"hook_event_name"`
 	ToolCalls     []PostToolBatchToolCall `json:"tool_calls"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -2573,6 +2715,12 @@ type PermissionDeniedHookInput struct {
 	ToolUseID     string               `json:"tool_use_id"`
 	Reason        string               `json:"reason"`
 	MCPServer     *McpServerProvenance `json:"mcp_server,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -2608,6 +2756,12 @@ type NotificationHookInput struct {
 	Message          string `json:"message"`
 	Title            string `json:"title,omitempty"`
 	NotificationType string `json:"notification_type"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -2621,6 +2775,26 @@ func (v NotificationHookInput) MarshalJSON() ([]byte, error) {
 	if v.HookEventName == "" {
 		v.HookEventName = "Notification"
 	}
+	return marshalKeep(plain(v), v.Raw)
+}
+
+// UserPromptSubmitHookInputAttachment - inline object (field attachment of UserPromptSubmitHookInput)
+type UserPromptSubmitHookInputAttachment struct {
+	// (one of "image", "document")
+	Type      string `json:"type"`
+	MediaType string `json:"media_type,omitempty"`
+	// A saved copy of the image.
+	FilePath string `json:"file_path,omitempty"`
+	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
+	Raw json.RawMessage `json:"-"`
+}
+
+func (v *UserPromptSubmitHookInputAttachment) UnmarshalJSON(b []byte) error {
+	type plain UserPromptSubmitHookInputAttachment
+	return unmarshalKeep(b, (*plain)(v), &v.Raw)
+}
+func (v UserPromptSubmitHookInputAttachment) MarshalJSON() ([]byte, error) {
+	type plain UserPromptSubmitHookInputAttachment
 	return marshalKeep(plain(v), v.Raw)
 }
 
@@ -2644,6 +2818,15 @@ type UserPromptSubmitHookInput struct {
 	// Who authored/injected the prompt: `user` = submitted from the interactive composer, `sdk` = non-interactive entrypoint (`-p` / Agent SDK), `loop_wakeup` = dynamic /loop wakeup, `schedule_wakeup` = scheduled-task fire... (one of "user", "sdk", "system", "loop_wakeup", "schedule_wakeup", "poll_event")
 	Source       string `json:"source,omitempty"`
 	SessionTitle string `json:"session_title,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// The images and documents sent with the prompt.
+	Attachments []UserPromptSubmitHookInputAttachment `json:"attachments,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -2682,6 +2865,12 @@ type UserPromptExpansionHookInput struct {
 	CommandArgs   string `json:"command_args"`
 	CommandSource string `json:"command_source,omitempty"`
 	Prompt        string `json:"prompt"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -2725,6 +2914,9 @@ type SessionStartHookInput struct {
 	PromptCacheLikelyExpired *bool `json:"prompt_cache_likely_expired,omitempty"`
 	// resume/fork: estimated cost of re-caching context_tokens on the session model — the managed modelPricing when set, otherwise list price; excludes the response
 	EstimatedCacheWriteUSD *float64 `json:"estimated_cache_write_usd,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -2769,6 +2961,12 @@ type SessionEndHookInput struct {
 	// (always "SessionEnd")
 	HookEventName string     `json:"hook_event_name"`
 	Reason        ExitReason `json:"reason"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -2830,6 +3028,12 @@ type StopHookInput struct {
 	BackgroundTasks []BackgroundTaskSummary `json:"background_tasks,omitempty"`
 	// Session-scoped cron tasks (CronCreate, ScheduleWakeup, /loop) that will wake this session later.
 	SessionCrons []SessionCronSummary `json:"session_crons,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -2884,6 +3088,12 @@ type StopFailureHookInput struct {
 	Error                AssistantMessageError `json:"error"`
 	ErrorDetails         string                `json:"error_details,omitempty"`
 	LastAssistantMessage string                `json:"last_assistant_message,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -2914,6 +3124,12 @@ type SubagentStartHookInput struct {
 	Effort *BaseHookInputEffort `json:"effort,omitempty"`
 	// (always "SubagentStart")
 	HookEventName string `json:"hook_event_name"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -2952,6 +3168,12 @@ type SubagentStopHookInput struct {
 	BackgroundTasks []BackgroundTaskSummary `json:"background_tasks,omitempty"`
 	// Session-scoped cron tasks (CronCreate, ScheduleWakeup, /loop) that will wake this session later.
 	SessionCrons []SessionCronSummary `json:"session_crons,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -2988,6 +3210,12 @@ type PreCompactHookInput struct {
 	Trigger string `json:"trigger"`
 	// (nullable)
 	CustomInstructions *string `json:"custom_instructions"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -3024,6 +3252,12 @@ type PostCompactHookInput struct {
 	Trigger string `json:"trigger"`
 	// The conversation summary produced by compaction
 	CompactSummary string `json:"compact_summary"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -3074,6 +3308,12 @@ type PreModelSwitchHookInput struct {
 	EstimatedCacheWriteUSD float64 `json:"estimated_cache_write_usd"`
 	// configured: priced at the managed modelPricing setting; catalog: list price; default: to_model unknown, the default tier was assumed (one of "configured", "catalog", "default")
 	Pricing string `json:"pricing"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -3124,6 +3364,12 @@ type PostModelSwitchHookInput struct {
 	EstimatedCacheWriteUSD float64 `json:"estimated_cache_write_usd"`
 	// configured: priced at the managed modelPricing setting; catalog: list price; default: to_model unknown, the default tier was assumed (one of "configured", "catalog", "default")
 	Pricing string `json:"pricing"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -3160,6 +3406,12 @@ type PermissionRequestHookInput struct {
 	ToolInput             json.RawMessage      `json:"tool_input"`
 	PermissionSuggestions []PermissionUpdate   `json:"permission_suggestions,omitempty"`
 	MCPServer             *McpServerProvenance `json:"mcp_server,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -3194,6 +3446,12 @@ type SetupHookInput struct {
 	HookEventName string `json:"hook_event_name"`
 	// (one of "init", "maintenance")
 	Trigger string `json:"trigger"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -3229,6 +3487,12 @@ type TeammateIdleHookInput struct {
 	TeammateName  string `json:"teammate_name"`
 	// Deprecated:
 	TeamName string `json:"team_name"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -3267,6 +3531,12 @@ type TaskCreatedHookInput struct {
 	TeammateName    string `json:"teammate_name,omitempty"`
 	// Deprecated:
 	TeamName string `json:"team_name,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -3305,6 +3575,12 @@ type TaskCompletedHookInput struct {
 	TeammateName    string `json:"teammate_name,omitempty"`
 	// Deprecated:
 	TeamName string `json:"team_name,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -3344,6 +3620,12 @@ type ElicitationHookInput struct {
 	URL             string         `json:"url,omitempty"`
 	ElicitationID   string         `json:"elicitation_id,omitempty"`
 	RequestedSchema map[string]any `json:"requested_schema,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -3383,6 +3665,12 @@ type ElicitationResultHookInput struct {
 	// (one of "accept", "decline", "cancel")
 	Action  string         `json:"action"`
 	Content map[string]any `json:"content,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -3423,6 +3711,12 @@ type InstructionsLoadedHookInput struct {
 	Globs           []string `json:"globs,omitempty"`
 	TriggerFilePath string   `json:"trigger_file_path,omitempty"`
 	ParentFilePath  string   `json:"parent_file_path,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -3456,6 +3750,12 @@ type WorktreeCreateHookInput struct {
 	// (always "WorktreeCreate")
 	HookEventName string `json:"hook_event_name"`
 	Name          string `json:"name"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -3489,6 +3789,12 @@ type WorktreeRemoveHookInput struct {
 	// (always "WorktreeRemove")
 	HookEventName string `json:"hook_event_name"`
 	WorktreePath  string `json:"worktree_path"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -3523,6 +3829,12 @@ type CwdChangedHookInput struct {
 	HookEventName string `json:"hook_event_name"`
 	OldCwd        string `json:"old_cwd"`
 	NewCwd        string `json:"new_cwd"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -3558,6 +3870,12 @@ type FileChangedHookInput struct {
 	FilePath      string `json:"file_path"`
 	// (one of "change", "add", "unlink")
 	Event string `json:"event"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -3594,6 +3912,12 @@ type DirectoryAddedHookInput struct {
 	Directory string `json:"directory"`
 	// How the directory was added: "slash_command" for /add-dir, "register_repo_root" for the SDK control_request. (one of "slash_command", "register_repo_root")
 	Source string `json:"source"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -3636,6 +3960,12 @@ type MessageDisplayHookInput struct {
 	Final bool `json:"final"`
 	// The newly completed lines since the prior flush.
 	Delta string `json:"delta"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -3648,6 +3978,130 @@ func (v MessageDisplayHookInput) MarshalJSON() ([]byte, error) {
 	type plain MessageDisplayHookInput
 	if v.HookEventName == "" {
 		v.HookEventName = "MessageDisplay"
+	}
+	return marshalKeep(plain(v), v.Raw)
+}
+
+// InterruptHookInputEffort - inline object (field effort of InterruptHookInput)
+type InterruptHookInputEffort struct {
+	// Active effort level for the current turn (e.g., "low", "medium", "high", "xhigh", "max"), after any silent downgrade for the selected model.
+	Level string `json:"level"`
+	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
+	Raw json.RawMessage `json:"-"`
+}
+
+func (v *InterruptHookInputEffort) UnmarshalJSON(b []byte) error {
+	type plain InterruptHookInputEffort
+	return unmarshalKeep(b, (*plain)(v), &v.Raw)
+}
+func (v InterruptHookInputEffort) MarshalJSON() ([]byte, error) {
+	type plain InterruptHookInputEffort
+	return marshalKeep(plain(v), v.Raw)
+}
+
+// since 0.3.333-0.3.353 (not in 0.3.311)
+// InterruptHookInput - Hook input for the Interrupt event. (TS: InterruptHookInput)
+type InterruptHookInput struct {
+	SessionID      string `json:"session_id"`
+	TranscriptPath string `json:"transcript_path"`
+	Cwd            string `json:"cwd"`
+	// UUID correlating a user prompt with all subsequent events until the next prompt.
+	PromptID       string `json:"prompt_id,omitempty"`
+	PermissionMode string `json:"permission_mode,omitempty"`
+	// Subagent identifier.
+	AgentID string `json:"agent_id,omitempty"`
+	// Agent type name (e.g., "general-purpose", "code-reviewer").
+	AgentType string `json:"agent_type,omitempty"`
+	// Reasoning effort applied to the current turn.
+	Effort *InterruptHookInputEffort `json:"effort,omitempty"`
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
+	// (always "Interrupt")
+	HookEventName string `json:"hook_event_name"`
+	// Who stopped the turn. (one of "user", "session", "system")
+	Source string `json:"source"`
+	// What ended the turn: a Stop (Esc, Ctrl+C, an interrupt request), a denied permission, a return to an earlier message or to edit the prompt, or anything else. (one of "stop", "permission_denied", "rewind", "other")
+	Reason string `json:"reason"`
+	// How the stop arrived, where that is known: at this terminal, or as a request from an app, a phone, an SDK program or a service. (one of "terminal", "client")
+	Via string `json:"via,omitempty"`
+	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
+	Raw json.RawMessage `json:"-"`
+}
+
+func (v *InterruptHookInput) UnmarshalJSON(b []byte) error {
+	type plain InterruptHookInput
+	return unmarshalKeep(b, (*plain)(v), &v.Raw)
+}
+func (v InterruptHookInput) MarshalJSON() ([]byte, error) {
+	type plain InterruptHookInput
+	if v.HookEventName == "" {
+		v.HookEventName = "Interrupt"
+	}
+	return marshalKeep(plain(v), v.Raw)
+}
+
+// PreSkillShellCommandHookInputToolInput - inline object (field tool_input of PreSkillShellCommandHookInput)
+type PreSkillShellCommandHookInputToolInput struct {
+	// The command as it would run, with arguments filled in
+	Command string `json:"command"`
+	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
+	Raw json.RawMessage `json:"-"`
+}
+
+func (v *PreSkillShellCommandHookInputToolInput) UnmarshalJSON(b []byte) error {
+	type plain PreSkillShellCommandHookInputToolInput
+	return unmarshalKeep(b, (*plain)(v), &v.Raw)
+}
+func (v PreSkillShellCommandHookInputToolInput) MarshalJSON() ([]byte, error) {
+	type plain PreSkillShellCommandHookInputToolInput
+	return marshalKeep(plain(v), v.Raw)
+}
+
+// since 0.3.332 (not in 0.3.311)
+// PreSkillShellCommandHookInput (TS: PreSkillShellCommandHookInput)
+type PreSkillShellCommandHookInput struct {
+	SessionID      string `json:"session_id"`
+	TranscriptPath string `json:"transcript_path"`
+	Cwd            string `json:"cwd"`
+	// UUID correlating a user prompt with all subsequent events until the next prompt.
+	PromptID       string `json:"prompt_id,omitempty"`
+	PermissionMode string `json:"permission_mode,omitempty"`
+	// Subagent identifier.
+	AgentID string `json:"agent_id,omitempty"`
+	// Agent type name (e.g., "general-purpose", "code-reviewer").
+	AgentType string `json:"agent_type,omitempty"`
+	// Reasoning effort applied to the current turn.
+	Effort *InterruptHookInputEffort `json:"effort,omitempty"`
+	// ID of the model in use, including any [1m] suffix.
+	Model string `json:"model,omitempty"`
+	// Context window of `model`.
+	ContextWindow *BaseHookInputContextWindow `json:"context_window,omitempty"`
+	// (always "PreSkillShellCommand")
+	HookEventName string `json:"hook_event_name"`
+	// The shell tool that runs the command: Bash or PowerShell
+	ToolName  string                                 `json:"tool_name"`
+	ToolInput PreSkillShellCommandHookInputToolInput `json:"tool_input"`
+	// Identifies this command.
+	ToolUseID string `json:"tool_use_id"`
+	// The skill or command whose text holds the shell command
+	CommandName   string `json:"command_name"`
+	CommandSource string `json:"command_source,omitempty"`
+	// Who started the load. user: typed, or sent by an SDK host. claude: the Skill tool, or a turn that Claude scheduled. other: anything else, such as a subagent's preload or a channel message, or not known. (one of "user", "claude", "other")
+	InvokedBy string `json:"invoked_by"`
+	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
+	Raw json.RawMessage `json:"-"`
+}
+
+func (v *PreSkillShellCommandHookInput) UnmarshalJSON(b []byte) error {
+	type plain PreSkillShellCommandHookInput
+	return unmarshalKeep(b, (*plain)(v), &v.Raw)
+}
+func (v PreSkillShellCommandHookInput) MarshalJSON() ([]byte, error) {
+	type plain PreSkillShellCommandHookInput
+	if v.HookEventName == "" {
+		v.HookEventName = "PreSkillShellCommand"
 	}
 	return marshalKeep(plain(v), v.Raw)
 }
@@ -3786,112 +4240,6 @@ func (v SeedReadStateRequest) MarshalJSON() ([]byte, error) {
 	}
 	return marshalKeep(plain(v), v.Raw)
 }
-
-// McpStdioServerConfig (TS: McpStdioServerConfig)
-type McpStdioServerConfig struct {
-	// (always "stdio")
-	Type    string            `json:"type,omitempty"`
-	Command string            `json:"command"`
-	Args    []string          `json:"args,omitempty"`
-	Env     map[string]string `json:"env,omitempty"`
-	// Per-server tool-call timeout in milliseconds.
-	Timeout *float64 `json:"timeout,omitempty"`
-	// When true, all tools from this server are always included in the prompt and never deferred behind tool search, except a tool the server itself lists with _meta anthropic/alwaysLoad set to false.
-	AlwaysLoad *bool `json:"alwaysLoad,omitempty"`
-	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
-	Raw json.RawMessage `json:"-"`
-}
-
-func (v *McpStdioServerConfig) UnmarshalJSON(b []byte) error {
-	type plain McpStdioServerConfig
-	return unmarshalKeep(b, (*plain)(v), &v.Raw)
-}
-func (v McpStdioServerConfig) MarshalJSON() ([]byte, error) {
-	type plain McpStdioServerConfig
-	return marshalKeep(plain(v), v.Raw)
-}
-
-// McpSSEServerConfig (TS: McpSSEServerConfig)
-type McpSSEServerConfig struct {
-	// (always "sse")
-	Type    string                `json:"type"`
-	URL     string                `json:"url"`
-	Headers map[string]string     `json:"headers,omitempty"`
-	Tools   []McpServerToolPolicy `json:"tools,omitempty"`
-	// Per-server tool-call timeout in milliseconds.
-	Timeout *float64 `json:"timeout,omitempty"`
-	// When true, all tools from this server are always included in the prompt and never deferred behind tool search, except a tool the server itself lists with _meta anthropic/alwaysLoad set to false.
-	AlwaysLoad *bool `json:"alwaysLoad,omitempty"`
-	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
-	Raw json.RawMessage `json:"-"`
-}
-
-func (v *McpSSEServerConfig) UnmarshalJSON(b []byte) error {
-	type plain McpSSEServerConfig
-	return unmarshalKeep(b, (*plain)(v), &v.Raw)
-}
-func (v McpSSEServerConfig) MarshalJSON() ([]byte, error) {
-	type plain McpSSEServerConfig
-	if v.Type == "" {
-		v.Type = "sse"
-	}
-	return marshalKeep(plain(v), v.Raw)
-}
-
-// McpHttpServerConfig (TS: McpHttpServerConfig)
-type McpHttpServerConfig struct {
-	// (always "http")
-	Type    string                `json:"type"`
-	URL     string                `json:"url"`
-	Headers map[string]string     `json:"headers,omitempty"`
-	Tools   []McpServerToolPolicy `json:"tools,omitempty"`
-	// Per-server tool-call timeout in milliseconds.
-	Timeout *float64 `json:"timeout,omitempty"`
-	// When true, all tools from this server are always included in the prompt and never deferred behind tool search, except a tool the server itself lists with _meta anthropic/alwaysLoad set to false.
-	AlwaysLoad *bool `json:"alwaysLoad,omitempty"`
-	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
-	Raw json.RawMessage `json:"-"`
-}
-
-func (v *McpHttpServerConfig) UnmarshalJSON(b []byte) error {
-	type plain McpHttpServerConfig
-	return unmarshalKeep(b, (*plain)(v), &v.Raw)
-}
-func (v McpHttpServerConfig) MarshalJSON() ([]byte, error) {
-	type plain McpHttpServerConfig
-	if v.Type == "" {
-		v.Type = "http"
-	}
-	return marshalKeep(plain(v), v.Raw)
-}
-
-// McpSdkServerConfig (TS: McpSdkServerConfig)
-type McpSdkServerConfig struct {
-	// (always "sdk")
-	Type string `json:"type"`
-	Name string `json:"name"`
-	// Per-server tool-call timeout in milliseconds.
-	Timeout *float64 `json:"timeout,omitempty"`
-	// Per-tool permission policy the host declares for this server's tools (not the tool definitions passed to createSdkMcpServer). always_ask: the CLI asks the host (canUseTool or the permission prompt tool) before each...
-	Tools []McpServerToolPolicy `json:"tools,omitempty"`
-	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
-	Raw json.RawMessage `json:"-"`
-}
-
-func (v *McpSdkServerConfig) UnmarshalJSON(b []byte) error {
-	type plain McpSdkServerConfig
-	return unmarshalKeep(b, (*plain)(v), &v.Raw)
-}
-func (v McpSdkServerConfig) MarshalJSON() ([]byte, error) {
-	type plain McpSdkServerConfig
-	if v.Type == "" {
-		v.Type = "sdk"
-	}
-	return marshalKeep(plain(v), v.Raw)
-}
-
-// McpServerConfigForProcessTransport aliases McpServerConfig. (hand-modelled stand-in for TS McpServerConfigForProcessTransport)
-type McpServerConfigForProcessTransport = McpServerConfig
 
 // McpSetServersRequest - Replaces the set of dynamically managed MCP servers. (TS: SDKControlMcpSetServersRequest, not exported (wire type))
 type McpSetServersRequest struct {
@@ -4178,7 +4526,7 @@ func (v GetHooksListingRequest) MarshalJSON() ([]byte, error) {
 type UpdateSettingsRequest struct {
 	// (always "update_settings")
 	Subtype string `json:"subtype"`
-	// Which settings file to write: the project's local settings file, where /config's writes land, or the user's settings file, which takes effortLevel only. (one of "localSettings", "userSettings")
+	// Which settings file to write: the project's local settings file, where /config's writes land, or the user's settings file, which takes effortLevel only. (one of "localSettings", "userSettings"; "projectConfig" since 0.3.333-0.3.353 (not in 0.3.311))
 	Source   string         `json:"source"`
 	Settings map[string]any `json:"settings"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
@@ -4261,6 +4609,9 @@ func (v UserDialogControlRequest) MarshalJSON() ([]byte, error) {
 type ListPermissionRulesRequest struct {
 	// (always "list_permission_rules")
 	Subtype string `json:"subtype"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// When true, the success reply goes out as `mcp_status`'s `liveReply` says, and so is not stored.
+	LiveReply *bool `json:"liveReply,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -4631,39 +4982,41 @@ type GetSubagentMessagesOptions struct {
 type HookEvent string
 
 const (
-	HookEventPreToolUse          HookEvent = "PreToolUse"
-	HookEventPostToolUse         HookEvent = "PostToolUse"
-	HookEventPostToolUseFailure  HookEvent = "PostToolUseFailure"
-	HookEventPostToolBatch       HookEvent = "PostToolBatch"
-	HookEventNotification        HookEvent = "Notification"
-	HookEventUserPromptSubmit    HookEvent = "UserPromptSubmit"
-	HookEventUserPromptExpansion HookEvent = "UserPromptExpansion"
-	HookEventSessionStart        HookEvent = "SessionStart"
-	HookEventSessionEnd          HookEvent = "SessionEnd"
-	HookEventStop                HookEvent = "Stop"
-	HookEventStopFailure         HookEvent = "StopFailure"
-	HookEventSubagentStart       HookEvent = "SubagentStart"
-	HookEventSubagentStop        HookEvent = "SubagentStop"
-	HookEventPreCompact          HookEvent = "PreCompact"
-	HookEventPostCompact         HookEvent = "PostCompact"
-	HookEventPreModelSwitch      HookEvent = "PreModelSwitch"
-	HookEventPostModelSwitch     HookEvent = "PostModelSwitch"
-	HookEventPermissionRequest   HookEvent = "PermissionRequest"
-	HookEventPermissionDenied    HookEvent = "PermissionDenied"
-	HookEventSetup               HookEvent = "Setup"
-	HookEventTeammateIdle        HookEvent = "TeammateIdle"
-	HookEventTaskCreated         HookEvent = "TaskCreated"
-	HookEventTaskCompleted       HookEvent = "TaskCompleted"
-	HookEventElicitation         HookEvent = "Elicitation"
-	HookEventElicitationResult   HookEvent = "ElicitationResult"
-	HookEventConfigChange        HookEvent = "ConfigChange"
-	HookEventWorktreeCreate      HookEvent = "WorktreeCreate"
-	HookEventWorktreeRemove      HookEvent = "WorktreeRemove"
-	HookEventInstructionsLoaded  HookEvent = "InstructionsLoaded"
-	HookEventCwdChanged          HookEvent = "CwdChanged"
-	HookEventFileChanged         HookEvent = "FileChanged"
-	HookEventDirectoryAdded      HookEvent = "DirectoryAdded"
-	HookEventMessageDisplay      HookEvent = "MessageDisplay"
+	HookEventPreToolUse           HookEvent = "PreToolUse"
+	HookEventPostToolUse          HookEvent = "PostToolUse"
+	HookEventPostToolUseFailure   HookEvent = "PostToolUseFailure"
+	HookEventPostToolBatch        HookEvent = "PostToolBatch"
+	HookEventNotification         HookEvent = "Notification"
+	HookEventUserPromptSubmit     HookEvent = "UserPromptSubmit"
+	HookEventUserPromptExpansion  HookEvent = "UserPromptExpansion"
+	HookEventSessionStart         HookEvent = "SessionStart"
+	HookEventSessionEnd           HookEvent = "SessionEnd"
+	HookEventStop                 HookEvent = "Stop"
+	HookEventStopFailure          HookEvent = "StopFailure"
+	HookEventSubagentStart        HookEvent = "SubagentStart"
+	HookEventSubagentStop         HookEvent = "SubagentStop"
+	HookEventPreCompact           HookEvent = "PreCompact"
+	HookEventPostCompact          HookEvent = "PostCompact"
+	HookEventPreModelSwitch       HookEvent = "PreModelSwitch"
+	HookEventPostModelSwitch      HookEvent = "PostModelSwitch"
+	HookEventPermissionRequest    HookEvent = "PermissionRequest"
+	HookEventPermissionDenied     HookEvent = "PermissionDenied"
+	HookEventSetup                HookEvent = "Setup"
+	HookEventTeammateIdle         HookEvent = "TeammateIdle"
+	HookEventTaskCreated          HookEvent = "TaskCreated"
+	HookEventTaskCompleted        HookEvent = "TaskCompleted"
+	HookEventElicitation          HookEvent = "Elicitation"
+	HookEventElicitationResult    HookEvent = "ElicitationResult"
+	HookEventConfigChange         HookEvent = "ConfigChange"
+	HookEventWorktreeCreate       HookEvent = "WorktreeCreate"
+	HookEventWorktreeRemove       HookEvent = "WorktreeRemove"
+	HookEventInstructionsLoaded   HookEvent = "InstructionsLoaded"
+	HookEventCwdChanged           HookEvent = "CwdChanged"
+	HookEventFileChanged          HookEvent = "FileChanged"
+	HookEventDirectoryAdded       HookEvent = "DirectoryAdded"
+	HookEventMessageDisplay       HookEvent = "MessageDisplay"
+	HookEventInterrupt            HookEvent = "Interrupt"            // since 0.3.333-0.3.353 (not in 0.3.311)
+	HookEventPreSkillShellCommand HookEvent = "PreSkillShellCommand" // since 0.3.332 (not in 0.3.311)
 )
 
 // HookPermissionDecision is a string enum. (TS: HookPermissionDecision)
@@ -5385,6 +5738,15 @@ type Options struct {
 	SystemPrompt json.RawMessage `json:"systemPrompt,omitempty"`
 	// Custom title for a new session.
 	Title string `json:"title,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Where auto mode's safety check isn't available, such as behind a gateway that drops it, call `canUseTool` with `autoModeUnchecked: true` instead of refusing the call.
+	AskWhenAutoModeCannotCheck *bool `json:"askWhenAutoModeCannotCheck,omitempty"`
+	// since 0.3.326 (not in 0.3.311)
+	// How the `mcpServers` that Claude Code runs or connects to (stdio, SSE, HTTP) reach it. Default: 'initialize'. (one of "argv", "initialize")
+	MCPServersDelivery string `json:"mcpServersDelivery,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// How inline `settings` (an object or JSON string, merged with the `sandbox` option) reach Claude Code; a `settings` file path always goes on the command line. - `'argv'` (default; leaving it unset is deprecated) - One... Default: 'argv'. (one of "argv", "initialize")
+	SettingsDelivery string `json:"settingsDelivery,omitempty"`
 }
 
 // PermissionDecisionClassification is a string enum. Classification of this permission decision for telemetry. (TS: PermissionDecisionClassification)
@@ -5394,6 +5756,7 @@ const (
 	PermissionDecisionClassificationUserTemporary PermissionDecisionClassification = "user_temporary"
 	PermissionDecisionClassificationUserPermanent PermissionDecisionClassification = "user_permanent"
 	PermissionDecisionClassificationUserReject    PermissionDecisionClassification = "user_reject"
+	PermissionDecisionClassificationConfig        PermissionDecisionClassification = "config" // since 0.3.333-0.3.353 (not in 0.3.311)
 )
 
 // PermissionDeniedHookSpecificOutput (TS: PermissionDeniedHookSpecificOutput)
@@ -5657,6 +6020,32 @@ func (v PreModelSwitchHookSpecificOutput) MarshalJSON() ([]byte, error) {
 	return marshalKeep(plain(v), v.Raw)
 }
 
+// since 0.3.332 (not in 0.3.311)
+// PreSkillShellCommandHookSpecificOutput (TS: PreSkillShellCommandHookSpecificOutput)
+type PreSkillShellCommandHookSpecificOutput struct {
+	// (always "PreSkillShellCommand")
+	HookEventName string `json:"hookEventName"`
+	// allow adds nothing: the command runs unless a hook refuses it. deny, ask and defer all keep it from running.
+	PermissionDecision       HookPermissionDecision `json:"permissionDecision,omitempty"`
+	PermissionDecisionReason string                 `json:"permissionDecisionReason,omitempty"`
+	// Never applied.
+	UpdatedInput map[string]any `json:"updatedInput,omitempty"`
+	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
+	Raw json.RawMessage `json:"-"`
+}
+
+func (v *PreSkillShellCommandHookSpecificOutput) UnmarshalJSON(b []byte) error {
+	type plain PreSkillShellCommandHookSpecificOutput
+	return unmarshalKeep(b, (*plain)(v), &v.Raw)
+}
+func (v PreSkillShellCommandHookSpecificOutput) MarshalJSON() ([]byte, error) {
+	type plain PreSkillShellCommandHookSpecificOutput
+	if v.HookEventName == "" {
+		v.HookEventName = "PreSkillShellCommand"
+	}
+	return marshalKeep(plain(v), v.Raw)
+}
+
 // PreToolUseHookSpecificOutput (TS: PreToolUseHookSpecificOutput)
 type PreToolUseHookSpecificOutput struct {
 	// (always "PreToolUse")
@@ -5711,6 +6100,9 @@ type ResolveSettingsOptions struct {
 	ManagedSettings Settings `json:"managedSettings,omitempty"`
 	// Server-managed settings payload (the result of fetching `/api/claude_code/settings`).
 	ServerManagedSettings Settings `json:"serverManagedSettings,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Managed settings that an administrator wrote for this host's sessions. (alpha)
+	ManagedSettingsOverride map[string]any `json:"managedSettingsOverride,omitempty"`
 }
 
 // ResolvedSettingsSource - inline object (field source of ResolvedSettings)
@@ -5749,6 +6141,25 @@ func (v ResolvedSettingsMachinePolicy) MarshalJSON() ([]byte, error) {
 	return marshalKeep(plain(v), v.Raw)
 }
 
+// ResolvedSettingsManagedSettingsOverride - inline object (field managedSettingsOverride of ResolvedSettings)
+type ResolvedSettingsManagedSettingsOverride struct {
+	// Keys that such settings cannot set.
+	Ignored []string `json:"ignored"`
+	// Keys that stop Claude Code from starting.
+	Refused []string `json:"refused"`
+	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
+	Raw json.RawMessage `json:"-"`
+}
+
+func (v *ResolvedSettingsManagedSettingsOverride) UnmarshalJSON(b []byte) error {
+	type plain ResolvedSettingsManagedSettingsOverride
+	return unmarshalKeep(b, (*plain)(v), &v.Raw)
+}
+func (v ResolvedSettingsManagedSettingsOverride) MarshalJSON() ([]byte, error) {
+	type plain ResolvedSettingsManagedSettingsOverride
+	return marshalKeep(plain(v), v.Raw)
+}
+
 // ResolvedSettings - Result of . (alpha) (TS: ResolvedSettings)
 type ResolvedSettings struct {
 	// Merged settings after applying all enabled sources in precedence order.
@@ -5760,6 +6171,9 @@ type ResolvedSettings struct {
 	// since 0.3.323 (not in 0.3.311)
 	// What became of this machine's own policy sources, in the host's own read (not a Claude Code session's).
 	MachinePolicy *ResolvedSettingsMachinePolicy `json:"machinePolicy,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Known top-level keys of the option of this name that are never taken.
+	ManagedSettingsOverride *ResolvedSettingsManagedSettingsOverride `json:"managedSettingsOverride,omitempty"`
 }
 
 // RewindFilesResult - Result of a rewindFiles operation. (TS: RewindFilesResult)
@@ -5771,6 +6185,9 @@ type RewindFilesResult struct {
 	Deletions    *int     `json:"deletions,omitempty"`
 	// Count of tracked files NOT restored or deleted because a symlink, hard link, or other non-regular file was detected at the tracked path, its parent directory no longer resolves to where it pointed when the checkpoint...
 	SkippedLinks *int `json:"skippedLinks,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Count of files the rewind leaves as they are because a backup failed: each file whose backup failed at the checkpoint, every file created since such a failure (it may hold text moved out of one), and each file edited...
+	SkippedForFailedBackup *float64 `json:"skippedForFailedBackup,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -5801,6 +6218,23 @@ func (v APIRetryMessageNoResponse) MarshalJSON() ([]byte, error) {
 	return marshalKeep(plain(v), v.Raw)
 }
 
+// APIRetryMessageUsageLimit - inline object (field usage_limit of APIRetryMessage)
+type APIRetryMessageUsageLimit struct {
+	RateLimitType string  `json:"rate_limit_type,omitempty"`
+	ResetsAt      float64 `json:"resets_at"`
+	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
+	Raw json.RawMessage `json:"-"`
+}
+
+func (v *APIRetryMessageUsageLimit) UnmarshalJSON(b []byte) error {
+	type plain APIRetryMessageUsageLimit
+	return unmarshalKeep(b, (*plain)(v), &v.Raw)
+}
+func (v APIRetryMessageUsageLimit) MarshalJSON() ([]byte, error) {
+	type plain APIRetryMessageUsageLimit
+	return marshalKeep(plain(v), v.Raw)
+}
+
 // APIRetryMessage - Emitted when an API request fails with a retryable error and will be retried after a delay. error_status is null for connection errors (e.g. timeouts) that had no HTTP response. (TS: SDKAPIRetryMessage)
 type APIRetryMessage struct {
 	// (always "system")
@@ -5817,6 +6251,9 @@ type APIRetryMessage struct {
 	NoResponse *APIRetryMessageNoResponse `json:"no_response,omitempty"`
 	UUID       string                     `json:"uuid"`
 	SessionID  string                     `json:"session_id"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Present only while the retry waits for the account's usage limit to reset. rate_limit_type is which limit, with the values of SDKRateLimitInfo's rateLimitType (new values may appear).
+	UsageLimit *APIRetryMessageUsageLimit `json:"usage_limit,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -5905,6 +6342,9 @@ type ContextUsageCategory struct {
 	Tokens int    `json:"tokens"`
 	// What the row is: 'used' content occupies the window; 'free' is the remaining window; 'buffer' is the compaction reserve (autocompact or manual); 'deferred' rows are out-of-window tool schemas — listed for awareness,... (one of "used", "free", "buffer", "deferred")
 	Kind string `json:"kind"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Which row this is. (one of "system_prompt", "system_tools", "mcp_tools", "mcp_instructions", "mcp_tools_deferred", "system_tools_deferred", "custom_agents", "memory_files", "skills", "messages", "autocompact_buffer", "compact_buffer", "free_space")
+	ID string `json:"id,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -6985,6 +7425,9 @@ type GetTaskOutputResponse struct {
 	TotalBytes int `json:"total_bytes"`
 	// Whether output holds only the end of a longer output (the last 8 KiB).
 	Truncated bool `json:"truncated"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// The task_id of the request this answers.
+	TaskID string `json:"task_id,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -7025,6 +7468,9 @@ type GetUsageResponseRateLimitsFiveHour struct {
 	Utilization *float64 `json:"utilization"`
 	// ISO 8601 timestamp when the window resets. (nullable)
 	ResetsAt *string `json:"resets_at"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// The same percentage to one decimal, for display. (optional, nullable)
+	UtilizationPrecise *float64 `json:"utilization_precise,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -7046,6 +7492,9 @@ type GetUsageResponseRateLimitsModelScoped struct {
 	Utilization *float64 `json:"utilization"`
 	// (nullable)
 	ResetsAt *string `json:"resets_at"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// (optional, nullable)
+	UtilizationPrecise *float64 `json:"utilization_precise,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -7261,9 +7710,18 @@ type InitializeResponse struct {
 	ClaudeCodeVersion      string                 `json:"claude_code_version,omitempty"`
 	FastModeState          FastModeState          `json:"fast_mode_state,omitempty"`
 	FastModeDisabledReason FastModeDisabledReason `json:"fast_mode_disabled_reason,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// True when a turn for a tool call that a PreToolUse hook deferred will start with no prompt, and a result follows it. (TS literal `true`)
+	ResumesDeferredTool bool `json:"resumes_deferred_tool,omitempty"`
 	// since 0.3.317 (not in 0.3.311)
 	// True on every initialize reply from a CLI that honors `onFailure` on hook matchers.
 	HookOnFailureSupported *bool `json:"hook_on_failure_supported,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Whether the `settings` in this initialize are the ones the process took at launch under --initialize-fields=settings, so a re-sent initialize with the same settings also reads true.
+	SettingsApplied *bool `json:"settings_applied,omitempty"`
+	// since 0.3.326 (not in 0.3.311)
+	// Whether the `mcpServers` in this initialize are the set the process read at launch under --await-initialize, so a re-sent initialize naming the same set also reads true; false otherwise.
+	MCPServersApplied *bool `json:"mcp_servers_applied,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -7440,6 +7898,23 @@ func (v McpReadResourceResponse) MarshalJSON() ([]byte, error) {
 	return marshalKeep(plain(v), v.Raw)
 }
 
+// since 0.3.333-0.3.353 (not in 0.3.311)
+// McpStatusResponse - Response containing the current status of all MCP server connections. (TS: SDKControlMcpStatusResponse, not exported (wire type))
+type McpStatusResponse struct {
+	MCPServers []McpServerStatus `json:"mcpServers"`
+	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
+	Raw json.RawMessage `json:"-"`
+}
+
+func (v *McpStatusResponse) UnmarshalJSON(b []byte) error {
+	type plain McpStatusResponse
+	return unmarshalKeep(b, (*plain)(v), &v.Raw)
+}
+func (v McpStatusResponse) MarshalJSON() ([]byte, error) {
+	type plain McpStatusResponse
+	return marshalKeep(plain(v), v.Raw)
+}
+
 // ReadFileResponse - File contents for the remote sidebar viewer. (TS: SDKControlReadFileResponse)
 type ReadFileResponse struct {
 	Contents  string `json:"contents"`
@@ -7612,6 +8087,24 @@ func (v ControlResponse) MarshalJSON() ([]byte, error) {
 	if v.Type == "" {
 		v.Type = "control_response"
 	}
+	return marshalKeep(plain(v), v.Raw)
+}
+
+// since 0.3.332 (not in 0.3.311)
+// SetPermissionModeResponse - Success payload answering set_permission_mode. (TS: SDKControlSetPermissionModeResponse)
+type SetPermissionModeResponse struct {
+	// The permission mode now in effect, which can differ from the one asked for.
+	Mode PermissionMode `json:"mode,omitempty"`
+	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
+	Raw json.RawMessage `json:"-"`
+}
+
+func (v *SetPermissionModeResponse) UnmarshalJSON(b []byte) error {
+	type plain SetPermissionModeResponse
+	return unmarshalKeep(b, (*plain)(v), &v.Raw)
+}
+func (v SetPermissionModeResponse) MarshalJSON() ([]byte, error) {
+	type plain SetPermissionModeResponse
 	return marshalKeep(plain(v), v.Raw)
 }
 
@@ -8308,7 +8801,7 @@ type PermissionDenial struct {
 	ToolUseID string         `json:"tool_use_id"`
 	ToolInput map[string]any `json:"tool_input"`
 	// since 0.3.337 (not in 0.3.311)
-	// Set when the call was refused without auto mode's safety check. It was not judged unsafe. (one of "no_check_in_session", "no_verdict", "nobody_to_ask"; new values are additive)
+	// Set when the call was refused without auto mode's safety check. (one of "no_check_in_session", "no_verdict", "nobody_to_ask")
 	AutoModeUnchecked string `json:"auto_mode_unchecked,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
@@ -8346,6 +8839,8 @@ const (
 	TerminalReasonStructuredOutputRetryExhausted TerminalReason = "structured_output_retry_exhausted"
 	TerminalReasonToolDeferredUnavailable        TerminalReason = "tool_deferred_unavailable"
 	TerminalReasonTurnSetupFailed                TerminalReason = "turn_setup_failed"
+	TerminalReasonConversationEnded              TerminalReason = "conversation_ended"     // since 0.3.333-0.3.353 (not in 0.3.311)
+	TerminalReasonFiveHourLineReached            TerminalReason = "five_hour_line_reached" // since 0.3.333-0.3.353 (not in 0.3.311)
 )
 
 // ResultSuccess (TS: SDKResultSuccess)
@@ -8450,10 +8945,16 @@ const (
 	StartupFailureReasonBypassRoot                        StartupFailureReason = "bypass_root"
 	StartupFailureReasonOrgConfigRequiredUnavailable      StartupFailureReason = "org_config_required_unavailable"
 	StartupFailureReasonOrgConfigRefused                  StartupFailureReason = "org_config_refused"
-	StartupFailureReasonSandboxRequiredUnavailable        StartupFailureReason = "sandbox_required_unavailable"   // since 0.3.314 (not in 0.3.311)
-	StartupFailureReasonInitializeNotFirst                StartupFailureReason = "initialize_not_first"           // since 0.3.317 (not in 0.3.311)
-	StartupFailureReasonConfigFileInvalid                 StartupFailureReason = "config_file_invalid"            // since 0.3.318 (not in 0.3.311)
-	StartupFailureReasonManagedSettingsNotDelivered       StartupFailureReason = "managed_settings_not_delivered" // since 0.3.312-0.3.325 (not in 0.3.311)
+	StartupFailureReasonSandboxRequiredUnavailable        StartupFailureReason = "sandbox_required_unavailable"      // since 0.3.314 (not in 0.3.311)
+	StartupFailureReasonInitializeNotFirst                StartupFailureReason = "initialize_not_first"              // since 0.3.317 (not in 0.3.311)
+	StartupFailureReasonConfigFileInvalid                 StartupFailureReason = "config_file_invalid"               // since 0.3.318 (not in 0.3.311)
+	StartupFailureReasonManagedSettingsNotDelivered       StartupFailureReason = "managed_settings_not_delivered"    // since 0.3.312-0.3.325 (not in 0.3.311)
+	StartupFailureReasonInitializeFieldsNotDelivered      StartupFailureReason = "initialize_fields_not_delivered"   // since 0.3.327-0.3.331 (not in 0.3.311)
+	StartupFailureReasonSideloadFlagsDisabled             StartupFailureReason = "sideload_flags_disabled"           // since 0.3.327-0.3.331 (not in 0.3.311)
+	StartupFailureReasonResumeTargetNotFound              StartupFailureReason = "resume_target_not_found"           // since 0.3.333-0.3.353 (not in 0.3.311)
+	StartupFailureReasonConsumerTermsReviewInTerminal     StartupFailureReason = "consumer_terms_review_in_terminal" // since 0.3.333-0.3.353 (not in 0.3.311)
+	StartupFailureReasonConsumerTermsAcceptOnWeb          StartupFailureReason = "consumer_terms_accept_on_web"      // since 0.3.333-0.3.353 (not in 0.3.311)
+	StartupFailureReasonOrgSigninEnded                    StartupFailureReason = "org_signin_ended"                  // since 0.3.333-0.3.353 (not in 0.3.311)
 )
 
 // ResultErrorInvalidConfigFile - inline object (field invalid_config_file of ResultError)
@@ -8900,6 +9401,8 @@ type ToolProgressMessage struct {
 	Heartbeat          *bool                             `json:"heartbeat,omitempty"`
 	SubagentType       string                            `json:"subagent_type,omitempty"`
 	SubagentRetry      *ToolProgressMessageSubagentRetry `json:"subagent_retry,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	Description string `json:"description,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -8946,7 +9449,7 @@ type TaskNotificationMessage struct {
 	ToolUseID string `json:"tool_use_id,omitempty"`
 	// (one of "completed", "failed", "stopped")
 	Status string `json:"status"`
-	// Machine-readable cause, set only when the task did not end through an ordinary completion, failure, or stop. (always "worker_restart")
+	// Machine-readable cause, set only when the task did not end through an ordinary completion, failure, or stop. (always "worker_restart"; 0.3.353 declares: 'worker_restart' | 'unfinished_at_resume')
 	Reason     string                        `json:"reason,omitempty"`
 	OutputFile string                        `json:"output_file"`
 	Summary    string                        `json:"summary"`
@@ -8958,6 +9461,12 @@ type TaskNotificationMessage struct {
 	Ambient   *bool  `json:"ambient,omitempty"`
 	UUID      string `json:"uuid"`
 	SessionID string `json:"session_id"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// The task's type, as on task_started.
+	TaskType string `json:"task_type,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// How long a shell task's command ran, in ms: from its launch, including any time in the foreground before it moved to the background, until it exited or Claude Code stopped it.
+	DurationMs *float64 `json:"duration_ms,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -10185,6 +10694,63 @@ func (u PermissionUpdate) Decode() (any, error) {
 	return nil, unknownVariant("PermissionUpdate", u.Raw)
 }
 
+// McpServerConfig is a discriminated union: Union of MCP server configs a host can pass. (hand-modelled stand-in for TS McpServerConfig).
+// Discriminator key(s): "type". Raw holds the complete JSON, so unknown variants and fields round-trip unchanged.
+// Read with Decode or the As<Variant> accessors; build one for sending with NewMcpServerConfig.
+type McpServerConfig struct {
+	// Type is the "type" discriminator ("" when absent).
+	Type string `json:"-"`
+	// Raw is the complete JSON of the value.
+	Raw json.RawMessage `json:"-"`
+}
+
+func (u *McpServerConfig) UnmarshalJSON(b []byte) error {
+	return unmarshalUnion(b, &u.Raw, []string{"type"}, &u.Type)
+}
+func (u McpServerConfig) MarshalJSON() ([]byte, error) { return marshalUnion(u.Raw) }
+
+// NewMcpServerConfig wraps a variant value (or any JSON-marshalable value) as a McpServerConfig.
+func NewMcpServerConfig(v any) (McpServerConfig, error) {
+	var u McpServerConfig
+	err := wrapUnion(v, &u)
+	return u, err
+}
+
+// AsMcpStdioServerConfig decodes u as McpStdioServerConfig; it returns an ErrVariantMismatch error when the discriminator does not match.
+func (u McpServerConfig) AsMcpStdioServerConfig() (*McpStdioServerConfig, error) {
+	return asVariant[McpStdioServerConfig](u.Raw, (u.Type == "stdio" || u.Type == ""), "McpServerConfig", "McpStdioServerConfig")
+}
+
+// AsMcpSSEServerConfig decodes u as McpSSEServerConfig; it returns an ErrVariantMismatch error when the discriminator does not match.
+func (u McpServerConfig) AsMcpSSEServerConfig() (*McpSSEServerConfig, error) {
+	return asVariant[McpSSEServerConfig](u.Raw, u.Type == "sse", "McpServerConfig", "McpSSEServerConfig")
+}
+
+// AsMcpHttpServerConfig decodes u as McpHttpServerConfig; it returns an ErrVariantMismatch error when the discriminator does not match.
+func (u McpServerConfig) AsMcpHttpServerConfig() (*McpHttpServerConfig, error) {
+	return asVariant[McpHttpServerConfig](u.Raw, u.Type == "http", "McpServerConfig", "McpHttpServerConfig")
+}
+
+// AsMcpSdkServerConfig decodes u as McpSdkServerConfig; it returns an ErrVariantMismatch error when the discriminator does not match.
+func (u McpServerConfig) AsMcpSdkServerConfig() (*McpSdkServerConfig, error) {
+	return asVariant[McpSdkServerConfig](u.Raw, u.Type == "sdk", "McpServerConfig", "McpSdkServerConfig")
+}
+
+// Decode returns a pointer to the matching variant struct, or ErrUnknownVariant for a discriminator this package does not know (u.Raw still holds it).
+func (u McpServerConfig) Decode() (any, error) {
+	switch {
+	case (u.Type == "stdio" || u.Type == ""):
+		return u.AsMcpStdioServerConfig()
+	case u.Type == "sse":
+		return u.AsMcpSSEServerConfig()
+	case u.Type == "http":
+		return u.AsMcpHttpServerConfig()
+	case u.Type == "sdk":
+		return u.AsMcpSdkServerConfig()
+	}
+	return nil, unknownVariant("McpServerConfig", u.Raw)
+}
+
 // HookInput is a discriminated union (TS: HookInput).
 // Discriminator key(s): "hook_event_name". Raw holds the complete JSON, so unknown variants and fields round-trip unchanged.
 // Read with Decode or the As<Variant> accessors; build one for sending with NewHookInput.
@@ -10368,6 +10934,18 @@ func (u HookInput) AsMessageDisplayHookInput() (*MessageDisplayHookInput, error)
 	return asVariant[MessageDisplayHookInput](u.Raw, u.HookEventName == "MessageDisplay", "HookInput", "MessageDisplayHookInput")
 }
 
+// since 0.3.333-0.3.353 (not in 0.3.311)
+// AsInterruptHookInput decodes u as InterruptHookInput; it returns an ErrVariantMismatch error when the discriminator does not match.
+func (u HookInput) AsInterruptHookInput() (*InterruptHookInput, error) {
+	return asVariant[InterruptHookInput](u.Raw, u.HookEventName == "Interrupt", "HookInput", "InterruptHookInput")
+}
+
+// since 0.3.332 (not in 0.3.311)
+// AsPreSkillShellCommandHookInput decodes u as PreSkillShellCommandHookInput; it returns an ErrVariantMismatch error when the discriminator does not match.
+func (u HookInput) AsPreSkillShellCommandHookInput() (*PreSkillShellCommandHookInput, error) {
+	return asVariant[PreSkillShellCommandHookInput](u.Raw, u.HookEventName == "PreSkillShellCommand", "HookInput", "PreSkillShellCommandHookInput")
+}
+
 // Decode returns a pointer to the matching variant struct, or ErrUnknownVariant for a discriminator this package does not know (u.Raw still holds it).
 func (u HookInput) Decode() (any, error) {
 	switch {
@@ -10437,65 +11015,12 @@ func (u HookInput) Decode() (any, error) {
 		return u.AsDirectoryAddedHookInput()
 	case u.HookEventName == "MessageDisplay":
 		return u.AsMessageDisplayHookInput()
+	case u.HookEventName == "Interrupt":
+		return u.AsInterruptHookInput()
+	case u.HookEventName == "PreSkillShellCommand":
+		return u.AsPreSkillShellCommandHookInput()
 	}
 	return nil, unknownVariant("HookInput", u.Raw)
-}
-
-// McpServerConfig is a discriminated union: Union of MCP server configs a host can pass. (hand-modelled stand-in for TS McpServerConfig).
-// Discriminator key(s): "type". Raw holds the complete JSON, so unknown variants and fields round-trip unchanged.
-// Read with Decode or the As<Variant> accessors; build one for sending with NewMcpServerConfig.
-type McpServerConfig struct {
-	// Type is the "type" discriminator ("" when absent).
-	Type string `json:"-"`
-	// Raw is the complete JSON of the value.
-	Raw json.RawMessage `json:"-"`
-}
-
-func (u *McpServerConfig) UnmarshalJSON(b []byte) error {
-	return unmarshalUnion(b, &u.Raw, []string{"type"}, &u.Type)
-}
-func (u McpServerConfig) MarshalJSON() ([]byte, error) { return marshalUnion(u.Raw) }
-
-// NewMcpServerConfig wraps a variant value (or any JSON-marshalable value) as a McpServerConfig.
-func NewMcpServerConfig(v any) (McpServerConfig, error) {
-	var u McpServerConfig
-	err := wrapUnion(v, &u)
-	return u, err
-}
-
-// AsMcpStdioServerConfig decodes u as McpStdioServerConfig; it returns an ErrVariantMismatch error when the discriminator does not match.
-func (u McpServerConfig) AsMcpStdioServerConfig() (*McpStdioServerConfig, error) {
-	return asVariant[McpStdioServerConfig](u.Raw, (u.Type == "stdio" || u.Type == ""), "McpServerConfig", "McpStdioServerConfig")
-}
-
-// AsMcpSSEServerConfig decodes u as McpSSEServerConfig; it returns an ErrVariantMismatch error when the discriminator does not match.
-func (u McpServerConfig) AsMcpSSEServerConfig() (*McpSSEServerConfig, error) {
-	return asVariant[McpSSEServerConfig](u.Raw, u.Type == "sse", "McpServerConfig", "McpSSEServerConfig")
-}
-
-// AsMcpHttpServerConfig decodes u as McpHttpServerConfig; it returns an ErrVariantMismatch error when the discriminator does not match.
-func (u McpServerConfig) AsMcpHttpServerConfig() (*McpHttpServerConfig, error) {
-	return asVariant[McpHttpServerConfig](u.Raw, u.Type == "http", "McpServerConfig", "McpHttpServerConfig")
-}
-
-// AsMcpSdkServerConfig decodes u as McpSdkServerConfig; it returns an ErrVariantMismatch error when the discriminator does not match.
-func (u McpServerConfig) AsMcpSdkServerConfig() (*McpSdkServerConfig, error) {
-	return asVariant[McpSdkServerConfig](u.Raw, u.Type == "sdk", "McpServerConfig", "McpSdkServerConfig")
-}
-
-// Decode returns a pointer to the matching variant struct, or ErrUnknownVariant for a discriminator this package does not know (u.Raw still holds it).
-func (u McpServerConfig) Decode() (any, error) {
-	switch {
-	case (u.Type == "stdio" || u.Type == ""):
-		return u.AsMcpStdioServerConfig()
-	case u.Type == "sse":
-		return u.AsMcpSSEServerConfig()
-	case u.Type == "http":
-		return u.AsMcpHttpServerConfig()
-	case u.Type == "sdk":
-		return u.AsMcpSdkServerConfig()
-	}
-	return nil, unknownVariant("McpServerConfig", u.Raw)
 }
 
 // ControlRequestInner is a discriminated union (TS: SDKControlRequestInner, not exported (wire type)).

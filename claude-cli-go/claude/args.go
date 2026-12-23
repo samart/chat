@@ -1,6 +1,7 @@
 package claude
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"math"
@@ -11,13 +12,13 @@ import (
 )
 
 // buildArgs turns Options into the CLI argument list, in the SDK's order and
-// encoding (research/parity/transport.md §1.2):
+// encoding (research/parity/transport.md §1.2, transport-0.3.353.md §1):
 //
 //   - argv always starts: --output-format stream-json --verbose --input-format stream-json
 //   - every valued built-in flag is ONE element, "--flag=value"
 //   - --mcp-config and extra args are two elements, "--key" "value", unless
 //     the value starts with "-" and is longer than one character
-func buildArgs(o *Options) ([]string, error) {
+func buildArgs(o *Options, l launch) ([]string, error) {
 	argv := []string{"--output-format", "stream-json", "--verbose", "--input-format", "stream-json"}
 	flag := func(name, value string) { argv = append(argv, name+"="+value) }
 
@@ -135,12 +136,12 @@ func buildArgs(o *Options) ([]string, error) {
 		}
 	}
 	// 19. external MCP servers only; SDK servers never appear here
-	if len(o.McpServers) > 0 {
+	if len(o.McpServers) > 0 && !l.mcp {
 		cfg, err := mcpConfigJSON(o.McpServers)
 		if err != nil {
 			return nil, err
 		}
-		argv = append(argv, twoOrOne("--mcp-config", cfg)...)
+		argv = append(argv, twoOrOne("--mcp-config", `{"mcpServers":`+cfg+`}`)...)
 	}
 	if o.SettingSources != nil {
 		flag("--setting-sources", strings.Join(o.SettingSources, ",")) // [] -> "--setting-sources="
@@ -172,6 +173,9 @@ func buildArgs(o *Options) ([]string, error) {
 	for _, d := range o.AdditionalDirectories {
 		flag("--add-dir", d)
 	}
+	if l.viaInitialize() {
+		argv = append(argv, "--await-initialize")
+	}
 	for _, p := range o.Plugins {
 		if p.SkipMcpDiscovery {
 			flag("--plugin-dir-no-mcp", p.Path)
@@ -194,9 +198,12 @@ func buildArgs(o *Options) ([]string, error) {
 	if o.NoSessionPersistence {
 		argv = append(argv, "--no-session-persistence")
 	}
+	if l.settings != "" {
+		argv = append(argv, "--initialize-fields=settings")
+	}
 	// 37. extra args, then settings last (unless the caller already gave it)
 	extras := append([]ExtraArg(nil), o.ExtraArgs...)
-	if o.Settings != "" {
+	if o.Settings != "" && l.settings == "" {
 		replaced := false
 		for i := range extras {
 			if extras[i].Key == "settings" {
@@ -227,10 +234,10 @@ func twoOrOne(name, value string) []string {
 	return []string{name, value}
 }
 
-// mcpConfigJSON renders {"mcpServers":{name:config,…}} in the given order.
+// mcpConfigJSON renders {name:config,…} in the given order.
 func mcpConfigJSON(servers []McpServerConfig) (string, error) {
 	var b strings.Builder
-	b.WriteString(`{"mcpServers":{`)
+	b.WriteByte('{')
 	for i, s := range servers {
 		if s.Name == "" || len(s.Config) == 0 {
 			return "", errors.New("claude: McpServerConfig needs Name and Config")
@@ -246,8 +253,19 @@ func mcpConfigJSON(servers []McpServerConfig) (string, error) {
 		b.WriteByte(':')
 		b.Write(s.Config)
 	}
-	b.WriteString("}}")
+	b.WriteByte('}')
 	return b.String(), nil
+}
+
+// inlineSettings returns s when it is a JSON object, and "" for anything else
+// (a file path, or JSON the CLI should report as invalid itself).
+func inlineSettings(s string) string {
+	s = strings.TrimSpace(s)
+	var obj map[string]json.RawMessage
+	if !strings.HasPrefix(s, "{") || json.Unmarshal([]byte(s), &obj) != nil {
+		return ""
+	}
+	return s
 }
 
 // validateSkillName applies the SDK's checks: no parentheses, commas,
@@ -317,7 +335,7 @@ func resolveCommand(o *Options, argv []string) (path string, args []string, err 
 }
 
 // buildEnv produces the child environment (transport.md §3).
-func buildEnv(o *Options) []string {
+func buildEnv(o *Options, p Profile) []string {
 	env := map[string]string{}
 	inherited := o.Env == nil
 	if inherited {
@@ -353,7 +371,7 @@ func buildEnv(o *Options) []string {
 	// The SDK overwrites this in its own process env before copying it, so an
 	// inherited value never survives; a caller-supplied env keeps its value.
 	if inherited || env["CLAUDE_AGENT_SDK_VERSION"] == "" {
-		env["CLAUDE_AGENT_SDK_VERSION"] = firstNonEmpty(o.SDKVersion, TargetSDKVersion)
+		env["CLAUDE_AGENT_SDK_VERSION"] = firstNonEmpty(o.SDKVersion, p.SDKVersion)
 	}
 	if o.EnableFileCheckpointing {
 		env["CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING"] = "true"
@@ -377,6 +395,11 @@ func buildEnv(o *Options) []string {
 		env["DEBUG"] = "1"
 	} else {
 		delete(env, "DEBUG")
+	}
+	// Keep the CLI's Bun runtime from sending crash reports, unless the
+	// environment sets either variable.
+	if p.DisableBunCrashReporting && env["BUN_ENABLE_CRASH_REPORTING"] == "" && env["BUN_CRASH_REPORT_URL"] == "" {
+		env["BUN_ENABLE_CRASH_REPORTING"] = "0"
 	}
 
 	out := make([]string, 0, len(env))

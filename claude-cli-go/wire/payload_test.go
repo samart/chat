@@ -4,14 +4,12 @@ import (
 	"bufio"
 	"encoding/json"
 	"os"
-	"path/filepath"
 	"testing"
 )
 
-func TestResponsePayloads(t *testing.T) {
-	files, _ := filepath.Glob(capturesRoot() + "/*/*/transcript.ndjson")
-	more, _ := filepath.Glob(capturesRoot() + "/*/transcript.ndjson")
-	files = append(files, more...)
+func TestResponsePayloads(t *testing.T) { eachCapture(t, testResponsePayloads) }
+
+func testResponsePayloads(t *testing.T, files []string) {
 	newer := map[string]func() any{
 		"initialize":            func() any { return new(InitializeResponse) },
 		"get_context_usage":     func() any { return new(GetContextUsageResponse) },

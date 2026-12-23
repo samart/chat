@@ -1859,7 +1859,7 @@ The runtime bundle also exports names that the d.ts does not declare: `CommandMa
 
 ## 9. Not in 0.3.311
 
-These items appear in 0.3.325 but not in 0.3.311. Every one is additive. `types.go` keeps each of them, marked `// since … (not in 0.3.311)`. A 2.1.311 CLI never sends them, and a 0.3.311 host must not rely on them.
+These items appear in 0.3.325 but not in 0.3.311. Every one is additive. `types.go` keeps each of them, marked `// since … (not in 0.3.311)`. A 2.1.311 CLI never sends them, and a 0.3.311 host must not rely on them. `types.go` has since been extended to 0.3.353 in the same way; this table stops at 0.3.325.
 
 | Kind | Item | Since |
 |---|---|---|

@@ -64,9 +64,9 @@ func boolPtrOrNil(p *bool) any {
 }
 
 // buildInitializeRequest assembles the initialize control request in the
-// SDK's key order (research/parity/transport.md §5.1). It also registers hook
-// callbacks under the ids hook_0, hook_1, … and decides whether prompts must
-// wait for the response (a hook with onFailure other than "continue").
+// SDK's key order (research/parity/transport.md §5.1, transport-0.3.353.md §3). It also registers hook
+// callbacks under the ids hook_0, hook_1, … and notes a hook with onFailure
+// other than "continue", for which prompts must wait for the response.
 func (q *Query) buildInitializeRequest(ctx context.Context) (orderedObject, error) {
 	o := &q.opts
 	req := orderedObject{{"subtype", "initialize"}}
@@ -102,7 +102,7 @@ func (q *Query) buildInitializeRequest(ctx context.Context) (orderedObject, erro
 				if m.OnFailure != "" {
 					mo = append(mo, InitField{"onFailure", m.OnFailure})
 					if m.OnFailure != "continue" {
-						q.hold = true
+						q.hookHold = true
 					}
 				}
 				matchers = append(matchers, mo)
@@ -126,7 +126,7 @@ func (q *Query) buildInitializeRequest(ctx context.Context) (orderedObject, erro
 		if len(cfgs) > 0 {
 			req = append(req, InitField{"sdkMcpServerConfigs", cfgs})
 		}
-		if manifests := captureMcpManifests(ctx, o.SdkMcpServers, firstNonEmpty(o.SDKVersion, TargetSDKVersion)); len(manifests) > 0 {
+		if manifests := captureMcpManifests(ctx, o.SdkMcpServers, firstNonEmpty(o.SDKVersion, q.launch.profile.SDKVersion)); len(manifests) > 0 {
 			req = append(req, InitField{"sdkMcpServerManifests", manifests})
 		}
 	}
@@ -161,6 +161,20 @@ func (q *Query) buildInitializeRequest(ctx context.Context) (orderedObject, erro
 	if len(o.SupportedDialogKinds) > 0 {
 		dialogKinds = o.SupportedDialogKinds
 	}
+	var askUnchecked, settings, mcpServers any
+	if q.launch.profile.AskWhenAutoModeCannotCheck {
+		askUnchecked = boolPtrOrNil(o.AskWhenAutoModeCannotCheck)
+	}
+	if q.launch.settings != "" {
+		settings = json.RawMessage(q.launch.settings)
+	}
+	if q.launch.mcp {
+		cfg, err := mcpConfigJSON(o.McpServers)
+		if err != nil {
+			return nil, err
+		}
+		mcpServers = json.RawMessage(cfg)
+	}
 	req = append(req,
 		InitField{"systemPrompt", systemPrompt},
 		InitField{"appendSystemPrompt", appendPrompt},
@@ -176,9 +190,12 @@ func (q *Query) buildInitializeRequest(ctx context.Context) (orderedObject, erro
 		InitField{"forwardSubagentText", boolPtrOrNil(o.ForwardSubagentText)},
 		InitField{"supportedDialogKinds", dialogKinds},
 		InitField{"perTaskStopAffordance", boolPtrOrNil(o.PerTaskStopAffordance)},
+		InitField{"askWhenAutoModeCannotCheck", askUnchecked},
 		InitField{"rapidFollowupPreempt", boolPtrOrNil(o.RapidFollowupPreempt)},
 		InitField{"forwardNestedSubagentToolCalls", boolPtrOrNil(o.ForwardNestedSubagentToolCalls)},
 		InitField{"workspaceTrust", rawOrNil(o.WorkspaceTrust)},
+		InitField{"settings", settings},
+		InitField{"mcpServers", mcpServers},
 	)
 	for _, extra := range o.InitializeExtra {
 		replaced := false
@@ -244,9 +261,11 @@ func (q *Query) handleControlRequest(ctx context.Context, requestID, subtype str
 		return nil, errNoReply // meant for another machine serving this session's tools
 
 	default:
-		// SDK 0.3.311 sends this text with no error_code. (0.3.325 adds
-		// error_code "unsupported_request"; add it when targeting that CLI.)
-		return nil, errors.New("Unsupported control request subtype: " + subtype)
+		msg := "Unsupported control request subtype: " + subtype
+		if q.launch.profile.UnsupportedErrorCode {
+			return nil, ErrorWithCode(msg, "unsupported_request")
+		}
+		return nil, errors.New(msg)
 	}
 }
 

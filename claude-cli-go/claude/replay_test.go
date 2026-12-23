@@ -59,13 +59,15 @@ func recordingsDir(version string) string {
 	return filepath.Join("..", "..", "verification", "runs", "v"+version, "mock")
 }
 
-// TestReplayRecordedTranscripts runs every recorded scenario of the target
-// CLI version through the client and checks the contract a host relies on:
+// TestReplayRecordedTranscripts runs every recorded scenario of each supported
+// CLI version through the client, with that version's profile, and checks the contract a host relies on:
 // every non-control frame is delivered once, in order and byte-identical;
 // every CLI->host control request is answered (or deliberately left
 // unanswered); nothing crashes on frames this client has no code for.
-func TestReplayRecordedTranscripts(t *testing.T) {
-	dir := recordingsDir(TargetCLIVersion)
+func TestReplayRecordedTranscripts(t *testing.T) { eachProfile(t, testReplay) }
+
+func testReplay(t *testing.T, p Profile) {
+	dir := recordingsDir(p.CLIVersion)
 	scenarios, _ := filepath.Glob(filepath.Join(dir, "*", "transcript.ndjson"))
 	if len(scenarios) == 0 {
 		t.Skipf("no recordings under %s", dir)
@@ -73,6 +75,7 @@ func TestReplayRecordedTranscripts(t *testing.T) {
 	for _, path := range scenarios {
 		name := filepath.Base(filepath.Dir(path))
 		t.Run(name, func(t *testing.T) {
+			t.Parallel()
 			f, err := os.Open(path)
 			if err != nil {
 				t.Fatal(err)
@@ -113,6 +116,7 @@ func TestReplayRecordedTranscripts(t *testing.T) {
 
 			tr := newReplay(inbound)
 			opts := Options{
+				Profile: p,
 				CanUseTool: func(_ context.Context, req PermissionRequest) (*PermissionResult, error) {
 					return Allow(req.Input), nil
 				},

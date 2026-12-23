@@ -2,7 +2,7 @@
 // shows the pieces a real host needs: one long-lived CLI process, streaming
 // text, tool approvals, interrupt and model switching.
 //
-//	go run ./cmd/chatdemo -bin /path/to/claude [-cwd dir] [-resume id] [-model opus]
+//	go run ./cmd/chatdemo -bin /path/to/claude [-cli-version 2.1.311] [-cwd dir] [-resume id] [-model opus]
 //
 // Type a message and press Enter. Commands: /stop (interrupt), /model <name>,
 // /mode <mode>, /quit. Anything else starting with "/" is sent to the CLI as
@@ -26,12 +26,19 @@ import (
 
 func main() {
 	bin := flag.String("bin", "claude", "path to the claude CLI")
+	version := flag.String("cli-version", claude.TargetCLIVersion, "version of that CLI; selects the protocol profile")
 	cwd := flag.String("cwd", ".", "working directory for the session")
 	resume := flag.String("resume", "", "session id to resume")
 	model := flag.String("model", "", "model alias or id")
 	flag.Parse()
 
-	err := run(context.Background(), claude.Options{
+	profile, err := claude.ProfileFor(*version)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "chatdemo:", err)
+		os.Exit(1)
+	}
+	err = run(context.Background(), claude.Options{
+		Profile:                    profile,
 		PathToClaudeCodeExecutable: *bin,
 		Cwd:                        *cwd,
 		Resume:                     *resume,

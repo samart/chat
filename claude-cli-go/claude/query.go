@@ -54,11 +54,13 @@ type frameHeader struct {
 	StartupMark string `json:"startup_mark"`
 	// system/commands_changed
 	Commands json.RawMessage `json:"commands"`
+	// system/ui_*
+	Op json.RawMessage `json:"op"`
 }
 
 // SDK timing constants (research/parity/transport.md §5).
 const (
-	promptHoldGuard   = 660 * time.Second // initialize guard while a blocking hook holds prompts
+	promptHoldGuard   = 660 * time.Second // initialize guard while a blocking hook or settings hold prompts
 	defaultRunCeiling = 600 * time.Second // max wait for "idle" after a result
 	closeWaitForExit  = 2 * time.Second   // Query.Close waits this long for the process
 )
@@ -80,7 +82,8 @@ type Query struct {
 	initDone chan struct{}
 	initResp json.RawMessage
 	initErr  error
-	hold     bool // prompts wait for a successful initialize (blocking hook)
+	launch   launch
+	hookHold bool // a hook is set to block on failure
 
 	hooks map[string]HookFunc
 	mcp   map[string]SdkMcpServer
@@ -90,7 +93,7 @@ type Query struct {
 	commands    json.RawMessage // latest system/commands_changed
 	startupMark string
 
-	// Error-result substitution state (transport-0.3.311.md item 63).
+	// Error-result substitution state (transport-0.3.311.md item 63, transport-0.3.353.md §7).
 	lastError       errorResult
 	beforeModelLess errorResult
 	modelLessEnded  bool
@@ -114,14 +117,18 @@ type Query struct {
 // EndInput or Close. This is the mode a chat host uses.
 //
 // As in the SDK, the initialize control request is the first frame written
-// and Start does not wait for its response; call Initialized to wait.
+// and Start does not wait for its response; call Initialized to wait. When
+// launch values travel in that request (McpServers with the 2.1.353 profile, or
+// SettingsDelivery), or a hook sets OnFailure, Send and most control requests
+// block until the CLI has confirmed it, and fail if it does not.
 func Start(ctx context.Context, opts Options) (*Query, error) {
 	return start(ctx, opts, nil, false)
 }
 
 // Prompt runs a single prompt, like the SDK's query() with a string prompt:
 // the prompt is written after initialize, and stdin is closed when the run
-// ends, so Messages closes after the final result.
+// ends, so Messages closes after the final result. It waits for initialize in
+// the same cases as Send; see Start.
 func Prompt(ctx context.Context, prompt string, opts Options) (*Query, error) {
 	q, err := start(ctx, opts, nil, true)
 	if err != nil {
@@ -145,8 +152,15 @@ func start(ctx context.Context, opts Options, tr Transport, singleTurn bool) (*Q
 	if len(opts.SupportedDialogKinds) > 0 && opts.OnUserDialog == nil {
 		return nil, errors.New("supportedDialogKinds requires onUserDialog")
 	}
+	l, err := resolveLaunch(&opts)
+	if err != nil {
+		return nil, err
+	}
+	if opts.MaxLineBytes == 0 {
+		opts.MaxLineBytes = l.profile.MaxLineBytes
+	}
 	if tr == nil {
-		argv, err := buildArgs(&opts)
+		argv, err := buildArgs(&opts, l)
 		if err != nil {
 			return nil, err
 		}
@@ -155,7 +169,8 @@ func start(ctx context.Context, opts Options, tr Transport, singleTurn bool) (*Q
 			return nil, err
 		}
 		tr = NewProcessTransport(ProcessConfig{
-			Path: path, Args: args, Dir: opts.Cwd, Env: buildEnv(&opts),
+			Path: path, Args: args, Dir: opts.Cwd, Env: buildEnv(&opts, l.profile),
+			DropUnterminatedLine: l.profile.DropUnterminatedLine, HideExitCause: l.profile.HideExitCause,
 			MaxLineBytes: opts.MaxLineBytes, OnStderr: opts.Stderr, OnSpawned: opts.OnProcessSpawned,
 		})
 	}
@@ -163,6 +178,7 @@ func start(ctx context.Context, opts Options, tr Transport, singleTurn bool) (*Q
 	qctx, cancel := context.WithCancel(context.Background())
 	q := &Query{
 		opts:       opts,
+		launch:     l,
 		tr:         tr,
 		ctx:        qctx,
 		cancel:     cancel,
@@ -213,7 +229,8 @@ func (q *Query) awaitInitialize(id string, ch chan wireControlResponseBody) {
 		var cancel context.CancelFunc
 		ctx, cancel = context.WithTimeout(q.ctx, q.opts.InitializeTimeout)
 		defer cancel()
-	} else if q.hold {
+	} else if q.hookHold || q.launch.settings != "" {
+		// As in the SDK, MCP servers alone do not start this guard.
 		var cancel context.CancelFunc
 		ctx, cancel = context.WithTimeout(q.ctx, promptHoldGuard)
 		defer cancel()
@@ -242,21 +259,11 @@ func (q *Query) awaitInitialize(id string, ch chan wireControlResponseBody) {
 		q.fail(err)
 		return
 	}
-	if q.hold {
-		// A hook asked to block on failure. Only CLIs that report
-		// hook_on_failure_supported honour that (2.1.311 does not), so fail
-		// loudly rather than run with a hook that silently will not block.
-		var caps struct {
-			Supported *bool `json:"hook_on_failure_supported"`
-		}
-		_ = json.Unmarshal(resp, &caps)
-		if caps.Supported == nil || !*caps.Supported {
-			err := errors.New("claude: this CLI does not support hook onFailure (initialize did not report hook_on_failure_supported); remove HookMatcher.OnFailure or use a newer CLI")
-			q.initErr = err
-			close(q.initDone)
-			q.fail(err)
-			return
-		}
+	if err := q.checkApplied(resp); err != nil {
+		q.initErr = err
+		close(q.initDone)
+		q.fail(err)
+		return
 	}
 	q.initResp = resp
 	close(q.initDone)
@@ -278,6 +285,52 @@ func (q *Query) awaitInitialize(id string, ch chan wireControlResponseBody) {
 				q.router.handleInbound(q.ctx, p.RequestID, "request_user_dialog", p.Request, q.handleControlRequest)
 			}
 		}
+	}
+}
+
+// checkApplied ends the session when the CLI did not confirm something the host
+// must not run without. Nothing has been sent to Claude at this point.
+func (q *Query) checkApplied(resp json.RawMessage) error {
+	var r struct {
+		OnFailure *bool  `json:"hook_on_failure_supported"`
+		Hooks     *bool  `json:"hooks_applied"`
+		Settings  *bool  `json:"settings_applied"`
+		Mcp       *bool  `json:"mcp_servers_applied"`
+		Version   string `json:"claude_code_version"`
+	}
+	_ = json.Unmarshal(resp, &r)
+	if q.hookHold {
+		// Only CLIs that report hook_on_failure_supported honour onFailure
+		// (2.1.311 does not), so fail loudly rather than run with a hook that
+		// silently will not block.
+		if r.OnFailure == nil || !*r.OnFailure {
+			return errors.New("claude: this CLI does not support hook onFailure (initialize did not report hook_on_failure_supported); remove HookMatcher.OnFailure or use a newer CLI")
+		}
+		if r.Hooks != nil && !*r.Hooks {
+			return errors.New("claude: this session was already running and did not register the hooks, so a hook with OnFailure set would never run; start a new session or remove HookMatcher.OnFailure")
+		}
+	}
+	if q.launch.settings != "" && (r.Settings == nil || !*r.Settings) {
+		return errors.New("claude: the CLI did not confirm the settings sent in the initialize request; set Options.SettingsDelivery to DeliverArgv, or use a newer CLI")
+	}
+	if q.launch.mcp && r.Mcp == nil {
+		version := ""
+		if r.Version != "" {
+			version = " " + r.Version
+		}
+		return errors.New("claude: CLI" + version + " is too old to read MCP servers from the initialize request (2.1.326 or newer is needed); " + deliveryAdvice)
+	}
+	return nil
+}
+
+const deliveryAdvice = "use the Options.Profile that fits the binary (see ProfileFor), or set the delivery to DeliverArgv, which puts the values on the command line"
+
+// explainOldCLI adds the cause when a CLI older than 2.1.326 exits because it
+// does not know the flag that launch values in initialize need.
+func (q *Query) explainOldCLI(err error) {
+	var pe *ProcessError
+	if q.launch.viaInitialize() && errors.As(err, &pe) && strings.Contains(pe.Stderr, "unknown option '--await-initialize'") {
+		pe.Message += ". This CLI is too old to read MCP servers or settings from the initialize request (2.1.326 or newer is needed): " + deliveryAdvice
 	}
 }
 
@@ -334,6 +387,7 @@ func (q *Query) readLoop() {
 	if err == nil {
 		// stdout closed: collect the exit status.
 		if werr := q.tr.Wait(); werr != nil {
+			q.explainOldCLI(werr)
 			err = werr
 		}
 	}
@@ -474,7 +528,7 @@ func (q *Query) onResult(h frameHeader, line []byte) {
 	var last errorResult
 	if h.IsError {
 		last.unchecked = Message{Type: h.Type, Raw: line}.UncheckedDenials()
-		if h.Subtype == "success" {
+		if h.Subtype == "success" && !(q.launch.profile.NarrowErrorReset && h.Errors != nil) {
 			last.text = resultText
 		} else {
 			var parts []string
@@ -516,13 +570,20 @@ func (q *Query) onOtherFrame(h frameHeader) {
 	}
 
 	// Frames that leave the error-result state untouched.
+	narrow := q.launch.profile.NarrowErrorReset
 	exempt := h.Type == "active_goal" || h.Type == "autocompact_state" ||
 		(h.Type == "system" && (h.Subtype == "post_turn_summary" || h.Subtype == "task_summary" || h.Subtype == "session_metadata"))
+	if narrow && h.Type == "system" {
+		exempt = exempt || h.Subtype == "session_writes_lost" || h.Subtype == "plugin_install" ||
+			(strings.HasPrefix(h.Subtype, "ui_") && len(h.Op) > 0)
+	}
 	if !exempt {
 		q.lastError = errorResult{}
 		switch {
 		case h.Type == "system" && h.Subtype == "init":
 			q.modelLessEnded = false
+		case narrow && (h.Type == "rate_limit_event" || (h.Type != "system" && h.ParentToolUseID != nil)):
+			// Says nothing about the main conversation.
 		case h.Type != "system" || h.Subtype == "compact_boundary":
 			q.beforeModelLess = errorResult{}
 			q.modelLessEnded = false
@@ -606,17 +667,17 @@ func (q *Query) runCeiling() time.Duration {
 
 // ---- writing -----------------------------------------------------------
 
-// waitForHold blocks user writes while a blocking hook requires a successful
-// initialize first (SDK "prompt hold").
-func (q *Query) waitForHold() error {
-	if !q.hold {
-		return nil
-	}
+// waitForInitialize waits until initialize has succeeded (SDK "prompt hold").
+// A blocking hook, or launch values sent in initialize, must be confirmed
+// before anything can reach Claude.
+func (q *Query) waitForInitialize(ctx context.Context) error {
 	select {
 	case <-q.initDone:
 		return q.initErr
 	case <-q.closed:
 		return ErrClosed
+	case <-ctx.Done():
+		return &AbortError{Reason: "Control request aborted: " + ctx.Err().Error()}
 	}
 }
 
@@ -647,8 +708,10 @@ func (q *Query) SendText(text string) error {
 func (q *Query) Send(msg any) error { return q.send(msg) }
 
 func (q *Query) send(msg any) error {
-	if err := q.waitForHold(); err != nil {
-		return err
+	if q.hookHold || q.launch.viaInitialize() {
+		if err := q.waitForInitialize(q.ctx); err != nil {
+			return err
+		}
 	}
 	select {
 	case <-q.closed:
@@ -671,15 +734,39 @@ func (q *Query) send(msg any) error {
 // stdin is closed immediately unless the query has callbacks (approvals,
 // hooks, in-process MCP servers) and at least one message was sent; then it
 // is closed when the current run ends, so those callbacks keep working.
+//
+// With the 2.1.353 profile and no message sent, a query with callbacks closes
+// stdin only after the initialize response: a resumed session can start by
+// running a tool call that a hook deferred, and its callbacks need stdin.
 func (q *Query) EndInput() error {
 	q.mu.Lock()
-	deferClose := q.sentMessages > 0 && q.hasBidirectionalNeeds() && !q.runEnded
+	sent := q.sentMessages > 0
+	needs := q.hasBidirectionalNeeds()
+	deferClose := sent && needs && !q.runEnded
 	q.inputRequested = true
 	q.mu.Unlock()
 	if deferClose {
 		return nil
 	}
+	if !sent && needs && q.launch.profile.ResumesDeferredTool {
+		go func() {
+			if q.waitForInitialize(q.ctx) == nil && q.resumesDeferredTool() {
+				q.mu.Lock()
+				ended := q.runEnded
+				q.mu.Unlock()
+				if !ended {
+					return // endRun closes stdin
+				}
+			}
+			_ = q.tr.EndInput()
+		}()
+		return nil
+	}
 	return q.tr.EndInput()
+}
+
+func (q *Query) resumesDeferredTool() bool {
+	return string(initField(q.initResp, "resumes_deferred_tool")) == "true"
 }
 
 // ---- lifecycle ---------------------------------------------------------

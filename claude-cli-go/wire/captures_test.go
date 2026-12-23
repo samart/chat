@@ -3,13 +3,28 @@ package wire
 import (
 	"os"
 	"path/filepath"
+	"testing"
 )
 
-// capturesRoot is the directory of recorded CLI runs used by the round-trip
-// tests: $CAPTURES, or the 2.1.311 recordings in this repository.
-func capturesRoot() string {
+// eachCapture runs f on the transcripts of each supported CLI version's recorded
+// runs, or on those under $CAPTURES when it is set.
+func eachCapture(t *testing.T, f func(t *testing.T, files []string)) {
+	roots := map[string]string{}
 	if d := os.Getenv("CAPTURES"); d != "" {
-		return d
+		roots["CAPTURES"] = d
+	} else {
+		for _, v := range []string{BaseCLIVersion, CLIVersion} {
+			roots[v] = filepath.Join("..", "..", "verification", "runs", "v"+v)
+		}
 	}
-	return filepath.Join("..", "..", "verification", "runs", "v2.1.311")
+	for name, root := range roots {
+		t.Run(name, func(t *testing.T) {
+			files, _ := filepath.Glob(root + "/*/*/transcript.ndjson")
+			more, _ := filepath.Glob(root + "/*/transcript.ndjson")
+			if files = append(files, more...); len(files) == 0 {
+				t.Skipf("no recordings under %s", root)
+			}
+			f(t, files)
+		})
+	}
 }

@@ -14,10 +14,15 @@ import (
 // IsUnsupported.
 func (q *Query) Request(ctx context.Context, subtype string, fields ...InitField) (json.RawMessage, error) {
 	payload := append(orderedObject{{"subtype", subtype}}, fields...)
-	// interrupt and cancel_async_message wait behind a blocking-hook hold,
-	// like user prompts.
-	if subtype == "interrupt" || subtype == "cancel_async_message" {
-		if err := q.waitForHold(); err != nil {
+	// While launch values wait for confirmation every request waits with them,
+	// except get_binary_version. A blocking hook holds only the requests that
+	// act on prompts.
+	held := q.launch.viaInitialize() && subtype != "get_binary_version"
+	if q.hookHold && (subtype == "interrupt" || subtype == "cancel_async_message" || subtype == "update_queued_message") {
+		held = true
+	}
+	if held {
+		if err := q.waitForInitialize(ctx); err != nil {
 			return nil, err
 		}
 	}

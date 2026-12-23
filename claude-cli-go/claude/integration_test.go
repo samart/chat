@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -26,20 +27,11 @@ func TestIntegrationRealCLI(t *testing.T) {
 	dir := t.TempDir()
 	cwd := filepath.Join(dir, "cwd")
 	_ = os.MkdirAll(cwd, 0o755)
-	env := map[string]string{
-		"PATH":                    os.Getenv("PATH"),
-		"HOME":                    dir,
-		"CLAUDE_CONFIG_DIR":       filepath.Join(dir, "config"),
-		"ANTHROPIC_API_KEY":       "sk-ant-mock-not-a-real-key",
-		"ANTHROPIC_BASE_URL":      mock,
-		"DISABLE_AUTOUPDATER":     "1",
-		"DISABLE_TELEMETRY":       "1",
-		"DISABLE_ERROR_REPORTING": "1",
-		"CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
-	}
+	env := hermeticEnv(dir, mock)
 	var asked []PermissionRequest
 	hookCalls := 0
 	opts := Options{
+		Profile:                    integrationProfile(t, bin),
 		PathToClaudeCodeExecutable: bin,
 		Cwd:                        cwd,
 		Env:                        env,
@@ -168,6 +160,30 @@ func TestIntegrationRealCLI(t *testing.T) {
 	if !denied {
 		t.Fatal("the deny message did not come back as a tool_result")
 	}
+}
+
+// hermeticEnv keeps a real CLI away from the user's configuration and login.
+func hermeticEnv(home, mock string) map[string]string {
+	return map[string]string{
+		"PATH":                    os.Getenv("PATH"),
+		"HOME":                    home,
+		"CLAUDE_CONFIG_DIR":       filepath.Join(home, "config"),
+		"ANTHROPIC_API_KEY":       "sk-ant-mock-not-a-real-key",
+		"ANTHROPIC_BASE_URL":      mock,
+		"DISABLE_AUTOUPDATER":     "1",
+		"DISABLE_TELEMETRY":       "1",
+		"DISABLE_ERROR_REPORTING": "1",
+		"CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+	}
+}
+
+func hermeticCommand(bin, home string, args ...string) *exec.Cmd {
+	cmd := exec.Command(bin, args...)
+	cmd.Dir = home
+	for k, v := range hermeticEnv(home, "http://127.0.0.1:1") {
+		cmd.Env = append(cmd.Env, k+"="+v)
+	}
+	return cmd
 }
 
 func compact(seq string) string {

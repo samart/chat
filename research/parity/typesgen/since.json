@@ -1,9 +1,81 @@
 [
  {
   "kind": "field",
+  "owner": "BaseHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "BaseHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "ConfigChangeHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "ConfigChangeHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "McpServerProvenance",
+  "name": "built_in",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "CanUseToolRequest",
+  "name": "non_blocking",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "CanUseToolRequest",
+  "name": "auto_mode_unchecked",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
   "owner": "HookCallbackMatcher",
   "name": "onFailure",
   "version": "0.3.317"
+ },
+ {
+  "kind": "field",
+  "owner": "InitializeRequest",
+  "name": "askWhenAutoModeCannotCheck",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "InitializeRequest",
+  "name": "mcpServers",
+  "version": "0.3.326"
+ },
+ {
+  "kind": "field",
+  "owner": "InitializeRequest",
+  "name": "settings",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "enum value",
+  "owner": "RenameSessionRequest.Source",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "McpCallRequest",
+  "name": "soft_error_result",
+  "version": "0.3.327-0.3.331"
  },
  {
   "kind": "field",
@@ -13,9 +85,429 @@
  },
  {
   "kind": "field",
+  "owner": "PreToolUseHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "PreToolUseHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "PostToolUseHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "PostToolUseHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "PostToolUseFailureHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "PostToolUseFailureHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "PostToolBatchHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "PostToolBatchHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "PermissionDeniedHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "PermissionDeniedHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "NotificationHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "NotificationHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "UserPromptSubmitHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "UserPromptSubmitHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "UserPromptSubmitHookInput",
+  "name": "attachments",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "UserPromptExpansionHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "UserPromptExpansionHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "SessionStartHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "SessionEndHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "SessionEndHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "StopHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "StopHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "StopFailureHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "StopFailureHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "SubagentStartHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "SubagentStartHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "SubagentStopHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "SubagentStopHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "PreCompactHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "PreCompactHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "PostCompactHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "PostCompactHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "PreModelSwitchHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "PreModelSwitchHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "PostModelSwitchHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "PostModelSwitchHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "PermissionRequestHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "PermissionRequestHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "SetupHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "SetupHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "TeammateIdleHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "TeammateIdleHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "TaskCreatedHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "TaskCreatedHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "TaskCompletedHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "TaskCompletedHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "ElicitationHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "ElicitationHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "ElicitationResultHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "ElicitationResultHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "InstructionsLoadedHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "InstructionsLoadedHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "WorktreeCreateHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "WorktreeCreateHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "WorktreeRemoveHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "WorktreeRemoveHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "CwdChangedHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "CwdChangedHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "FileChangedHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "FileChangedHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "DirectoryAddedHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "DirectoryAddedHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "MessageDisplayHookInput",
+  "name": "model",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "MessageDisplayHookInput",
+  "name": "context_window",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "type",
+  "owner": "",
+  "name": "InterruptHookInput",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "union variant",
+  "owner": "HookInput",
+  "name": "InterruptHookInput",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "type",
+  "owner": "",
+  "name": "PreSkillShellCommandHookInput",
+  "version": "0.3.332"
+ },
+ {
+  "kind": "union variant",
+  "owner": "HookInput",
+  "name": "PreSkillShellCommandHookInput",
+  "version": "0.3.332"
+ },
+ {
+  "kind": "field",
   "owner": "ReloadPluginsRequest",
   "name": "refuse_if_busy",
   "version": "0.3.325"
+ },
+ {
+  "kind": "enum value",
+  "owner": "UpdateSettingsRequest.Source",
+  "name": "projectConfig",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "ListPermissionRulesRequest",
+  "name": "liveReply",
+  "version": "0.3.333-0.3.353"
  },
  {
   "kind": "type",
@@ -48,10 +540,112 @@
   "version": "0.3.323"
  },
  {
+  "kind": "enum value",
+  "owner": "HookEvent",
+  "name": "Interrupt",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "enum value",
+  "owner": "HookEvent",
+  "name": "PreSkillShellCommand",
+  "version": "0.3.332"
+ },
+ {
+  "kind": "field",
+  "owner": "Options",
+  "name": "askWhenAutoModeCannotCheck",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "Options",
+  "name": "mcpServersDelivery",
+  "version": "0.3.326"
+ },
+ {
+  "kind": "field",
+  "owner": "Options",
+  "name": "settingsDelivery",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "enum value",
+  "owner": "PermissionDecisionClassification",
+  "name": "config",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "type",
+  "owner": "",
+  "name": "PreSkillShellCommandHookSpecificOutput",
+  "version": "0.3.332"
+ },
+ {
+  "kind": "field",
+  "owner": "ResolveSettingsOptions",
+  "name": "readRegistryPolicy",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "ResolveSettingsOptions",
+  "name": "managedSettingsOverride",
+  "version": "0.3.333-0.3.353"
+ },
+ {
   "kind": "field",
   "owner": "ResolvedSettings",
   "name": "machinePolicy",
   "version": "0.3.323"
+ },
+ {
+  "kind": "field",
+  "owner": "ResolvedSettings",
+  "name": "managedSettingsOverride",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "RewindFilesResult",
+  "name": "skippedForFailedBackup",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "APIRetryMessage",
+  "name": "usage_limit",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "ContextUsageCategory",
+  "name": "id",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "GetTaskOutputResponse",
+  "name": "task_id",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "GetUsageResponseRateLimitsFiveHour",
+  "name": "utilization_precise",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "GetUsageResponseRateLimitsModelScoped",
+  "name": "utilization_precise",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "InitializeResponse",
+  "name": "resumes_deferred_tool",
+  "version": "0.3.333-0.3.353"
  },
  {
   "kind": "field",
@@ -61,15 +655,63 @@
  },
  {
   "kind": "field",
+  "owner": "InitializeResponse",
+  "name": "settings_applied",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "InitializeResponse",
+  "name": "mcp_servers_applied",
+  "version": "0.3.326"
+ },
+ {
+  "kind": "field",
   "owner": "PermissionRulesState",
   "name": "withheld",
   "version": "0.3.312-0.3.325"
+ },
+ {
+  "kind": "type",
+  "owner": "",
+  "name": "SDKControlMcpStatusResponse",
+  "version": "0.3.333-0.3.353"
  },
  {
   "kind": "field",
   "owner": "ReadFileResponse",
   "name": "lossy",
   "version": "0.3.317"
+ },
+ {
+  "kind": "type",
+  "owner": "",
+  "name": "SDKControlSetPermissionModeResponse",
+  "version": "0.3.332"
+ },
+ {
+  "kind": "union variant",
+  "owner": "MessageOrigin",
+  "name": "MessageOriginTaskNotification",
+  "version": "0.3.327-0.3.331"
+ },
+ {
+  "kind": "field",
+  "owner": "PermissionDenial",
+  "name": "auto_mode_unchecked",
+  "version": "0.3.337"
+ },
+ {
+  "kind": "enum value",
+  "owner": "TerminalReason",
+  "name": "conversation_ended",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "enum value",
+  "owner": "TerminalReason",
+  "name": "five_hour_line_reached",
+  "version": "0.3.333-0.3.353"
  },
  {
   "kind": "field",
@@ -102,6 +744,42 @@
   "version": "0.3.312-0.3.325"
  },
  {
+  "kind": "enum value",
+  "owner": "StartupFailureReason",
+  "name": "initialize_fields_not_delivered",
+  "version": "0.3.327-0.3.331"
+ },
+ {
+  "kind": "enum value",
+  "owner": "StartupFailureReason",
+  "name": "sideload_flags_disabled",
+  "version": "0.3.327-0.3.331"
+ },
+ {
+  "kind": "enum value",
+  "owner": "StartupFailureReason",
+  "name": "resume_target_not_found",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "enum value",
+  "owner": "StartupFailureReason",
+  "name": "consumer_terms_review_in_terminal",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "enum value",
+  "owner": "StartupFailureReason",
+  "name": "consumer_terms_accept_on_web",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "enum value",
+  "owner": "StartupFailureReason",
+  "name": "org_signin_ended",
+  "version": "0.3.333-0.3.353"
+ },
+ {
   "kind": "field",
   "owner": "ResultError",
   "name": "invalid_config_file",
@@ -118,6 +796,24 @@
   "owner": "SystemInitMessagePluginError",
   "name": "managed_lock",
   "version": "0.3.325"
+ },
+ {
+  "kind": "field",
+  "owner": "ToolProgressMessage",
+  "name": "description",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "TaskNotificationMessage",
+  "name": "task_type",
+  "version": "0.3.333-0.3.353"
+ },
+ {
+  "kind": "field",
+  "owner": "TaskNotificationMessage",
+  "name": "duration_ms",
+  "version": "0.3.333-0.3.353"
  },
  {
   "kind": "type",

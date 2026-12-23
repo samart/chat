@@ -24,7 +24,7 @@ The plugin hosts a full Claude chat panel inside an editor by running the `claud
 
 - The host plugin locates, versions and launches the `claude` binary itself (no bundled copy required).
 - The user has already logged in with `claude` (or has `ANTHROPIC_API_KEY` set). The plugin surfaces login state but does not own credentials.
-- Recommended implementation path: use the Agent SDK (`query()`, pinned to 0.3.311 to match the CLI) with `pathToClaudeCodeExecutable` pointed at the managed binary. Sections 3–5 document the raw protocol so a non-TypeScript host can implement it directly (the Go client in `claude-cli-go/` does this).
+- Recommended implementation path: use the Agent SDK (`query()`, pinned to 0.3.311 to match the CLI) with `pathToClaudeCodeExecutable` pointed at the managed binary. Sections 3–5 document the raw protocol so a non-TypeScript host can implement it directly (the Go client in `claude-cli-go/` does this, for CLI 2.1.353 by default and 2.1.311 as an option).
 
 **Stability levels used in this spec**
 

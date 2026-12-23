@@ -12,18 +12,35 @@ func ptr[T any](v T) *T { return &v }
 
 func mustArgs(t *testing.T, o Options) []string {
 	t.Helper()
-	a, err := buildArgs(&o)
+	a, err := testArgs(o)
 	if err != nil {
 		t.Fatal(err)
 	}
 	return a
 }
 
+func testArgs(o Options) ([]string, error) {
+	l, err := resolveLaunch(&o)
+	if err != nil {
+		return nil, err
+	}
+	return buildArgs(&o, l)
+}
+
+// eachProfile runs a test once per built-in profile.
+func eachProfile(t *testing.T, f func(t *testing.T, p Profile)) {
+	for _, p := range Profiles() {
+		t.Run(p.CLIVersion, func(t *testing.T) { f(t, p) })
+	}
+}
+
 var base = []string{"--output-format", "stream-json", "--verbose", "--input-format", "stream-json"}
 
 // The numbers refer to the Go implementation checklist in
 // research/parity/transport.md.
-func TestArgsChecklist(t *testing.T) {
+func TestArgsChecklist(t *testing.T) { eachProfile(t, testArgsChecklist) }
+
+func testArgsChecklist(t *testing.T, p Profile) {
 	allow := func(context.Context, PermissionRequest) (*PermissionResult, error) { return nil, nil }
 	cases := []struct {
 		name string
@@ -38,7 +55,7 @@ func TestArgsChecklist(t *testing.T) {
 		{"5 empty tools", Options{Tools: &ToolsOption{List: []string{}}}, []string{"--tools="}},
 		{"5 preset tools", Options{Tools: &ToolsOption{Preset: true}}, []string{"--tools=default"}},
 		{"6 canUseTool", Options{CanUseTool: allow}, []string{"--permission-prompt-tool=stdio"}},
-		{"7 mcp config is two elements", Options{McpServers: []McpServerConfig{{Name: "b", Config: json.RawMessage(`{"type":"stdio","command":"x"}`)}, {Name: "a", Config: json.RawMessage(`{"type":"http","url":"u"}`)}}},
+		{"7 mcp config is two elements", Options{McpServersDelivery: DeliverArgv, McpServers: []McpServerConfig{{Name: "b", Config: json.RawMessage(`{"type":"stdio","command":"x"}`)}, {Name: "a", Config: json.RawMessage(`{"type":"http","url":"u"}`)}}},
 			[]string{"--mcp-config", `{"mcpServers":{"b":{"type":"stdio","command":"x"},"a":{"type":"http","url":"u"}}}`}},
 		{"8 extra args", Options{ExtraArgs: []ExtraArg{Flag("replay-user-messages"), Arg("foo", "bar"), Arg("neg", "-5"), Arg("dash", "-")}, Settings: `{"a":1}`},
 			[]string{"--replay-user-messages", "--foo", "bar", "--neg=-5", "--dash", "-", "--settings", `{"a":1}`}},
@@ -56,6 +73,7 @@ func TestArgsChecklist(t *testing.T) {
 			[]string{"--resume=s1", "--permission-mode=plan", "--include-partial-messages", "--add-dir=/a", "--add-dir=/b", "--fork-session", "--resume-session-at=u1"}},
 	}
 	for _, c := range cases {
+		c.o.Profile = p
 		got := mustArgs(t, c.o)
 		if !reflect.DeepEqual(got[:5], base) {
 			t.Errorf("%s: base = %v", c.name, got[:5])
@@ -68,10 +86,10 @@ func TestArgsChecklist(t *testing.T) {
 
 func TestArgsErrors(t *testing.T) {
 	allow := func(context.Context, PermissionRequest) (*PermissionResult, error) { return nil, nil }
-	if _, err := buildArgs(&Options{CanUseTool: allow, PermissionPromptToolName: "x"}); err == nil {
+	if _, err := testArgs(Options{CanUseTool: allow, PermissionPromptToolName: "x"}); err == nil {
 		t.Error("canUseTool + permissionPromptToolName must fail")
 	}
-	if _, err := buildArgs(&Options{Model: "a", FallbackModel: "a"}); err == nil {
+	if _, err := testArgs(Options{Model: "a", FallbackModel: "a"}); err == nil {
 		t.Error("fallback == model must fail")
 	}
 }
@@ -107,19 +125,27 @@ func envMap(env []string) map[string]string {
 	return m
 }
 
-func TestEnv(t *testing.T) {
-	e := envMap(buildEnv(&Options{Env: map[string]string{"PATH": "/bin", "NODE_OPTIONS": "--x", "DEBUG": "*", "CLAUDE_CODE_ENTRYPOINT": ""}, EnableFileCheckpointing: true, AskUserQuestionPreviewFormat: "markdown"}))
+func TestEnv(t *testing.T) { eachProfile(t, testEnv) }
+
+func testEnv(t *testing.T, p Profile) {
+	e := envMap(buildEnv(&Options{Env: map[string]string{"PATH": "/bin", "NODE_OPTIONS": "--x", "DEBUG": "*", "CLAUDE_CODE_ENTRYPOINT": ""}, EnableFileCheckpointing: true, AskUserQuestionPreviewFormat: "markdown"}, p))
 	want := map[string]string{
-		"PATH": "/bin", "CLAUDE_CODE_ENTRYPOINT": DefaultEntrypoint, "CLAUDE_AGENT_SDK_VERSION": TargetSDKVersion,
+		"PATH": "/bin", "CLAUDE_CODE_ENTRYPOINT": DefaultEntrypoint, "CLAUDE_AGENT_SDK_VERSION": p.SDKVersion,
 		"CLAUDE_CODE_SDK_READS_SESSION_STATE": "1", "CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING": "true",
 		"CLAUDE_CODE_QUESTION_PREVIEW_FORMAT": "markdown",
+	}
+	if p.CLIVersion == "2.1.353" {
+		want["BUN_ENABLE_CRASH_REPORTING"] = "0"
 	}
 	if !reflect.DeepEqual(e, want) {
 		t.Errorf("env:\n got  %v\n want %v", e, want)
 	}
-	e = envMap(buildEnv(&Options{Env: map[string]string{"CLAUDE_CODE_ENTRYPOINT": "my-editor", "claude_code_sdk_reads_session_state": "0", "DEBUG_CLAUDE_AGENT_SDK": "true", "CLAUDE_AGENT_SDK_VERSION": "9"}}))
+	e = envMap(buildEnv(&Options{Env: map[string]string{"CLAUDE_CODE_ENTRYPOINT": "my-editor", "claude_code_sdk_reads_session_state": "0", "DEBUG_CLAUDE_AGENT_SDK": "true", "CLAUDE_AGENT_SDK_VERSION": "9", "BUN_CRASH_REPORT_URL": "u"}}, p))
 	if e["CLAUDE_CODE_ENTRYPOINT"] != "my-editor" || e["CLAUDE_AGENT_SDK_VERSION"] != "9" || e["DEBUG"] != "1" {
 		t.Errorf("explicit values not kept: %v", e)
+	}
+	if _, set := e["BUN_ENABLE_CRASH_REPORTING"]; set {
+		t.Error("crash reporting is configured by the environment, so it must be left alone")
 	}
 	if _, dup := e["CLAUDE_CODE_SDK_READS_SESSION_STATE"]; dup {
 		t.Error("a case variant of CLAUDE_CODE_SDK_READS_SESSION_STATE exists, so it must not be added")

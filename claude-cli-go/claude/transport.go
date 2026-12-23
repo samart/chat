@@ -9,6 +9,7 @@ import (
 	"io"
 	"os"
 	"os/exec"
+	"regexp"
 	"runtime"
 	"sync"
 	"syscall"
@@ -55,9 +56,13 @@ type ProcessConfig struct {
 	Dir  string   // working directory
 	Env  []string // complete environment (KEY=VALUE)
 
-	// MaxLineBytes caps one stdout line. 0 means no limit, which is the SDK's
-	// behaviour (tool output and images make lines large).
+	// MaxLineBytes caps one stdout line. 0 means no limit. Keep it high: tool
+	// output and images make lines large.
 	MaxLineBytes int
+	// DropUnterminatedLine ignores a last line that has no newline.
+	DropUnterminatedLine bool
+	// HideExitCause removes "cli_exit_cause=" lines from StderrTail.
+	HideExitCause bool
 	// OnStderr, when set, receives each raw stderr chunk (Options.Stderr).
 	OnStderr func(string)
 	// CloseGrace is the wait between stdin EOF and SIGTERM. Default 2 s (SDK).
@@ -106,6 +111,8 @@ type processTransport struct {
 	abortMu sync.Mutex
 	aborted bool
 }
+
+func newStdoutReader(r io.Reader) *bufio.Reader { return bufio.NewReaderSize(r, 256<<10) }
 
 // NewProcessTransport returns a Transport that runs the CLI described by cfg.
 func NewProcessTransport(cfg ProcessConfig) Transport {
@@ -167,7 +174,7 @@ func (t *processTransport) Start(ctx context.Context) error {
 	}
 	t.cmd, t.stdin = cmd, stdin
 	t.stdoutR, t.stderrR = outR, errR
-	t.stdout = bufio.NewReaderSize(outR, 256<<10)
+	t.stdout = newStdoutReader(outR)
 	if t.cfg.OnSpawned != nil {
 		t.cfg.OnSpawned(cmd.Process.Pid)
 	}
@@ -260,28 +267,35 @@ func (t *processTransport) Write(line []byte) error {
 
 func (t *processTransport) ReadLine() ([]byte, error) {
 	var line []byte
+	tooLong := false
 	for {
-		chunk, isPrefix, err := t.stdout.ReadLine()
-		if err != nil {
-			if len(line) > 0 && errors.Is(err, io.EOF) {
+		chunk, err := t.stdout.ReadSlice('\n')
+		if !tooLong {
+			line = append(line, chunk...)
+		}
+		complete := err == nil
+		if complete && !tooLong {
+			line = bytes.TrimSuffix(bytes.TrimSuffix(line, []byte("\n")), []byte("\r"))
+		}
+		if t.cfg.MaxLineBytes > 0 && len(line) > t.cfg.MaxLineBytes {
+			tooLong, line = true, nil // read on to its end so framing stays aligned
+		}
+		switch {
+		case complete && tooLong:
+			return nil, &LineTooLongError{Limit: t.cfg.MaxLineBytes}
+		case complete:
+			return line, nil
+		case errors.Is(err, bufio.ErrBufferFull):
+			continue
+		case errors.Is(err, io.EOF):
+			if len(line) > 0 && !t.cfg.DropUnterminatedLine {
 				return line, nil
 			}
-			if errors.Is(err, os.ErrClosed) {
-				return nil, io.EOF
-			}
+			return nil, io.EOF
+		case errors.Is(err, os.ErrClosed):
+			return nil, io.EOF
+		default:
 			return nil, err
-		}
-		line = append(line, chunk...)
-		if t.cfg.MaxLineBytes > 0 && len(line) > t.cfg.MaxLineBytes {
-			for isPrefix { // drain the rest so framing stays aligned
-				if _, isPrefix, err = t.stdout.ReadLine(); err != nil {
-					break
-				}
-			}
-			return nil, &LineTooLongError{Limit: t.cfg.MaxLineBytes}
-		}
-		if !isPrefix {
-			return line, nil
 		}
 	}
 }
@@ -384,10 +398,16 @@ func (t *processTransport) exitError(fallback string) error {
 	return &ProcessError{Message: msg, ExitCode: code, Err: t.waitErr, Stderr: t.StderrTail()}
 }
 
+var exitCauseLine = regexp.MustCompile(`(?m)^cli_exit_cause=.*$`)
+
 func (t *processTransport) StderrTail() string {
 	t.stderrMu.Lock()
 	defer t.stderrMu.Unlock()
-	return string(bytes.TrimSpace(tailBytes(redactSecrets(t.stderrTail), stderrTailLimit)))
+	tail := redactSecrets(t.stderrTail)
+	if t.cfg.HideExitCause {
+		tail = exitCauseLine.ReplaceAll(tail, nil)
+	}
+	return string(bytes.TrimSpace(tailBytes(tail, stderrTailLimit)))
 }
 
 func (t *processTransport) PID() int {
