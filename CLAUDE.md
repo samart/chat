@@ -33,8 +33,9 @@ Everything else here is built from that analysis and kept in step with it:
 
 ## Versions
 
-- **Baseline: CLI 2.1.311 / SDK 0.3.311.** The spec and the design are written against it.
-- **Go client baseline: CLI 2.1.353 / SDK 0.3.353**, with 2.1.311 kept as a second version. `claude-cli-go/claude/profile.go` holds everything that differs between them; `claude-cli-go/PARITY.md` has the steps to add or drop a version. `wire/types.go` is generated for both by `research/parity/typesgen/build.sh`; never edit it by hand.
+- **Baseline: CLI 2.1.353 / SDK 0.3.353**, for the spec, the design and the Go client. Until 2026-12-22 it was 2.1.311; those editions are frozen in `spec/history/` and `design/history/` and are never edited.
+- In the live spec and design, a tag such as "2.1.325+" means "added after 2.1.311, in that version". The minimum supported CLI is 2.1.326.
+- **The Go client** also keeps 2.1.311 as a second version. `claude-cli-go/claude/profile.go` holds everything that differs between them; `claude-cli-go/PARITY.md` has the steps to add or drop a version. `wire/types.go` is generated for both by `research/parity/typesgen/build.sh`; never edit it by hand.
 - Tracked: 2.1.278 (manifests only), 2.1.311, 2.1.325, 2.1.326, 2.1.331, 2.1.332, 2.1.353. 2.1.311, 2.1.326 and 2.1.332 are stable releases.
 - SDK 0.3.N ships with CLI 2.1.N (`claudeCodeVersion` in the SDK's `package.json`). npm skips numbers, so always diff against what was last tracked, not N−1.
 - **From 2.1.339 the CLI binary holds no readable JavaScript.** Build its `bin-darwin` manifest with `tools/extract-bundle-pool.py`; `tools/extract-bundle.py` finds no flags or commands in it.
@@ -60,6 +61,7 @@ Follow `process/version-analysis.md`: the phases, agent roles, gates, evidence r
 | Recordings | `verification/runs/v2.1.N/` | Written by `compare.sh`; never re-run into an existing folder |
 | Adoption reports | spec › "CLI change verification" | `### Adoption report: 2.1.A → 2.1.B` |
 | Differential spec, one per version step | `spec/differentials/<product>-<old>-to-<new>.md` (`claude-2.1.A-to-2.1.B`, `copilot-1.0.A-to-1.0.B`, `opencode-A-to-B`) | Template in `process/version-analysis.md` §8. `spec/stable-2.1.311-to-2.1.326.md` predates the folder and is the model |
+| Superseded editions of the spec and design | `spec/history/`, `design/history/` | `<name>-<baseline>`; made when the baseline moves, with the diagrams they show, then left alone |
 | Drift summary | design, section 16 (`id="drift"`) | One bullet list per version step |
 | Copilot manifests, diffs, changelogs | `verification/manifests/`, `verification/` | `copilot-1.0.N.json`; `diff-copilot-<old>-<new>.{md,json}` and `changelog-copilot-<old>-<new>.json` with full versions (`1.0.116-1.0.117`) |
 | Copilot recordings | `verification/runs/copilot-1.0.N/` | `help/` (saved help pages, the input to `--help-dir`) and `handshake/` |

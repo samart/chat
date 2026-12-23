@@ -1,0 +1,983 @@
+<meta charset="utf-8">
+<title>Claude CLI Chat Host (2.1.311 edition)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap">
+<style>
+/* Layout: a protocol reference. Sticky contents rail on wide screens, one reading column, wide exhibits (diagrams, tables, code) scroll inside their own frames. Direction colour-codes every message: stdin (host to CLI) vs stdout (CLI to host). */
+:root {
+  --bg: #f7f8f9;
+  --surface: #ffffff;
+  --ink: #16191d;
+  --muted: #5a626d;
+  --line: #dde1e6;
+  --accent: #1f5f8b;
+  --accent-soft: #e4eef6;
+  --tx: #1f5f8b;       /* host -> CLI (stdin) */
+  --tx-soft: #e4eef6;
+  --rx: #8a5a12;       /* CLI -> host (stdout) */
+  --rx-soft: #f6eedf;
+  --ok: #2c7a4b;
+  --warn: #9a5b00;
+  --bad: #b3261e;
+  --code-bg: #f0f2f4;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "IBM Plex Sans Condensed", "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111418; --surface: #171b20; --ink: #e6e9ed; --muted: #9aa3ad; --line: #2a3038;
+    --accent: #79b4e0; --accent-soft: #1b2a37; --tx: #79b4e0; --tx-soft: #1b2a37;
+    --rx: #e0b46a; --rx-soft: #30271a; --ok: #6cc28f; --warn: #e0a24a; --bad: #f08a80; --code-bg: #1d2228;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111418; --surface: #171b20; --ink: #e6e9ed; --muted: #9aa3ad; --line: #2a3038;
+  --accent: #79b4e0; --accent-soft: #1b2a37; --tx: #79b4e0; --tx-soft: #1b2a37;
+  --rx: #e0b46a; --rx-soft: #30271a; --ok: #6cc28f; --warn: #e0a24a; --bad: #f08a80; --code-bg: #1d2228;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 15.5px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+code, pre, .mono { font-family: var(--font-mono); font-size: 0.86em; }
+:not(pre) > code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+
+.page { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; }
+@media (max-width: 900px) { .page { grid-template-columns: minmax(0, 1fr); gap: 0; } .toc { display: none; } }
+
+header.masthead { max-width: 1240px; margin: 0 auto; padding-block: 40px 28px; border-bottom: 1px solid var(--line); margin-bottom: 32px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; line-height: 1.2; }
+h1 { font-size: clamp(30px, 5vw, 44px); margin: 8px 0 12px; font-weight: 700; letter-spacing: -0.01em; }
+.lede { max-width: 70ch; font-size: 17px; color: var(--muted); margin: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 18px; font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); }
+
+.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 20px); align-self: start; max-height: calc(100vh - 40px); overflow-y: auto; font-size: 13.5px; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; counter-reset: toc; }
+.toc li { counter-increment: toc; }
+.toc a { display: grid; grid-template-columns: 26px 1fr; padding: 4px 8px; border-radius: 6px; color: var(--muted); text-decoration: none; }
+.toc a::before { content: counter(toc, decimal-leading-zero); font-family: var(--font-mono); font-size: 11.5px; padding-top: 2px; }
+.toc a:hover { background: var(--accent-soft); color: var(--ink); }
+
+main { min-width: 0; }
+section { padding-block: 8px 28px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
+section:last-child { border-bottom: 0; }
+h2 { font-size: 26px; margin: 0 0 6px; display: flex; gap: 12px; align-items: baseline; }
+h2 .n { font-family: var(--font-mono); font-size: 13px; color: var(--accent); font-weight: 500; }
+h3 { font-size: 18px; margin: 26px 0 8px; }
+p, ul, ol { max-width: 72ch; }
+.point { font-size: 16.5px; margin-top: 4px; }
+li + li { margin-top: 4px; }
+
+.frame { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; margin: 14px 0 6px; }
+.frame.diagram { padding: 16px; }
+.caption { font-size: 13px; color: var(--muted); margin: 4px 0 16px; max-width: 72ch; }
+pre.mermaid { margin: 0; background: transparent; font-family: var(--font-body); text-align: center; min-width: 560px; }
+
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+th { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 500; background: var(--bg); position: sticky; top: 0; }
+tr:last-child td { border-bottom: 0; }
+td code { white-space: nowrap; }
+.frame table { min-width: 640px; }
+
+pre.code { margin: 0; padding: 14px 16px; background: var(--code-bg); font-size: 13px; line-height: 1.55; overflow-x: auto; tab-size: 2; }
+.codewrap { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 14px 0; }
+.codewrap .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 12px; background: var(--surface); border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.copy { font: inherit; font-size: 12px; color: var(--accent); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; cursor: pointer; }
+
+/* direction chips: the subject's own notation */
+.dir { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+.dir.tx { color: var(--tx); background: var(--tx-soft); }
+.dir.rx { color: var(--rx); background: var(--rx-soft); }
+.lvl { font-family: var(--font-mono); font-size: 11px; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.lvl.stable { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, transparent); }
+.lvl.observed { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, transparent); }
+.lvl.later { color: var(--muted); border-style: dashed; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 13px; color: var(--muted); margin: 6px 0 14px; }
+
+.paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 16px 0; }
+@media (max-width: 760px) { .paths { grid-template-columns: minmax(0, 1fr); } }
+.path { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 0; display: grid; gap: 6px; align-content: start; }
+.path.pick { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.path .tag { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent); letter-spacing: 0.04em; }
+.path h4 { margin: 0; font-family: var(--font-head); font-size: 17px; }
+.path p { margin: 0; font-size: 14px; color: var(--muted); }
+
+.ndjson { font-family: var(--font-mono); font-size: 12.5px; display: grid; gap: 4px; margin: 14px 0; }
+.ndjson div { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; align-items: start; padding: 6px 10px; border-radius: 6px; background: var(--surface); border: 1px solid var(--line); }
+.ndjson span.l { overflow-wrap: anywhere; }
+
+.callout { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; max-width: 72ch; margin: 14px 0; font-size: 14.5px; }
+.callout.warn { border-left-color: var(--warn); background: var(--rx-soft); }
+
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+html { scroll-behavior: smooth; }
+</style>
+
+<header class="masthead">
+  <div class="eyebrow">Design doc · baseline claude CLI 2.1.311 · Agent SDK 0.3.311</div>
+  <h1>Claude CLI Chat Host</h1>
+  <p class="callout warn"><strong>Frozen on 2026-12-22.</strong> This edition describes CLI 2.1.311 / SDK 0.3.311 and is no longer updated. The current edition is <a href="../claude-chat-design.html">claude-chat-design.html</a>.</p>
+  <p class="lede">How an editor plugin runs the <code>claude</code> CLI as a child process and builds a full chat panel on top of it: the ways in, the process lifecycle, every message and control flow, permissions, slash commands, sessions and the arguments that tie them together.</p>
+  <div class="meta"><span>Derived from: anthropic.claude-code 2.1.311 VSIX (SDK 0.3.311), compared with 2.1.325; live probes of CLI 2.1.311 and 2.1.325</span><span>Updated 2026-11-15</span></div>
+  <p class="lede">Everything here is 2.1.311 behaviour unless tagged <span class="lvl later">2.1.325+</span>: those items come from a later CLI or SDK and must be feature-detected, never assumed. Section 16 lists what the upgrade adds.</p>
+</header>
+
+<div class="page">
+<nav class="toc" aria-label="Contents">
+  <ol>
+    <li><a href="#paths">Interaction paths</a></li>
+    <li><a href="#architecture">Architecture</a></li>
+    <li><a href="#lifecycle">Process lifecycle</a></li>
+    <li><a href="#arguments">Spawn arguments</a></li>
+    <li><a href="#wire">Wire protocol</a></li>
+    <li><a href="#flows">Message flows</a></li>
+    <li><a href="#control">Control protocol</a></li>
+    <li><a href="#permissions">Permissions</a></li>
+    <li><a href="#slash">Slash commands</a></li>
+    <li><a href="#sessions">Sessions</a></li>
+    <li><a href="#agentmap">Agent map</a></li>
+    <li><a href="#working">Working indicator and thinking</a></li>
+    <li><a href="#editor">Editor integration</a></li>
+    <li><a href="#features">Feature map</a></li>
+    <li><a href="#errors">Errors and recovery</a></li>
+    <li><a href="#drift">Version drift</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<section id="paths">
+  <h2><span class="n">01</span>Interaction paths</h2>
+  <p class="point">Use the Agent SDK in the plugin host. It is exactly what the official extension does, and it handles framing, request ids, the initialize handshake and approvals for you. Drop to the raw protocol only if your host is not Node.</p>
+  <div class="paths">
+    <div class="path pick">
+      <span class="tag">A · RECOMMENDED</span>
+      <h4>Agent SDK <code>query()</code></h4>
+      <p>TypeScript package <code>@anthropic-ai/claude-agent-sdk</code> (a Python SDK also exists). Spawns the CLI you point it at, returns an async iterator of messages plus methods such as <code>interrupt()</code> and <code>setModel()</code>.</p>
+    </div>
+    <div class="path">
+      <span class="tag">B · ANY LANGUAGE</span>
+      <h4>Raw stream-json</h4>
+      <p>Spawn <code>claude</code> yourself and speak NDJSON on stdin/stdout. Needed for a JVM (JetBrains) or Rust host. You implement the handshake, control routing and approvals.</p>
+    </div>
+    <div class="path">
+      <span class="tag">C · COMPLEMENT</span>
+      <h4>Terminal attach</h4>
+      <p>The user runs <code>claude</code> in the integrated terminal; it connects back to a separate 12-tool IDE server over a local WebSocket (found through a lockfile) for diffs and diagnostics. No chat panel; the terminal is the UI.</p>
+    </div>
+  </div>
+  <div class="frame"><table>
+    <thead><tr><th>Concern</th><th>A · Agent SDK</th><th>B · Raw stream-json</th><th>C · Terminal attach</th></tr></thead>
+    <tbody>
+      <tr><td>Who writes NDJSON</td><td>SDK</td><td>You</td><td>Nobody (TUI)</td></tr>
+      <tr><td>Approvals</td><td><code>canUseTool</code> callback</td><td>Answer <code>can_use_tool</code> control requests</td><td>In the terminal</td></tr>
+      <tr><td>Editor tools</td><td><code>mcpServers</code> with an in-process SDK server (reference: <code>claude-vscode</code>, <code>getDiagnostics</code> only)</td><td>List in <code>initialize.sdkMcpServers</code>, answer <code>mcp_message</code></td><td>WebSocket IDE server (<code>openDiff</code> and 11 more) + lockfile</td></tr>
+      <tr><td>Diffs</td><td>Approval card + <code>PreToolUse</code>/<code>PostToolUse</code> hooks</td><td>Same, via <code>can_use_tool</code> and <code>hook_callback</code></td><td><code>openDiff</code> on the IDE server</td></tr>
+      <tr><td>Hooks in the host</td><td><code>hooks</code> option with JS callbacks</td><td>Register in <code>initialize.hooks</code>, answer <code>hook_callback</code></td><td>Not available</td></tr>
+      <tr><td>CLI binary</td><td><code>pathToClaudeCodeExecutable</code> (your managed install)</td><td>You spawn it</td><td>User's install</td></tr>
+      <tr><td>Effort</td><td>Low</td><td>High</td><td>Low, but no custom UI</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="codewrap">
+    <div class="bar"><span>Path A · plugin host (TypeScript)</span><button class="copy" type="button" data-copy="sdk">Copy</button></div>
+<pre class="code" id="sdk">import { query, createSdkMcpServer } from "@anthropic-ai/claude-agent-sdk";
+
+const input = new PushQueue&lt;SDKUserMessage&gt;();     // async iterable you push user turns into
+
+const q = query({
+  prompt: input,
+  options: {
+    pathToClaudeCodeExecutable: managedCliPath,      // you manage the CLI (2.1.311, SDK pinned to 0.3.311)
+    cwd: workspaceRoot,
+    resume: sessionId,                               // omit for a new chat
+    model, permissionMode: "default",
+    includePartialMessages: true,                    // stream_event token deltas (reference: off in remote windows)
+    enableFileCheckpointing: true,                   // needed for rewind_files
+    settingSources: trusted ? ["user", "project", "local"] : ["user"],  // plugin rule; 2.1.311 ref always passes all three
+    systemPrompt: { type: "preset", preset: "claude_code", append: editorContextPrompt },
+    thinking: thinkingOn ? { type: "enabled", budgetTokens: 31999 } : { type: "disabled" },  // adaptive models ignore this; see section 12
+    canUseTool: (toolName, input, { signal, suggestions }) =>
+      approvals.ask({ toolName, input, suggestions, signal }),   // resolves allow / deny
+    supportedDialogKinds: [],                        // reference 2.1.311 declares 3; declare only what you render
+    mcpServers: { "claude-vscode": createSdkMcpServer({ name: "claude-vscode", tools: [getDiagnostics] }) },
+    hooks: {
+      PreToolUse:  [{ matcher: "Edit|Write|MultiEdit", hooks: [captureBaseline] },
+                    { matcher: "Edit|Write|Read",      hooks: [saveDirtyBuffer] }],
+      PostToolUse: [{ matcher: "Edit|Write|MultiEdit", hooks: [collectDiagnostics] }],
+    },                                               // no onFailure in 0.3.311 (0.3.317+)
+    extraArgs: { "debug-to-stderr": null, "enable-auth-status": null,
+                 "no-chrome": null, "replay-user-messages": null },
+    env: { ...cleanEnv(), CLAUDE_CODE_ENTRYPOINT: "my-editor" },
+    stderr: (line) =&gt; log.debug(line),
+  },
+});
+
+const caps = await q.supportedCommands();            // from the initialize response
+for await (const msg of q) ui.post(msg);             // system / stream_event / assistant / user / result
+
+input.push({ type: "user", message: { role: "user", content: "Fix the failing test" },
+             parent_tool_use_id: null, session_id: "" });
+await q.interrupt();                                 // Stop button
+await q.setPermissionMode("acceptEdits");            // mode pill
+await q.setModel("opus");                            // model picker (the 2.1.311 ref writes user settings instead)</pre>
+  </div>
+
+  <div class="codewrap">
+    <div class="bar"><span>Path B · minimal raw host (Python, any language works)</span><button class="copy" type="button" data-copy="raw">Copy</button></div>
+<pre class="code" id="raw">proc = Popen([cli, "--output-format", "stream-json", "--input-format", "stream-json",
+              "--verbose", "--permission-prompt-tool", "stdio", "--include-partial-messages"],
+             stdin=PIPE, stdout=PIPE, cwd=workspace, env=clean_env, text=True, bufsize=1)
+
+def send(obj): proc.stdin.write(json.dumps(obj) + "\n"); proc.stdin.flush()
+
+rid = new_id()
+send({"type": "control_request", "request_id": rid, "request": {"subtype": "initialize"}})
+send({"type": "user", "message": {"role": "user", "content": "hi"},
+      "parent_tool_use_id": None, "session_id": ""})
+
+for line in proc.stdout:
+    msg = json.loads(line)
+    t = msg.get("type")
+    if t == "control_request":                     # CLI needs us: approvals, MCP, hooks
+        answer = route(msg["request"])           # can_use_tool -> {"behavior": "allow", "updatedInput": ...}
+        send({"type": "control_response",
+              "response": {"subtype": "success", "request_id": msg["request_id"], "response": answer}})
+    elif t == "control_response":
+        pending.pop(msg["response"]["request_id"]).resolve(msg["response"])
+    elif t in ("keep_alive",):
+        continue
+    else:
+        ui.post(msg)                             # unknown types too: tolerant reader</pre>
+  </div>
+</section>
+
+<section id="architecture">
+  <h2><span class="n">02</span>Architecture</h2>
+  <p class="point">Only the protocol client touches the CLI's stdin and stdout. The webview renders; the host decides; the CLI owns the agent loop, tools, context, auth and transcripts.</p>
+  <div class="frame diagram"><pre class="mermaid">
+flowchart TB
+  subgraph EDITOR["Editor process"]
+    W["Chat webview: transcript, composer, approval cards"]
+    subgraph HOST["Plugin host"]
+      PC["Protocol client: NDJSON, control router, tolerant reader"]
+      AB["Approval broker: can_use_tool to card"]
+      SM["Session manager: process per tab, resume, restart"]
+      MCP["In-process MCP server claude-vscode: getDiagnostics"]
+      HK["Host hooks: baseline, autosave, diagnostics"]
+      WS["Terminal IDE server, WebSocket: openDiff + 11 tools"]
+    end
+    E["Editor APIs: diff tabs, diagnostics, files"]
+  end
+  CLI["claude CLI child process: agent loop, tools, permissions, auth"]
+  TT["claude in the integrated terminal"]
+  J[("Session transcripts ~/.claude/projects")]
+  API["Anthropic API"]
+  W <-->|"typed postMessage"| AB
+  W <-->|"typed postMessage"| SM
+  AB --- PC
+  SM --- PC
+  MCP --- PC
+  HK --- PC
+  MCP <-->|"editor calls"| E
+  HK <-->|"save, read diagnostics"| E
+  WS <-->|"editor calls"| E
+  TT <-->|"ws, lockfile token"| WS
+  PC <-->|"stdin / stdout NDJSON"| CLI
+  CLI -->|"writes"| J
+  SM -->|"reads history"| J
+  CLI <-->|"HTTPS"| API
+  </pre></div>
+  <p class="caption">The webview never sees the CLI. Everything that reaches the CLI goes through the protocol client, so framing, request ids and unknown message types are handled in one place. The WebSocket IDE server is a separate surface for a terminal <code>claude</code>; the chat process never uses it.</p>
+</section>
+
+<section id="lifecycle">
+  <h2><span class="n">03</span>Process lifecycle</h2>
+  <p class="point">One chat tab owns one long-lived CLI process and one session id. The process outlives turns; a crash is recovered by respawning with <code>--resume</code>, so no history is lost.</p>
+  <div class="frame diagram"><pre class="mermaid">
+stateDiagram-v2
+  [*] --> Discovering
+  Discovering --> Unavailable: binary missing or below min version
+  Discovering --> Spawning
+  Spawning --> Initializing: process started
+  Initializing --> Ready: initialize response
+  Initializing --> Crashed: timeout or exit
+  Ready --> Running: user message written
+  Running --> AwaitingApproval: can_use_tool
+  AwaitingApproval --> Running: control_response
+  Running --> Interrupting: interrupt
+  Interrupting --> Ready: result
+  Running --> Ready: result
+  Running --> Crashed: process exit
+  Crashed --> Spawning: Restart with --resume
+  Ready --> Closed: tab closed
+  Closed --> [*]
+  </pre></div>
+  <div class="frame"><table>
+    <thead><tr><th>Phase</th><th>What the host does</th><th>Timeouts and rules</th></tr></thead>
+    <tbody>
+      <tr><td>Discovering</td><td>Configured path → managed install → <code>claude</code> on PATH; run <code>--version</code> once and cache.</td><td>Refuse below the minimum supported version with a setup card.</td></tr>
+      <tr><td>Spawning</td><td>Build argv and env (section 04). Optional process wrapper prefix (ssh, docker exec).</td><td>Strip inherited <code>CLAUDECODE</code>, <code>CLAUDE_CODE_CHILD_SESSION</code>, <code>TRACEPARENT</code>, <code>TRACESTATE</code>.</td></tr>
+      <tr><td>Initializing</td><td>Send <code>initialize</code> first; nothing may precede it. Cache commands, models, agents, output styles, account, capabilities.</td><td>30 s host timer: SDK 0.3.311 has none, and only waits for the initialize frame to be written before writing prompts. On failure show the stderr tail + Restart; 2.1.311 does not retry. <span class="lvl later">2.1.325+</span> respawns once, holds prompts until the response (660 s), and names the failure (<code>initialize_not_first</code>).</td></tr>
+      <tr><td>Ready / Running</td><td>Write user turns; render stdout; answer control requests.</td><td>A user message written mid-turn is queued by the CLI.</td></tr>
+      <tr><td>Closed</td><td>Close stdin, wait 5 s, SIGTERM, then SIGKILL.</td><td>Never two processes on one session id.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="arguments">
+  <h2><span class="n">04</span>Spawn arguments and environment</h2>
+  <p class="point">Three flags are always on; everything else maps one-to-one from a UI control or plugin setting. Through the SDK, each flag below is an option of the same name.</p>
+  <div class="codewrap"><div class="bar"><span>Always on</span></div>
+<pre class="code">claude --output-format stream-json --input-format stream-json --verbose \
+       --permission-prompt-tool stdio --include-partial-messages</pre></div>
+  <div class="frame"><table>
+    <thead><tr><th>Flag</th><th>SDK option</th><th>Driven by</th><th>Level</th></tr></thead>
+    <tbody>
+      <tr><td><code>--resume &lt;id&gt;</code></td><td><code>resume</code></td><td>Opening a past chat; crash restart</td><td><span class="lvl stable">stable</span></td></tr>
+      <tr><td><code>--continue</code></td><td><code>continue</code></td><td>"Continue last chat"</td><td><span class="lvl stable">stable</span></td></tr>
+      <tr><td><code>--fork-session</code></td><td><code>forkSession</code></td><td>"Fork from here"</td><td><span class="lvl stable">stable</span></td></tr>
+      <tr><td><code>--resume-session-at &lt;uuid&gt;</code></td><td><code>resumeSessionAt</code></td><td>Rewind conversation to a message</td><td><span class="lvl observed">observed</span></td></tr>
+      <tr><td><code>--model</code> / <code>--fallback-model</code></td><td><code>model</code> / <code>fallbackModel</code></td><td>Model picker</td><td><span class="lvl stable">stable</span></td></tr>
+      <tr><td><code>--permission-mode</code></td><td><code>permissionMode</code></td><td>Mode pill: <code>default</code>, <code>acceptEdits</code>, <code>plan</code>, <code>bypassPermissions</code></td><td><span class="lvl stable">stable</span></td></tr>
+      <tr><td><code>--allow-dangerously-skip-permissions</code></td><td><code>allowDangerouslySkipPermissions</code></td><td>Setting that unlocks bypass mode</td><td><span class="lvl stable">stable</span></td></tr>
+      <tr><td><code>--thinking=adaptive|disabled</code>, <code>--max-thinking-tokens</code></td><td><code>thinking</code></td><td>Thinking toggle</td><td><span class="lvl stable">stable</span></td></tr>
+      <tr><td><code>--effort &lt;level&gt;</code></td><td><code>effort</code></td><td>Effort picker (levels come from <code>models[].supportedEffortLevels</code>)</td><td><span class="lvl stable">stable</span></td></tr>
+      <tr><td><code>--mcp-config</code> / <code>--strict-mcp-config</code></td><td><code>mcpServers</code> / <code>strictMcpConfig</code></td><td>Plugin-provided MCP servers</td><td><span class="lvl stable">stable</span></td></tr>
+      <tr><td><code>--add-dir</code></td><td><code>additionalDirectories</code></td><td>Multi-root workspace</td><td><span class="lvl stable">stable</span></td></tr>
+      <tr><td><code>--setting-sources</code></td><td><code>settingSources</code></td><td>Workspace trust: <code>user</code> only when untrusted. This is the plugin's own rule; the 2.1.311 reference always passes <code>user,project,local</code> and has no trust posture</td><td><span class="lvl stable">stable</span></td></tr>
+      <tr><td><code>--allowedTools</code> / <code>--disallowedTools</code> / <code>--tools</code></td><td>same names</td><td>Plugin policy</td><td><span class="lvl stable">stable</span></td></tr>
+      <tr><td><code>--max-turns</code> / <code>--max-budget-usd</code></td><td><code>maxTurns</code> / <code>maxBudgetUsd</code></td><td>Optional guards</td><td><span class="lvl stable">stable</span></td></tr>
+      <tr><td><code>--replay-user-messages</code></td><td><code>extraArgs</code></td><td>Echo user turns with <code>uuid</code> (rewind, edit-and-resend)</td><td><span class="lvl observed">observed</span></td></tr>
+      <tr><td><code>--enable-auth-status</code></td><td><code>extraArgs</code></td><td><code>auth_status</code> events for the login banner</td><td><span class="lvl observed">observed</span></td></tr>
+      <tr><td><code>--debug</code>, <code>--debug-to-stderr</code>, <code>--no-chrome</code></td><td><code>extraArgs</code></td><td>Diagnostics on stderr; no Chrome control</td><td><span class="lvl observed">observed</span></td></tr>
+      <tr><td><code>--safe-mode</code>, <code>--ignore-persisted-trust</code>, implicit <code>--await-initialize</code> on resume</td><td><code>extraArgs</code> / SDK</td><td>Trust posture and resume handshake</td><td><span class="lvl later">2.1.325+</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="caption">The 2.1.311 reference passes exactly five <code>extraArgs</code>: <code>debug</code>, <code>debug-to-stderr</code>, <code>enable-auth-status</code>, <code>no-chrome</code>, <code>replay-user-messages</code>. SDK 0.3.311 adds nothing to argv on resume or continue.</p>
+  <h3>Environment</h3>
+  <div class="frame"><table>
+    <thead><tr><th>Variable</th><th>Value</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td><code>CLAUDE_CODE_ENTRYPOINT</code></td><td>your plugin id</td><td>Identifies the client (reference: <code>claude-vscode</code>; SDK default <code>sdk-ts</code>)</td></tr>
+      <tr><td><code>MCP_CONNECTION_NONBLOCKING</code></td><td><code>true</code></td><td>First turn doesn't wait for slow MCP servers</td></tr>
+      <tr><td><code>CLAUDE_CODE_ENABLE_TASKS</code></td><td><code>0</code></td><td>The reference turns off the CLI task list feature</td></tr>
+      <tr><td><code>CLAUDE_CODE_EMIT_STARTUP_TIMING</code></td><td><code>1</code></td><td>Startup timing marks</td></tr>
+      <tr><td><code>DISABLE_TELEMETRY</code></td><td><code>1</code> if editor telemetry is off, otherwise removed</td><td>Respect the user's choice</td></tr>
+      <tr><td><code>CLAUDECODE</code>, <code>CLAUDE_CODE_CHILD_SESSION</code>, <code>TRACEPARENT</code>, <code>TRACESTATE</code></td><td>delete</td><td>Otherwise the child thinks it is nested in another session or trace</td></tr>
+      <tr><td>user-defined</td><td>from plugin settings, applied after the defaults</td><td>Proxies, <code>ANTHROPIC_BASE_URL</code>, Bedrock/Vertex; may override the defaults</td></tr>
+      <tr><td>set by the SDK</td><td><code>CLAUDE_AGENT_SDK_VERSION=0.3.311</code>, <code>CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING=true</code>, <code>CLAUDE_CODE_SDK_READS_SESSION_STATE=1</code>; removes <code>NODE_OPTIONS</code>, <code>DEBUG</code></td><td>A raw-protocol host sets the same</td></tr>
+      <tr><td><code>CLAUDE_CODE_STARTUP_FAILURE_RESULTS</code> <span class="lvl later">2.1.325+</span></td><td><code>1</code></td><td>A <code>result</code> instead of a bare exit on startup failure; the 2.1.311 extension never sets it</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="wire">
+  <h2><span class="n">05</span>Wire protocol</h2>
+  <p class="point">One JSON object per line in each direction. Buffer partial lines, skip blank ones, and never crash on an unknown <code>type</code>, <code>subtype</code> or content block.</p>
+  <div class="legend"><span><span class="dir tx">→ stdin</span> host to CLI</span><span><span class="dir rx">← stdout</span> CLI to host</span></div>
+  <div class="ndjson" aria-label="Example NDJSON exchange">
+    <div><span class="dir tx">→ stdin</span><span class="l">{"type":"control_request","request_id":"k3j9x2m1p0q","request":{"subtype":"initialize","hooks":{…},"sdkMcpServers":["claude-vscode"]}}</span></div>
+    <div><span class="dir rx">← stdout</span><span class="l">{"type":"control_response","response":{"subtype":"success","request_id":"k3j9x2m1p0q","response":{"commands":[…],"models":[…],"account":{…}}}}</span></div>
+    <div><span class="dir tx">→ stdin</span><span class="l">{"type":"user","message":{"role":"user","content":"Why does this test fail?"},"parent_tool_use_id":null,"session_id":""}</span></div>
+    <div><span class="dir rx">← stdout</span><span class="l">{"type":"system","subtype":"init","session_id":"a8f…","model":"claude-opus-5-5","tools":[…],"mcp_servers":[…],"permissionMode":"default"}</span></div>
+    <div><span class="dir rx">← stdout</span><span class="l">{"type":"stream_event","event":{"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"The test"}}}</span></div>
+    <div><span class="dir rx">← stdout</span><span class="l">{"type":"assistant","message":{"id":"msg_01…","content":[{"type":"tool_use","id":"toolu_01…","name":"Bash","input":{"command":"npm test"}}]}}</span></div>
+    <div><span class="dir rx">← stdout</span><span class="l">{"type":"control_request","request_id":"p91…","request":{"subtype":"can_use_tool","tool_name":"Bash","input":{"command":"npm test"},"tool_use_id":"toolu_01…","permission_suggestions":[…]}}</span></div>
+    <div><span class="dir tx">→ stdin</span><span class="l">{"type":"control_response","response":{"subtype":"success","request_id":"p91…","response":{"behavior":"allow","updatedInput":{"command":"npm test"}}}}</span></div>
+    <div><span class="dir rx">← stdout</span><span class="l">{"type":"user","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_01…","content":"1 failing"}]}}</span></div>
+    <div><span class="dir rx">← stdout</span><span class="l">{"type":"result","subtype":"success","is_error":false,"num_turns":3,"total_cost_usd":0.0412,"usage":{…},"modelUsage":{…}}</span></div>
+  </div>
+
+  <h3>CLI to host message catalog</h3>
+  <div class="frame"><table>
+    <thead><tr><th>type / subtype</th><th>When</th><th>Render as</th></tr></thead>
+    <tbody>
+      <tr><td><code>system/init</code></td><td>Start of the first turn</td><td>Session header: id, model, tools, MCP status</td></tr>
+      <tr><td><code>stream_event</code></td><td>Many per turn</td><td>Live text, thinking and tool-input typing; replaced by the final block</td></tr>
+      <tr><td><code>assistant</code></td><td>Each completed content block (merge by <code>message.id</code>)</td><td>Markdown, thinking rows, tool cards</td></tr>
+      <tr><td><code>user</code></td><td>After each tool runs; echoed user turns</td><td><code>tool_result</code> into its card</td></tr>
+      <tr><td><code>result</code></td><td>End of every turn</td><td>Stop spinner, cost, usage, errors (check <code>is_error</code>)</td></tr>
+      <tr><td><code>system/status</code>, <code>system/compact_boundary</code></td><td>Compaction</td><td>Status line; transcript divider</td></tr>
+      <tr><td><code>system/task_started|task_progress|task_notification|task_updated</code></td><td>Subagents and background tasks</td><td>Task cards</td></tr>
+      <tr><td><code>system/commands_changed</code></td><td>Plugins or skills reloaded</td><td>Refresh the slash menu</td></tr>
+      <tr><td><code>tool_progress</code>, <code>tool_use_summary</code></td><td>Long tools</td><td>Elapsed time; card subtitle</td></tr>
+      <tr><td><code>rate_limit_event</code>, <code>auth_status</code></td><td>As they happen</td><td>Banner; login prompt</td></tr>
+      <tr><td><code>prompt_suggestion</code></td><td>After a turn, only if <code>initialize</code> sent <code>promptSuggestions: true</code></td><td>Follow-up chips (plugin choice; the 2.1.311 reference leaves it off)</td></tr>
+      <tr><td><code>control_request</code>, <code>control_response</code>, <code>control_cancel_request</code>, <code>keep_alive</code></td><td>Control channel</td><td>Not rendered; routed (section 07)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="caption"><code>parent_tool_use_id</code> on any message means it came from a subagent started by that tool call: nest it under that card. Content blocks to render: <code>text</code>, <code>thinking</code>, <code>redacted_thinking</code>, <code>tool_use</code>, <code>server_tool_use</code>, <code>web_search_tool_result</code>, <code>tool_result</code>. Messages that only exist in 2.1.325+ (such as <code>system/session_writes_lost</code>) are listed in section 16; until adopted, the tolerant reader logs them.</p>
+</section>
+
+<section id="flows">
+  <h2><span class="n">06</span>Message flows</h2>
+  <p class="point">Five sequences cover almost everything the panel does: start, a turn with an approval, interrupt, resume or rewind, and an edit shown as a native diff.</p>
+
+  <h3>Startup handshake</h3>
+  <div class="frame diagram"><pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant W as Webview
+  participant H as Plugin host
+  participant C as claude CLI
+  W->>H: open tab
+  H->>H: discover binary, check version
+  H->>C: spawn with stream-json flags
+  H->>C: control_request initialize, hooks, sdkMcpServers
+  C-->>H: control_response commands, models, agents, account, capabilities
+  H-->>W: ready, fill slash menu, model and mode pickers
+  Note over H,C: system/init only arrives with the first user turn
+  </pre></div>
+
+  <h3>A turn with streaming and a tool approval</h3>
+  <div class="frame diagram"><pre class="mermaid">
+sequenceDiagram
+  autonumber
+  actor U as User
+  participant W as Webview
+  participant H as Plugin host
+  participant C as claude CLI
+  participant A as Anthropic API
+  U->>W: type prompt, press Enter
+  W->>H: send text and attachments
+  H->>C: user message
+  C-->>H: system/init
+  C->>A: Messages API request
+  A-->>C: SSE stream
+  C-->>H: stream_event deltas
+  H-->>W: append text live
+  C-->>H: assistant with tool_use Bash
+  C-->>H: control_request can_use_tool
+  H-->>W: approval card on the tool card
+  U->>W: Allow
+  W->>H: approve request_id
+  H->>C: control_response allow, updatedInput
+  C->>C: run tool
+  C-->>H: user with tool_result
+  H-->>W: fill tool card output
+  C->>A: next request with tool result
+  A-->>C: SSE stream
+  C-->>H: assistant final text
+  C-->>H: result with cost and usage
+  H-->>W: turn done
+  </pre></div>
+
+  <h3>Interrupt</h3>
+  <div class="frame diagram"><pre class="mermaid">
+sequenceDiagram
+  autonumber
+  actor U as User
+  participant W as Webview
+  participant H as Plugin host
+  participant C as claude CLI
+  U->>W: Stop button or Esc
+  W->>H: interrupt
+  H->>C: control_request interrupt
+  C-->>H: control_cancel_request for any pending approval
+  H-->>W: close that approval card as cancelled
+  C-->>H: control_response with still_queued and cancelled
+  C-->>H: result error_during_execution
+  H-->>W: mark turn stopped, composer ready
+  </pre></div>
+
+  <h3>Resume, fork and rewind</h3>
+  <div class="frame diagram"><pre class="mermaid">
+sequenceDiagram
+  autonumber
+  actor U as User
+  participant H as Plugin host
+  participant F as Session JSONL
+  participant C as claude CLI
+  U->>H: open session from list
+  H->>F: read transcript, render history at once
+  H->>C: spawn with --resume id
+  H->>C: initialize
+  U->>H: Rewind to here, restore code
+  H->>C: rewind_files user_message_id, dry_run true
+  C-->>H: files that would change
+  U->>H: confirm
+  H->>C: rewind_files user_message_id
+  H->>C: close process
+  H->>C: spawn with --resume id --resume-session-at uuid
+  Note over H,C: Fork is the same spawn plus --fork-session, giving a new session id
+  </pre></div>
+
+  <h3>An edit shown as a native diff (approval card + host hooks)</h3>
+  <div class="frame diagram"><pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant C as claude CLI
+  participant H as Plugin host
+  participant E as Editor
+  actor U as User
+  C-->>H: hook_callback PreToolUse Edit
+  H->>E: save dirty buffer, capture baseline
+  H->>C: hook output
+  C-->>H: control_request can_use_tool Edit with input
+  H->>E: open native diff of the proposed change
+  U->>H: Allow on the card or in the diff tab
+  H->>C: control_response allow, updatedInput
+  C->>C: apply the edit
+  C-->>H: hook_callback PostToolUse Edit
+  H->>E: read new diagnostics
+  H->>C: hook output
+  Note over H,E: Tool card shows the diff against the baseline, diagnostics and Revert
+  </pre></div>
+  <p class="caption">This is how the reference chat shows diffs in 2.1.311 and 2.1.325. It does not call <code>openDiff</code>: that tool lives on the separate WebSocket IDE server and is used only by a <code>claude</code> running in the terminal (section 13).</p>
+</section>
+
+<section id="control">
+  <h2><span class="n">07</span>Control protocol</h2>
+  <p class="point">Request and response pairs run beside the chat stream in both directions, matched by <code>request_id</code>. Every request gets exactly one response; an unknown subtype is answered with an error so neither side hangs.</p>
+  <div class="codewrap"><div class="bar"><span>Envelope</span></div>
+<pre class="code">{"type":"control_request","request_id":"k3j9x2m1p0q","request":{"subtype":"set_model","model":"opus"}}
+{"type":"control_response","response":{"subtype":"success","request_id":"k3j9x2m1p0q","response":{}}}
+{"type":"control_response","response":{"subtype":"error","request_id":"k3j9x2m1p0q","error":"Unsupported control request subtype: x"}}
+{"type":"control_cancel_request","request_id":"k3j9x2m1p0q"}
+// error_code (e.g. "unsupported_request") is only sent from SDK 0.3.325: read it if present, never require it</pre></div>
+
+  <h3><span class="dir tx">→ stdin</span> Host to CLI</h3>
+  <div class="frame"><table>
+    <thead><tr><th>Subtype</th><th>SDK method</th><th>Payload → response</th><th>UI</th><th>Level</th></tr></thead>
+    <tbody>
+      <tr><td><code>initialize</code></td><td>automatic</td><td>hooks, sdkMcpServers, systemPrompt, agents, <code>promptSuggestions</code>, <code>supportedDialogKinds</code> → commands, models, agents, output styles, account, capabilities, <code>current_permission_mode</code>, <code>fast_mode_state</code></td><td>Menus, pickers, account badge</td><td><span class="lvl stable">stable</span></td></tr>
+      <tr><td><code>interrupt</code></td><td><code>interrupt()</code></td><td>optional <code>cancel_queued</code> → <code>still_queued</code>, <code>cancelled</code></td><td>Stop</td><td><span class="lvl stable">stable</span></td></tr>
+      <tr><td><code>set_permission_mode</code></td><td><code>setPermissionMode()</code></td><td><code>mode</code></td><td>Mode pill</td><td><span class="lvl stable">stable</span></td></tr>
+      <tr><td><code>set_model</code></td><td><code>setModel()</code></td><td><code>model</code></td><td>Model picker (the 2.1.311 reference writes user settings instead)</td><td><span class="lvl stable">stable</span></td></tr>
+      <tr><td><code>set_max_thinking_tokens</code></td><td><code>setMaxThinkingTokens()</code></td><td>tokens</td><td>Thinking toggle</td><td><span class="lvl stable">stable</span></td></tr>
+      <tr><td><code>mcp_status</code>, <code>mcp_set_servers</code>, <code>mcp_toggle</code>, <code>mcp_reconnect</code></td><td><code>mcpServerStatus()</code> etc.</td><td>server list, enable flags</td><td>MCP panel</td><td><span class="lvl stable">stable</span></td></tr>
+      <tr><td><code>mcp_authenticate</code>, <code>mcp_clear_auth</code></td><td><code>mcpAuthenticate()</code></td><td>serverName → auth URL</td><td>OAuth for remote MCP</td><td><span class="lvl observed">observed</span></td></tr>
+      <tr><td><code>rewind_files</code></td><td><code>rewindFiles()</code></td><td><code>user_message_id</code>, <code>dry_run</code> → files</td><td>Restore code</td><td><span class="lvl stable">stable</span></td></tr>
+      <tr><td><code>get_context_usage</code></td><td><code>getContextUsage()</code></td><td>→ per-category tokens (makes token-count calls; on demand only)</td><td>Context meter</td><td><span class="lvl observed">observed</span></td></tr>
+      <tr><td><code>get_settings</code>, <code>update_settings</code></td><td><code>getSettings()</code></td><td>→ merged settings</td><td>Settings view</td><td><span class="lvl observed">observed</span></td></tr>
+      <tr><td><code>rename_session</code>, <code>generate_session_title</code></td><td><code>renameSession()</code></td><td>title</td><td>Tab titles</td><td><span class="lvl observed">observed</span></td></tr>
+      <tr><td><code>stop_task</code>, <code>get_task_output</code></td><td><code>stopTask()</code></td><td>task id</td><td>Task cards</td><td><span class="lvl observed">observed</span></td></tr>
+      <tr><td><code>reload_plugins</code>, <code>reload_skills</code></td><td><code>reloadPlugins()</code></td><td>optional <code>add_plugins</code> → then <code>commands_changed</code> (<code>refuse_if_busy</code> is 2.1.325+)</td><td>After installs</td><td><span class="lvl observed">observed</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="caption">SDK 0.3.311 can send 55 host-to-CLI subtypes, the same set as 0.3.325 apart from <code>set_has_subscribers</code>. Ignore the internal ones: everything prefixed <code>ui_</code>, remote control, channels, ultrareview, Chrome, feedback and surveys. Voice (<code>voice_call_talk</code>) and cloud-session requests do not exist in 2.1.311.</p>
+
+  <h3><span class="dir rx">← stdout</span> CLI to host</h3>
+  <div class="frame"><table>
+    <thead><tr><th>Subtype</th><th>Key fields</th><th>Host replies with</th><th>Only if</th></tr></thead>
+    <tbody>
+      <tr><td><code>can_use_tool</code></td><td><code>tool_name</code>, <code>input</code>, <code>tool_use_id</code>, <code>permission_suggestions</code>, <code>decision_reason</code>, <code>blocked_path</code>, <code>title</code>, <code>agent_id</code></td><td>allow / deny result (section 08)</td><td><code>--permission-prompt-tool stdio</code></td></tr>
+      <tr><td><code>hook_callback</code></td><td><code>callback_id</code>, <code>input</code>, <code>tool_use_id</code></td><td>hook output JSON</td><td>Hooks registered in <code>initialize</code> as <code>{matcher, hookCallbackIds, timeout}</code> (no <code>onFailure</code> before 0.3.317)</td></tr>
+      <tr><td><code>mcp_message</code></td><td><code>server_name</code>, JSON-RPC <code>message</code></td><td><code>{"mcp_response": …}</code></td><td>SDK MCP servers registered</td></tr>
+      <tr><td><code>elicitation</code></td><td><code>mcp_server_name</code>, <code>message</code>, <code>requested_schema</code>, <code>url</code></td><td><code>{"action":"accept"|"decline"|"cancel","content"}</code></td><td>An MCP server asks the user</td></tr>
+      <tr><td><code>request_user_dialog</code></td><td><code>dialog_kind</code>, <code>payload</code></td><td>Kind-specific; an undeclared kind gets <code>{"behavior":"cancelled"}</code></td><td>Kinds you declared. The 2.1.311 reference declares <code>refusal_fallback_prompt</code>, <code>fable_overage_consent_prompt</code>, <code>auto_mode_server_fallback</code>; <code>send_to_project_remote_control_offer</code> is 2.1.325+</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="permissions">
+  <h2><span class="n">08</span>Permissions</h2>
+  <p class="point">The CLI decides whether a tool needs approval; the host only renders the question and returns the user's answer. Never auto-approve in the host: policy lives in CLI settings so the terminal and the panel behave the same.</p>
+  <div class="frame diagram"><pre class="mermaid">
+flowchart TD
+  T["Claude calls a tool"] --> P{"CLI rules and permission mode"}
+  P -->|"allowed"| R["Tool runs"]
+  P -->|"denied by rule"| X["Error returned to Claude"]
+  P -->|"ask"| Q["control_request can_use_tool"]
+  Q --> K["Approval card on the tool card"]
+  K -->|"Allow"| A1["allow + updatedInput"]
+  K -->|"Always allow ..."| A2["allow + updatedPermissions from suggestions"]
+  K -->|"Deny with feedback"| D1["deny + message"]
+  K -->|"Deny and stop"| D2["deny + interrupt true"]
+  A1 --> R
+  A2 --> R
+  D1 --> X
+  D2 --> S["Turn ends"]
+  </pre></div>
+  <div class="frame"><table>
+    <thead><tr><th>Mode</th><th>Behaviour</th><th>Label</th></tr></thead>
+    <tbody>
+      <tr><td><code>default</code></td><td>Ask for edits, shell, anything not allow-listed</td><td>Ask before edits</td></tr>
+      <tr><td><code>acceptEdits</code></td><td>Edits auto-approved; shell still asks</td><td>Edit automatically</td></tr>
+      <tr><td><code>plan</code></td><td>Read-only; ends in an <code>ExitPlanMode</code> request showing the plan</td><td>Plan mode</td></tr>
+      <tr><td><code>bypassPermissions</code></td><td>Nothing asks; hidden unless the user unlocks it</td><td>Bypass</td></tr>
+    </tbody>
+  </table></div>
+  <p class="caption">Read the valid modes from the CLI rather than hard-coding them: a bad <code>set_permission_mode</code> returns the full list. The reference's <code>initialPermissionMode</code> setting also offers <code>manual</code>, and <code>auto</code>-mode settings arrive in 2.1.325+.</p>
+  <ul>
+    <li><code>updatedInput</code> is required on allow: the original input, or the user's edited version, with unknown keys kept.</li>
+    <li>Only send <code>updatedPermissions</code> taken from that request's <code>permission_suggestions</code>; drop a <code>setMode: bypassPermissions</code> suggestion unless the user unlocked bypass.</li>
+    <li><code>AskUserQuestion</code> is answered with allow and <code>updatedInput</code> = input plus <code>answers</code>. <code>ExitPlanMode</code> approve = allow then <code>set_permission_mode</code>; keep planning = deny with feedback.</li>
+    <li>A <code>control_cancel_request</code> for a pending approval closes its card as "cancelled".</li>
+  </ul>
+</section>
+
+<section id="slash">
+  <h2><span class="n">09</span>Slash commands</h2>
+  <p class="point">The CLI owns slash commands. The host lists them from <code>initialize.commands</code> and sends the chosen one as the text of a normal user message, but every typed line first goes through a local router: the reference handles about 30 commands in its own UI and sends nothing for them.</p>
+  <div class="frame diagram"><pre class="mermaid">
+flowchart LR
+  I["initialize.commands"] --> M["Slash menu"]
+  CC["system/commands_changed"] --> M
+  HC["Locally handled commands"] --> M
+  M --> D{"In the local table and not shadowed by a user-defined CLI command?"}
+  D -->|"yes"| P["Open host UI, use control requests"]
+  D -->|"no"| U["user message text: /name args"]
+  U --> K{"Kind inside the CLI"}
+  K -->|"skill, custom or plugin command"| G["Expands to a prompt, normal turn"]
+  K -->|"built-in local command"| L["Runs in the CLI, reports via system messages and result"]
+  </pre></div>
+  <h3>Command record</h3>
+  <div class="codewrap"><div class="bar"><span>initialize.commands[] · 2.1.325 hermetic probe</span></div>
+<pre class="code">{ "name": "compact", "description": "Free up context by summarizing the conversation so far",
+  "argumentHint": "&lt;optional custom summarization instructions&gt;", "builtin": true }
+
+{ "name": "clear", "description": "Start a new session with empty context; previous session stays on disk (resumable with /resume)",
+  "argumentHint": "[name]", "aliases": ["reset", "new"], "builtin": true }
+
+// "aliases" appears on some entries; the reference webview also reads "plugin" on plugin-provided commands</pre></div>
+  <ul>
+    <li>Show <code>/name</code>, the description and <code>argumentHint</code>. When two commands share a name, insert the plugin-qualified alias (<code>plugin:name</code>), as the reference does.</li>
+    <li>Treat <code>builtin</code> as optional: the 2.1.278 probe showed it missing on plugin commands.</li>
+    <li>The list depends on auth mode, plugins and skills: 44 commands in the 2.1.325 API-key probe, 58 in a logged-in 2.1.278 run. Never hard-code it.</li>
+  </ul>
+  <h3>Routing</h3>
+  <p>A local entry gives way when the CLI advertises a user-defined (non-built-in) command of the same name; <code>/remote-control</code>, <code>/rc</code>, <code>/login</code> and <code>/logout</code> give way to any advertised command with that name. From the menu, <code>usage</code> and <code>context</code> open dialogs under the same rule. The table is identical in 2.1.311 and 2.1.325.</p>
+  <div class="frame"><table>
+    <thead><tr><th>Command</th><th>Route</th><th>Mechanism</th></tr></thead>
+    <tbody>
+      <tr><td><code>/model</code></td><td>Local</td><td>Model picker from <code>initialize.models</code> (not while an approval is pending); the reference writes user settings, <code>set_model</code> also works</td></tr>
+      <tr><td><code>/mcp</code></td><td>Local</td><td>MCP panel → <code>mcp_status</code>, <code>mcp_toggle</code>, <code>mcp_authenticate</code></td></tr>
+      <tr><td><code>/context</code>, <code>/usage</code> (menu)</td><td>Local dialog</td><td><code>get_context_usage</code>; usage from <code>get_usage</code>, <code>result</code> and rate-limit events</td></tr>
+      <tr><td><code>/resume</code>, <code>/continue</code>; <code>/rewind</code>, <code>/checkpoint</code>, <code>/undo</code>; <code>/export</code></td><td>Local</td><td>Session picker, rewind flow (section 10), export</td></tr>
+      <tr><td><code>/login</code>, <code>/logout</code></td><td>Local</td><td>Sign in / out through the CLI; never take credentials in the panel</td></tr>
+      <tr><td><code>/status</code>, <code>/copy [N]</code>, <code>/help</code>, <code>/bookmarks</code></td><td>Local</td><td>Status dialog, clipboard, command browser, bookmarks</td></tr>
+      <tr><td><code>/config</code>, <code>/settings</code>, <code>/permissions</code>, <code>/allowed-tools</code>, <code>/hooks</code>, <code>/memory</code>, <code>/skills</code>, <code>/plugin(s)</code>, <code>/marketplace</code>, <code>/sandbox</code></td><td>Local</td><td>Settings and listing dialogs (<code>get_settings</code>, <code>list_permission_rules</code>, <code>get_hooks_listing</code>, <code>get_memory_dialog</code>, …)</td></tr>
+      <tr><td><code>/tasks</code>, <code>/btw [q]</code>, <code>/plan</code>, <code>/bug</code>, <code>/feedback</code></td><td>Local</td><td>Background tasks view, <code>side_question</code>, plan handling, feedback dialog</td></tr>
+      <tr><td><code>/compact [instructions]</code></td><td>Send as text</td><td>CLI emits <code>system/status</code> compacting, then <code>compact_boundary</code></td></tr>
+      <tr><td><code>/init</code>, <code>/code-review</code>, <code>/security-review</code>, skills, custom <code>.claude/commands</code></td><td>Send as text</td><td>Expanded into a prompt; a normal turn with tools and approvals</td></tr>
+      <tr><td><code>/clear</code>, <code>/rename</code>, <code>/effort</code>, <code>/fast</code></td><td>Send as text (reference)</td><td>Plugin choice: may instead open a new tab, use <code>rename_session</code>, or apply on next spawn</td></tr>
+    </tbody>
+  </table></div>
+  <p class="caption">The reference also routes <code>/remote-control</code>, <code>/rc</code>, <code>/design-login</code> and <code>/chrome</code> locally; those features are out of scope here.</p>
+</section>
+
+<section id="sessions">
+  <h2><span class="n">10</span>Sessions</h2>
+  <p class="point">The CLI persists each session as JSONL; the host keeps only a small index for titles, pins and archive state, and renders history straight from the files.</p>
+  <div class="frame"><table>
+    <thead><tr><th>Operation</th><th>Mechanism</th><th>UI</th></tr></thead>
+    <tbody>
+      <tr><td>Storage</td><td><code>$CLAUDE_CONFIG_DIR/projects/&lt;encoded cwd&gt;/&lt;sessionId&gt;.jsonl</code> (default <code>~/.claude</code>). Encoding: every <code>[^a-zA-Z0-9]</code> → <code>-</code>; over 200 chars → first 200 + <code>-</code> + base-36 of a 32-bit <code>(h&lt;&lt;5)-h+c</code> hash of the original path. Entries carry <code>uuid</code> and <code>parentUuid</code></td><td>Read-only; read head and tail for the list</td></tr>
+      <tr><td>New</td><td>Spawn without <code>--resume</code></td><td>New tab</td></tr>
+      <tr><td>Resume</td><td><code>--resume &lt;id&gt;</code></td><td>Session list</td></tr>
+      <tr><td>Continue last</td><td><code>--continue</code></td><td>Command palette</td></tr>
+      <tr><td>Fork</td><td><code>--resume &lt;id&gt; --fork-session</code></td><td>"Fork from here"</td></tr>
+      <tr><td>Rewind conversation</td><td>Respawn with <code>--resume-session-at &lt;uuid&gt;</code></td><td>"Rewind to here"</td></tr>
+      <tr><td>Rewind code</td><td><code>rewind_files</code> (dry run first); needs file checkpointing</td><td>"Restore code" checkbox</td></tr>
+      <tr><td>Archive</td><td>Host index (2.1.311). <span class="lvl later">0.3.325+</span> SDK exports <code>archiveSession</code> / <code>unarchiveSession</code></td><td>Context menu</td></tr>
+      <tr><td>Subagent transcripts</td><td><code>&lt;sessionId&gt;/subagents/[&lt;agentRelPath…&gt;/]agent-&lt;agentId&gt;.jsonl</code> beside the session file</td><td>Agent map detail view</td></tr>
+      <tr><td>Title</td><td><code>generate_session_title</code>, <code>rename_session</code></td><td>Inline edit</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout">Edit-and-resend of an earlier message is a rewind to just before it, followed by a new user message. Disable rewind while a turn runs, and focus an existing tab instead of opening a second process on the same session.</div>
+</section>
+
+<section id="agentmap">
+  <h2><span class="n">11</span>Agent map</h2>
+  <p class="point">The agent map is a live tree of the main agent and every subagent. No API returns it: one reducer, keyed by <code>task_id</code>, builds it from messages the CLI already streams, and the panel only reads that state. Same handlers and record in 2.1.311 and 2.1.325, all <span class="lvl observed">observed</span>.</p>
+  <div class="frame diagram"><pre class="mermaid">
+flowchart LR
+  S1["system/task_started"] --> R
+  S2["system/task_progress"] --> R
+  S3["system/task_updated, task_notification"] --> R
+  S4["system/background_tasks_changed"] --> R
+  S5["assistant tool_use Agent or Task"] --> R
+  S6["can_use_tool with agent_id"] --> R
+  R["Agent records keyed by task_id"] --> P["Agent map panel: tree by parentToolUseId"]
+  P -->|"stop"| A1["stop_task control request"]
+  P -->|"output"| A2["get_task_output"]
+  P -->|"open"| A3["subagents/agent-id.jsonl"]
+  </pre></div>
+
+  <h3>Turn it on in initialize</h3>
+  <div class="frame"><table>
+    <thead><tr><th>Option</th><th>2.1.311 reference</th><th>Effect</th></tr></thead>
+    <tbody>
+      <tr><td><code>perTaskStopAffordance</code></td><td><code>true</code></td><td>Declares a per-task stop control wired to <code>stop_task</code></td></tr>
+      <tr><td><code>forwardNestedSubagentToolCalls</code></td><td><code>true</code></td><td>Internal: forwards tool calls of nested subagents, so deeper levels appear</td></tr>
+      <tr><td><code>agentProgressSummaries</code></td><td>off</td><td>When on, periodic AI progress summaries. Off: <code>task_progress.summary</code> may be missing, so fall back to <code>description</code> and recent tools</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Events to updates</h3>
+  <div class="frame"><table>
+    <thead><tr><th>Input</th><th>Effect on the map</th></tr></thead>
+    <tbody>
+      <tr><td><code>assistant</code> <code>tool_use</code> <code>Agent</code>/<code>Task</code></td><td>Provisional record keyed <code>call:&lt;tool_use_id&gt;</code> if no task exists yet; <code>model</code> from <code>input.model</code>, parent from the message's <code>parent_tool_use_id</code></td></tr>
+      <tr><td><code>task_started</code> (<code>task_type: "local_agent"</code>)</td><td>Create the record, or rename the provisional one to the real <code>task_id</code>. Other task types go to the background-task list. Every start also lands in a foreground-call list with <code>skip_transcript</code></td></tr>
+      <tr><td><code>task_progress</code></td><td>Usage, summary, last 3 tool names. Revives a record that was stopped only because the process exited</td></tr>
+      <tr><td><code>task_updated</code>, <code>task_notification</code></td><td>Status (<code>completed</code> → finished, <code>failed</code> → failed, <code>killed</code>/<code>stopped</code> → stopped), error, end time, result, <code>output_file</code>, foreground ↔ background</td></tr>
+      <tr><td><code>background_tasks_changed</code></td><td>Reconcile the background list; drop backgrounded agents no longer listed</td></tr>
+      <tr><td><code>can_use_tool</code> with <code>agent_id</code></td><td>Show that agent as "Waiting for your permission"</td></tr>
+      <tr><td>Any message with <code>parent_tool_use_id</code></td><td>Belongs to that subagent: nest it in the agent's detail view, not the main transcript</td></tr>
+      <tr><td>Process exit / new <code>session_id</code></td><td>Working records become stopped with <code>processEnded</code> / clear the map</td></tr>
+    </tbody>
+  </table></div>
+  <p class="caption">Stored statuses are <code>working</code>, <code>finished</code>, <code>failed</code>, <code>stopped</code>; <code>waiting</code> is derived for display only. Later model and result facts win by message timestamp (<code>servedModelAt</code>, <code>resultAt</code>).</p>
+
+  <h3>Panel and actions</h3>
+  <ul>
+    <li><strong>Tree:</strong> the main agent is the root; each record hangs under the agent whose tool call id is its <code>parentToolUseId</code>. One status dot per node; the panel opens from a composer button.</li>
+    <li><strong>Detail view:</strong> description, prompt, model, usage, recent tools and result. Result text: last live text (skipped once <code>textRemoved</code>), then stored result, then the spawning call's <code>tool_result</code>, then summary.</li>
+    <li><strong>Stop:</strong> <code>stop_task</code>, then mark the agent stopped if it is still working. <strong>Background output:</strong> <code>get_task_output</code> → <code>output</code>, <code>totalBytes</code>, <code>truncated</code>.</li>
+    <li><strong>Full transcript:</strong> <code>&lt;sessionId&gt;/subagents/[&lt;agentRelPath…&gt;/]agent-&lt;agentId&gt;.jsonl</code> with a <code>.meta.json</code> beside it, read tolerantly.</li>
+  </ul>
+  <div class="callout">On resume, rebuild from the JSONL: scan every <code>Agent</code>/<code>Task</code> call and its <code>tool_result</code> (none = stopped, <code>is_error</code> = failed, else finished), then merge result notices and subagent model names. Before trimming old messages from memory, fold their facts into the map and set <code>textRemoved</code>.</div>
+</section>
+
+<section id="working">
+  <h2><span class="n">12</span>Working indicator and thinking</h2>
+  <p class="point">No spinner text crosses the protocol: no verb, tip or "Cooked for 12s" line. The panel draws the working indicator itself from a few raw signals. Thinking arrives as stream events plus a running token estimate, and the CLI also reports each block's duration. Everything here is the same in 2.1.311 and 2.1.326 unless tagged.</p>
+
+  <h3>What the CLI sends during a thinking turn</h3>
+  <div class="frame diagram"><pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant C as claude CLI
+  participant H as Plugin host
+  participant W as Webview
+  C-->>H: system/status requesting
+  H-->>W: spinner on, random verb
+  C-->>H: stream_event message_start
+  C-->>H: content_block_start type thinking
+  H-->>W: open thinking block, header Thinking...
+  loop each thinking delta
+    C-->>H: system/thinking_tokens estimated_tokens
+    C-->>H: content_block_delta thinking_delta
+    H-->>W: append text, header count 1.2k tokens
+  end
+  C-->>H: content_block_delta signature_delta
+  C-->>H: assistant thinking block with thinking_duration_ms
+  C-->>H: content_block_stop
+  H-->>W: header Thought for Ns, collapse
+  C-->>H: text and tool blocks, more thinking blocks between tool calls
+  C-->>H: result with usage thinking_tokens
+  H-->>W: spinner off
+  </pre></div>
+  <p class="caption">Recorded from 2.1.311 against the mock API (<code>verification/runs/v2.1.311/mock/thinking/</code>). One <code>system/thinking_tokens</code> frame precedes each <code>thinking_delta</code>, unthrottled. The <code>assistant</code> frame carrying the finished block arrives <em>before</em> <code>content_block_stop</code>.</p>
+
+  <h3>Working indicator</h3>
+  <p>The official panel and the terminal draw very different indicators from the same signals. For parity with the panel, build the simple one. The terminal-style extras can come later as an option.</p>
+  <div class="frame"><table>
+    <thead><tr><th></th><th>Official panel (extension)</th><th>Terminal (TUI)</th></tr></thead>
+    <tbody>
+      <tr><td>Shows</td><td>Animated glyph + <code>Verb...</code>. No timer, no token count, no tips, no completion line; Send turns into Stop</td><td>Glyph + verb + elapsed time, token estimate (↓ streaming, ↑ requesting), thinking time, effort; tips line; "✻ Cooked for 12s" at the end</td></tr>
+      <tr><td>Verb list</td><td>82 verbs, hard-coded in the webview</td><td>187 verbs in the CLI; 8 past-tense verbs for the completion line</td></tr>
+      <tr><td>Rotation</td><td>Random pick when the indicator appears, swapped after 2 s, then 3 s, then every 5 s; repeats allowed</td><td>One random pick per turn, kept for the whole turn</td></tr>
+      <tr><td>User setting</td><td><code>claudeCode.spinnerVerbs</code> (editor setting); the CLI's own <code>spinnerVerbs</code> is ignored</td><td><code>spinnerVerbs</code>, <code>spinnerTipsEnabled</code>, <code>spinnerTipsOverride</code>, <code>showTurnDuration</code> in Claude settings</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="frame"><table>
+    <thead><tr><th>Indicator state</th><th>Driven by</th><th>Label</th></tr></thead>
+    <tbody>
+      <tr><td>Busy</td><td>On user send (optimistic) and on <code>system/init</code>; off on <code>result</code> or process exit</td><td>Random verb + <code>...</code></td></tr>
+      <tr><td>Hidden while asking</td><td>A pending <code>can_use_tool</code> or AskUserQuestion card; shown again afterwards with a new verb</td><td>none</td></tr>
+      <tr><td>Compacting</td><td><code>system/status</code> <code>status: "compacting"</code> until a status without it</td><td>Compacting</td></tr>
+      <tr><td>Hooks</td><td>Hook counters on <code>system/status</code>; UserPromptSubmit shown only after 1 s, then for at least 1 s</td><td>Running start-up hooks / Running UserPromptSubmit hooks</td></tr>
+      <tr><td>Unchanged by</td><td><code>status: "requesting"</code>, streaming, thinking, tool runs, <code>tool_progress</code>, <code>system/api_retry</code>, queued messages</td><td>keeps the verb</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Glyph:</strong> frames <code>· ✢ * ✶ ✻ ✽ ✽ ✻ ✶ * ✢ ·</code> every 120 ms, coloured by permission mode (default orange, <code>acceptEdits</code> foreground, <code>plan</code> plan colour, bypass and auto error colour). Optional 40 ms left-to-right "decode" effect on each word change.</li>
+    <li><strong>Verbs:</strong> ship your own list (the reference's are product copy). Setting shape <code>{mode: "append" | "replace", verbs: string[]}</code>: <code>replace</code> uses only the user's verbs, <code>append</code> adds them after the defaults, and an invalid value or empty list means defaults. Re-read it when it changes. Honouring the user's CLI <code>spinnerVerbs</code> from <code>get_settings</code> → <code>effective</code> goes beyond parity but costs little.</li>
+    <li><strong>Reduced motion:</strong> static <code>✻</code> and no text effect when the OS asks, the editor's reduce-motion flag is on, or <code>get_settings</code> → <code>effective.prefersReducedMotion</code> is true.</li>
+    <li><strong>Accessibility:</strong> glyph and visible text <code>aria-hidden</code>; a visually hidden label ("Claude is working"); a polite live region announcing "Claude is working.", "Ready for your input.", "Compacting conversation.", "Message queued." and "Claude is waiting for your decision." Nothing announced on first load.</li>
+    <li><strong>Optional terminal-style extras</strong> (not in the panel): elapsed time from the send; output-token estimate as characters ÷ 4 plus <code>thinking_tokens</code>; a retry row from <code>system/api_retry</code> (attempt, max, delay); a completion line "&lt;past-tense verb&gt; for &lt;duration&gt;" from <code>result.duration_ms</code>, its verb chosen by a stable hash of the turn id, hidden when <code>showTurnDuration</code> is false.</li>
+  </ul>
+
+  <h3>Thinking blocks</h3>
+  <div class="frame"><table>
+    <thead><tr><th>Block state</th><th>When</th><th>Header</th><th>Body</th></tr></thead>
+    <tbody>
+      <tr><td>Streaming</td><td>After <code>content_block_start</code> <code>thinking</code>, before the block finishes</td><td><code>Thinking...</code> · <code>1.2k tokens</code></td><td>Collapsed by default; when open, live markdown including the unfinished paragraph</td></tr>
+      <tr><td>Done</td><td><code>assistant</code> frame with the block, or <code>content_block_stop</code></td><td><code>Thought for Ns</code></td><td>Markdown, collapsible</td></tr>
+      <tr><td>Untimed</td><td>Loaded from history or resume, no partial messages (remote), or a gap over 30 s between deltas</td><td><code>Thinking</code></td><td>Markdown, collapsible</td></tr>
+      <tr><td>Empty or redacted</td><td>Empty <code>thinking</code> (omitted display) or <code>redacted_thinking</code></td><td>Same labels, no chevron</td><td>none. The reference shows "Unsupported content type" for redacted; render this row instead</td></tr>
+      <tr><td>Summary</td><td>Block index listed in <code>narration_block_indexes</code></td><td>none</td><td>Inline markdown with " · summarized"</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Duration:</strong> use <code>thinking_duration_ms</code> from the <code>assistant</code> frame. Fallback (what the reference does): time from <code>content_block_start</code> to <code>content_block_stop</code>, or to the last delta if the final frame comes first; drop the timing after a 30 s gap. Show <code>round(ms / 1000)</code>.</li>
+    <li><strong>Token count:</strong> <code>system/thinking_tokens.estimated_tokens</code> is an estimate (characters ÷ 4) for the block being streamed; <code>estimated_tokens_delta</code> is the increment. Show it only in the streaming block's header, never next to the spinner, and reset it at each <code>content_block_start</code>. The exact figure arrives at the end in <code>result</code> usage (<code>thinking_tokens</code>, <code>modelUsage.*.thinkingTokens</code>).</li>
+    <li><strong>Expansion:</strong> one shared open/closed state for every thinking block in the view, toggled by clicking any header or Ctrl+O; not persisted.</li>
+    <li><strong>Interleaving:</strong> expect several thinking blocks per turn, between tool calls, each with its own frame and duration.</li>
+  </ul>
+
+  <h3>Thinking and effort controls</h3>
+  <div class="frame"><table>
+    <thead><tr><th>Control</th><th>Shown when</th><th>At launch</th><th>Mid-session</th></tr></thead>
+    <tbody>
+      <tr><td>Thinking on / off (reference levels <code>off</code>, <code>default_on</code>; default on, stored per machine)</td><td>The selected model's <code>supportsThinkingOff</code> is not <code>false</code>. Every model in the 2.1.311 list reports <code>false</code>, so the switch is hidden today</td><td>On: <code>--max-thinking-tokens 31999</code>. Off: <code>--thinking=disabled</code></td><td><code>set_max_thinking_tokens</code> <code>{max_thinking_tokens: 31999 | 0}</code>; no restart</td></tr>
+      <tr><td>Effort (Low, Medium, High, Extra high, Max; Auto when unset)</td><td>The model's <code>supportsEffort</code>; levels from <code>supportedEffortLevels</code></td><td>The reference passes nothing; <code>--effort &lt;level&gt;</code> also works</td><td><code>update_settings</code> <code>{effortLevel}</code> to persist, then <code>apply_flag_settings</code> <code>{effortLevel}</code>; read back <code>get_settings</code> → <code>applied.effort</code></td></tr>
+      <tr><td>Thinking text display</td><td>Not a user control in the reference</td><td><code>--thinking-display summarized</code> only when the user's Claude setting <code>showThinkingSummaries</code> is true; otherwise the CLI picks its <code>updates</code> display</td><td><code>set_max_thinking_tokens</code> <code>{thinking_display}</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout">On adaptive-thinking models (every model in the 2.1.311 list) the CLI sends <code>{type: "adaptive"}</code> to the API: the 31999 budget is ignored and "disabled" becomes adaptive. Effort is the control that changes how hard the model thinks. Flag precedence: <code>--thinking</code> over env <code>MAX_THINKING_TOKENS</code> over <code>--max-thinking-tokens</code> over the default (on unless <code>alwaysThinkingEnabled: false</code>).</div>
+
+  <h3>Ultrathink</h3>
+  <ul>
+    <li><strong>2.1.311:</strong> typing "ultrathink" only adds a "think harder" reminder to the prompt. No highlight in the reference panel.</li>
+    <li><span class="lvl later">2.1.325+</span> <code>system/init</code> carries <code>ultrathink_available</code> and <code>ultrathink_typed_raises</code>, and a host may mark a user message <code>ultrathink_typed: true</code> to raise effort to <code>xhigh</code> for that turn. The CLI grants this only to Anthropic's own clients, so a third-party host sees both flags as false: treat absent as false and send the word unchanged.</li>
+    <li><strong>Highlight</strong> (reference 2.1.325+): while <code>ultrathinkAvailable</code> is true, paint the whole word, case-insensitive, with an animated rainbow gradient; skip it inside quotes and paths; clear it on <code>system/per_turn_effort_changed</code> or a model switch; static under reduced motion.</li>
+  </ul>
+  <p class="caption">Evidence, with offsets into the 2.1.311 and 2.1.326 bundles: <code>research/ui/spinner-extension.md</code>, <code>research/ui/spinner-cli.md</code>, <code>research/ui/thinking-extension.md</code>, <code>research/ui/thinking-protocol.md</code>.</p>
+</section>
+
+<section id="editor">
+  <h2><span class="n">13</span>Editor integration</h2>
+  <p class="point">Context travels on the user message. The chat gets diffs from the approval card plus host hooks, and its only editor tool is <code>getDiagnostics</code>. The 12-tool server with <code>openDiff</code> is a separate WebSocket surface for a terminal <code>claude</code>.</p>
+  <div class="frame"><table>
+    <thead><tr><th>Server</th><th>Transport</th><th>Tools</th><th>Used by</th></tr></thead>
+    <tbody>
+      <tr><td><code>claude-vscode</code> (in-process SDK server)</td><td><code>mcp_message</code> over stdio</td><td><code>getDiagnostics</code> only → <code>mcp__claude-vscode__getDiagnostics</code></td><td>The chat panel's CLI process</td></tr>
+      <tr><td><code>claude-vscode-extension</code></td><td>in-process</td><td>Debugger / Jupyter helpers</td><td>Added only while a debug session or Jupyter is active</td></tr>
+      <tr><td>Terminal IDE server (<code>Claude Code VSCode MCP</code>)</td><td>WebSocket on <code>127.0.0.1</code></td><td>12 tools, below</td><td><code>claude</code> in the integrated terminal (path C)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="frame"><table>
+    <thead><tr><th>Terminal IDE server tool</th><th>Input</th><th>Returns</th></tr></thead>
+    <tbody>
+      <tr><td><code>openDiff</code></td><td><code>old_file_path</code>, <code>new_file_path</code>, <code>new_file_contents</code>, <code>tab_name</code></td><td><code>FILE_SAVED</code> + final text, or <code>DIFF_REJECTED</code> + tab name; closing the tab = rejected; blocks until the user decides</td></tr>
+      <tr><td><code>getDiagnostics</code></td><td>optional <code>uri</code></td><td>Errors and warnings per file</td></tr>
+      <tr><td><code>getCurrentSelection</code>, <code>getLatestSelection</code></td><td>none</td><td>File, range, text</td></tr>
+      <tr><td><code>getOpenEditors</code>, <code>getWorkspaceFolders</code></td><td>none</td><td>Tabs with dirty state; roots</td></tr>
+      <tr><td><code>openFile</code></td><td><code>filePath</code>, <code>preview</code>, <code>startText</code>, <code>endText</code>, <code>selectToEndOfLine</code>, <code>makeFrontmost</code></td><td>Reveal</td></tr>
+      <tr><td><code>checkDocumentDirty</code>, <code>saveDocument</code></td><td><code>filePath</code></td><td>Dirty flag; save</td></tr>
+      <tr><td><code>close_tab</code>, <code>closeAllDiffTabs</code></td><td><code>tab_name</code> / none</td><td><code>TAB_CLOSED</code> / <code>CLOSED_&lt;n&gt;_DIFF_TABS</code></td></tr>
+      <tr><td><code>executeCode</code></td><td><code>code</code></td><td>Jupyter kernel output</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Attachments:</strong> selection (toggle chip), active file path, <code>@</code> mentions, pasted images as <code>image</code> blocks.</li>
+    <li><strong>Host hooks</strong> (as the reference does): <code>PreToolUse</code> on <code>Edit|Write|MultiEdit</code> captures a baseline for the diff; <code>PreToolUse</code> on <code>Edit|Write|Read</code> saves dirty buffers; <code>PostToolUse</code> on <code>Edit|Write|MultiEdit</code> collects new diagnostics.</li>
+    <li><strong>Lockfile:</strong> <code>$CLAUDE_CONFIG_DIR/ide/&lt;port&gt;.lock</code> (default <code>~/.claude/ide/</code>), directory <code>0700</code>, file <code>0600</code>, JSON <code>{pid, workspaceFolders, ideName, transport: "ws", runningInWindows, authToken}</code>. Rewritten when folders change, deleted on dispose.</li>
+    <li><strong>Port and auth:</strong> random port 10000–65535 (up to 50 tries) on <code>127.0.0.1</code>; each upgrade must carry <code>x-claude-code-ide-authorization: &lt;authToken&gt;</code> (a random UUID), else close 1008. A new client replaces the old one. Terminals find it through <code>CLAUDE_CODE_SSE_PORT</code>.</li>
+    <li><strong>Notifications to the terminal client:</strong> <code>diagnostics_changed</code>, <code>selection_changed</code>, <code>at_mentioned</code>, and <code>log_event</code> when telemetry is on.</li>
+  </ul>
+</section>
+
+<section id="features">
+  <h2><span class="n">14</span>Feature map</h2>
+  <p class="point">Every panel feature traced to the protocol piece that powers it. P0 ships first; P1 reaches parity with the official panel.</p>
+  <div class="frame"><table>
+    <thead><tr><th>Feature</th><th>Powered by</th><th>Priority</th></tr></thead>
+    <tbody>
+      <tr><td>Streaming markdown with code actions</td><td><code>stream_event</code> → <code>assistant</code></td><td>P0</td></tr>
+      <tr><td>Working indicator (glyph + rotating verb; section 12)</td><td>User send, <code>system/init</code>, <code>system/status</code>, <code>result</code></td><td>P0</td></tr>
+      <tr><td>Thinking blocks with live token count and "Thought for Ns" (section 12)</td><td><code>thinking_delta</code>, <code>system/thinking_tokens</code>, <code>thinking</code> + <code>thinking_duration_ms</code>, <code>redacted_thinking</code></td><td>P0</td></tr>
+      <tr><td>Effort picker; thinking switch where the model allows it off</td><td><code>models[].supportsEffort</code> / <code>supportedEffortLevels</code> / <code>supportsThinkingOff</code>, <code>apply_flag_settings</code>, <code>set_max_thinking_tokens</code></td><td>P1</td></tr>
+      <tr><td>Tool cards (Bash, Read, Edit first)</td><td><code>tool_use</code>, <code>tool_result</code>, <code>tool_progress</code></td><td>P0</td></tr>
+      <tr><td>Approval cards</td><td><code>can_use_tool</code></td><td>P0</td></tr>
+      <tr><td>Stop</td><td><code>interrupt</code></td><td>P0</td></tr>
+      <tr><td>Slash menu, <code>@</code> mentions, attachment chips</td><td><code>initialize.commands</code>, host file search</td><td>P0</td></tr>
+      <tr><td>Mode pill, model picker</td><td><code>set_permission_mode</code>, <code>initialize.models</code>; model via user settings (reference) or <code>set_model</code></td><td>P0</td></tr>
+      <tr><td>Error rows, usage banner</td><td><code>result.is_error</code>, <code>api_error_status</code>, <code>rate_limit_event</code>; <code>api_error_type</code> when present (2.1.325+)</td><td>P0</td></tr>
+      <tr><td>Session list, resume, restart</td><td>JSONL files, <code>--resume</code></td><td>P0</td></tr>
+      <tr><td>Native diffs</td><td><code>can_use_tool</code> Edit/Write input, <code>PreToolUse</code> baseline and <code>PostToolUse</code> diagnostics hooks</td><td>P1</td></tr>
+      <tr><td>Subagent and task cards, agent map</td><td><code>parent_tool_use_id</code>, <code>task_*</code>, <code>background_tasks_changed</code>, <code>stop_task</code>; stored statuses <code>working</code>/<code>finished</code>/<code>failed</code>/<code>stopped</code> (wire <code>killed</code> → <code>stopped</code>)</td><td>P1</td></tr>
+      <tr><td>Terminal attach</td><td>WebSocket IDE server, lockfile, <code>CLAUDE_CODE_SSE_PORT</code></td><td>P2</td></tr>
+      <tr><td>Todo panel, plan card, questions</td><td><code>TodoWrite</code>, <code>ExitPlanMode</code>, <code>AskUserQuestion</code></td><td>P1</td></tr>
+      <tr><td>Context meter</td><td><code>modelUsage.contextWindow</code>, <code>get_context_usage</code></td><td>P1</td></tr>
+      <tr><td>Rewind and fork</td><td><code>rewind_files</code>, <code>--resume-session-at</code>, <code>--fork-session</code></td><td>P1</td></tr>
+      <tr><td>MCP panel</td><td><code>mcp_status</code>, <code>mcp_toggle</code>, <code>mcp_authenticate</code></td><td>P1</td></tr>
+      <tr><td>Queued messages</td><td>User message mid-turn; <code>interrupt</code> with <code>cancel_queued</code></td><td>P1</td></tr>
+      <tr><td>Prompt suggestions</td><td><code>initialize.promptSuggestions: true</code> → <code>prompt_suggestion</code> (off in the 2.1.311 reference, on in 2.1.325)</td><td>P2</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="errors">
+  <h2><span class="n">15</span>Errors and recovery</h2>
+  <p class="point">Check <code>is_error</code>, never <code>subtype</code> alone: API failures arrive as <code>result</code> with <code>subtype: "success"</code> and <code>is_error: true</code>.</p>
+  <div class="frame"><table>
+    <thead><tr><th>Failure</th><th>Signal</th><th>UI</th></tr></thead>
+    <tbody>
+      <tr><td>API error 429 / 529 / 500 / 400</td><td><code>is_error: true</code>, <code>api_error_status</code>, <code>terminal_reason</code>. <span class="lvl later">2.1.325+</span> adds <code>api_error_type</code> (<code>rate_limit_error</code>, <code>overloaded_error</code>, <code>api_error</code>, <code>invalid_request_error</code>)</td><td>Error row with Retry; copy from the HTTP status, or from <code>api_error_type</code> when present</td></tr>
+      <tr><td>Interrupted</td><td><code>result</code> <code>error_during_execution</code></td><td>"Stopped" marker</td></tr>
+      <tr><td>Max turns or budget</td><td><code>error_max_turns</code>, <code>error_max_budget_usd</code></td><td>Notice + Continue</td></tr>
+      <tr><td>Not logged in / login expiring</td><td><code>auth_status</code>, empty <code>account</code>; <span class="lvl later">2.1.325+</span> <code>credential_expires_at</code></td><td>"Log in" opens <code>claude</code> in a terminal</td></tr>
+      <tr><td>Initialize timeout</td><td>No response within the host's 30 s timer</td><td>Stderr tail + Restart (no automatic retry in 2.1.311)</td></tr>
+      <tr><td>Startup failure</td><td>2.1.311: the process exits; the SDK reports <code>Claude Code process exited with code N. stderr: …</code>. <span class="lvl later">2.1.325+</span> with <code>CLAUDE_CODE_STARTUP_FAILURE_RESULTS=1</code>: a failure <code>result</code> with a reason (<code>config_file_invalid</code>, <code>initialize_not_first</code>, …) and <code>invalid_config_file</code></td><td>Setup card with the stderr tail; link to the broken file when named</td></tr>
+      <tr><td>Process exit mid-turn</td><td>Child <code>exit</code></td><td>Keep transcript; Restart = respawn with <code>--resume</code></td></tr>
+      <tr><td>Bad or unknown line</td><td>JSON parse error, unknown type</td><td>Log once per type; never kill the session</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="drift">
+  <h2><span class="n">16</span>Version drift</h2>
+  <p class="point">The protocol changes every release, often without a changelog line. A nightly job diffs each new CLI against the shipped one before you upgrade.</p>
+  <ul>
+    <li><strong>Free signals:</strong> the SDK's <code>sdk.d.ts</code> (SDK 0.3.N ships with CLI 2.1.N), the settings schema, <code>--help</code> and binary strings, a control-only <code>initialize</code> probe, and 38 scenarios (36 before 2.1.353) against a local fake Messages API.</li>
+    <li><strong>Triage:</strong> join the diff with a generated list of what the plugin consumes; classify Breaking, Renders badly, Adoption, Ignorable, Unclassified.</li>
+    <li><strong>Baseline:</strong> recommended and minimum CLI 2.1.311 with SDK 0.3.311. 2.1.325, 2.1.326 and 2.1.332 are tested and Ready; 2.1.353 is Ready with required host changes.</li>
+    <li><strong>2.1.311 → 2.1.325, CLI and SDK surface:</strong> no breaking changes, all additive. Adopt <code>api_error_type</code>, <code>credential_expires_at</code>, <code>invalid_config_file</code> and session archive. Render <code>system/session_writes_lost</code> and the new startup failure reasons. Tolerate the new <code>control_closed</code> type. Hook <code>onFailure</code> + <code>hook_on_failure_supported</code> (0.3.317), the 660 s prompt hold, implicit <code>--await-initialize</code> on resume (0.3.321), and typed <code>error_code</code> on error replies (0.3.325).</li>
+    <li><strong>2.1.311 → 2.1.325, official extension:</strong> same 55 outgoing control subtypes. Added: <code>promptSuggestions: true</code>; per-folder trust (<code>settingSources</code> by trust, <code>workspaceTrust</code> attestation, <code>--ignore-persisted-trust</code>, <code>--safe-mode</code>); <code>CLAUDE_CODE_STARTUP_FAILURE_RESULTS=1</code> and one respawn on initialize timeout; dialog kind <code>send_to_project_remote_control_offer</code>; handling of <code>session_writes_lost</code>, <code>plugin_install</code>, <code>notification</code>, <code>dev_intent</code>; voice and cloud sessions; <code>reload_plugins.refuse_if_busy</code>. Dropped: the <code>createWorktree</code> command.</li>
+    <li><strong>2.1.325 → 2.1.326:</strong> all 36 scenarios and the probe pass; every change to what the plugin consumes is additive.
+      <ul>
+        <li><strong>Act before an SDK upgrade:</strong> SDK 0.3.326 deprecates putting <code>mcpServers</code> on the command line and will later default <code>mcpServersDelivery</code> to <code>'initialize'</code>, which a CLI older than the bundled one cannot read. While pinned below 2.1.326, set <code>mcpServersDelivery: 'argv'</code> explicitly.</li>
+        <li><strong>Adopt from 2.1.326:</strong> <code>initialize.mcpServers</code> + <code>mcp_servers_applied</code> (keeps MCP <code>env</code> and <code>headers</code> off the command line); <code>handback_report</code> / <code>summary_is_report</code> on <code>task_notification</code> for the agent map; full <code>modelUsage</code> (including <code>thinkingTokens</code>) on interrupted turns; <code>message_uuid</code> on <code>cancel_async_message</code>.</li>
+        <li><strong>Tolerate:</strong> string JSON-RPC ids on <code>mcp_message</code> (echo them unchanged); the <code>ProposeGoal</code> → <code>SetGoal</code> tool rename; <code>tool_result</code> without <code>tool_result_meta</code> on a rejected subagent call; new <code>system/informational</code> tags.</li>
+        <li><strong>Official extension:</strong> only a new <code>claudeCode.promptSuggestions</code> setting (default on). Control subtypes, flags, environment, trust handling and dialog kinds are unchanged.</li>
+      </ul>
+    </li>
+    <li><strong>2.1.326 → 2.1.332:</strong> 36 scenarios and the probe match 2.1.326; every shape change is additive (<code>sandbox_enabled</code>, <code>served_by_anthropic</code>, <code>begun_message_ids</code>) except the SDK MCP <code>id</code>, a number again. Details: <code>spec/differentials/claude-2.1.326-to-2.1.332.md</code>.
+      <ul>
+        <li><strong>Act:</strong> echo SDK MCP JSON-RPC ids exactly as received (a number again, not a string); mark relayed mid-turn text <code>isSynthetic: true</code>; decide on <code>CLAUDE_CODE_DISABLE_SHELL_HEAD_START</code> (shell start-up may run before approval).</li>
+        <li><strong>Adopt:</strong> show the mode returned by <code>set_permission_mode</code>; send <code>prompt_draft_activity</code> while typing and <code>set_prompt_suggestions_paused</code> while hidden (the official extension now does both); later, <code>--initialize-fields</code> to keep settings off the command line.</li>
+        <li><strong>Official extension:</strong> the terminal IDE server keeps only <code>openDiff</code>, <code>getDiagnostics</code>, <code>close_tab</code>, <code>closeAllDiffTabs</code> and <code>executeCode</code>; four new settings, including <code>claudeCode.contextUsageThreshold</code>.</li>
+      </ul>
+    </li>
+    <li><strong>2.1.331 → 2.1.353:</strong> nothing removed or renamed on the wire, but several behaviours changed. Exit codes match on all 38 scenarios. Details: <code>spec/differentials/claude-2.1.331-to-2.1.353.md</code>.
+      <ul>
+        <li><strong>Act, approvals:</strong> expect more Bash approval cards; accept <code>can_use_tool</code> while idle (<code>non_blocking</code>); show <code>auto_mode_unchecked</code> requests to a person without "Always allow"; draw the plan card only from <code>can_use_tool</code>.</li>
+        <li><strong>Act, sessions:</strong> a turn that finished its reply can carry <code>is_error: true</code> when an action was refused because auto mode could not check it; resuming another account's session stops the process; the context meter should use <code>autoWindowAhead</code> (about 400K) when present; add the new startup failure and terminal reasons.</li>
+        <li><strong>Act, environment and SDK:</strong> <code>CLAUDE_CONFIG_DIR</code> stops <code>~/.claude</code> instructions loading; <code>mcpServersDelivery</code> now defaults to <code>'initialize'</code>.</li>
+        <li><strong>Adopt:</strong> Edit, Remove and Send now on queued messages (the official extension now has them); <code>settingsDelivery: 'initialize'</code>; <code>tool_result_meta</code> details instead of matching error text.</li>
+        <li><strong>Analysis limit:</strong> from 2.1.339 the CLI binary holds no readable JavaScript, so binary diffs show only which names are present.</li>
+      </ul>
+    </li>
+    <li><strong>In the plugin:</strong> feature-detect from <code>initialize</code> instead of version checks; try an Observed subtype once and remember "Unsupported control request subtype"; log unknown message fingerprints.</li>
+  </ul>
+</section>
+
+</main>
+</div>
+
+<script>
+document.querySelectorAll("button.copy").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var el = document.getElementById(b.getAttribute("data-copy"));
+    var text = el ? el.textContent : "";
+    var done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500); };
+    try {
+      navigator.clipboard.writeText(text).then(done, function () { selectText(el); });
+    } catch (e) { selectText(el); }
+  });
+});
+function selectText(el) {
+  if (!el) return;
+  var r = document.createRange(); r.selectNodeContents(el);
+  var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+}
+</script>

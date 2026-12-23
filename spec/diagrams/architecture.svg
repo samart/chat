@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1190" viewBox="0 0 1520 1190" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
-  <!-- Source for architecture.png. Baseline: CLI 2.1.311 / SDK 0.3.311. Edit this file, then re-render the PNG at 1:1. -->
+  <!-- Source for architecture.png. Baseline: CLI 2.1.353 / SDK 0.3.353. Edit this file, then re-render the PNG at 1:1. -->
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#bdbab2"/>
@@ -60,7 +60,7 @@
   <rect class="box" x="762" y="414" width="310" height="150" rx="14"/>
   <text class="t" x="784" y="454">claude-vscode MCP</text>
   <text class="b" x="784" y="483">in-process SDK server</text>
-  <text class="b" x="784" y="512">getDiagnostics only</text>
+  <text class="b" x="784" y="512">getDiagnostics</text>
   <text class="b" x="784" y="541">(no openDiff in the chat)</text>
 
   <rect class="box" x="431" y="584" width="310" height="150" rx="14"/>
@@ -79,7 +79,7 @@
   <rect class="box" x="1132" y="346" width="316" height="186" rx="14"/>
   <text class="t" x="1154" y="386">Terminal IDE server</text>
   <text class="b" x="1154" y="415">WebSocket, 127.0.0.1</text>
-  <text class="b" x="1154" y="444">openDiff + 11 tools</text>
+  <text class="b" x="1154" y="444">openDiff + 4 tools</text>
   <text class="b" x="1154" y="473">lockfile ~/.claude/ide/</text>
   <text class="b" x="1154" y="502">not used by the chat</text>
 

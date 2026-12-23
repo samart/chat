@@ -193,6 +193,8 @@ Verdict:
 5. **README.** Update the "Versions tracked" table.
 6. **CLAUDE.md.** Update the tracked versions, or the baseline if the user moved it.
 
+Moving the baseline is more than a version number. First freeze the current spec and design in `spec/history/` and `design/history/` (`<name>-<old baseline>`, with a banner, their diagrams and fixed links). Then re-check every fact stated about "the reference" against the new extension and SDK, and write the evidence to `research/extension-2.1.N.md`. Keep version tags as "since" markers, and leave old adoption reports as written.
+
 ## 9. Validate before handing back
 
 - Every new or changed `.json` parses.

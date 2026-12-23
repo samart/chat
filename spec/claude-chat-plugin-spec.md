@@ -1,12 +1,12 @@
 # Claude Chat Plugin — Technical Specification
 
-Nov 15, 2026 · @Trevor Samaroo
+Dec 22, 2026 · @Trevor Samaroo
 
 ## Overview
 
 The plugin hosts a full Claude chat panel inside an editor by running the `claude` CLI as a child process and speaking its line-delimited JSON protocol ("stream-json") over stdin/stdout. Nothing in the plugin calls the Anthropic API directly: the CLI owns the model loop, tools, context, sessions and auth; the plugin owns the UI, approvals and editor integration.
 
-**Baseline: CLI 2.1.311 / Agent SDK 0.3.311.** The reference is the official Claude Code VS Code extension, `anthropic.claude-code` 2.1.311 (darwin-arm64 VSIX), which embeds `@anthropic-ai/claude-agent-sdk` 0.3.311; the SDK spawns the bundled native binary, whose checksum matches the SDK manifest. Field names below come from those bundles. The 2.1.325 extension and SDK 0.3.325 were read as a comparison: anything that exists only there is marked **2.1.325+** (or **0.3.3xx+** for SDK-side changes) and is something to adopt on upgrade, not baseline behaviour. Section 13 ends with the 2.1.311 → 2.1.325 adoption report. Evidence: `research/extension-2.1.311.md`, `research/parity/transport-0.3.311.md`, `research/parity/api-surface.md`.
+**Baseline: CLI 2.1.353 / Agent SDK 0.3.353.** The reference is the official Claude Code VS Code extension, `anthropic.claude-code` 2.1.353 (darwin-arm64 VSIX), which embeds `@anthropic-ai/claude-agent-sdk` 0.3.353; the SDK spawns the bundled native binary, whose checksum matches the SDK manifest. Field names below come from those bundles and from the recordings in `verification/runs/v2.1.353/`. Anything that appeared after 2.1.311 carries the version it appeared in, such as **2.1.325+** (or **0.3.3xx+** for SDK-side changes): it is part of the baseline, but an older CLI doesn't have it. Evidence: `research/extension-2.1.353.md`, `research/parity/transport-0.3.353.md` and the [2.1.331 → 2.1.353 differential](differentials/claude-2.1.331-to-2.1.353.md). Facts that have not changed since 2.1.311 rest on `research/extension-2.1.311.md`, `research/parity/transport-0.3.311.md` and `research/parity/api-surface.md`.
 
 **Goals**
 
@@ -24,16 +24,38 @@ The plugin hosts a full Claude chat panel inside an editor by running the `claud
 
 - The host plugin locates, versions and launches the `claude` binary itself (no bundled copy required).
 - The user has already logged in with `claude` (or has `ANTHROPIC_API_KEY` set). The plugin surfaces login state but does not own credentials.
-- Recommended implementation path: use the Agent SDK (`query()`, pinned to 0.3.311 to match the CLI) with `pathToClaudeCodeExecutable` pointed at the managed binary. Sections 3–5 document the raw protocol so a non-TypeScript host can implement it directly (the Go client in `claude-cli-go/` does this, for CLI 2.1.353 by default and 2.1.311 as an option).
+- Recommended implementation path: use the Agent SDK (`query()`, pinned to 0.3.353 to match the CLI) with `pathToClaudeCodeExecutable` pointed at the managed binary. Sections 3–5 document the raw protocol so a non-TypeScript host can implement it directly (the Go client in `claude-cli-go/` does this, for CLI 2.1.353 by default and 2.1.311 as an option).
 
 **Stability levels used in this spec**
 
 | Label | Meaning |
 | --- | --- |
 | Stable | Exposed as a public SDK option or method; safe to depend on |
-| Observed | Present in 2.1.311 and used by the reference extension, not documented; pin the CLI version |
-| 2.1.325+ | Not in the 2.1.311 baseline; appears in a later CLI/SDK. Feature-detect it, never assume it |
+| Observed | Present in 2.1.353 and used by the reference extension, not documented; pin the CLI version |
+| 2.1.N+ (e.g. 2.1.325+) | Added after 2.1.311, first seen in that version. In the baseline; detect it if you also support an older CLI |
 | Internal | Do not use; listed only so you can ignore it |
+
+### Baseline history
+
+| Baseline | In force | Edition |
+| --- | --- | --- |
+| 2.1.311 / SDK 0.3.311 | until 2026-12-22 | [history/claude-chat-plugin-spec-2.1.311.md](history/claude-chat-plugin-spec-2.1.311.md), frozen |
+| 2.1.353 / SDK 0.3.353 | since 2026-12-22 | this document |
+
+What the move changed in this spec, beyond items that were already tagged:
+
+| Area | At 2.1.311 | At 2.1.353 | Section |
+| --- | --- | --- | --- |
+| Plugin-provided MCP servers | `--mcp-config` | `mcpServers` in `initialize`, with `--await-initialize`; needs CLI 2.1.326 | 3, 5 |
+| When prompts may be sent | Once the `initialize` frame is written | After the response, whenever launch values travel in `initialize` | 3 |
+| Initialize timeout in the reference | No retry | One retry, with a longer limit | 3, 11 |
+| Startup failures | Process exits | `result` with a reason, once `CLAUDE_CODE_STARTUP_FAILURE_RESULTS=1` is set | 3, 11 |
+| Trust in the reference | None per folder; always loads all settings | Chats start only in trusted folders | 10 |
+| Terminal IDE server | 12 tools | 5 tools | 7 |
+| Approvals | Only during a turn | Also while idle; more Bash commands ask | 6 |
+| Context meter | Model window | `autoWindowAhead` when present | 5, 8 |
+
+The steps in between are in the adoption reports at the end of section 13 and in [differentials/](differentials/) and [stable-2.1.311-to-2.1.326.md](stable-2.1.311-to-2.1.326.md).
 
 ## Architecture
 
@@ -48,8 +70,8 @@ The webview renders and the host decides; only the protocol client writes to the
 | Approval broker | Pending `can_use_tool` requests and their cards | Protocol client, webview |
 | Session manager | Process per tab, resume/restart, session list from JSONL | Protocol client, file system |
 | Host hooks | `PreToolUse` baseline and autosave, `PostToolUse` diagnostics | Protocol client (`hook_callback`), editor APIs |
-| In-process MCP server (`claude-vscode`) | `getDiagnostics`, the only editor tool the chat's CLI sees | Protocol client (`mcp_message`), editor APIs |
-| Terminal IDE server (optional) | `openDiff` and 11 more tools over WebSocket for a `claude` in the terminal; lockfile | Editor APIs, terminal `claude` (not the chat's CLI) |
+| In-process MCP server (`claude-vscode`) | `getDiagnostics`, the one editor tool the reference always offers the chat's CLI | Protocol client (`mcp_message`), editor APIs |
+| Terminal IDE server (optional) | `openDiff` and 4 more tools over WebSocket for a `claude` in the terminal; lockfile | Editor APIs, terminal `claude` (not the chat's CLI) |
 
 ## CLI process lifecycle
 
@@ -86,15 +108,17 @@ Conditional flags, each mapped from a plugin option:
 | `--permission-mode <mode>` | mode picker | `default`, `acceptEdits`, `plan`, `bypassPermissions` |
 | `--thinking=adaptive` / `--thinking=disabled` / `--max-thinking-tokens N` | thinking toggle | Extended thinking |
 | `--effort <level>` | effort picker | Reasoning effort |
-| `--mcp-config <json>` / `--strict-mcp-config` | plugin-provided MCP servers | Adds servers (e.g. the IDE server, section 7). With SDK 0.3.326+, set `mcpServersDelivery: 'argv'` explicitly while the CLI is below 2.1.326 (section 13, 2.1.326 report); from SDK 0.3.333 `'initialize'` is the default. The 2.1.353 help says `--strict-mcp-config` keeps built-in MCP servers |
+| `--await-initialize` | plugin-provided MCP servers | The servers go in the `initialize` request (`mcpServers`), which keeps their `env` and `headers` off the command line. This is the SDK default from 0.3.333 (`mcpServersDelivery: 'initialize'`) and needs CLI 2.1.326+ |
+| `--mcp-config <json>` / `--strict-mcp-config` | CLI below 2.1.326, or `mcpServersDelivery: 'argv'` | Adds servers on the command line. With SDK 0.3.333+ and a CLI below 2.1.326, `'argv'` must be set explicitly. The 2.1.353 help says `--strict-mcp-config` keeps built-in MCP servers |
 | `--add-dir <path>` | multi-root workspace | Extra readable/writable roots |
-| `--setting-sources user,project,local` | workspace trust | Which settings files load. The 2.1.311 reference always passes all three; dropping `project,local` for untrusted folders is this plugin's own rule (section 10) |
+| `--setting-sources user,project,local` | workspace trust | Which settings files load. Pass all three for a trusted folder and `user` only otherwise (section 10). The reference does the same; in 2.1.311 it always passed all three |
 | `--allowedTools` / `--disallowedTools` / `--tools` | plugin policy | Tool allow/deny lists |
 | `--max-turns N` / `--max-budget-usd N` | optional guards | Hard limits |
+| `--allow-account-switch` (2.1.341+) | after the user confirms | Resume a session started with another account or an API key; without it the process stops (section 11) |
 
-The 2.1.311 reference passes exactly five Observed flags through `extraArgs`: `--debug`, `--debug-to-stderr`, `--enable-auth-status` (auth status events), `--no-chrome`, and `--replay-user-messages` (the CLI echoes each user message back with its `uuid`, needed for rewind and edit-and-resend). 2.1.325+ adds `--safe-mode` and trust-related launch flags such as `--ignore-persisted-trust`; do not pass them to 2.1.311.
+The reference always passes five Observed flags through `extraArgs`: `--debug`, `--debug-to-stderr`, `--enable-auth-status` (auth status events), `--no-chrome`, and `--replay-user-messages` (the CLI echoes each user message back with its `uuid`, needed for rewind and edit-and-resend). The same five were passed in 2.1.311. It adds `--safe-mode` for some untrusted launches (2.1.325+).
 
-SDK 0.3.311 adds nothing to argv on `--resume` / `--continue`. The implicit `--await-initialize` on resume is 0.3.321+.
+On `--resume` / `--continue` the SDK adds `--await-initialize` by itself only when it runs its bundled binary (0.3.321+). With `pathToClaudeCodeExecutable` set, as here, it adds it only when MCP servers or settings travel in `initialize`.
 
 ### Environment
 
@@ -107,20 +131,31 @@ SDK 0.3.311 adds nothing to argv on `--resume` / `--continue`. The implicit `--a
 | `CLAUDECODE`, `CLAUDE_CODE_CHILD_SESSION`, `TRACEPARENT`, `TRACESTATE` | delete | Prevent the child thinking it is nested inside another Claude session or trace |
 | `DISABLE_TELEMETRY` | `1` when the editor's telemetry is off, otherwise removed | Respect user telemetry choice |
 | user-defined | from setting `claude.environmentVariables`, applied after the defaults above so they can override them | Proxies, `ANTHROPIC_BASE_URL`, Bedrock/Vertex config |
-| set by the SDK | `CLAUDE_AGENT_SDK_VERSION=0.3.311`, `CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING=true`, `CLAUDE_CODE_SDK_READS_SESSION_STATE=1`; `NODE_OPTIONS` and `DEBUG` removed | A raw-protocol host should set the same |
+| `CLAUDE_CODE_STARTUP_FAILURE_RESULTS` | `1` | A `result` with a reason instead of a bare exit when startup fails (2.1.325+; the reference sets it) |
+| set by the SDK | `CLAUDE_AGENT_SDK_VERSION=0.3.353`, `CLAUDE_CODE_ENABLE_SDK_FILE_CHECKPOINTING=true`, `CLAUDE_CODE_SDK_READS_SESSION_STATE=1`, `BUN_ENABLE_CRASH_REPORTING=0` unless already set; `NODE_OPTIONS` and `DEBUG` removed | A raw-protocol host should set the same |
 
-`CLAUDE_CODE_STARTUP_FAILURE_RESULTS=1` (a `result` on startup failure) is set by the 2.1.325+ reference only; the 2.1.311 extension never assigns it.
+Two variables your users may set change behaviour in the baseline:
+
+- `CLAUDE_CONFIG_DIR`: when set, instructions in `~/.claude` no longer load (2.1.347+). Import them from the custom folder's `CLAUDE.md`.
+- `ANTHROPIC_AUTH_TOKEN`: no longer also sent as `x-api-key` to a custom `ANTHROPIC_BASE_URL` (2.1.353). Set `ANTHROPIC_API_KEY` if the proxy needs it.
+
+The reference also sets `CLAUDE_CODE_HOST_*` and `CLAUDE_CODE_DESKTOP_RESULT_FIRST` variables that describe its own UI. Don't copy them.
 
 ### Startup
 
 1. Spawn with `cwd` = workspace folder containing the active file (or the first root).
-2. Immediately send the `initialize` control request (section 5) and await its response with a host-side timeout. SDK 0.3.311 has no timer on this path and only waits for the initialize frame to be *written* before writing prompts, so the timeout is the host's job. If initialize fails, report the failure with the stderr tail; the 2.1.311 reference does not retry. (A single automatic respawn and the 660 s prompt hold are 2.1.325+ / 0.3.317+.)
+2. Immediately send the `initialize` control request (section 5) and await its response with a host-side timeout.
+   - **Hold prompts until the response** when MCP servers, settings, disallowed tools or extra directories travel in `initialize`. Hold every other control request too, except `get_binary_version`. The SDK does this with a 660 s guard, or with no guard when only MCP servers are sent. It holds prompts and interrupts the same way when a hook has `onFailure`.
+   - **Check the confirmation** and end the session if it is missing: `mcp_servers_applied` must be a boolean (`false` is only a warning), `settings_applied` must be `true`, and `hook_on_failure_supported` must be `true` if a hook has `onFailure`.
+   - **Without those**, the SDK only waits for the frame to be *written* before sending prompts, and `query()` has no timer, so the timeout is the host's job.
+   - **On a timeout**, show the stderr tail. The reference waits 60 s (longer while start-up hooks run), then tries once more with a 120 s limit. In 2.1.311 it did not retry.
 3. Cache the initialize response: slash commands, models, output styles, account. Enable UI features based on what it advertises, not on version numbers.
 4. The tab is ready; the first user message can be written. `system/init` arrives at the start of the first turn with session id, tools, MCP server status and model.
 
 ### Shutdown and recovery
 
-- Closing the tab: close stdin, wait up to 5 s, then SIGTERM, then SIGKILL.
+- Closing the tab: close stdin, wait up to 5 s, then SIGTERM, then SIGKILL. Keep stdin open while background work matters: from 2.1.333 the CLI ends background commands, monitors and wakeups once the host is gone.
+- Hooks that defer a tool call: if the `initialize` response has `resumes_deferred_tool: true`, keep stdin open until that turn's `result`.
 - Unexpected exit: mark the tab "disconnected", show the last 20 stderr lines, offer **Restart**, which respawns with `--resume <sessionId>` so no history is lost.
 - One process per session id. Never run two processes on the same session; the reference waits for the old process to release a session before resuming it.
 
@@ -167,7 +202,7 @@ User turn:
 | `tool_use_summary` | Collapsed summaries of tool runs | Card subtitle |
 | `rate_limit_event` | Usage-limit warnings | Banner with reset time |
 | `auth_status` | Login state (with `--enable-auth-status`) | Login prompt |
-| `prompt_suggestion` | After a turn, only if the host sent `promptSuggestions: true` in `initialize` | Suggested follow-up chips (a plugin choice: the 2.1.311 reference leaves it unset and never gets these) |
+| `prompt_suggestion` | After a turn, only if the host sent `promptSuggestions: true` in `initialize` | Suggested follow-up chips (the reference turns it on by default through a setting, 2.1.325+) |
 | `control_request` | CLI needs the host (approvals, MCP, hooks) | Section 5 |
 | `control_response` | Answer to a host request | Resolve pending promise by `request_id` |
 | `keep_alive` | Periodically | Ignore; resets liveness timer |
@@ -202,7 +237,7 @@ Turn result:
  "modelUsage":{"claude-opus-5-5":{"inputTokens":1200,"outputTokens":300,"contextWindow":200000}}}
 ```
 
-Check `is_error`, not `subtype`. API failures (429, 529, 500, 400) arrive as `subtype: "success"` with `is_error: true`, plus `terminal_reason` and `api_error_status` (observed in 2.1.278 and 2.1.311). `api_error_type`, `credential_expires_at` and `invalid_config_file` are 2.1.325+. An interrupt ends with `error_during_execution`. Other error subtypes: `error_max_turns`, `error_max_budget_usd`. 2.1.337+: a turn that finished its reply also gets `is_error: true`, and the process exits 1, when an action was refused because auto mode could not check it. If a `permission_denials[]` entry has `auto_mode_unchecked`, show the reply and say which actions were refused. In every case show the message and keep the session usable. `modelUsage[*].contextWindow` plus usage drives the context-fill meter.
+Check `is_error`, not `subtype`. API failures (429, 529, 500, 400) arrive as `subtype: "success"` with `is_error: true`, plus `terminal_reason` and `api_error_status` (recorded from 2.1.278 to 2.1.353). `api_error_type`, `credential_expires_at` and `invalid_config_file` are optional fields (2.1.325+). An interrupt ends with `error_during_execution`. Other error subtypes: `error_max_turns`, `error_max_budget_usd`. 2.1.337+: a turn that finished its reply also gets `is_error: true`, and the process exits 1, when an action was refused because auto mode could not check it. If a `permission_denials[]` entry has `auto_mode_unchecked`, show the reply and say which actions were refused. In every case show the message and keep the session usable. `modelUsage[*].contextWindow` plus usage drives the context-fill meter.
 
 ## Control protocol
 
@@ -222,7 +257,7 @@ Control messages are request/response pairs that run alongside the chat stream i
 Rules:
 
 - `request_id`: a random string the sender generates (the SDK uses 13 base-36 characters).
-- Every request gets exactly one response. An unknown subtype must be answered with `subtype: "error"` so the other side doesn't hang. SDK 0.3.311 replies `{"subtype":"error","request_id":…,"error":"Unsupported control request subtype: <x>"}` with no `error_code`; the typed `error_code: "unsupported_request"` is 0.3.325+. Read `error_code` when present, never require it.
+- Every request gets exactly one response. An unknown subtype must be answered with `subtype: "error"` so the other side doesn't hang. The SDK replies `{"subtype":"error","request_id":…,"error":"Unsupported control request subtype: <x>","error_code":"unsupported_request"}`. `error_code` is 0.3.325+: send it, read it when present, never require it.
 - A `control_cancel_request` from the CLI means "stop waiting": close the matching approval dialog and send no response.
 - Host-side timeout: 60 s for most requests, none for `can_use_tool` (a person is deciding).
 
@@ -230,35 +265,35 @@ Rules:
 
 | Subtype | Payload | Response | Level | UI feature |
 | --- | --- | --- | --- | --- |
-| `initialize` | `hooks`, `sdkMcpServers`, `systemPrompt` / `appendSystemPrompt`, `agents`, `jsonSchema`; Observed: `promptSuggestions`, `supportedDialogKinds`, `perTaskStopAffordance`, `forwardNestedSubagentToolCalls` (`workspaceTrust` exists in the SDK but the 2.1.311 reference never sets it) | `commands`, `models`, `agents`, `output_style`, `available_output_styles`, `account`, `pid` | Stable | Slash menu, model picker, account badge |
-| `interrupt` | optional `cancel_queued: true` | `still_queued`, `cancelled` | Stable | Stop button / Esc |
-| `set_permission_mode` | `mode` | — | Stable | Mode picker, Shift+Tab cycle |
-| `set_model` | `model` | — | Stable | Model picker mid-session (available in the SDK; the 2.1.311 reference instead writes the model to user settings and pushes them) |
+| `initialize` | `hooks`, `sdkMcpServers`, `systemPrompt` / `appendSystemPrompt`, `agents`, `jsonSchema`, `mcpServers` (2.1.326+), `settings` (2.1.327+, with `--initialize-fields=settings`), `askWhenAutoModeCannotCheck` (0.3.339+; set it only if a person answers); Observed: `promptSuggestions`, `supportedDialogKinds`, `perTaskStopAffordance`, `forwardNestedSubagentToolCalls`, `workspaceTrust` | `commands`, `models`, `agents`, `output_style`, `available_output_styles`, `account`, `pid`, `current_permission_mode`; confirmations `mcp_servers_applied`, `settings_applied`, `hook_on_failure_supported`; `resumes_deferred_tool`; internal: `work_in_flight` | Stable | Slash menu, model picker, account badge |
+| `interrupt` | optional `cancel_queued: true`; Observed: `send_now: true` with `message_uuid` (when `init.capabilities` has `interrupt_send_now_v1`) | `still_queued`, `cancelled`; `send_now` result | Stable | Stop button / Esc |
+| `set_permission_mode` | `mode` | `mode`, the mode now in effect (0.3.332+); show that one | Stable | Mode picker, Shift+Tab cycle |
+| `set_model` | `model` | — | Stable | Model picker mid-session (available in the SDK; the reference instead writes the model to user settings and pushes them) |
 | `set_max_thinking_tokens` | `max_thinking_tokens` | — | Stable | Thinking toggle |
 | `mcp_status` | — | servers with `name`, `status`, tools | Stable | MCP panel |
 | `mcp_set_servers` | `servers` | added / removed / errors | Stable | Add or remove servers live |
 | `mcp_reconnect` / `mcp_toggle` | `serverName`, `enabled` | — | Stable | Reconnect / enable switch |
 | `mcp_authenticate` / `mcp_clear_auth` | `serverName`, `redirectUri` | auth URL | Observed | OAuth for remote MCP |
 | `rewind_files` | `user_message_id`, `dry_run` | files changed, can-rewind | Stable | Rewind code to a checkpoint |
-| `get_context_usage` | — | per-category token use; 2.1.353: `autoWindowAhead` (internal), the auto-compact window that applies, near 400K on most 1M models. When present, use it as the window size: percent = `totalTokens / autoWindowAhead` | Observed | Context meter breakdown |
+| `get_context_usage` | — | per-category token use; 2.1.334+: `autoWindowAhead` (internal), the auto-compact window that applies, near 400K on most 1M models. When present, use it as the window size: percent = `totalTokens / autoWindowAhead` | Observed | Context meter breakdown |
 | `get_settings` / `update_settings` | — / settings | merged settings | Observed | Settings view |
 | `rename_session` / `generate_session_title` | `title` | title | Observed | Tab titles |
 | `stop_task` | task id | — | Observed | Stop one background task |
-| `reload_skills` / `reload_plugins` | `reload_plugins`: optional `add_plugins` (`refuse_if_busy` is 2.1.325+) | — | Observed | After installing a plugin |
+| `reload_skills` / `reload_plugins` | `reload_plugins`: optional `add_plugins`, `refuse_if_busy` (2.1.325+) | — | Observed | After installing a plugin |
 
-Ignore these Internal subtypes: everything prefixed `ui_`, `remote_control`, `channel_enable`, `ultrareview_launch`, chrome-browser and survey/feedback requests. 2.1.325+ adds `voice_call_talk` and the cloud-session requests (`list_cloud_sessions`, `get_cloud_session`, `get_cloud_session_transcript`); they do not exist in 2.1.311. The SDK 0.3.311 sends 55 host → CLI subtypes in total, identical to 0.3.325 except `set_has_subscribers` (0.3.312+).
+Ignore these Internal subtypes: everything prefixed `ui_`, `remote_control`, `ask_remote_control`, `channel_enable`, `ultrareview_launch`, `voice_call_talk`, the cloud-session requests (`list_cloud_sessions`, `get_cloud_session`, `get_cloud_session_transcript`), spend tags, peer messages (`set_peer_delivery`, `decide_held_peer_message`), chrome-browser and survey/feedback requests. SDK 0.3.353 sends 64 host → CLI subtypes besides `initialize`. SDK 0.3.311 sent 55; the nine added since are listed in `research/extension-2.1.353.md`, and none was removed.
 
 ### CLI → host requests
 
 | Subtype | Key fields | Host must reply with | UI feature |
 | --- | --- | --- | --- |
-| `can_use_tool` | `tool_name`, `input`, `tool_use_id`, `permission_suggestions`, `blocked_path`, `decision_reason`, `title`, `description`, `agent_id`; 2.1.353: `non_blocking`, `auto_mode_unchecked` (section 6) | allow / deny result (section 6) | Approval card |
+| `can_use_tool` | `tool_name`, `input`, `tool_use_id`, `permission_suggestions`, `blocked_path`, `decision_reason`, `title`, `description`, `agent_id`, `non_blocking`, `auto_mode_unchecked` (section 6) | allow / deny result (section 6) | Approval card |
 | `hook_callback` | `callback_id`, `input`, `tool_use_id` | hook output JSON | Host-implemented hooks (e.g. capture a file baseline before `Edit` for diffs) |
 | `mcp_message` | `server_name`, JSON-RPC `message` | `{"mcp_response": <JSON-RPC reply>}`, echoing the request `id` unchanged (a number in 2.1.311, a string in 2.1.326, a number again from 2.1.327; it can exceed 1,048,576) | In-process MCP servers (section 7) |
 | `elicitation` | `mcp_server_name`, `message`, `requested_schema`, `url` | `{action: "accept" \| "decline" \| "cancel", content}`; SDK default when unhandled: `{action: "decline"}` | MCP server input form or URL prompt |
-| `request_user_dialog` | `dialog_kind`, `payload` | dialog-specific; a kind you did not declare: `{behavior: "cancelled"}` | Observed; only kinds you declare in `supportedDialogKinds`. The 2.1.311 reference declares three: `refusal_fallback_prompt`, `fable_overage_consent_prompt`, `auto_mode_server_fallback` (`send_to_project_remote_control_offer` is 2.1.325+) |
+| `request_user_dialog` | `dialog_kind`, `payload` | dialog-specific; a kind you did not declare: `{behavior: "cancelled"}` | Observed; only kinds you declare in `supportedDialogKinds`. The reference declares `refusal_fallback_prompt`, `fable_overage_consent_prompt`, `auto_mode_server_fallback`, `send_to_project_remote_control_offer` (2.1.325+), `blocked_call`, `network_block`, `socket_block` (by 2.1.353) and two internal kinds. In 2.1.311 it declared the first three |
 
-`hook_callback` and `mcp_message` only arrive if `initialize` registered hooks or SDK MCP servers. A host that registers none can answer them with an error. In SDK 0.3.311 each hook matcher is sent as `{matcher, hookCallbackIds, timeout}`; `onFailure` and the `hook_on_failure_supported` check are 0.3.317+, and a hooks object with an `undefined` event value throws in 0.3.311.
+`hook_callback` and `mcp_message` only arrive if `initialize` registered hooks or SDK MCP servers. A host that registers none can answer them with an error. Each hook matcher is sent as `{matcher, hookCallbackIds, timeout}`, plus `onFailure` when set (0.3.317+), which needs `hook_on_failure_supported` in the response. SDK 0.3.311 threw on a hooks object with an `undefined` event value.
 
 ## Permissions and tool approval
 
@@ -285,7 +320,7 @@ From each `can_use_tool` request, render an approval card inline in the transcri
 - **Buttons**: Allow · one "Always allow …" button per entry in `permission_suggestions` · Deny · Deny with feedback (text box).
 - Keyboard: Enter = Allow, Esc = Deny. Several pending cards queue in order; only the oldest has focus. The reference extension stopped taking the keyboard from the message box in 2.1.341, after cards were approved by accident; prefer that.
 
-Added between 2.1.332 and 2.1.353:
+Added between 2.1.332 and 2.1.353, and required of every host on this baseline:
 
 - **`non_blocking: true`**: Claude isn't waiting for the answer, and the turn may already have ended. Accept the request while idle and leave the message box usable.
 - **`auto_mode_unchecked: true`** (documented only for hosts that set `initialize.askWhenAutoModeCannotCheck`): auto mode's safety check did not run. Show the card to a person, never approve it automatically, and hide "Always allow": the CLI drops permission updates sent with the answer.
@@ -327,28 +362,28 @@ The editor joins the conversation in two ways. **Context** (selection, open file
 
 The reference runs **two different servers**, and the plugin should keep them apart:
 
-1. **In-process chat server.** Passed to the SDK as `mcpServers: {"claude-vscode": {type: "sdk", ...}}` (a raw-protocol host lists the name in `initialize.sdkMcpServers` and answers `mcp_message`). In 2.1.311 and 2.1.325 alike it registers **only `getDiagnostics`**, so the chat's tool is `mcp__claude-vscode__getDiagnostics`. A second server, `claude-vscode-extension`, is added only while a debugger session or Jupyter is active. The chat does **not** get diffs through `openDiff`: they come from the `can_use_tool` approval card plus the host's `PreToolUse` / `PostToolUse` hooks (see "Edits and diffs" below). The plugin may register more tools here, but that is its own choice and not reference behaviour.
-2. **Terminal IDE server (WebSocket).** The server below, for a `claude` started in the integrated terminal. In 2.1.311–2.1.326 it has the 12 tools listed; from 2.1.332 the reference keeps only 5 (`openDiff`, `getDiagnostics`, `close_tab`, `closeAllDiffTabs`, `executeCode`) and drops the `diagnostics_changed` notification. Server name `Claude Code VSCode MCP` (or the editor's app name), version = extension version. Contract in "Terminal attach" below.
+1. **In-process chat server.** Passed to the SDK as `mcpServers: {"claude-vscode": {type: "sdk", ...}}` (a raw-protocol host lists the name in `initialize.sdkMcpServers` and answers `mcp_message`). It always registers **`getDiagnostics`**, so the chat's tool is `mcp__claude-vscode__getDiagnostics`. By 2.1.353 it can also register `getOpenEditors` and `getTerminalCommands` (behind feature gates), and session tools in the extension's new look. A subagent is refused `getOpenEditors`, and reading the terminal from an agent always asks. The second server that 2.1.311–2.1.332 added for a debugger session, `claude-vscode-extension`, is gone. The chat does **not** get diffs through `openDiff`: they come from the `can_use_tool` approval card plus the host's `PreToolUse` / `PostToolUse` hooks (see "Edits and diffs" below). The plugin may register more tools here, but that is its own choice and not reference behaviour.
+2. **Terminal IDE server (WebSocket).** The server below, for a `claude` started in the integrated terminal. It has 5 tools: `openDiff`, `getDiagnostics`, `close_tab`, `closeAllDiffTabs`, `executeCode`. Until 2.1.326 it had the 12 listed, and a `diagnostics_changed` notification. Server name `Claude Code VSCode MCP` (or the editor's app name), version = extension version. Contract in "Terminal attach" below.
 
 | Tool (terminal IDE server) | Input | Returns | Notes |
 | --- | --- | --- | --- |
 | `openDiff` | `old_file_path`, `new_file_path`, `new_file_contents`, `tab_name` | `FILE_SAVED` + final contents, or `DIFF_REJECTED` + tab name | Blocks until the user accepts or rejects in a native diff tab; closing the tab = rejected; with `files.autoSave` off, saving the file also resolves `FILE_SAVED`. Accepted content may include user edits |
-| `getDiagnostics` | optional `uri` | errors and warnings per file | Also the only tool on the in-process chat server |
-| `getCurrentSelection` / `getLatestSelection` | — | file, range, text |  |
-| `getOpenEditors` | — | open tabs with dirty state |  |
-| `getWorkspaceFolders` | — | roots |  |
-| `openFile` | `filePath`, `preview`, `startText`, `endText`, `selectToEndOfLine`, `makeFrontmost` | — | Reveal in editor |
-| `checkDocumentDirty` / `saveDocument` | `filePath` | dirty flag / saved | Avoid clobbering unsaved buffers |
+| `getDiagnostics` | optional `uri` | errors and warnings per file | Also on the in-process chat server |
+| `getCurrentSelection` / `getLatestSelection` | — | file, range, text | Until 2.1.326 |
+| `getOpenEditors` | — | open tabs with dirty state | Until 2.1.326 |
+| `getWorkspaceFolders` | — | roots | Until 2.1.326 |
+| `openFile` | `filePath`, `preview`, `startText`, `endText`, `selectToEndOfLine`, `makeFrontmost` | — | Until 2.1.326. Reveal in editor |
+| `checkDocumentDirty` / `saveDocument` | `filePath` | dirty flag / saved | Until 2.1.326. Avoid clobbering unsaved buffers |
 | `close_tab` / `closeAllDiffTabs` | `tab_name` / — | `TAB_CLOSED` / `CLOSED_<n>_DIFF_TABS` | Clean up after diffs |
 | `executeCode` | `code` | output | Optional: Jupyter kernel execution |
 
 ### Terminal attach
 
-Contract of the reference's WebSocket server (same in 2.1.311 and 2.1.325):
+Contract of the reference's WebSocket server (unchanged from 2.1.311 to 2.1.353 except where noted):
 
 - **Lockfile**: `$CLAUDE_CONFIG_DIR/ide/<port>.lock` (default `~/.claude/ide/<port>.lock`). Directory mode `0700`, file mode `0600`. Rewritten when workspace folders change; deleted on dispose.
 - **Contents** (one JSON object): `pid` (the extension host's parent pid), `workspaceFolders` (fs paths), `ideName` (the editor's app name), `transport: "ws"`, `runningInWindows` (boolean), `authToken` (a random UUID).
-- **Port**: random in 10000–65535, up to 50 attempts, each checked by binding `127.0.0.1`. The server listens on `127.0.0.1` only.
+- **Port**: the previously used port if it is free (2.1.353), otherwise random in 10000–65535, up to 50 attempts, each checked by binding `127.0.0.1`. The server listens on `127.0.0.1` only.
 - **Auth**: every WebSocket upgrade must carry `x-claude-code-ide-authorization: <authToken>`, otherwise it is closed with code 1008 "Unauthorized". A new connection replaces the previous client.
 - **Discovery**: put `CLAUDE_CODE_SSE_PORT=<port>` into the integrated terminal environment.
 - **Server → client notifications**: `diagnostics_changed` (`{uris}`; removed in 2.1.332), `selection_changed`, `at_mentioned`, and `log_event` only when telemetry is on.
@@ -370,7 +405,7 @@ This is how the chat shows diffs in the reference; it does not go through `openD
 
 - The `can_use_tool` card for `Edit`/`Write` renders the proposed change as an inline diff; **Open diff** opens a native diff view from the host directly.
 - Before an `Edit`/`Write` runs, capture a baseline of the file (the reference uses a host `PreToolUse` hook on `Edit|Write|MultiEdit`). After it runs, show a per-file diff in the tool card, with **Open diff** and **Revert** buttons.
-- Save any dirty buffer before Claude reads or edits that file (the reference uses a `PreToolUse` hook on `Edit|Write|Read`) so the CLI never works on stale content.
+- Save any dirty buffer before Claude reads or edits that file (the reference uses a `PreToolUse` hook on `Edit|Write|Read`) so the CLI never works on stale content. By 2.1.353 the reference also saves before `Bash`.
 - After edits, collect new diagnostics for the touched files (a `PostToolUse` hook) and show them on the card.
 - Track all files changed in a session for the "Changes" summary and for rewind (section 9).
 
@@ -413,20 +448,20 @@ The panel is a webview with three regions: a header (session title, session swit
 | --- | --- |
 | Multiline input; Enter sends, Shift+Enter newline (configurable) | P0 |
 | Stop button while a turn runs (sends `interrupt`); Esc does the same | P0 |
-| Type while busy: queued messages shown as pending bubbles, cancellable | P1 |
+| Type while busy: queued messages shown as pending bubbles with Edit, Remove and Send now. Track them with `command_lifecycle` (`lifecycle_idle_v1`), remove with `cancel_async_message`, send early with `interrupt` `send_now` (2.1.353, Observed) | P1 |
 | `/` menu from `initialize.commands` (name, description, argument hint), refreshed on `commands_changed`; locally handled commands (table below) open host UI instead of being sent | P0 |
 | `@` mention picker: fuzzy file/folder search in the workspace; also MCP resources | P0 |
 | Paste or drop images and files | P1 |
 | Attachment chips: selection, active file (toggle), mentions | P0 |
 | Mode pill (permission mode) with Shift+Tab cycling | P0 |
-| Model picker from `initialize.models`; effort and thinking toggles. The 2.1.311 reference changes the model by writing user settings; `set_model` is the SDK's mid-session alternative. Thinking on = `{type: "enabled", budgetTokens: 31999}`, off = `{type: "disabled"}` | P0 model, P1 others |
+| Model picker from `initialize.models`; effort and thinking toggles. The reference changes the model by writing user settings; `set_model` is the SDK's mid-session alternative. Thinking on = `{type: "enabled", budgetTokens: 31999}`, off = `{type: "disabled"}` | P0 model, P1 others |
 | Context meter: percent of context window used (of `autoWindowAhead` when present), click for breakdown (`get_context_usage`) | P1 |
 | Session cost and token totals from `result` | P1 |
 | Prompt history with Up/Down | P1 |
 
 ### Locally handled slash commands
 
-Typed text passes through a local router before it is sent. A match opens host UI and nothing goes to the CLI. A local entry gives way when the CLI advertises a user-defined (non-built-in) command of the same name; `/remote-control`, `/rc`, `/login` and `/logout` give way to any advertised command with that name. From the menu, `usage` and `context` open dialogs (same give-way rule) and everything else submits `/<name>`. Same table in 2.1.311 and 2.1.325.
+Typed text passes through a local router before it is sent. A match opens host UI and nothing goes to the CLI. A local entry gives way when the CLI advertises a user-defined (non-built-in) command of the same name; `/remote-control`, `/rc`, `/login` and `/logout` give way to any advertised command with that name. `/usage` and `/context` open dialogs under the same rule. Versions in the table are when the reference added the entry; the rest are the same as in 2.1.311.
 
 | Typed command | Local action |
 | --- | --- |
@@ -434,7 +469,7 @@ Typed text passes through a local router before it is sent. A match opens host U
 | `/copy [N]` | Copy to clipboard |
 | `/skills` | Skills dialog |
 | `/login`, `/logout` | Sign in / sign out |
-| `/tasks` (and aliases) | Background tasks view |
+| `/tasks` (and aliases), `/workflows` (2.1.331+) | Background tasks view |
 | `/sandbox`, `/sandbox exclude <pattern>` | Sandbox dialog, or add an excluded command |
 | `/btw [question]` | Side question (`side_question`) |
 | `/export [args]` | Export dialog or direct export |
@@ -445,14 +480,17 @@ Typed text passes through a local router before it is sent. A match opens host U
 | `/hooks` | Hooks listing |
 | `/memory` | Memory (CLAUDE.md) |
 | `/permissions`, `/allowed-tools` | Permission rules |
-| `/plugin`, `/plugins`, `/marketplace` | Plugins |
+| `/plugin`, `/plugins`, `/marketplace` | Plugins; `/plugin install <name>` opens an install request (by 2.1.353) |
+| `/fork [prompt]` | Fork the session (2.1.331+) |
+| `/context`, `/usage` | Context and usage dialogs (typed form by 2.1.353; before that, menu only) |
+| `/focus [on\|off]` | Focus view (by 2.1.353) |
 | `/rewind`, `/checkpoint`, `/undo` | Rewind dialog |
 | `/resume`, `/continue` | Session picker |
 | `/help` | Slash-command browser |
 | `/bookmarks` | Bookmarks |
-| `/model` | Model picker (not while an approval is pending) |
+| `/model`, `/effort` without a level (by 2.1.353) | Model picker (not while an approval is pending) |
 
-The reference also routes `/remote-control`, `/rc`, `/chrome` and, until it was removed in 2.1.349, `/design-login` locally; they belong to non-goal features, so pass them through or hide them.
+The reference also routes `/remote-control`, `/rc`, `/chrome` and `/tags` (spend tags) locally, and routed `/design-login` until it was removed in 2.1.349; they belong to non-goal features, so pass them through or hide them.
 
 ### Panels and dialogs
 
@@ -475,7 +513,7 @@ The CLI persists every session as a JSONL transcript. The plugin keeps no conver
 
 ### Storage
 
-- Location: `$CLAUDE_CONFIG_DIR/projects/<encoded cwd>/<sessionId>.jsonl`, where `CLAUDE_CONFIG_DIR` defaults to `~/.claude`. Encoding (same in the extension, SDK and 2.1.311 binary): replace every character matching `/[^a-zA-Z0-9]/g` with `-` (e.g. `/Users/me/src/app` → `-Users-me-src-app`). If the result is longer than 200 characters, keep the first 200, then `-`, then a hash of the **original** path: `h = (h << 5) - h + charCode | 0` over UTF-16 code units, written as `Math.abs(h).toString(36)`.
+- Location: `$CLAUDE_CONFIG_DIR/projects/<encoded cwd>/<sessionId>.jsonl`, where `CLAUDE_CONFIG_DIR` defaults to `~/.claude`. Encoding (same in the extension and SDK, 2.1.311 to 2.1.353): replace every character matching `/[^a-zA-Z0-9]/g` with `-` (e.g. `/Users/me/src/app` → `-Users-me-src-app`). If the result is longer than 200 characters, keep the first 200, then `-`, then a hash of the **original** path: `h = (h << 5) - h + charCode | 0` over UTF-16 code units, written as `Math.abs(h).toString(36)`.
 - One JSON entry per line: user/assistant messages with `uuid` and `parentUuid`, summaries, and metadata. Treat the file format as **Observed**: read it tolerantly and never write to it.
 - Session list: scan the current workspace's folder, newest first by mtime. Show the title (custom or generated), first prompt, last activity and git branch. Read the head and tail of each file only; never parse whole files to build the list.
 
@@ -484,14 +522,14 @@ The CLI persists every session as a JSONL transcript. The plugin keeps no conver
 | Operation | Mechanism | UI |
 | --- | --- | --- |
 | New chat | spawn without `--resume` | New tab / Cmd+N |
-| Resume | spawn with `--resume <id>`; render history from the JSONL before the process is ready | Click in session list |
+| Resume | spawn with `--resume <id>`; render history from the JSONL before the process is ready. If the process stops because the session belongs to another account or API key (2.1.341+), ask, then use `--allow-account-switch` or `--fork-session` | Click in session list |
 | Continue last | spawn with `--continue` | Command palette |
 | Fork | `--resume <id> --fork-session` | "Fork from here" on any message |
 | Rewind conversation | `--resume <id> --resume-session-at <uuid>` (truncate history at a message) | "Rewind to here" |
 | Rewind code | `rewind_files` with `user_message_id` (needs file checkpointing enabled) and `dry_run` first to preview | Same menu, "Restore code" checkbox |
 | Rename | `rename_session`, plus host index | Inline title edit |
 | Auto title | `generate_session_title` after the first exchange | — |
-| Archive / delete | host index only (archive; the SDK's `archiveSession` / `unarchiveSession` are 0.3.325+); delete moves the JSONL to trash after confirmation | Context menu |
+| Archive / delete | host index, or the SDK's `archiveSession` / `unarchiveSession` (0.3.325+); delete moves the JSONL to trash after confirmation | Context menu |
 | Export | render transcript to Markdown | "Export…" |
 
 ### Rewind rules
@@ -508,7 +546,7 @@ The CLI persists every session as a JSONL transcript. The plugin keeps no conver
 
 ## Agent map
 
-The Agent map is a tree of the main agent and every subagent and background task in the session, with live status. There is no API that returns it: the UI builds it from messages the CLI already streams, keeps it up to date as events arrive, and rebuilds it from the transcript on resume. Everything here is **Observed** (reference webview 2.1.311; identical handlers and record in 2.1.325), so build it on a tolerant reducer.
+The Agent map is a tree of the main agent and every subagent and background task in the session, with live status. There is no API that returns it: the UI builds it from messages the CLI already streams, keeps it up to date as events arrive, and rebuilds it from the transcript on resume. Everything here is **Observed** (reference webview 2.1.353; the handlers and record of 2.1.311 with the additions marked below), so build it on a tolerant reducer.
 
 ![Agent map data flow: 6 sources, 1 reducer, 2 actions](diagrams/agent-map.png)
 
@@ -518,7 +556,7 @@ Six kinds of input feed one reducer keyed by `task_id`; the panel only reads it.
 
 These `initialize` options shape what the CLI sends about subagents. They are SDK options with the same names.
 
-| Option | 2.1.311 reference | Effect |
+| Option | Reference (2.1.311 to 2.1.353) | Effect |
 | --- | --- | --- |
 | `perTaskStopAffordance` | `true` | Declares that the UI has a per-task stop control wired to `stop_task` |
 | `forwardNestedSubagentToolCalls` | `true` | Internal, not in the `.d.ts`: forwards tool calls made by nested subagents, so deeper levels of the tree appear |
@@ -536,8 +574,9 @@ One record per agent, keyed by `task_id`. Before the CLI sends `task_started`, a
 | `parentToolUseId` | `parent_tool_use_id` of the assistant message containing the spawning tool call; null = child of the main agent |
 | `description`, `prompt`, `subagentType`, `isBackgrounded` | `task_started` |
 | `model` | the spawning tool call's `input.model` |
+| `resolvedModel` | the `async_launched` tool result (by 2.1.353) |
 | `servedModel`, `servedModelAt` | `message.model` of the subagent's own assistant messages, and that message's timestamp; a later message wins |
-| `status` | Stored values: `working` → `finished` / `failed` / `stopped`. Wire statuses map as `completed` → `finished`, `failed` → `failed`, `killed` and `stopped` → `stopped` (`killed` is never stored). Displayed as **waiting** while a pending `can_use_tool` has `agent_id` = this task. Labels: Working, Waiting for your permission, Finished, Failed, Stopped |
+| `status` | Stored values: `working` → `finished` / `failed` / `stopped`. Wire statuses map as `completed` → `finished`, `failed` → `failed`, `killed` and `stopped` → `stopped` (`killed` is never stored). Displayed as **waiting** while a pending `can_use_tool` has `agent_id` = this task. Displayed as **parked** ("Waiting on background work", by 2.1.353) while `finished` and listed in `waiting_task_ids`. Labels: Working, Waiting for your permission, Waiting on background work, Finished, Failed, Stopped |
 | `startTime`, `endTime` | host clock at `task_started` / `task_notification`; `end_time` from `task_updated` |
 | `usage` (`totalTokens`, `toolUses`, `durationMs`) | `task_progress.usage`, final value from `task_notification.usage` |
 | `summary`, `recentTools` | `task_progress.summary`, `description`, last 3 `last_tool_name` values |
@@ -553,17 +592,17 @@ One record per agent, keyed by `task_id`. Before the CLI sends `task_started`, a
 | `system/task_progress` | Update usage, summary, recent tools. If the record is `stopped` with `processEnded` (the process restarted and the agent is still running), set it back to `working` and clear `endTime` |
 | `system/task_updated` (`patch.status`, `error`, `end_time`, `is_backgrounded`) | Status transitions (`endTime` = `end_time`, else the existing value, else now; clears `processEnded`); foreground ↔ background |
 | `system/task_notification` (`status`, `summary`, `usage`, `output_file`) | Final status and result; end time. A later notification for the same task replaces the earlier one. 2.1.326+ (internal): show `handback_report` instead of `summary` when present (its `warning` above its `text`); `summary_is_report: true` marks `summary` as the final report |
-| `system/background_tasks_changed` (`tasks[]`) | Reconcile the background list; drop backgrounded agents no longer listed |
+| `system/background_tasks_changed` (`tasks[]`) | Reconcile the background list; drop backgrounded agents no longer listed. `waiting_task_ids[]` (internal, by 2.1.353; not in any recording) marks finished agents as parked |
 | `assistant` with `tool_use` named `Agent` or `Task` | Link the record to its call, or create a provisional `call:<tool_use_id>` record if no task exists yet; take `model` and the parent from the message's `parent_tool_use_id` |
 | any message with `parent_tool_use_id` | Belongs to that subagent: hide it from the main transcript and show it in the agent's detail view |
 | `can_use_tool` with `agent_id` | Show that agent as "Waiting for your permission" |
 | process exit | Every `working` record becomes `stopped` (`processEnded: true`) |
-| `system/init` with a new `session_id` | Clear the map |
+| `system/init` with a new `session_id` | Clear the map. By 2.1.353 the reference keeps agents that are still working after `/clear` |
 
 ### Tree and panel
 
 - Root = the main agent; each record hangs under the agent whose tool call has id `parentToolUseId`, so nested agents form deeper levels.
-- Panel: title "Agent map", subtitle "N agents · click an agent for details", one node per agent with a status dot (running, waiting, idle = finished, failed = failed or stopped). Opened from a composer button.
+- Panel: title "Agent map", subtitle "N agents", one node per agent with a status dot (running = working or parked, waiting, idle = finished, failed = failed or stopped). Opened from a composer button.
 - Detail view: description, prompt, model, usage, recent tools, result, and the agent's own transcript. Result text, first available wins: the agent's last live text (skipped when `textRemoved`), then the stored `result`, then the spawning call's `tool_result` text, then `summary`.
 
 ### Actions
@@ -591,7 +630,7 @@ Modelled on the reference extension's `claudeCode.*` settings; rename the prefix
 | `executablePath` | string, unset | Discovery step 1 (section 3) |
 | `processWrapper` | string, unset | Command prefix for the spawn |
 | `environmentVariables` | `[{name, value}]`, `[]` | Child env |
-| `initialPermissionMode` | enum, unset (reference values: `default`, `manual`, `acceptEdits`, `plan`, `bypassPermissions`) | `--permission-mode`; unset = CLI's default |
+| `initialPermissionMode` | enum, unset (reference values: `default`, `manual`, `acceptEdits`, `plan`, `bypassPermissions`, and `""` for the last one used) | `--permission-mode`; unset = CLI's default |
 | `allowDangerouslySkipPermissions` | bool, false | Shows bypass mode; `--allow-dangerously-skip-permissions` |
 | `autosave` | bool, true | Save dirty buffers before Claude reads or writes them |
 | `attachOpenFile` / `attachSelection` | bool, true | Context attachments (section 7) |
@@ -604,11 +643,17 @@ Modelled on the reference extension's `claudeCode.*` settings; rename the prefix
 | `continueAfterReload` | bool, true | Resume a running turn after the editor reloads |
 | `preferredLocation` | `panel` / `sidebar` / `editor` (reference: `panel`, `sidebar`) | Where the chat opens |
 
-The reference's 23 `claudeCode.*` settings and 9 keybindings are identical in 2.1.311 and 2.1.325. The 2.1.311 extension also has a `claude-vscode.createWorktree` command that 2.1.325 dropped; it is optional here.
+The 2.1.353 reference has 31 `claudeCode.*` settings, 66 commands and 32 keybindings; 2.1.311 had 23, 31 and 9. Added settings a chat plugin may want: `promptSuggestions`, `contextUsageThreshold`, `escapeStopsClaude`, `pinPrompt`, `transcriptWidth`, `openSessionsInActiveGroup`, `showFixActions`.
 
 ### Workspace trust
 
-This is the plugin's own requirement, not observed reference behaviour. The 2.1.311 reference does not run in untrusted workspaces at all (`untrustedWorkspaces.supported: false`), always passes `user,project,local`, and has no per-folder trust posture, `workspaceTrust` attestation, `--ignore-persisted-trust` or `safe-mode` (all 2.1.325+).
+This rule is the plugin's own, and the reference now works much the same way:
+
+- **2.1.353 reference:** a chat starts only in a trusted folder; otherwise it asks, and refuses to start if the answer is no. Launches without a chat in an untrusted folder load `user` settings only, with `CLAUDE_CODE_IGNORE_PERSISTED_TRUST=on` (the value was `1` before) and in some cases `--safe-mode`. It sends a `workspaceTrust` attestation in `initialize`.
+- **2.1.311 reference:** no per-folder trust; it always passed `user,project,local`.
+- Both declare `untrustedWorkspaces.supported: false`, so neither runs in VS Code's Restricted Mode.
+
+The plugin's rule:
 
 - Trusted folder: `--setting-sources user,project,local`, so project hooks, MCP servers and permission rules apply.
 - Untrusted folder: `--setting-sources user` only. Project files can contain hooks that run shell commands, so never load them before the user trusts the folder.
@@ -627,10 +672,13 @@ Every failure leaves the tab in a recoverable state with one clear next action. 
 | --- | --- | --- |
 | CLI not found / too old | discovery, `--version` | Setup card: install or set path; link to docs |
 | Not logged in | `auth_status` event, `initialize` `account` empty, or auth error in `result` | "Log in" button that opens `claude` in a terminal (the reference runs login via the CLI, never in-panel credential entry) |
-| Terms or policy update required | stderr text | Notification with "Resolve in terminal" |
-| Initialize timeout | no response within 30 s (host timer; SDK 0.3.311 has none) | Show stderr tail + Restart. The 2.1.311 reference does not retry automatically; a single respawn is 2.1.325+ |
+| Terms or policy update required | `startup_failure_reason` `consumer_terms_review_in_terminal` or `consumer_terms_accept_on_web` (by 2.1.353; stderr text before) | Notification with "Resolve in terminal" |
+| Initialize timeout | no response within the host timer: 60 s, more while start-up hooks run (`query()` has no timer of its own) | One automatic retry with a 120 s limit, as the reference does; then stderr tail + Restart |
+| Startup failure | `result` with `startup_failure_reason` (needs `CLAUDE_CODE_STARTUP_FAILURE_RESULTS=1`, 2.1.325+); on an older CLI the process just exits | Text per reason with a default for unknown ones; `invalid_config_file` links to the broken file; for `org_signin_ended`, offer sign-in without signing out first |
+| Session belongs to another account or API key | early exit on resume (2.1.341+) | Ask, then `--allow-account-switch` or `--fork-session` |
 | Process exits mid-turn | `exit` event | Mark turn interrupted, keep transcript, Restart = respawn with `--resume` |
-| API / overload error | `result` with `is_error`: true and `api_error_status` (subtype may still be success); use `api_error_type` when present (2.1.325+) | Inline error row with Retry (re-sends nothing; asks Claude to continue) |
+| API / overload error | `result` with `is_error`: true and `api_error_status` (subtype may still be success); use `api_error_type` when present | Inline error row with Retry (re-sends nothing; asks Claude to continue) |
+| Action refused because auto mode could not check it | `is_error: true` and `permission_denials[].auto_mode_unchecked` (2.1.337+) | Show the reply as normal and name the refused actions |
 | Usage limit hit | `rate_limit_event`, error `result` | Banner with reset time; disable send until then or allow model switch |
 | Max turns / budget reached | `result` subtype | Notice + "Continue" button |
 | Malformed line on stdout | JSON parse error | Log and skip the line; never kill the session |
@@ -644,7 +692,7 @@ Every failure leaves the tab in a recoverable state with one clear next action. 
 - **Permission integrity**: only the user's click resolves an approval (section 6), and "always allow" rules come only from the CLI's suggestions.
 - **Workspace trust** gates project settings (section 10).
 - **Child env hygiene**: pass through only what the user configured plus the variables in section 3; log env names, never values.
-- **MCP secrets on the command line**: `--mcp-config` puts each server's `env` and `headers` in the child's argv, which other users of the machine can read. From CLI 2.1.326, send them in `initialize` instead (`mcpServersDelivery: 'initialize'`); until then, avoid putting secrets in plugin-provided MCP server configs.
+- **MCP secrets on the command line**: send plugin-provided servers in `initialize` (the SDK default, CLI 2.1.326+). With `--mcp-config`, each server's `env` and `headers` are in the child's argv, which other users of the machine can read, so on an older CLI avoid putting secrets in them.
 - **Local IDE server** (if exposed over WebSocket): follow the terminal-attach contract in section 7: `127.0.0.1` only, random port 10000–65535, a random-UUID `authToken` checked on every upgrade (`x-claude-code-ide-authorization`, close 1008 otherwise), lockfile in a `0700` directory with mode `0600`, deleted on dispose.
 
 ## Delivery plan
@@ -730,8 +778,8 @@ An item can be both R and A (render it now, build proper UI later); the more sev
 
 ### Release gating
 
-- **min**: computed — the oldest CLI that has every item in the consumption manifest. Enforced at startup (section 3). For this spec's baseline consumption, that is 2.1.311.
-- **recommended**: an exact pinned version; moving it needs a person to approve the report. Currently 2.1.311 (SDK 0.3.311); 2.1.325, 2.1.326 and 2.1.332 are tested and Ready, and 2.1.353 is Ready with required host changes (reports below).
+- **min**: computed — the oldest CLI that has every item in the consumption manifest. Enforced at startup (section 3). For this baseline it is **2.1.326**, the first version that accepts MCP servers in `initialize`; everything newer that the spec uses is optional and detected. The Go client's 2.1.353 profile was tested against 2.1.326, 2.1.331, 2.1.332 and 2.1.353, and is refused by 2.1.311 and 2.1.325 when a server is configured. To support those, use the [2.1.311 edition](history/claude-chat-plugin-spec-2.1.311.md) of this spec (`mcpServersDelivery: 'argv'`).
+- **recommended**: an exact pinned version; moving it needs a person to approve the report. Currently 2.1.353 (SDK 0.3.353), moved from 2.1.311 on 2026-12-22. Known problems fixed only in 2.1.354 are listed in the [differential](differentials/claude-2.1.331-to-2.1.353.md#is-21353-a-good-version-to-support); validate `--json-schema` output yourself.
 - **maxTested**: newer CLIs still run, with a non-blocking "untested version" notice.
 - **blocked**: a remote list of known-bad versions that can be changed without shipping the plugin.
 - **Cadence**: nightly `npm view @anthropic-ai/claude-agent-sdk dist-tags`; on a new version run the free signals and triage. Run paid scenarios only when B or U touches CLI → host message shapes, a default changes, or the minor version bumps.
@@ -777,7 +825,7 @@ Real output from running both pipelines on 2.1.278, 2.1.300 and 2.1.325 (no mode
 
 ### Adoption report: 2.1.311 → 2.1.325
 
-This report describes what the plugin gains by moving up from its 2.1.311 baseline. Nothing listed here may be assumed present at 2.1.311. `api_error_type`, `credential_expires_at`, `invalid_config_file` and `control_closed` appear in neither extension bundle, so they remain SDK/binary findings.
+This report was written while the baseline was 2.1.311, and is kept as written. It describes what the plugin gained by moving up. Nothing listed here may be assumed present at 2.1.311. `api_error_type`, `credential_expires_at`, `invalid_config_file` and `control_closed` appear in neither extension bundle, so they remain SDK/binary findings.
 
 **Verdict: Ready to upgrade. No breaking changes; 7 adoption candidates, 3 items need a renderer.** Both darwin-arm64 binaries were verified against npm integrity and the release manifest's SHA-256, then run through the full free suite (hermetic probe + 14 mock scenarios); all 15 checks passed on both versions. Message sequences were identical on both versions apart from one test-environment notice (see below). Run on 2026-11-15.
 

@@ -21,12 +21,12 @@ Checked against npm on 2026-12-22. "Ready" is the verdict of the step that reach
 | CLI | Released | Agent SDK | npm tag (2026-12-22) | Role | Status |
 | --- | --- | --- | --- | --- | --- |
 | 2.1.278 | 2026-09-19 | 0.3.278 | — | Early snapshot | Manifests and diffs only |
-| 2.1.311 | 2026-10-26 | 0.3.311 | — | Stable release; **baseline** for the spec and design; also supported by the Go client | Recorded and verified |
+| 2.1.311 | 2026-10-26 | 0.3.311 | — | Stable release; the baseline until 2026-12-22 ([spec](spec/history/claude-chat-plugin-spec-2.1.311.md) and [design](design/history/claude-chat-design-2.1.311.html) of that time are kept); still supported by the Go client | Recorded and verified |
 | 2.1.325 | 2026-11-13 | 0.3.325 | — | Intermediate release | Ready (adoption report in the spec) |
 | 2.1.326 | 2026-11-16 | 0.3.326 | — | Stable release | Ready, one SDK setting to pin ([2.1.311 → 2.1.326](spec/stable-2.1.311-to-2.1.326.md)) |
 | 2.1.331 | 2026-11-23 | 0.3.331 | — | Starting point of the 2.1.353 step | Recorded and verified |
 | 2.1.332 | 2026-11-24 | 0.3.332 | — | Stable release | Ready ([2.1.326 → 2.1.332](spec/differentials/claude-2.1.326-to-2.1.332.md)) |
-| 2.1.353 | 2026-12-18 | 0.3.353 | — | Newest analyzed; **baseline** for the Go client | Ready, with required host changes ([2.1.331 → 2.1.353](spec/differentials/claude-2.1.331-to-2.1.353.md)) |
+| 2.1.353 | 2026-12-18 | 0.3.353 | — | Newest analyzed; **baseline** for the spec, the design and the Go client | Ready, with required host changes ([2.1.331 → 2.1.353](spec/differentials/claude-2.1.331-to-2.1.353.md)) |
 | 2.1.352 | 2026-12-17 | 0.3.352 | `stable` | — | Not analyzed yet |
 | 2.1.356 | 2026-12-22 | 0.3.356 | `latest`, `next` | — | Not analyzed yet |
 
@@ -69,8 +69,8 @@ New differential specs go in [spec/differentials/](spec/differentials/).
 
 | What | Where |
 | --- | --- |
-| Claude Code specification: CLI process, wire and control protocols, permissions, sessions, agent map, verification rules, adoption reports per version | [spec/claude-chat-plugin-spec.md](spec/claude-chat-plugin-spec.md) |
-| Claude Code design overview (HTML): architecture, flows, working indicator and thinking, feature map, drift between versions | [design/claude-chat-design.html](design/claude-chat-design.html) |
+| Claude Code specification (2.1.353): CLI process, wire and control protocols, permissions, sessions, agent map, verification rules, adoption reports per version | [spec/claude-chat-plugin-spec.md](spec/claude-chat-plugin-spec.md) |
+| Claude Code design overview (2.1.353, HTML): architecture, flows, working indicator and thinking, feature map, drift between versions | [design/claude-chat-design.html](design/claude-chat-design.html) |
 | GitHub Copilot CLI specification (1.0.127): packaging, command line, JSON-RPC protocol and session events, agent runtime, terminal UI, comparison with Claude Code | [spec/copilot-cli-spec.md](spec/copilot-cli-spec.md), evidence in [research/copilot/](research/copilot/) |
 | OpenCode specification (2.6.3): how to drive it as a chat backend, HTTP and event-stream protocol, permissions, subagents, command line, and a three-way driver comparison | [spec/opencode-spec.md](spec/opencode-spec.md), evidence in [research/opencode/](research/opencode/) |
 | OpenCode API reference (2.6.3): exact shapes of the requests, replies, events, errors and configuration, generated from the binary | [spec/opencode-api-reference.md](spec/opencode-api-reference.md) |
@@ -82,7 +82,7 @@ New differential specs go in [spec/differentials/](spec/differentials/).
 | Changelog cross-checks per version range | [verification/changelog-*.json](verification/) |
 | Recorded runs: Claude scenarios and probe; Copilot help pages and handshakes; OpenCode help pages and scenarios | [verification/runs/](verification/runs/) |
 | What the Claude Code 2.1.311 binary emits, scenario by scenario | [verification/scenarios-2.1.311.md](verification/scenarios-2.1.311.md) |
-| How the official VS Code extension drives the CLI | [research/extension-2.1.311.md](research/extension-2.1.311.md) |
+| How the official VS Code extension drives the CLI | [research/extension-2.1.353.md](research/extension-2.1.353.md), [research/extension-2.1.311.md](research/extension-2.1.311.md) |
 | How the TypeScript Agent SDK drives the CLI | [research/parity/](research/parity/) |
 | Spinner, working indicator and thinking blocks | [research/ui/](research/ui/) |
 | Go protocol client for Claude Code, with replay tests against the recordings | [claude-cli-go/](claude-cli-go/) |
@@ -108,8 +108,8 @@ With Claude Code, the [`analyze-cli-versions`](.claude/skills/analyze-cli-versio
 cd verification
 node mock-api.mjs --port 8787 --log runs/mock.ndjson &
 ./compare.sh <new-version> <path-to-new-binary>          # writes runs/v<new-version>/
-node shape.mjs diff runs/v2.1.311/mock/shapes.json runs/v<new-version>/mock/shapes.json
-python3 -I ../tools/diff-manifest.py manifests/sdk-0.3.311.json manifests/sdk-<new>.json
+node shape.mjs diff runs/v2.1.353/mock/shapes.json runs/v<new-version>/mock/shapes.json
+python3 -I ../tools/diff-manifest.py manifests/sdk-0.3.353.json manifests/sdk-<new>.json
 ```
 
 Every run is hermetic: a throwaway `CLAUDE_CONFIG_DIR`, a dummy API key pointed at the local mock, and inherited `CLAUDE*` / `ANTHROPIC*` variables removed. Nothing touches `~/.claude` and nothing calls the real API. `compare.sh` never re-runs into an existing `runs/` folder.
@@ -153,8 +153,9 @@ cd claude-cli-go && go test -race ./...
 ```
 spec/                     specifications and diagrams (each .svg is the source for its .png)
   differentials/          one differential spec per version step
+  history/                the Claude Code spec as it was at an earlier baseline (frozen)
   opencode-driver-example/ a minimal OpenCode driver in Go
-design/                   HTML design overview (Claude Code)
+design/                   HTML design overview (Claude Code); history/ holds earlier baselines (frozen)
 process/                  version-analysis.md (the process) and version-analysis.html (visual guide)
 research/                 evidence notes: extension, SDK parity, UI, claude-code/, desktop/, copilot/, opencode/
 verification/             change-verification pipeline, manifests, diffs and recordings

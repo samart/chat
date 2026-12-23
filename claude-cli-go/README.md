@@ -96,4 +96,4 @@ CLAUDE_INTEGRATION_MOCK_URL=http://127.0.0.1:8791 \
 - [../research/parity/transport-0.3.311.md](../research/parity/transport-0.3.311.md): the 64-item checklist of SDK 0.3.311 behaviour this client follows.
 - [../research/parity/transport-0.3.353.md](../research/parity/transport-0.3.353.md): what SDK 0.3.353 changed.
 - [../research/parity/api-surface.md](../research/parity/api-surface.md): every `Query` method, option, message and control type.
-- [../spec/](../spec/): the product spec and the 2.1.311 surface map.
+- [../spec/](../spec/): the product spec (2.1.353), its [2.1.311 edition](../spec/history/claude-chat-plugin-spec-2.1.311.md), and the version differentials.
