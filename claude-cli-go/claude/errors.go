@@ -4,6 +4,8 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+
+	"example.com/claudecli/wire"
 )
 
 // ErrClosed is returned by Query methods after Close. The SDK's text for a
@@ -48,6 +50,10 @@ func (e *ProcessError) Unwrap() error { return e.Err }
 type ErrorResultError struct {
 	Text string
 	Exit error
+	// UncheckedDenials is set when that result lists actions that were refused
+	// because auto mode could not check them (CLI 2.1.337+). Text is then
+	// usually Claude's normal reply, not a failure. See Message.UncheckedDenials.
+	UncheckedDenials []wire.PermissionDenial
 }
 
 func (e *ErrorResultError) Error() string { return "Claude Code returned an error result: " + e.Text }

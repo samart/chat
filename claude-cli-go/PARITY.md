@@ -74,3 +74,9 @@ End to end against the real 2.1.311 binary (`TestIntegrationRealCLI`): initializ
 4. Change `TargetCLIVersion` / `TargetSDKVersion`, record new transcripts, and run `go test ./...`: the replay test picks up `../verification/runs/v<TargetCLIVersion>/mock/` automatically.
 
 Known items for 2.1.325: unknown-subtype replies gain `error_code: "unsupported_request"`; `onFailure` and the prompt hold become real; `managedSettings` can travel in initialize; `--await-initialize` is implied on resume with the bundled binary.
+
+Known items for 2.1.353 ([differential](../spec/differentials/claude-2.1.331-to-2.1.353.md)):
+
+- Handled: `can_use_tool` after the turn has ended, with `NonBlocking` and `AutoModeUnchecked` (`TestLateApprovalAfterResult`); a finished reply with `is_error: true` (`TestUncheckedDenials`). Both use a fake CLI; no recording of a real session has either frame yet. The error text is unchanged from the SDK's.
+- The integration tests pass against the real 2.1.353 binary.
+- Not modelled: everything else new after 0.3.325 is only in `Raw`. The few fields added by hand are in `LATER_FIELDS` in [gen.mjs](../research/parity/typesgen/gen.mjs).

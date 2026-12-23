@@ -4,7 +4,8 @@
 // Target: Agent SDK 0.3.311 / Claude Code CLI 2.1.311. Declarations added after
 // 0.3.311 (up to 0.3.325) are kept so a newer CLI decodes fully; each one is
 // marked "since 0.3.3xx (not in 0.3.311)". Where the changelog does not name
-// the release, the marker gives the range 0.3.312-0.3.325.
+// the release, the marker gives the range 0.3.312-0.3.325. A few single fields
+// from SDKs up to 0.3.353 are included too, marked the same way.
 //
 // Conventions
 //

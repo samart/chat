@@ -44,6 +44,18 @@ function since(key, kind, owner) {
   return `since ${v} (not in ${BASE_V})`;
 }
 
+// Single fields from SDKs newer than the second input, added by hand (2.1.353 step). Everything else new since then
+// is only in Raw until the inputs move. Drop an entry once both inputs are newer than it.
+const LATER_FIELDS = {
+  SDKControlPermissionRequest: [
+    { name: 'non_blocking', typ: 'bool', since: '0.3.333-0.3.353', comment: "Set when Claude doesn't wait for the answer: the turn may already have ended. A host can leave its message box in place." },
+    { name: 'auto_mode_unchecked', typ: 'bool', since: '0.3.333-0.3.353', comment: "Auto mode's safety check did not run for this call. Show it to a person. An allow covers this call only: permission updates sent with it are dropped." },
+  ],
+  SDKPermissionDenial: [
+    { name: 'auto_mode_unchecked', typ: 'string', since: '0.3.337', comment: "Set when the call was refused without auto mode's safety check. It was not judged unsafe. (one of \"no_check_in_session\", \"no_verdict\", \"nobody_to_ask\"; new values are additive)" },
+  ],
+};
+
 // ---------- naming ----------
 const RENAME = {
   SDKMessage: 'Message', SDKSystemMessage: 'SystemInitMessage', SDKPartialAssistantMessage: 'PartialAssistantMessage',
@@ -383,6 +395,7 @@ function emitStruct(g, tsName, p, doc, hostOnly, src, pNew, sinceLine) {
   const baseNames = new Set(p.props.map(propName));
   for (const m of p.props) addField(m, pNew?.props.find((x) => propName(x) === propName(m)) || null, '');
   for (const m of pNew?.props || []) if (!baseNames.has(propName(m))) addField(m, null, since(propName(m), 'field', g));
+  for (const f of LATER_FIELDS[tsName] || []) if (!fields.some((x) => x.tag.split(',')[0] === f.name)) fields.push({ go: fieldGoName(f.name), typ: f.typ, tag: f.name + ',omitempty', comment: f.comment, since: `since ${f.since} (not in ${BASE_V})` });
   const seenF = new Set();
   for (const f of fields) { while (seenF.has(f.go)) f.go += 'X'; seenF.add(f.go); }
   const L = [];

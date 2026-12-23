@@ -12,6 +12,8 @@ import (
 	"strings"
 	"sync"
 	"time"
+
+	"example.com/claudecli/wire"
 )
 
 // Message is one frame from the CLI's stdout that is meant for the host's
@@ -89,9 +91,9 @@ type Query struct {
 	startupMark string
 
 	// Error-result substitution state (transport-0.3.311.md item 63).
-	lastErrorText       string
-	textBeforeModelLess string
-	modelLessEnded      bool
+	lastError       errorResult
+	beforeModelLess errorResult
+	modelLessEnded  bool
 
 	// Run tracking: decides when stdin may be closed (items 41-43).
 	sessionState   string
@@ -337,13 +339,13 @@ func (q *Query) readLoop() {
 	}
 	q.mu.Lock()
 	if err != nil {
-		text := q.lastErrorText
+		last := q.lastError
 		if q.modelLessEnded {
-			text = q.textBeforeModelLess
+			last = q.beforeModelLess
 		}
 		var abort *AbortError
-		if text != "" && !errors.As(err, &abort) {
-			err = &ErrorResultError{Text: text, Exit: err}
+		if last.text != "" && !errors.As(err, &abort) {
+			err = &ErrorResultError{Text: last.text, Exit: err, UncheckedDenials: last.unchecked}
 		}
 	}
 	select {
@@ -452,6 +454,13 @@ func (q *Query) hasBidirectionalNeeds() bool {
 		o.OnElicitation != nil || o.OnUserDialog != nil
 }
 
+// errorResult is what readLoop needs from the latest error result when the
+// process then exits non-zero.
+type errorResult struct {
+	text      string
+	unchecked []wire.PermissionDenial
+}
+
 func (q *Query) onResult(h frameHeader, line []byte) {
 	var extra struct {
 		NumTurns *int `json:"num_turns"`
@@ -462,10 +471,11 @@ func (q *Query) onResult(h frameHeader, line []byte) {
 
 	q.mu.Lock()
 	// Error-result bookkeeping.
-	text := ""
+	var last errorResult
 	if h.IsError {
+		last.unchecked = Message{Type: h.Type, Raw: line}.UncheckedDenials()
 		if h.Subtype == "success" {
-			text = resultText
+			last.text = resultText
 		} else {
 			var parts []string
 			for _, e := range h.Errors {
@@ -473,14 +483,14 @@ func (q *Query) onResult(h frameHeader, line []byte) {
 					parts = append(parts, e)
 				}
 			}
-			text = strings.Join(parts, "; ")
+			last.text = strings.Join(parts, "; ")
 		}
 	}
-	q.lastErrorText = text
+	q.lastError = last
 	q.modelLessEnded = h.Subtype == "success" && !h.IsError && extra.NumTurns != nil && *extra.NumTurns == 0 &&
 		len(h.Result) > 0 && resultText == ""
 	if !q.modelLessEnded {
-		q.textBeforeModelLess = q.lastErrorText
+		q.beforeModelLess = q.lastError
 	}
 
 	// Run tracking.
@@ -509,12 +519,12 @@ func (q *Query) onOtherFrame(h frameHeader) {
 	exempt := h.Type == "active_goal" || h.Type == "autocompact_state" ||
 		(h.Type == "system" && (h.Subtype == "post_turn_summary" || h.Subtype == "task_summary" || h.Subtype == "session_metadata"))
 	if !exempt {
-		q.lastErrorText = ""
+		q.lastError = errorResult{}
 		switch {
 		case h.Type == "system" && h.Subtype == "init":
 			q.modelLessEnded = false
 		case h.Type != "system" || h.Subtype == "compact_boundary":
-			q.textBeforeModelLess = ""
+			q.beforeModelLess = errorResult{}
 			q.modelLessEnded = false
 		}
 	}

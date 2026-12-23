@@ -221,6 +221,9 @@ func TestInterruptAndErrorResultOnExit(t *testing.T) {
 	if err := q.Wait(); !errors.As(err, &er) || err.Error() != "Claude Code returned an error result: API Error: 529 overloaded" {
 		t.Fatalf("want error-result substitution, got %v", err)
 	}
+	if er.UncheckedDenials != nil {
+		t.Errorf("an API failure must not report unchecked denials: %+v", er.UncheckedDenials)
+	}
 	var pe *ProcessError
 	if !errors.As(q.Err(), &pe) || pe.ExitCode != 3 || !strings.Contains(pe.Stderr, "something broke") {
 		t.Fatalf("underlying exit error: %+v", pe)
@@ -257,5 +260,69 @@ func TestClosedQueryFailsRequests(t *testing.T) {
 	}
 	if err := q.SendText("x"); !errors.Is(err, ErrClosed) {
 		t.Fatalf("want ErrClosed, got %v", err)
+	}
+}
+
+// A can_use_tool request can arrive after the turn's result (CLI 2.1.353).
+func TestLateApprovalAfterResult(t *testing.T) {
+	opts, rec := fakeOptions(t, "late")
+	seen := make(chan PermissionRequest, 1)
+	opts.CanUseTool = func(_ context.Context, req PermissionRequest) (*PermissionResult, error) {
+		seen <- req
+		return Allow(req.Input), nil
+	}
+	q, err := Start(context.Background(), opts)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer q.Close()
+	if err := q.SendText("hi"); err != nil {
+		t.Fatal(err)
+	}
+	got := types(collect(t, q, func(m Message) bool { return m.Subtype == "late_answered" }))
+	if !strings.HasSuffix(got, "result/success system/late_answered") {
+		t.Fatalf("got %s", got)
+	}
+	if req := <-seen; !req.NonBlocking || !req.AutoModeUnchecked || req.ToolUseID != "toolu_2" {
+		t.Errorf("request fields: %+v", req)
+	}
+	_ = q.EndInput()
+	collect(t, q, nil)
+	if err := q.Wait(); err != nil {
+		t.Fatal(err)
+	}
+	want := `{"type":"control_response","response":{"subtype":"success","request_id":"late1","response":{"behavior":"allow","updatedInput":{"command":"curl x"},"toolUseID":"toolu_2"}}}`
+	if lines := readRecord(t, rec); lines[len(lines)-1] != want {
+		t.Errorf("reply:\n got  %s\n want %s", lines[len(lines)-1], want)
+	}
+}
+
+// A finished reply with is_error true, because auto mode could not check an
+// action, can be told apart from a failure (CLI 2.1.337+).
+func TestUncheckedDenials(t *testing.T) {
+	opts, _ := fakeOptions(t, "unchecked")
+	q, err := Start(context.Background(), opts)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer q.Close()
+	if err := q.SendText("hi"); err != nil {
+		t.Fatal(err)
+	}
+	got := collect(t, q, func(m Message) bool { return m.Type == "result" })
+	for _, m := range got[:len(got)-1] {
+		if m.UncheckedDenials() != nil {
+			t.Errorf("%s/%s reports unchecked denials", m.Type, m.Subtype)
+		}
+	}
+	d := got[len(got)-1].UncheckedDenials()
+	if len(d) != 1 || d[0].ToolName != "Bash" || d[0].AutoModeUnchecked != "no_verdict" {
+		t.Fatalf("result denials: %+v", d)
+	}
+	_ = q.EndInput()
+	collect(t, q, nil)
+	var er *ErrorResultError
+	if err := q.Wait(); !errors.As(err, &er) || er.Text != "All done." || len(er.UncheckedDenials) != 1 {
+		t.Fatalf("exit error: %+v", err)
 	}
 }

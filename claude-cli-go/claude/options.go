@@ -241,7 +241,15 @@ type PermissionRequest struct {
 	Title                 string          `json:"title,omitempty"`
 	DisplayName           string          `json:"display_name,omitempty"`
 	Description           string          `json:"description,omitempty"`
-	Raw                   json.RawMessage `json:"-"`
+	// NonBlocking (CLI 2.1.333-2.1.353 and later): Claude is not waiting for the
+	// answer, and the turn may already have ended. Accept the request while idle
+	// and leave the message box usable.
+	NonBlocking bool `json:"non_blocking,omitempty"`
+	// AutoModeUnchecked (same versions): auto mode's safety check did not run
+	// for this call. Show it to a person, never approve it automatically, and
+	// don't offer "always allow": the CLI drops UpdatedPermissions here.
+	AutoModeUnchecked bool            `json:"auto_mode_unchecked,omitempty"`
+	Raw               json.RawMessage `json:"-"`
 }
 
 // PermissionResult is the answer to a can_use_tool request (SDK PermissionResult).

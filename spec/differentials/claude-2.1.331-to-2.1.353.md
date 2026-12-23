@@ -288,6 +288,16 @@ The automatic cross-check marks 14 of 22 binary entries and 45 of 81 SDK entries
 
 **In the changelog but in no diff:** `earlier_results` (2.1.353) and `allowedAdminConsoleOrgUUIDs` (2.1.336).
 
+## This repo's Go client
+
+Checked after the analysis, for items 2 and 3 at the top. No recording has either frame, so these tests use a fake CLI that sends them.
+
+- **Late permission requests:** the client accepts them at any time while stdin is open. After `EndInput()`, or with `Prompt()`, stdin closes when the turn ends and a late request can't be answered.
+- **Finished replies with `is_error`:** the reply arrives intact. When the process exits, the error text is "Claude Code returned an error result: " plus Claude's normal reply, as in the TypeScript SDK.
+- **Added:** `NonBlocking` and `AutoModeUnchecked` on the permission request, `Message.UncheckedDenials()`, and the same list on `ErrorResultError`.
+- **Fixed:** the demo sent the typed answer to a late request to the chat, so the approval was never answered.
+- The client's integration tests pass against the real 2.1.353 binary.
+
 ## Not determined
 
 - What the account stop on resume looks like on stream-json. No recording covers two accounts, and `startup_failure_reason` has no value for it.
@@ -296,7 +306,6 @@ The automatic cross-check marks 14 of 22 binary entries and 45 of 81 SDK entries
 - The exact meaning of `conversation_ended` and `five_hour_line_reached`.
 - Whether a long-lived process still exits 1 when a clean turn follows an "unchecked action" turn.
 - Whether `/daemon` still exists in the terminal, and when `accept-program` blocks a program in headless use.
-- Whether this repo's Go client handles items 2 and 3 above. It was not checked.
 
 ## Evidence
 

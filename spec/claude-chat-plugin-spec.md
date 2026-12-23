@@ -891,6 +891,6 @@ Changelog cross-check: counted by hand, the CLI changelog explains 4 of 23 binar
 | A | `tool_result_meta[]` details, `work_in_flight`, `duration_ms`, `usage_limit`, `menuDescription` | Recordings; `sdk.d.ts` | Rank with the other adoption items |
 | I | Spend tags, peer messages, remote-control relay, 12 hidden flags, 147 / 32 environment names, sandbox and managed settings | Diffs | None |
 
-Not checked: whether the Go client in `claude-cli-go/` already handles the `is_error` change and permission requests that arrive while idle.
+Go client (`claude-cli-go/`): it accepts permission requests that arrive while idle, as long as stdin is open, and now exposes `NonBlocking`, `AutoModeUnchecked` and `UncheckedDenials()`. The demo sent the answer to a late request to the chat instead; that is fixed. Tested with a fake CLI, because no recording has either frame. Its integration tests also pass against the real 2.1.353 binary.
 
 The trial scripts and manifests are in `verification/` and `tools/` in this repo.

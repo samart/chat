@@ -4,7 +4,8 @@
 // Target: Agent SDK 0.3.311 / Claude Code CLI 2.1.311. Declarations added after
 // 0.3.311 (up to 0.3.325) are kept so a newer CLI decodes fully; each one is
 // marked "since 0.3.3xx (not in 0.3.311)". Where the changelog does not name
-// the release, the marker gives the range 0.3.312-0.3.325.
+// the release, the marker gives the range 0.3.312-0.3.325. A few single fields
+// from SDKs up to 0.3.353 are included too, marked the same way.
 //
 // Conventions
 //
@@ -1868,6 +1869,12 @@ type CanUseToolRequest struct {
 	Description    string                           `json:"description,omitempty"`
 	// True when one-tap Approve/Deny must not be offered: the tool's approval card IS the user-interaction surface (Tool.requiresUserInteraction(): the user responds on the card itself), OR the pending ask is...
 	RequiresUserInteraction *bool `json:"requires_user_interaction,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Set when Claude doesn't wait for the answer: the turn may already have ended. A host can leave its message box in place.
+	NonBlocking bool `json:"non_blocking,omitempty"`
+	// since 0.3.333-0.3.353 (not in 0.3.311)
+	// Auto mode's safety check did not run for this call. Show it to a person. An allow covers this call only: permission updates sent with it are dropped.
+	AutoModeUnchecked bool `json:"auto_mode_unchecked,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }
@@ -8300,6 +8307,9 @@ type PermissionDenial struct {
 	ToolName  string         `json:"tool_name"`
 	ToolUseID string         `json:"tool_use_id"`
 	ToolInput map[string]any `json:"tool_input"`
+	// since 0.3.337 (not in 0.3.311)
+	// Set when the call was refused without auto mode's safety check. It was not judged unsafe. (one of "no_check_in_session", "no_verdict", "nobody_to_ask"; new values are additive)
+	AutoModeUnchecked string `json:"auto_mode_unchecked,omitempty"`
 	// Raw is the JSON this value was decoded from; fields not declared above survive a decode/encode round trip.
 	Raw json.RawMessage `json:"-"`
 }

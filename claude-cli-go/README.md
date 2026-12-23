@@ -12,7 +12,7 @@ A Go client for the `claude` CLI's stream-json protocol, written to behave on th
 | --- | --- |
 | `claude` | The client: spawns the CLI, speaks NDJSON, runs the control channel, answers approvals, hooks and in-process MCP requests. Hand-written. |
 | `wire` | Every message, control request and option type from the SDK's `sdk.d.ts`, as Go structs that round-trip JSON without loss. Generated; see [../research/parity/typesgen/](../research/parity/typesgen/). |
-| `cmd/chatdemo` | A 200-line terminal chat showing the whole loop. |
+| `cmd/chatdemo` | A small terminal chat showing the whole loop. |
 
 ## Using it
 
@@ -45,11 +45,13 @@ if err := q.Err(); err != nil { /* *ProcessError, *ErrorResultError, … */ }
 
 During a session: `q.Interrupt`, `q.SetPermissionMode`, `q.SetModel`, `q.McpServerStatus`, `q.RewindFiles`, `q.StopTask`, `q.GetTaskOutput`, `q.GetContextUsage`, and `q.Request(ctx, subtype, fields…)` for anything else. Control requests have no built-in timeout, as in the SDK: pass a context with a deadline.
 
-Three rules a host must follow:
+Rules a host must follow:
 
-1. **Check `is_error` on `result`, not `subtype`.** API failures arrive as `subtype: "success"` with `is_error: true`.
+1. **Check `is_error` on `result`, not `subtype`.** API failures arrive as `subtype: "success"` with `is_error: true`. From CLI 2.1.337 a finished reply can have it too, when an action was refused because auto mode could not check it: `m.UncheckedDenials()` lists those actions, and `ErrorResultError.UncheckedDenials` has them after the process exits. Show the reply and name the refused actions.
 2. **Never drop a frame you do not recognise.** `Message.Raw` is the CLI's exact bytes; forward it.
 3. **`SystemPrompt: nil` means an empty system prompt**, exactly as in the SDK. Use `PresetSystemPrompt` to get Claude Code's behaviour.
+4. **Accept approvals at any time.** From CLI 2.1.353 at the latest, `CanUseTool` can be called after the turn has ended (`req.NonBlocking`). Keep stdin open for it: after `EndInput`, or with `Prompt`, stdin closes when the run ends and a late request can't be answered. Show a request with `req.AutoModeUnchecked` to a person and don't offer "always allow".
+5. **Read typed input in one place.** If the chat and the approval prompt both read it, an answer can be sent as a chat message. `cmd/chatdemo` shows one way.
 
 ## Tests
 

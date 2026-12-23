@@ -142,7 +142,7 @@ python3 -I tools/opencode-reference.py $R/openapi.json --version $V \
 
 The recorder uses a scripted local model and a throwaway home folder, and blocks every non-loopback connection with the macOS sandbox. To repeat a few scenarios with a real model served by Ollama, set `RECORD_LOCAL_MODEL=<model>` and write to `$O/live`, then run `tools/scrub-run.py` on it: a real model may print file owners or paths.
 
-**Go client tests:** unit tests, a fake CLI, and a replay of every 2.1.311 recording.
+**Go client tests:** unit tests, a fake CLI (also for the demo), and a replay of every 2.1.311 recording.
 
 ```sh
 cd claude-cli-go && go test -race ./...

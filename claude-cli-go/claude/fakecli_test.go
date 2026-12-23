@@ -69,12 +69,23 @@ func runFakeCLI(scenario string) {
 				emit(`{"type":"control_request","request_id":"p1","request":{"subtype":"can_use_tool","tool_name":"Bash","input":{"command":"touch x"},"tool_use_id":"toolu_1"}}`)
 				time.Sleep(50 * time.Millisecond)
 				emit(`{"type":"control_cancel_request","request_id":"p1"}`)
+			case "late":
+				// 2.1.353: the turn ends, then a request arrives that Claude does not wait for.
+				emit(`{"type":"result","subtype":"success","is_error":false,"result":"done","session_id":"s1","uuid":"r1"}`)
+				emit(`{"type":"system","subtype":"session_state_changed","state":"idle","sdk_host_only":true,"session_id":"s1"}`)
+				time.Sleep(50 * time.Millisecond)
+				emit(`{"type":"control_request","request_id":"late1","request":{"subtype":"can_use_tool","tool_name":"Bash","input":{"command":"curl x"},"tool_use_id":"toolu_2","non_blocking":true,"auto_mode_unchecked":true}}`)
+			case "unchecked":
+				// 2.1.337+: a finished reply, one action refused unchecked, exit 1 at the end.
+				emit(`{"type":"result","subtype":"success","is_error":true,"result":"All done.","session_id":"s1","uuid":"r1","permission_denials":[{"tool_name":"Bash","tool_use_id":"t0","tool_input":{"command":"x"},"auto_mode_unchecked":"no_verdict"},{"tool_name":"Edit","tool_use_id":"t1","tool_input":{}}]}`)
 			default:
 				emit(`{"type":"control_request","request_id":"p1","request":{"subtype":"can_use_tool","tool_name":"Bash","input":{"command":"touch x"},"tool_use_id":"toolu_1","agent_id":"agent-7","permission_suggestions":[{"type":"addRules"}],"display_name":"Bash","future_field":true}}`)
 				emit(`{"type":"control_request","request_id":"h1","request":{"subtype":"hook_callback","callback_id":"hook_1","input":{"hook_event_name":"PreToolUse"},"tool_use_id":"toolu_1"}}`)
 				emit(`{"type":"control_request","request_id":"m1","request":{"subtype":"mcp_message","server_name":"ide","message":{"jsonrpc":"2.0","id":7,"method":"tools/list"}}}`)
 				emit(`{"type":"control_request","request_id":"m2","request":{"subtype":"mcp_message","server_name":"ide","message":{"jsonrpc":"2.0","method":"notifications/initialized"}}}`)
 			}
+		case f.Type == "control_response" && scenario == "late":
+			emit(`{"type":"system","subtype":"late_answered","session_id":"s1"}`)
 		case f.Type == "control_response":
 			if scenario == "basic" && f.RequestID == "" {
 				var r struct {
@@ -91,6 +102,9 @@ func runFakeCLI(scenario string) {
 				}
 			}
 		}
+	}
+	if scenario == "unchecked" {
+		os.Exit(1)
 	}
 	if scenario == "exit3" {
 		emit(`{"type":"result","subtype":"success","is_error":true,"result":"API Error: 529 overloaded","session_id":"s1","uuid":"r9"}`)
