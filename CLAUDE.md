@@ -33,7 +33,8 @@ Everything else here is built from that analysis and kept in step with it:
 
 ## Versions
 
-- **Baseline: CLI 2.1.311 / SDK 0.3.311.** The spec, the design and the Go client are written against it.
+- **Baseline: CLI 2.1.311 / SDK 0.3.311.** The spec and the design are written against it.
+- **Go client baseline: CLI 2.1.353 / SDK 0.3.353**, with 2.1.311 kept as a second version. `claude-cli-go/claude/profile.go` holds everything that differs between them; `claude-cli-go/PARITY.md` has the steps to add or drop a version. `wire/types.go` is generated for both by `research/parity/typesgen/build.sh`; never edit it by hand.
 - Tracked: 2.1.278 (manifests only), 2.1.311, 2.1.325, 2.1.326, 2.1.331, 2.1.332, 2.1.353. 2.1.311, 2.1.326 and 2.1.332 are stable releases.
 - SDK 0.3.N ships with CLI 2.1.N (`claudeCodeVersion` in the SDK's `package.json`). npm skips numbers, so always diff against what was last tracked, not N−1.
 - **From 2.1.339 the CLI binary holds no readable JavaScript.** Build its `bin-darwin` manifest with `tools/extract-bundle-pool.py`; `tools/extract-bundle.py` finds no flags or commands in it.
