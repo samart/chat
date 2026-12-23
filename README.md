@@ -24,7 +24,9 @@ Checked against npm on 2026-12-22. "Ready" is the verdict of the step that reach
 | 2.1.311 | 2026-10-26 | 0.3.311 | — | Stable release; **baseline** for the spec, design and Go client | Recorded and verified |
 | 2.1.325 | 2026-11-13 | 0.3.325 | — | Intermediate release | Ready (adoption report in the spec) |
 | 2.1.326 | 2026-11-16 | 0.3.326 | — | Stable release | Ready, one SDK setting to pin ([2.1.311 → 2.1.326](spec/stable-2.1.311-to-2.1.326.md)) |
-| 2.1.332 | 2026-11-24 | 0.3.332 | — | Stable release; newest analyzed | Ready ([2.1.326 → 2.1.332](spec/differentials/claude-2.1.326-to-2.1.332.md)) |
+| 2.1.331 | 2026-11-23 | 0.3.331 | — | Starting point of the 2.1.353 step | Recorded and verified |
+| 2.1.332 | 2026-11-24 | 0.3.332 | — | Stable release | Ready ([2.1.326 → 2.1.332](spec/differentials/claude-2.1.326-to-2.1.332.md)) |
+| 2.1.353 | 2026-12-18 | 0.3.353 | — | Newest analyzed | Ready, with required host changes ([2.1.331 → 2.1.353](spec/differentials/claude-2.1.331-to-2.1.353.md)) |
 | 2.1.352 | 2026-12-17 | 0.3.352 | `stable` | — | Not analyzed yet |
 | 2.1.356 | 2026-12-22 | 0.3.356 | `latest`, `next` | — | Not analyzed yet |
 
@@ -57,6 +59,7 @@ One document per version step: what changed, the evidence, and what a host must 
 | --- | --- | --- |
 | Copilot CLI 1.0.109 → 1.0.127 | Ready, with three required changes (protocol-4 SDK; grouped `session.create`; accounts API rewritten again in 1.0.127) | [spec/differentials/copilot-1.0.109-to-1.0.127.md](spec/differentials/copilot-1.0.109-to-1.0.127.md) |
 | Copilot CLI 1.0.109 → 1.0.118 | Ready, with two required changes (protocol 3 → 4 with the new SDK; regrouped `session.create`) | [spec/differentials/copilot-1.0.109-to-1.0.118.md](spec/differentials/copilot-1.0.109-to-1.0.118.md) |
+| Claude Code 2.1.331 → 2.1.353 | Ready, with required host changes (more permission requests, unchecked-action errors, resume across accounts, smaller auto-compact window) | [spec/differentials/claude-2.1.331-to-2.1.353.md](spec/differentials/claude-2.1.331-to-2.1.353.md) |
 | Claude Code 2.1.326 → 2.1.332 (stable to stable) | Ready; echo SDK MCP ids as received, mark mid-turn text synthetic | [spec/differentials/claude-2.1.326-to-2.1.332.md](spec/differentials/claude-2.1.326-to-2.1.332.md) |
 | Claude Code 2.1.311 → 2.1.326 (stable to stable) | Ready, one SDK setting to pin | [spec/stable-2.1.311-to-2.1.326.md](spec/stable-2.1.311-to-2.1.326.md) |
 
@@ -158,7 +161,7 @@ verification/             change-verification pipeline, manifests, diffs and rec
   manifests/              one surface manifest per component and version
   diff-*.md / .json       surface diffs between versions
   changelog-*.json        changelog entries cross-checked against the diffs
-  runs/v<version>/        Claude Code scenario runs and probe output (scrubbed)
+  runs/v<version>/        Claude Code scenario runs, probe output and, from the 2.1.353 step, help pages (scrubbed)
   runs/copilot-<version>/ Copilot help pages and offline handshakes
   runs/opencode-<version>/ OpenCode help pages and recorded chat scenarios
 tools/                    extractors, diff, API reference generator, help collector, handshake and recording scripts, scrub-run.py

@@ -86,7 +86,7 @@ Conditional flags, each mapped from a plugin option:
 | `--permission-mode <mode>` | mode picker | `default`, `acceptEdits`, `plan`, `bypassPermissions` |
 | `--thinking=adaptive` / `--thinking=disabled` / `--max-thinking-tokens N` | thinking toggle | Extended thinking |
 | `--effort <level>` | effort picker | Reasoning effort |
-| `--mcp-config <json>` / `--strict-mcp-config` | plugin-provided MCP servers | Adds servers (e.g. the IDE server, section 7). With SDK 0.3.326+, set `mcpServersDelivery: 'argv'` explicitly while the CLI is below 2.1.326 (section 13, 2.1.326 report) |
+| `--mcp-config <json>` / `--strict-mcp-config` | plugin-provided MCP servers | Adds servers (e.g. the IDE server, section 7). With SDK 0.3.326+, set `mcpServersDelivery: 'argv'` explicitly while the CLI is below 2.1.326 (section 13, 2.1.326 report); from SDK 0.3.333 `'initialize'` is the default. The 2.1.353 help says `--strict-mcp-config` keeps built-in MCP servers |
 | `--add-dir <path>` | multi-root workspace | Extra readable/writable roots |
 | `--setting-sources user,project,local` | workspace trust | Which settings files load. The 2.1.311 reference always passes all three; dropping `project,local` for untrusted folders is this plugin's own rule (section 10) |
 | `--allowedTools` / `--disallowedTools` / `--tools` | plugin policy | Tool allow/deny lists |
@@ -202,7 +202,7 @@ Turn result:
  "modelUsage":{"claude-opus-5-5":{"inputTokens":1200,"outputTokens":300,"contextWindow":200000}}}
 ```
 
-Check `is_error`, not `subtype`. API failures (429, 529, 500, 400) arrive as `subtype: "success"` with `is_error: true`, plus `terminal_reason` and `api_error_status` (observed in 2.1.278 and 2.1.311). `api_error_type`, `credential_expires_at` and `invalid_config_file` are 2.1.325+. An interrupt ends with `error_during_execution`. Other error subtypes: `error_max_turns`, `error_max_budget_usd`. In every case show the message and keep the session usable. `modelUsage[*].contextWindow` plus usage drives the context-fill meter.
+Check `is_error`, not `subtype`. API failures (429, 529, 500, 400) arrive as `subtype: "success"` with `is_error: true`, plus `terminal_reason` and `api_error_status` (observed in 2.1.278 and 2.1.311). `api_error_type`, `credential_expires_at` and `invalid_config_file` are 2.1.325+. An interrupt ends with `error_during_execution`. Other error subtypes: `error_max_turns`, `error_max_budget_usd`. 2.1.337+: a turn that finished its reply also gets `is_error: true`, and the process exits 1, when an action was refused because auto mode could not check it. If a `permission_denials[]` entry has `auto_mode_unchecked`, show the reply and say which actions were refused. In every case show the message and keep the session usable. `modelUsage[*].contextWindow` plus usage drives the context-fill meter.
 
 ## Control protocol
 
@@ -240,7 +240,7 @@ Rules:
 | `mcp_reconnect` / `mcp_toggle` | `serverName`, `enabled` | — | Stable | Reconnect / enable switch |
 | `mcp_authenticate` / `mcp_clear_auth` | `serverName`, `redirectUri` | auth URL | Observed | OAuth for remote MCP |
 | `rewind_files` | `user_message_id`, `dry_run` | files changed, can-rewind | Stable | Rewind code to a checkpoint |
-| `get_context_usage` | — | per-category token use | Observed | Context meter breakdown |
+| `get_context_usage` | — | per-category token use; 2.1.353: `autoWindowAhead` (internal), the auto-compact window that applies, near 400K on most 1M models. When present, use it as the window size: percent = `totalTokens / autoWindowAhead` | Observed | Context meter breakdown |
 | `get_settings` / `update_settings` | — / settings | merged settings | Observed | Settings view |
 | `rename_session` / `generate_session_title` | `title` | title | Observed | Tab titles |
 | `stop_task` | task id | — | Observed | Stop one background task |
@@ -252,7 +252,7 @@ Ignore these Internal subtypes: everything prefixed `ui_`, `remote_control`, `ch
 
 | Subtype | Key fields | Host must reply with | UI feature |
 | --- | --- | --- | --- |
-| `can_use_tool` | `tool_name`, `input`, `tool_use_id`, `permission_suggestions`, `blocked_path`, `decision_reason`, `title`, `description`, `agent_id` | allow / deny result (section 6) | Approval card |
+| `can_use_tool` | `tool_name`, `input`, `tool_use_id`, `permission_suggestions`, `blocked_path`, `decision_reason`, `title`, `description`, `agent_id`; 2.1.353: `non_blocking`, `auto_mode_unchecked` (section 6) | allow / deny result (section 6) | Approval card |
 | `hook_callback` | `callback_id`, `input`, `tool_use_id` | hook output JSON | Host-implemented hooks (e.g. capture a file baseline before `Edit` for diffs) |
 | `mcp_message` | `server_name`, JSON-RPC `message` | `{"mcp_response": <JSON-RPC reply>}`, echoing the request `id` unchanged (a number in 2.1.311, a string in 2.1.326, a number again from 2.1.327; it can exceed 1,048,576) | In-process MCP servers (section 7) |
 | `elicitation` | `mcp_server_name`, `message`, `requested_schema`, `url` | `{action: "accept" \| "decline" \| "cancel", content}`; SDK default when unhandled: `{action: "decline"}` | MCP server input form or URL prompt |
@@ -283,7 +283,13 @@ From each `can_use_tool` request, render an approval card inline in the transcri
 - **Body**: a per-tool preview. Bash: the command, cwd and description. Edit/Write: an inline diff with "Open diff" (section 7). WebFetch: the URL. MCP tools: server name plus a JSON view of the input.
 - **Why it's asking**: `decision_reason` and `blocked_path` when present (e.g. a path outside the workspace).
 - **Buttons**: Allow · one "Always allow …" button per entry in `permission_suggestions` · Deny · Deny with feedback (text box).
-- Keyboard: Enter = Allow, Esc = Deny. Several pending cards queue in order; only the oldest has focus.
+- Keyboard: Enter = Allow, Esc = Deny. Several pending cards queue in order; only the oldest has focus. The reference extension stopped taking the keyboard from the message box in 2.1.341, after cards were approved by accident; prefer that.
+
+Added between 2.1.332 and 2.1.353:
+
+- **`non_blocking: true`**: Claude isn't waiting for the answer, and the turn may already have ended. Accept the request while idle and leave the message box usable.
+- **`auto_mode_unchecked: true`** (documented only for hosts that set `initialize.askWhenAutoModeCannotCheck`): auto mode's safety check did not run. Show the card to a person, never approve it automatically, and hide "Always allow": the CLI drops permission updates sent with the answer.
+- **More Bash commands ask.** Read-only and accept-edits commands with `$`, brackets, comments, assignments, newlines or non-ASCII letters reach the host (2.1.347), and so does every `mv` in `acceptEdits` mode (2.1.340). With no handler they are denied.
 
 ### Responses
 
@@ -305,7 +311,7 @@ Some tool calls are prompts to the user and need custom cards rather than approv
 | Tool | Card | Answer |
 | --- | --- | --- |
 | `AskUserQuestion` | Multiple-choice questions with optional markdown previews (`toolConfig.askUserQuestion.previewFormat`) | `allow` with `updatedInput` = original input plus `answers` (question → chosen label or free text) |
-| `ExitPlanMode` | Rendered plan with Approve (and choose next mode) / Keep planning | Approve: `allow` then `set_permission_mode`; Keep planning: `deny` with the user's feedback |
+| `ExitPlanMode` | Rendered plan (`input.plan`) with Approve (and choose next mode) / Keep planning. Draw it only from `can_use_tool`: from 2.1.352 a plan that was never saved to the plan file is refused before the host is asked | Approve: `allow` then `set_permission_mode`; Keep planning: `deny` with the user's feedback |
 
 ### Safety rules
 
@@ -414,7 +420,7 @@ The panel is a webview with three regions: a header (session title, session swit
 | Attachment chips: selection, active file (toggle), mentions | P0 |
 | Mode pill (permission mode) with Shift+Tab cycling | P0 |
 | Model picker from `initialize.models`; effort and thinking toggles. The 2.1.311 reference changes the model by writing user settings; `set_model` is the SDK's mid-session alternative. Thinking on = `{type: "enabled", budgetTokens: 31999}`, off = `{type: "disabled"}` | P0 model, P1 others |
-| Context meter: percent of context window used, click for breakdown (`get_context_usage`) | P1 |
+| Context meter: percent of context window used (of `autoWindowAhead` when present), click for breakdown (`get_context_usage`) | P1 |
 | Session cost and token totals from `result` | P1 |
 | Prompt history with Up/Down | P1 |
 
@@ -446,7 +452,7 @@ Typed text passes through a local router before it is sent. A match opens host U
 | `/bookmarks` | Bookmarks |
 | `/model` | Model picker (not while an approval is pending) |
 
-The reference also routes `/remote-control`, `/rc`, `/design-login` and `/chrome` locally; they belong to non-goal features, so pass them through or hide them.
+The reference also routes `/remote-control`, `/rc`, `/chrome` and, until it was removed in 2.1.349, `/design-login` locally; they belong to non-goal features, so pass them through or hide them.
 
 ### Panels and dialogs
 
@@ -725,7 +731,7 @@ An item can be both R and A (render it now, build proper UI later); the more sev
 ### Release gating
 
 - **min**: computed — the oldest CLI that has every item in the consumption manifest. Enforced at startup (section 3). For this spec's baseline consumption, that is 2.1.311.
-- **recommended**: an exact pinned version; moving it needs a person to approve the report. Currently 2.1.311 (SDK 0.3.311); 2.1.325, 2.1.326 and 2.1.332 are tested and Ready (reports below).
+- **recommended**: an exact pinned version; moving it needs a person to approve the report. Currently 2.1.311 (SDK 0.3.311); 2.1.325, 2.1.326 and 2.1.332 are tested and Ready, and 2.1.353 is Ready with required host changes (reports below).
 - **maxTested**: newer CLIs still run, with a non-blocking "untested version" notice.
 - **blocked**: a remote list of known-bad versions that can be changed without shipping the plugin.
 - **Cadence**: nightly `npm view @anthropic-ai/claude-agent-sdk dist-tags`; on a new version run the free signals and triage. Run paid scenarios only when B or U touches CLI → host message shapes, a default changes, or the minor version bumps.
@@ -767,7 +773,7 @@ Real output from running both pipelines on 2.1.278, 2.1.300 and 2.1.325 (no mode
 - 300 → 325: new `system:session_writes_lost`; new control request `set_has_subscribers` (in neither changelog); `reload_plugins` gained `add_plugins` and `refuse_if_busy`; settings gained `autoMode` and `permissions.blockWritesOutsideWorkingDirectories`.
 - Runtime: API errors arrive as `result` with `subtype: "success"` **and** `is_error: true`, plus `terminal_reason` and `api_error_status`; an interrupt ends with `error_during_execution`. Shape diff flagged `commands[].builtin` missing on plugin-provided commands.
 - Probe trick: an unknown subtype returns "Unsupported control request subtype: X", and a bad `set_permission_mode` lists every valid mode, so capability checks need no model call.
-- Runtime diff between two real binaries: done for 2.1.311 → 2.1.325, 2.1.325 → 2.1.326 and 2.1.326 → 2.1.332, below.
+- Runtime diff between two real binaries: done for 2.1.311 → 2.1.325, 2.1.325 → 2.1.326, 2.1.326 → 2.1.332 and 2.1.331 → 2.1.353, below.
 
 ### Adoption report: 2.1.311 → 2.1.325
 
@@ -856,5 +862,35 @@ Changelog cross-check: the SDK changelog explains 2 of the 9 SDK surface changes
 | — | `mcpServersDelivery` still defaults to `'argv'` and is still deprecated; `initialize.mcpServers` unchanged | `sdk.d.ts` both versions | The 2.1.326 latent-B advice stands |
 
 Changelog cross-check: counted by hand, the CLI changelog explains 4 of 23 binary entries and the SDK changelog 17 of 29 SDK entries; the automatic substring match overstates and understates both. Silent: `--initialize-fields`, `/loops`, the new `system/init` and `result` fields, the new capabilities and most observed SDK options.
+
+### Adoption report: 2.1.331 → 2.1.353
+
+**Verdict: Ready, with required host changes.** No stream-json message or control request was removed or renamed, but several behaviours changed. Run on 2026-12-22 following `process/version-analysis.md`. The full differential spec, including whether 2.1.353 is a good version to stop at, is [differentials/claude-2.1.331-to-2.1.353.md](differentials/claude-2.1.331-to-2.1.353.md).
+
+- **Integrity:** SDK and binary tarballs match npm; both binaries match the SDK manifest's SHA-256; both VSIX files bundle the same binary.
+- **Runtime:** probe plus 38 mock scenarios on both versions; exit codes match for every scenario. Two scenarios are new: `plan_mode_file` and `plan_mode_nofile`.
+- **Limit:** from 2.1.339 the binary holds no readable JavaScript, so the binary diff shows only which names are present.
+
+| Class | Item | Evidence | Plugin action |
+| --- | --- | --- | --- |
+| B | More Bash commands reach `can_use_tool` | CLI 2.1.340, 2.1.347; SDK 0.3.347 changelogs | Always answer; add allow rules for unattended runs |
+| B | `is_error: true` and exit 1 when auto mode could not check an action | CLI 2.1.337 changelog; `sdk.d.ts` `auto_mode_unchecked` | Check `permission_denials[]` before showing a failure |
+| B | Resuming another account's or API key's session stops the process (rolling out) | CLI 2.1.341, 2.1.348 changelogs; `--help` | On an early exit from a resume, ask, then use `--allow-account-switch` or `--fork-session` |
+| B (if set) | `CLAUDE_CONFIG_DIR` stops `~/.claude` instructions loading; `x-api-key` no longer set from `ANTHROPIC_AUTH_TOKEN` for a custom base URL | CLI 2.1.347, 2.1.353 changelogs | Import the instructions; set the key explicitly |
+| B (TypeScript SDK) | `mcpServersDelivery` defaults to `'initialize'` | SDK 0.3.333; `sdk.d.ts` | Set `'argv'` while the CLI is below 2.1.326. This is the change the 2.1.326 report warned of |
+| R | `can_use_tool.non_blocking` and `auto_mode_unchecked` | `sdk.d.ts` 0.3.353 | Section 6 rules above |
+| R | Auto-compact near 400K on most 1M models; `autoWindowAhead` | CLI 2.1.334 changelog; probe; extension webview | Context meter uses `autoWindowAhead` |
+| R | New enum values: four startup failure reasons (three only with `CLAUDE_CODE_STARTUP_FAILURE_RESULTS=1`), two terminal reasons, `unfinished_at_resume` | `sdk.d.ts` | Text for each, default for unknown |
+| R | SDK sessions end background work once the host is gone; more `keep_alive` lines | CLI 2.1.333 changelog | Keep stdin open while background work matters |
+| R | Tool calls after `AskUserQuestion` in the same reply are skipped once it is answered | SDK 0.3.345 changelog | Render the skipped result |
+| R | `ExitPlanMode` with an unsaved plan is refused before the host is asked | Recordings `plan_mode*`; CLI 2.1.352 changelog | Plan card only from `can_use_tool` |
+| R | `initialize` reply `resumes_deferred_tool` | `sdk.d.ts` | Keep stdin open until that turn's `result` |
+| R | Interrupted text: `message_stop` now precedes the interrupt notice | Recordings `interrupt`, `queued_*`; SDK 0.3.348 | Close the turn on `result` |
+| A | `settingsDelivery: 'initialize'` with `settings_applied` | SDK 0.3.345 | Keep settings off the command line |
+| A | Queued-message Edit, Remove and Send now (`lifecycle_idle_v1`, `interrupt_send_now_v1`) | Extension 2.1.353 | Section 8 queued messages |
+| A | `tool_result_meta[]` details, `work_in_flight`, `duration_ms`, `usage_limit`, `menuDescription` | Recordings; `sdk.d.ts` | Rank with the other adoption items |
+| I | Spend tags, peer messages, remote-control relay, 12 hidden flags, 147 / 32 environment names, sandbox and managed settings | Diffs | None |
+
+Not checked: whether the Go client in `claude-cli-go/` already handles the `is_error` change and permission requests that arrive while idle.
 
 The trial scripts and manifests are in `verification/` and `tools/` in this repo.

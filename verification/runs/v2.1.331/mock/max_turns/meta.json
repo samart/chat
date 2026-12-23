@@ -1,0 +1,10 @@
+{
+  "scenario": "max_turns",
+  "target": "mock",
+  "sessionId": "efc382b6-3874-45fb-83cf-107e54fa16a5",
+  "r1": {
+    "code": 1,
+    "signal": null,
+    "stderr": ""
+  }
+}

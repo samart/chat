@@ -371,7 +371,7 @@ footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line);
     <article class="phase k-run" id="p4"><div class="num">4</div><div class="card">
       <header><h3>Runtime</h3><span class="who">Lead · binary runs</span><p>Record what the binary actually emits, without spending money or touching real accounts.</p></header>
       <div class="body"><div class="do">
-        <div class="split" style="margin-top:0"><div><b>Claude</b>36 scenarios plus a control-only probe against a local fake of the Messages API. Diff message shapes and sequences over the scenarios both versions have.</div><div><b>Copilot</b>Offline handshake only: <code>connect</code>, <code>ping</code>, <code>status.get</code>, <code>session.list</code>, <code>runtime.shutdown</code>, and the ACP <code>initialize</code>.</div><div><b>OpenCode</b>67 chat scenarios against a scripted local model, recorded twice, with outside network blocked. Optionally, 7 more with a real local model.</div></div>
+        <div class="split" style="margin-top:0"><div><b>Claude</b>38 scenarios plus a control-only probe against a local fake of the Messages API. Diff message shapes and sequences over the scenarios both versions have.</div><div><b>Copilot</b>Offline handshake only: <code>connect</code>, <code>ping</code>, <code>status.get</code>, <code>session.list</code>, <code>runtime.shutdown</code>, and the ACP <code>initialize</code>.</div><div><b>OpenCode</b>67 chat scenarios against a scripted local model, recorded twice, with outside network blocked. Optionally, 7 more with a real local model.</div></div>
         <ul style="margin-top:10px"><li>Empty environment, throwaway <code>HOME</code>, no credentials, auto-update off.</li><li>Scrub the recordings, then check them.</li></ul></div>
       <div class="gate"><h4>Gate 4</h4><ul><li>Claude: every scenario exits 0, or the failure is explained.</li><li>Sequence differences are classed as protocol or timing.</li><li>Copilot: handshake shows the expected version and protocol, exit 0.</li><li>Identity check reports 0 hits; recordings still parse.</li></ul></div></div>
       <div class="foot"><span class="chip run">any other way of running the binary needs the user's say-so</span><span class="chip">skill §5–6</span><span class="chip">skill §10.6</span><span class="chip">skill §11.3</span></div></div></article>
@@ -531,7 +531,8 @@ footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line);
     <span class="chip run">Copilot: tool schemas keyed by display title</span>
     <span class="chip run">Copilot: nested RPC and event changes need a schema diff</span>
     <span class="chip run">Copilot: native env names and policy keys partly missed</span>
-    <span class="chip run">OpenCode: mock model only</span>
+    <span class="chip run">Claude: no readable code in the binary since 2.1.339</span>
+    <span class="chip run">OpenCode: mock model plus one local model</span>
     <span class="chip run">Claude: paid real-API scenarios off by default</span>
     <span class="chip run">macOS arm64 only</span>
     <span class="chip run">Extension behaviour read by hand</span>

@@ -1,0 +1,10 @@
+{
+  "scenario": "text",
+  "target": "mock",
+  "sessionId": "223d9656-5817-4eb7-beb7-69727e9a743f",
+  "r1": {
+    "code": 0,
+    "signal": null,
+    "stderr": ""
+  }
+}

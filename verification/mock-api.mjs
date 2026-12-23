@@ -52,6 +52,14 @@ const SCRIPTS = {
     tool("ExitPlanMode", { plan: "1. Create notes.txt\n2. Done" }),
     text("Plan approved; stopping here."),
   ],
+  // Real order since 2.1.352: the plan goes into the plan file first. __PLAN__ is the path the CLI names in the request.
+  plan_mode_file: [
+    tool("Write", { file_path: "__PLAN__", content: "1. Create notes.txt\n2. Done\n" }),
+    tool("ExitPlanMode", {}),
+    text("Plan approved; stopping here."),
+  ],
+  // No plan file and no plan in the input.
+  plan_mode_nofile: [tool("ExitPlanMode", {}), text("Stopping here.")],
   mcp_tool: [tool("mcp__probe_stdio__echo", { text: "via-mcp" }), text("MCP echo returned.")],
   interrupt: [text(Array.from({ length: 40 }, (_, i) => `chunk${i} `).join(""), { slow: 250 })],
   resume: [text("First turn reply."), text("Second turn reply after resume.")],
@@ -185,7 +193,7 @@ function scenarioOf(body) {
   return s.match(/SCENARIO:([a-z0-9_]+)/)?.[1];
 }
 
-async function sse(res, model, turn, cwd, agentTool) {
+async function sse(res, model, turn, cwd, agentTool, plan) {
   if (turn.delay) { await sleep(turn.delay); if (res.destroyed) return; }
   res.writeHead(200, { "content-type": "text/event-stream", "cache-control": "no-cache", "request-id": id("req"), ...(turn.headers ?? {}) });
   const ev = (type, data) => res.write(`event: ${type}\ndata: ${JSON.stringify({ type, ...data })}\n\n`);
@@ -193,7 +201,7 @@ async function sse(res, model, turn, cwd, agentTool) {
   ev("ping", {});
   let out = 1;
   for (const [index, b0] of turn.blocks.entries()) {
-    const b = JSON.parse(JSON.stringify(b0).replaceAll("__CWD__", cwd ?? "."));
+    const b = JSON.parse(JSON.stringify(b0).replaceAll("__CWD__", cwd ?? ".").replaceAll("__PLAN__", plan ?? "no-plan-path.md"));
     if (b.type === "text") {
       ev("content_block_start", { index, content_block: { type: "text", text: "" } });
       const parts = b.text.match(/.{1,12}/gs) ?? [""];
@@ -252,7 +260,8 @@ createServer((req, res) => {
         return res.end(JSON.stringify({ id: id("msg"), type: "message", role: "assistant", model: body.model, content: [{ type: "text", text: "ok" }], stop_reason: "end_turn", stop_sequence: null, usage: { input_tokens: 5, output_tokens: 1 } }));
       }
       const agentTool = ["Agent", "Task"].find((n) => body.tools?.some((t) => t.name === n)) ?? "Agent";
-      return sse(res, body.model, turn, cwd, agentTool);
+      const plan = raw.match(/([^\s"'`\\]+\/plans\/[\w-]+\.md)/)?.[1];
+      return sse(res, body.model, turn, cwd, agentTool, plan);
     }
     res.writeHead(404, { "content-type": "application/json" });
     res.end(JSON.stringify({ type: "error", error: { type: "not_found_error", message: `mock: no route ${url.pathname}` } }));

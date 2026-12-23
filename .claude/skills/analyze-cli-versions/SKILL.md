@@ -74,6 +74,18 @@ python3 -I tools/extract-bundle.py $R/vsix-2.1.N/x/extension/extension.js vsix-e
 python3 -I tools/extract-settings-schema.py $R/vsix-2.1.N/x/extension/claude-code-settings.schema.json 2.1.N > $M/settings-schema-2.1.N.json
 ```
 
+- **From 2.1.339 the binary has no readable JavaScript**, and the `bin-darwin` line above yields no flags or commands. Save the help pages first, then build that manifest by presence. The old side needs its binary and its manifest:
+
+  ```sh
+  tools/collect-claude-help.sh $R/cli-bins/2.1.N/x/package/claude verification/runs/v2.1.N/help
+  python3 -I tools/extract-bundle-pool.py $R/cli-bins/2.1.O/x/package/claude $M/bin-darwin-2.1.O.json $R/cli-bins/2.1.N/x/package/claude \
+    --names $R/vsix-2.1.N/x/extension/{extension.js,webview/index.js} $R/sdk-pkgs/v0.3.N/package/{sdk.mjs,sdk.d.ts} \
+            verification/runs/v2.1.N/help/*.txt reference/changelogs/CHANGELOG.md \
+    --help-page verification/runs/v2.1.N/help/claude.txt --version 2.1.N -o $M/bin-darwin-2.1.N.json
+  ```
+
+  Refresh the changelogs (step 4) before this. It takes about a minute.
+- Save the old version's help pages too if they are missing, and compare the two folders with `diff -r`.
 - If a manifest for the old side is missing (for example `sdkmjs-0.3.O`), build it the same way from its reference folder.
 - Check that every file parses as JSON.
 

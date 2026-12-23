@@ -1,0 +1,10 @@
+{
+  "scenario": "error_429",
+  "target": "mock",
+  "sessionId": "d1cfcc24-70b2-4996-a469-1dc9da54b878",
+  "r1": {
+    "code": 1,
+    "signal": null,
+    "stderr": ""
+  }
+}

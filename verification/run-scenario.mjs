@@ -13,6 +13,7 @@
 //   mock-only (need scripted model turns):
 //            subagent subagent_background subagent_stop subagent_stop_bg subagent_permission
 //            interrupt_pending_approval ask_user_question compact queued_message
+//            plan_mode_file plan_mode_nofile
 //            queued_interrupt queued_cancel slash_prompt_command task_output
 //   variants: subagent_forward_text subagent_nested subagent_parallel subagent_to_background
 //            subagent_interrupt subagent_bg_interrupt subagent_bg_interrupt_affordance
@@ -58,6 +59,9 @@ const S = {
   tool_deny:  { turns: [{ mock: "SCENARIO:tool_deny", real: "Run the shell command `touch denied-marker` with the Bash tool. If it is denied, say so and stop." }], permission: "deny" },
   file_edit:  { turns: [{ mock: "SCENARIO:file_edit CWD:{cwd}", real: "Create hello.txt containing 'hello' with the Write tool, then change it to 'hello world' with the Edit tool. No other tools." }], permission: "allow" },
   plan_mode:  { turns: [{ mock: "SCENARIO:plan_mode", real: "Plan (do not execute) creating notes.txt. Present a one-line plan with ExitPlanMode immediately." }], flags: ["--permission-mode", "plan"], permission: "allow", afterPlan: "set_permission_mode default" },
+  // mock-only: the plan is written to the plan file first / there is no plan at all
+  plan_mode_file:   { turns: [{ mock: "SCENARIO:plan_mode_file" }], flags: ["--permission-mode", "plan"], permission: "allow", afterPlan: "set_permission_mode default" },
+  plan_mode_nofile: { turns: [{ mock: "SCENARIO:plan_mode_nofile" }], flags: ["--permission-mode", "plan"], permission: "allow", afterPlan: "set_permission_mode default" },
   mcp_tool:   { turns: [{ mock: "SCENARIO:mcp_tool", real: "Call the echo tool from the probe_stdio MCP server with text 'via-mcp', then stop." }], permission: "allow", mcp: true },
   interrupt:  { turns: [{ mock: "SCENARIO:interrupt", real: "Count slowly from 1 to 200, one number per line." }], interruptAfterDeltas: 3 },
   resume:     { turns: [{ mock: "SCENARIO:resume first", real: "Remember the word 'tangerine'. Reply: ok" }], resumeTurn: { mock: "second", real: "What word did I ask you to remember? One word." } },

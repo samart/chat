@@ -1,0 +1,10 @@
+{
+  "scenario": "file_edit",
+  "target": "mock",
+  "sessionId": "34f44e76-72f4-4256-b0f1-cd45bd60b0b6",
+  "r1": {
+    "code": 0,
+    "signal": null,
+    "stderr": ""
+  }
+}

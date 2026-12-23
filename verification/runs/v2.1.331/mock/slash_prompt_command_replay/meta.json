@@ -1,0 +1,10 @@
+{
+  "scenario": "slash_prompt_command_replay",
+  "target": "mock",
+  "sessionId": "40414da3-6e20-4dcb-b635-cfd80bd7724d",
+  "r1": {
+    "code": 0,
+    "signal": null,
+    "stderr": ""
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "scenario": "task_output",
+  "target": "mock",
+  "sessionId": "6913451f-b269-48cb-a758-ea9c7b1ed4d0",
+  "r1": {
+    "code": 0,
+    "signal": null,
+    "stderr": ""
+  }
+}

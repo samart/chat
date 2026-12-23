@@ -1,0 +1,55 @@
+# Protocol surface diff 2.1.331 -> 2.1.353
+
+## settings (51)
+- **changed-shape** `allowManagedMcpServersOnly` [neutral, stable]: descHash: `64f03dbdb0…` -> `8980b14a61…`
+- **changed-shape** `allowedMcpServers` [neutral, stable]: descHash: `69388087f0…` -> `7b0f61ad9c…`
+- **changed-shape** `attributionProject` [neutral, stable]: descHash: `1dffe91a1…` -> `eaddcff08…`
+- **changed-shape** `autoMode.soft_deny` [neutral, stable]: descHash: `e4422c0fb6…` -> `d8d881230a…`
+- **changed-shape** `blockedMarketplaces` [neutral, stable]: descHash: `cdb0953dbc…` -> `46407173e9…`
+- **changed-shape** `crossSessionInbound` [neutral, stable]: descHash: `b94c8abcbb…` -> `a81ac03569…`
+- **added** `customHeadersHelper` [additive, stable]: `string`
+- **changed-shape** `deniedMcpServers` [neutral, stable]: descHash: `3d98e1059d…` -> `79f6f96559…`
+- **changed-shape** `desktopMcpServersListScope` [neutral, stable]: descHash: `5b1d33d05d…` -> `109250c433…`
+- **changed-shape** `dialogExpiry` [neutral, stable]: descHash: `1714556a2d…` -> `50ac708bfa…`
+- **changed-shape** `fastMode` [neutral, stable]: descHash: `7165130dff…` -> `8186169290…`
+- **changed-shape** `feedbackDrafts` [neutral, stable]: deprecated: `Non…` -> `Tru…`; descHash: `182eacae28…` -> `5e4ba8433b…`
+- **changed-shape** `idleCompaction` [neutral, stable]: descHash: `ab3180862e…` -> `51ae6d9a44…`
+- **added** `inferenceIdpOidc` [additive, stable]: `any`
+- **added** `lockedEffortLevel` [additive, stable]: `enum(high|low|medium|xhigh)`
+- **changed-shape** `managedSourcesBehavior` [neutral, stable]: descHash: `f34edfe956…` -> `8087d3c21c…`
+- **changed-shape** `modelPricing` [neutral, stable]: descHash: `fea6f7a6e4…` -> `d0ee79d037…`
+- **changed-shape** `permissions.blockReadsExemptPaths` [neutral, stable]: descHash: `270bc15679…` -> `46213786da…`
+- **changed-shape** `permissions.blockReadsOutsideWorkingDirectories` [neutral, stable]: descHash: `9db7e205fa…` -> `623ae9fe56…`
+- **added** `permissions.webFetchAllowRulesSkipAsk` [additive, stable]: `boolean`
+- **changed-shape** `permissions.workingDirectoriesAsGiven` [neutral, stable]: descHash: `4ef012ae21…` -> `c73c399ddc…`
+- **added** `pluginRedirects` [additive, stable]: `object`
+- **changed-shape** `pluginTrustMessage` [neutral, stable]: descHash: `733fe98eb…` -> `a4e6b0785…`
+- **changed-shape** `precomputeCompactionEnabled` [neutral, stable]: descHash: `a5830eff8e…` -> `b73d275f8a…`
+- **added** `sandbox.allowManagedExcludedCommandsOnly` [additive, stable]: `boolean`
+- **added** `sandbox.allowNewRepositories` [additive, stable]: `boolean`
+- **changed-shape** `sandbox.autoAllowBashIfSandboxed` [neutral, stable]: descHash: `70a01797f7…` -> `e0b1c176d8…`
+- **added** `sandbox.credentials.preset` [additive, stable]: `enum(none|standard)`
+- **changed-shape** `sandbox.enabled` [neutral, stable]: descHash: `ef6826e327…` -> `f9342c84ae…`
+- **changed-shape** `sandbox.excludedCommands` [neutral, stable]: descHash: `b5e8a6c478…` -> `6890e9d759…`
+- **added** `sandbox.filesystem.allow` [additive, stable]: `array<object | string>`
+- **added** `sandbox.filesystem.deny` [additive, stable]: `array<object | string>`
+- **changed-shape** `sandbox.filesystem.disabled` [neutral, stable]: descHash: `9e9a199bfa…` -> `c4da46494e…`
+- **added** `sandbox.limits` [additive, stable]: `enum(all|network)`
+- **added** `sandbox.network.allow` [additive, stable]: `array<object | string>`
+- **changed-shape** `sandbox.network.allowLocalBinding` [neutral, stable]: descHash: `e7237c1086…` -> `086d474a5f…`
+- **added** `sandbox.network.allowLocalPorts` [additive, stable]: `array<integer>`
+- **changed-shape** `sandbox.network.allowUnixSockets` [neutral, stable]: descHash: `61d21e2dfc…` -> `5bd8865f4e…`
+- **added** `sandbox.network.ask` [additive, stable]: `array<object | string>`
+- **added** `sandbox.network.covers` [additive, stable]: `enum(commands|everything)`
+- **added** `sandbox.network.deny` [additive, stable]: `array<object | string>`
+- **changed-shape** `sandbox.network.httpProxyPort` [neutral, stable]: descHash: `f3165631fa…` -> `6691c8b3f0…`
+- **changed-shape** `sandbox.network.socksProxyPort` [neutral, stable]: descHash: `114f858c1e…` -> `bba91b70f1…`
+- **changed-shape** `sandbox.network.strictAllowlist` [neutral, stable]: descHash: `6ec8d458de…` -> `964e910007…`
+- **changed-shape** `sandbox.network.tlsTerminate` [neutral, stable]: descHash: `2df6127dd3…` -> `216184b7b2…`
+- **added** `sandbox.network.tlsTerminate.excludeDomains` [additive, stable]: `array<string>`
+- **added** `sandbox.network.tlsTerminate.extraCaCertPaths` [additive, stable]: `array<string>`
+- **added** `sandbox.network.tlsTerminate.onlyWhereNeeded` [additive, stable]: `boolean`
+- **added** `sandbox.network.trustGitOverSsh` [additive, stable]: `array<string>`
+- **changed-shape** `sshHostCommands` [neutral, stable]: descHash: `9753f6abfd…` -> `96b143ff60…`
+- **changed-shape** `strictPluginOnlyCustomization` [neutral, stable]: descHash: `b197ffdf43…` -> `be46335d22…`
+

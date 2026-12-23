@@ -1,0 +1,1219 @@
+[
+  {
+    "section": "sdkMessages",
+    "key": "system:api_retry",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "usage_limit",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "{ rate_limit_type?: string; resets_at: number; }"
+        }
+      }
+    ]
+  },
+  {
+    "section": "sdkMessages",
+    "key": "system:task_notification",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "duration_ms",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "number"
+        }
+      },
+      {
+        "op": "~",
+        "field": "reason",
+        "impact": "neutral",
+        "value": {
+          "from": {
+            "optional": true,
+            "type": "'worker_restart'"
+          },
+          "to": {
+            "optional": true,
+            "type": "'worker_restart' | 'unfinished_at_resume'"
+          }
+        }
+      },
+      {
+        "op": "+",
+        "field": "task_type",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "string"
+        }
+      }
+    ]
+  },
+  {
+    "section": "sdkMessages",
+    "key": "tool_progress",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "description",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "string"
+        }
+      }
+    ]
+  },
+  {
+    "section": "stdoutWire",
+    "key": "system:api_retry",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "usage_limit",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "{ rate_limit_type?: string; resets_at: number; }"
+        }
+      }
+    ]
+  },
+  {
+    "section": "stdoutWire",
+    "key": "system:task_notification",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "duration_ms",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "number"
+        }
+      },
+      {
+        "op": "~",
+        "field": "reason",
+        "impact": "neutral",
+        "value": {
+          "from": {
+            "optional": true,
+            "type": "'worker_restart'"
+          },
+          "to": {
+            "optional": true,
+            "type": "'worker_restart' | 'unfinished_at_resume'"
+          }
+        }
+      },
+      {
+        "op": "+",
+        "field": "task_type",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "string"
+        }
+      }
+    ]
+  },
+  {
+    "section": "stdoutWire",
+    "key": "tool_progress",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "description",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "string"
+        }
+      }
+    ]
+  },
+  {
+    "section": "controlRequests",
+    "key": "can_use_tool",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "auto_mode_unchecked",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "true"
+        }
+      },
+      {
+        "op": "+",
+        "field": "non_blocking",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "true"
+        }
+      }
+    ]
+  },
+  {
+    "section": "controlRequests",
+    "key": "initialize",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "askWhenAutoModeCannotCheck",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "boolean"
+        }
+      },
+      {
+        "op": "+",
+        "field": "settings",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "Record<string, unknown>"
+        }
+      }
+    ]
+  },
+  {
+    "section": "controlRequests",
+    "key": "list_permission_rules",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "liveReply",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "boolean"
+        }
+      }
+    ]
+  },
+  {
+    "section": "controlRequests",
+    "key": "rename_session",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "~",
+        "field": "source",
+        "impact": "neutral",
+        "value": {
+          "from": {
+            "optional": true,
+            "type": "'remote' | 'host'"
+          },
+          "to": {
+            "optional": true,
+            "type": "'remote' | 'host' | 'model'"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "section": "controlRequests",
+    "key": "update_settings",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "~",
+        "field": "source",
+        "impact": "neutral",
+        "value": {
+          "from": {
+            "optional": false,
+            "type": "'localSettings' | 'userSettings'"
+          },
+          "to": {
+            "optional": false,
+            "type": "'localSettings' | 'userSettings' | 'projectConfig'"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "section": "controlResponses",
+    "key": "SDKControlGetTaskOutputResponse",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "task_id",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "string"
+        }
+      }
+    ]
+  },
+  {
+    "section": "controlResponses",
+    "key": "SDKControlGetUsageResponse",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "~",
+        "field": "rate_limits",
+        "impact": "neutral",
+        "value": {
+          "from": {
+            "optional": false,
+            "type": "{ five_hour?: { utilization: number | null; resets_at: string | null; } | null; seven_day?: { utilization: number | null; resets_at: string | null; } | null; seven_day_oauth_apps?: { utilization: number | null; resets_at: string | null; } | null; seven_day_opus?: { utilization: number | null; resets_at: string | null; } | null; seven_day_sonnet?: { utilization: number | null; resets_at: string | null; } | null; model_scoped?: { display_name: string; utilization: number | null; resets_at: string | null; }[]; extra_usage?: { is_enabled: boolean; monthly_limit: number | null; used_credits: number | null; utilization: number | null; currency?: string | null; } | null; } | null"
+          },
+          "to": {
+            "optional": false,
+            "type": "{ five_hour?: { utilization: number | null; utilization_precise?: number | null; resets_at: string | null; } | null; seven_day?: { utilization: number | null; utilization_precise?: number | null; resets_at: string | null; } | null; seven_day_oauth_apps?: { utilization: number | null; utilization_precise?: number | null; resets_at: string | null; } | null; seven_day_opus?: { utilization: number | null; utilization_precise?: number | null; resets_at: string | null; } | null; seven_day_sonnet?: { utilization: number | null; utilization_precise?: number | null; resets_at: string | null; } | null; model_scoped?: { display_name: string; utilization: number | null; utilization_precise?: number | null; resets_at: string | null; }[]; extra_usage?: { is_enabled: boolean; monthly_limit: number | null; used_credits: number | null; utilization: number | null; currency?: string | null; } | null; } | null"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "section": "controlResponses",
+    "key": "SDKControlInitializeResponse",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "resumes_deferred_tool",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "true"
+        }
+      },
+      {
+        "op": "+",
+        "field": "settings_applied",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "boolean"
+        }
+      }
+    ]
+  },
+  {
+    "section": "controlResponses",
+    "key": "SDKControlMcpStatusResponse",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "typeName": "SDKControlMcpStatusResponse",
+      "fields": [
+        "mcpServers"
+      ]
+    }
+  },
+  {
+    "section": "controlResponses",
+    "key": "SDKControlSetPermissionModeResponse",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "typeName": "SDKControlSetPermissionModeResponse",
+      "fields": [
+        "mode"
+      ]
+    }
+  },
+  {
+    "section": "tools",
+    "key": "ArtifactInput",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "origin",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "\"person\""
+        }
+      },
+      {
+        "op": "+",
+        "field": "search",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "string"
+        }
+      }
+    ]
+  },
+  {
+    "section": "tools",
+    "key": "ArtifactOutput",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable"
+  },
+  {
+    "section": "tools",
+    "key": "BashInput",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "allowed_domains",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "string[]"
+        }
+      }
+    ]
+  },
+  {
+    "section": "tools",
+    "key": "BashOutput",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "~",
+        "field": "gitOperation",
+        "impact": "neutral",
+        "value": {
+          "from": {
+            "optional": true,
+            "type": "{ commit?: { sha: string; kind: \"committed\" | \"amended\" | \"cherry-picked\"; branch?: string; }; push?: { branch: string; }; branch?: { ref: string; action: \"merged\" | \"rebased\"; }; pr?: { number: number; url?: string; action: \"created\" | \"edited\" | \"merged\" | \"commented\" | \"closed\" | \"reopened\" | \"ready\" | \"draft\" | \"auto-merge-enabled\" | \"auto-merge-disabled\"; }; }"
+          },
+          "to": {
+            "optional": true,
+            "type": "{ commit?: { sha: string; kind: \"committed\" | \"amended\" | \"cherry-picked\"; branch?: string; }; push?: { branch: string; }; branch?: { ref: string; action: \"merged\" | \"rebased\"; }; pr?: { number: number; url?: string; action: \"created\" | \"edited\" | \"merged\" | \"commented\" | \"closed\" | \"reopened\" | \"ready\" | \"draft\" | \"auto-merge-enabled\" | \"auto-merge-disabled\"; changed?: boolean; }; }"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "section": "tools",
+    "key": "ClaudeDesignInput",
+    "change": "removed",
+    "impact": "breaking",
+    "stability": "stable",
+    "detail": {
+      "typeName": null
+    }
+  },
+  {
+    "section": "tools",
+    "key": "ClaudeDesignOutput",
+    "change": "removed",
+    "impact": "breaking",
+    "stability": "stable",
+    "detail": {
+      "typeName": null
+    }
+  },
+  {
+    "section": "tools",
+    "key": "ExitPlanModeOutput",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "reportsToCaller",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "boolean"
+        }
+      }
+    ]
+  },
+  {
+    "section": "tools",
+    "key": "FileReadOutput",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable"
+  },
+  {
+    "section": "tools",
+    "key": "MonitorInput",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "allowed_domains",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "string[]"
+        }
+      }
+    ]
+  },
+  {
+    "section": "tools",
+    "key": "MonitorOutput",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "endsWithFinalResponse",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "true"
+        }
+      }
+    ]
+  },
+  {
+    "section": "tools",
+    "key": "NotebookEditOutput",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "old_cell_type",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "\"code\" | \"markdown\" | \"raw\""
+        }
+      }
+    ]
+  },
+  {
+    "section": "tools",
+    "key": "ProjectsOutput",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable"
+  },
+  {
+    "section": "tools",
+    "key": "ReadMcpResourceDirOutput",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "leftOut",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "number"
+        }
+      }
+    ]
+  },
+  {
+    "section": "tools",
+    "key": "ReportFindingsInput",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "~",
+        "field": "findings",
+        "impact": "neutral",
+        "value": {
+          "from": {
+            "optional": false,
+            "type": "{ file: string; line?: number; summary: string; short_summary?: string; failure_scenario: string; category?: string; severity?: \"important\" | \"pre_existing\" | \"nit\"; verdict?: \"CONFIRMED\" | \"PLAUSIBLE\"; outcome?: \"fixed\" | \"skipped\" | \"no_change_needed\"; }[]"
+          },
+          "to": {
+            "optional": false,
+            "type": "{ file: string; line?: number; summary: string; short_summary?: string; failure_scenario: string; category?: string; severity?: \"important\" | \"pre_existing\" | \"nit\"; branch?: string; verdict?: \"CONFIRMED\" | \"PLAUSIBLE\"; outcome?: \"fixed\" | \"skipped\" | \"no_change_needed\"; }[]"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "section": "tools",
+    "key": "ReportFindingsOutput",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "~",
+        "field": "findings",
+        "impact": "neutral",
+        "value": {
+          "from": {
+            "optional": false,
+            "type": "{ file: string; line?: number; summary: string; short_summary?: string; failure_scenario: string; category?: string; severity?: \"important\" | \"pre_existing\" | \"nit\"; verdict?: \"CONFIRMED\" | \"PLAUSIBLE\"; outcome?: \"fixed\" | \"skipped\" | \"no_change_needed\"; }[]"
+          },
+          "to": {
+            "optional": false,
+            "type": "{ file: string; line?: number; summary: string; short_summary?: string; failure_scenario: string; category?: string; severity?: \"important\" | \"pre_existing\" | \"nit\"; branch?: string; verdict?: \"CONFIRMED\" | \"PLAUSIBLE\"; outcome?: \"fixed\" | \"skipped\" | \"no_change_needed\"; }[]"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "section": "tools",
+    "key": "ScheduleWakeupOutput",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "endsTurnWhenAlone",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "boolean"
+        }
+      }
+    ]
+  },
+  {
+    "section": "tools",
+    "key": "SendFeedbackInput",
+    "change": "removed",
+    "impact": "breaking",
+    "stability": "stable",
+    "detail": {
+      "typeName": null
+    }
+  },
+  {
+    "section": "tools",
+    "key": "SendFeedbackOutput",
+    "change": "removed",
+    "impact": "breaking",
+    "stability": "stable",
+    "detail": {
+      "typeName": null
+    }
+  },
+  {
+    "section": "tools",
+    "key": "TaskUpdateOutput",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": [
+      {
+        "op": "+",
+        "field": "openBlockers",
+        "impact": "additive",
+        "value": {
+          "optional": true,
+          "type": "string[]"
+        }
+      }
+    ]
+  },
+  {
+    "section": "tools",
+    "key": "ToolInputSchemas",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable"
+  },
+  {
+    "section": "tools",
+    "key": "ToolOutputSchemas",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable"
+  },
+  {
+    "section": "options",
+    "key": "askWhenAutoModeCannotCheck",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "boolean"
+    }
+  },
+  {
+    "section": "options",
+    "key": "settingsDelivery",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "'argv' | 'initialize'"
+    }
+  },
+  {
+    "section": "queryMethods",
+    "key": "setPermissionMode",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": false,
+        "type": "(mode: PermissionMode): Promise<void>;"
+      },
+      "to": {
+        "optional": false,
+        "type": "(mode: PermissionMode): Promise<SDKControlSetPermissionModeResponse | undefined>;"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "customHeadersHelper",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "string"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "inferenceIdpOidc",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "{ [k: string]: unknown; }"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "lockedEffortLevel",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "'low' | 'medium' | 'high' | 'xhigh'"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "modelPricing",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "{ multiplier?: number; overrides?: { [k: string]: { input: number; output: number; cacheRead: number; cacheWrite: number; }; }; }"
+      },
+      "to": {
+        "optional": true,
+        "type": "{ multiplier?: number; overrides?: { [k: string]: { input: number; output: number; cacheRead: number; cacheWrite5m?: number; cacheWrite1h?: number; cacheWrite?: number; longPrompt?: { input: number; output: number; cacheRead: number; abovePromptTokens: number; cacheWrite5m: number; cacheWrite1h: number; }; }; }; }"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "permissions",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "{ allow?: string[]; deny?: string[]; ask?: string[]; defaultMode?: 'acceptEdits' | 'auto' | 'bypassPermissions' | 'default' | 'dontAsk' | 'plan'; disableBypassPermissionsMode?: 'disable'; blockReadsOutsideWorkingDirectories?: boolean; blockWritesOutsideWorkingDirectories?: boolean; blockReadsExemptPaths?: string[]; workingDirectoriesAsGiven?: string[]; workingDirectoriesExclude?: string[]; disableAutoMode?: 'disable'; denyInsteadOfPrompting?: boolean; additionalDirectories?: string[]; [k: string]: unknown; }"
+      },
+      "to": {
+        "optional": true,
+        "type": "{ allow?: string[]; deny?: string[]; ask?: string[]; defaultMode?: 'acceptEdits' | 'auto' | 'bypassPermissions' | 'default' | 'dontAsk' | 'plan'; disableBypassPermissionsMode?: 'disable'; blockReadsOutsideWorkingDirectories?: boolean; blockWritesOutsideWorkingDirectories?: boolean; blockReadsExemptPaths?: string[]; workingDirectoriesAsGiven?: string[]; workingDirectoriesExclude?: string[]; disableAutoMode?: 'disable'; denyInsteadOfPrompting?: boolean; webFetchAllowRulesSkipAsk?: boolean; additionalDirectories?: string[]; [k: string]: unknown; }"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "pluginRedirects",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "{ [k: string]: string; }"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sandbox",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "{ enabled?: boolean; failIfUnavailable?: boolean; autoAllowBashIfSandboxed?: boolean; allowUnsandboxedCommands?: boolean; network?: { allowedDomains?: string[]; deniedDomains?: string[]; strictAllowlist?: boolean; allowManagedDomainsOnly?: boolean; allowUnixSockets?: string[]; allowAllUnixSockets?: boolean; allowLocalBinding?: boolean; allowMachLookup?: string[]; httpProxyPort?: number; socksProxyPort?: number; tlsTerminate?: { caCertPath?: string; caKeyPath?: string; }; }; filesystem?: { allowWrite?: string[]; denyWrite?: string[]; denyRead?: string[]; allowRead?: string[]; allowManagedReadPathsOnly?: boolean; disabled?: boolean; }; credentials?: { files?: { path: string; mode: 'deny' | 'mask'; extract?: string; onExtractNoMatch?: 'warn' | 'deny' | 'error'; decode?: 'jwt'; maskClaims?: string[]; maskDuplicates?: boolean; injectHosts?: string[]; }[]; envVars?: { name: string; mode: 'deny' | 'mask'; extract?: string; onExtractNoMatch?: 'warn' | 'deny' | 'error'; decode?: 'jwt'; maskClaims?: string[]; injectHosts?: string[]; }[]; allowPlaintextInject?: boolean; awsPairs?: { accessKeyIdVar: string; secretAccessKeyVar: string; sessionTokenVar?: string; }[]; sigv4?: { streaming?: 'deny' | 'passthrough'; presigned?: 'deny' | 'passthrough'; sigv4a?: 'deny' | 'passthrough'; }; }; ignoreViolations?: { [k: string]: string[]; }; enableWeakerNestedSandbox?: boolean; allowNestedUserNamespaces?: boolean; enableWeakerNetworkIsolation?: boolean; allowAppleEvents?: boolean; excludedCommands?: string[]; ripgrep?: { command: string; args?: string[]; }; bwrapPath?: string; socatPath?: string; [k: string]: unknown; }"
+      },
+      "to": {
+        "optional": true,
+        "type": "{ enabled?: boolean; failIfUnavailable?: boolean; autoAllowBashIfSandboxed?: boolean; allowUnsandboxedCommands?: boolean; network?: { covers?: 'commands' | 'everything'; allowedDomains?: string[]; deniedDomains?: string[]; allow?: (string | { domain: string | [ string, ...string[] ]; access?: 'read'; path?: string | [ string, ...string[] ]; when?: string; })[]; ask?: (string | { domain: string | [ string, ...string[] ]; access?: 'write'; path?: string | [ string, ...string[] ]; when?: string; unless?: (string | { domain?: string | [ string, ...string[] ]; path?: string | [ string, ...string[] ]; when?: string; mutations?: string[]; })[]; reason?: string; yesLasts?: 'request' | 'session'; })[]; deny?: (string | { domain: string | [ string, ...string[] ]; access?: 'write'; path?: string | [ string, ...string[] ]; when?: string; unless?: (string | { domain?: string | [ string, ...string[] ]; path?: string | [ string, ...string[] ]; when?: string; mutations?: string[]; })[]; reason?: string; yesLasts?: 'request' | 'session'; })[]; trustGitOverSsh?: string[]; strictAllowlist?: boolean; allowManagedDomainsOnly?: boolean; allowUnixSockets?: string[]; allowAllUnixSockets?: boolean; allowLocalBinding?: boolean; allowLocalPorts?: number[]; allowMachLookup?: string[]; httpProxyPort?: number; socksProxyPort?: number; tlsTerminate?: { caCertPath?: string; caKeyPath?: string; excludeDomains?: string[]; onlyWhereNeeded?: boolean; extraCaCertPaths?: string[]; }; }; filesystem?: { allowWrite?: string[]; denyWrite?: string[]; denyRead?: string[]; allowRead?: string[]; allowManagedReadPathsOnly?: boolean; allow?: (string | { path: string | [ string, ...string[] ]; })[]; deny?: (string | { path: string | [ string, ...string[] ]; access?: 'write'; })[]; disabled?: boolean; }; credentials?: { preset?: 'standard' | 'none'; files?: { path: string; mode: 'deny' | 'mask'; extract?: string; onExtractNoMatch?: 'warn' | 'deny' | 'error'; decode?: 'jwt'; maskClaims?: string[]; maskDuplicates?: boolean; injectHosts?: string[]; }[]; envVars?: { name: string; mode: 'deny' | 'mask'; extract?: string; onExtractNoMatch?: 'warn' | 'deny' | 'error'; decode?: 'jwt'; maskClaims?: string[]; injectHosts?: string[]; }[]; allowPlaintextInject?: boolean; awsPairs?: { accessKeyIdVar: string; secretAccessKeyVar: string; sessionTokenVar?: string; }[]; sigv4?: { streaming?: 'deny' | 'passthrough'; presigned?: 'deny' | 'passthrough'; sigv4a?: 'deny' | 'passthrough'; }; }; ignoreViolations?: { [k: string]: string[]; }; enableWeakerNestedSandbox?: boolean; allowNestedUserNamespaces?: boolean; allowNewRepositories?: boolean; enableWeakerNetworkIsolation?: boolean; allowAppleEvents?: boolean; limits?: 'all' | 'network'; excludedCommands?: string[]; allowManagedExcludedCommandsOnly?: boolean; ripgrep?: { command: string; args?: string[]; }; bwrapPath?: string; socatPath?: string; [k: string]: unknown; }"
+      }
+    }
+  },
+  {
+    "section": "exports",
+    "key": "BaseHookInput",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "CanUseTool",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "HOOK_EVENTS",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "HookEvent",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "HookInput",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "InterruptHookInput",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "kind": "TypeAlias",
+      "shapeHash": "164fcb346047"
+    }
+  },
+  {
+    "section": "exports",
+    "key": "McpServerProvenance",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "Options",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "PermissionDecisionClassification",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "PreSkillShellCommandHookInput",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "kind": "TypeAlias",
+      "shapeHash": "a2979f3c893b"
+    }
+  },
+  {
+    "section": "exports",
+    "key": "PreSkillShellCommandHookSpecificOutput",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "kind": "TypeAlias",
+      "shapeHash": "ab45465f95c2"
+    }
+  },
+  {
+    "section": "exports",
+    "key": "Query",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "ResolveSettingsOptions",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": [
+        "alpha"
+      ],
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "ResolvedSettings",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": [
+        "alpha"
+      ],
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "RewindFilesResult",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "SDKAPIRetryMessage",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "SDKContextUsageCategory",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "SDKControlGetUsageResponse",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "SDKControlInitializeResponse",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "SDKControlSetPermissionModeResponse",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "kind": "TypeAlias",
+      "shapeHash": "2d1f0a074603"
+    }
+  },
+  {
+    "section": "exports",
+    "key": "SDKPermissionDenial",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "SDKStartupFailureReason",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "SDKTaskNotificationMessage",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "SDKToolProgressMessage",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "Settings",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "SyncHookJSONOutput",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "TerminalReason",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "Transport",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "exports",
+    "key": "UserPromptSubmitHookInput",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "tags": null,
+      "signature": null
+    }
+  },
+  {
+    "section": "stringEnums",
+    "key": "HOOK_EVENTS",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "added": [
+        "Interrupt",
+        "PreSkillShellCommand"
+      ],
+      "removed": []
+    }
+  },
+  {
+    "section": "stringEnums",
+    "key": "HookEvent",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "added": [
+        "Interrupt",
+        "PreSkillShellCommand"
+      ],
+      "removed": []
+    }
+  },
+  {
+    "section": "stringEnums",
+    "key": "PermissionDecisionClassification",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "added": [
+        "config"
+      ],
+      "removed": []
+    }
+  },
+  {
+    "section": "stringEnums",
+    "key": "SDKStartupFailureReason",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "added": [
+        "consumer_terms_accept_on_web",
+        "consumer_terms_review_in_terminal",
+        "org_signin_ended",
+        "resume_target_not_found"
+      ],
+      "removed": []
+    }
+  },
+  {
+    "section": "stringEnums",
+    "key": "TerminalReason",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "added": [
+        "conversation_ended",
+        "five_hour_line_reached"
+      ],
+      "removed": []
+    }
+  }
+]

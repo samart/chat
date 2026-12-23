@@ -926,9 +926,9 @@ sequenceDiagram
   <h2><span class="n">16</span>Version drift</h2>
   <p class="point">The protocol changes every release, often without a changelog line. A nightly job diffs each new CLI against the shipped one before you upgrade.</p>
   <ul>
-    <li><strong>Free signals:</strong> the SDK's <code>sdk.d.ts</code> (SDK 0.3.N ships with CLI 2.1.N), the settings schema, <code>--help</code> and binary strings, a control-only <code>initialize</code> probe, and 36 scenarios against a local fake Messages API.</li>
+    <li><strong>Free signals:</strong> the SDK's <code>sdk.d.ts</code> (SDK 0.3.N ships with CLI 2.1.N), the settings schema, <code>--help</code> and binary strings, a control-only <code>initialize</code> probe, and 38 scenarios (36 before 2.1.353) against a local fake Messages API.</li>
     <li><strong>Triage:</strong> join the diff with a generated list of what the plugin consumes; classify Breaking, Renders badly, Adoption, Ignorable, Unclassified.</li>
-    <li><strong>Baseline:</strong> recommended and minimum CLI 2.1.311 with SDK 0.3.311. 2.1.325, 2.1.326 and 2.1.332 are tested and Ready.</li>
+    <li><strong>Baseline:</strong> recommended and minimum CLI 2.1.311 with SDK 0.3.311. 2.1.325, 2.1.326 and 2.1.332 are tested and Ready; 2.1.353 is Ready with required host changes.</li>
     <li><strong>2.1.311 → 2.1.325, CLI and SDK surface:</strong> no breaking changes, all additive. Adopt <code>api_error_type</code>, <code>credential_expires_at</code>, <code>invalid_config_file</code> and session archive. Render <code>system/session_writes_lost</code> and the new startup failure reasons. Tolerate the new <code>control_closed</code> type. Hook <code>onFailure</code> + <code>hook_on_failure_supported</code> (0.3.317), the 660 s prompt hold, implicit <code>--await-initialize</code> on resume (0.3.321), and typed <code>error_code</code> on error replies (0.3.325).</li>
     <li><strong>2.1.311 → 2.1.325, official extension:</strong> same 55 outgoing control subtypes. Added: <code>promptSuggestions: true</code>; per-folder trust (<code>settingSources</code> by trust, <code>workspaceTrust</code> attestation, <code>--ignore-persisted-trust</code>, <code>--safe-mode</code>); <code>CLAUDE_CODE_STARTUP_FAILURE_RESULTS=1</code> and one respawn on initialize timeout; dialog kind <code>send_to_project_remote_control_offer</code>; handling of <code>session_writes_lost</code>, <code>plugin_install</code>, <code>notification</code>, <code>dev_intent</code>; voice and cloud sessions; <code>reload_plugins.refuse_if_busy</code>. Dropped: the <code>createWorktree</code> command.</li>
     <li><strong>2.1.325 → 2.1.326:</strong> all 36 scenarios and the probe pass; every change to what the plugin consumes is additive.
@@ -944,6 +944,15 @@ sequenceDiagram
         <li><strong>Act:</strong> echo SDK MCP JSON-RPC ids exactly as received (a number again, not a string); mark relayed mid-turn text <code>isSynthetic: true</code>; decide on <code>CLAUDE_CODE_DISABLE_SHELL_HEAD_START</code> (shell start-up may run before approval).</li>
         <li><strong>Adopt:</strong> show the mode returned by <code>set_permission_mode</code>; send <code>prompt_draft_activity</code> while typing and <code>set_prompt_suggestions_paused</code> while hidden (the official extension now does both); later, <code>--initialize-fields</code> to keep settings off the command line.</li>
         <li><strong>Official extension:</strong> the terminal IDE server keeps only <code>openDiff</code>, <code>getDiagnostics</code>, <code>close_tab</code>, <code>closeAllDiffTabs</code> and <code>executeCode</code>; four new settings, including <code>claudeCode.contextUsageThreshold</code>.</li>
+      </ul>
+    </li>
+    <li><strong>2.1.331 → 2.1.353:</strong> nothing removed or renamed on the wire, but several behaviours changed. Exit codes match on all 38 scenarios. Details: <code>spec/differentials/claude-2.1.331-to-2.1.353.md</code>.
+      <ul>
+        <li><strong>Act, approvals:</strong> expect more Bash approval cards; accept <code>can_use_tool</code> while idle (<code>non_blocking</code>); show <code>auto_mode_unchecked</code> requests to a person without "Always allow"; draw the plan card only from <code>can_use_tool</code>.</li>
+        <li><strong>Act, sessions:</strong> a turn that finished its reply can carry <code>is_error: true</code> when an action was refused because auto mode could not check it; resuming another account's session stops the process; the context meter should use <code>autoWindowAhead</code> (about 400K) when present; add the new startup failure and terminal reasons.</li>
+        <li><strong>Act, environment and SDK:</strong> <code>CLAUDE_CONFIG_DIR</code> stops <code>~/.claude</code> instructions loading; <code>mcpServersDelivery</code> now defaults to <code>'initialize'</code>.</li>
+        <li><strong>Adopt:</strong> Edit, Remove and Send now on queued messages (the official extension now has them); <code>settingsDelivery: 'initialize'</code>; <code>tool_result_meta</code> details instead of matching error text.</li>
+        <li><strong>Analysis limit:</strong> from 2.1.339 the CLI binary holds no readable JavaScript, so binary diffs show only which names are present.</li>
       </ul>
     </li>
     <li><strong>In the plugin:</strong> feature-detect from <code>initialize</code> instead of version checks; try an Observed subtype once and remember "Unsupported control request subtype"; log unknown message fingerprints.</li>

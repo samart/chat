@@ -1,0 +1,10 @@
+{
+  "scenario": "plan_mode_nofile",
+  "target": "mock",
+  "sessionId": "be86730e-d376-471e-9370-1ce5c36587af",
+  "r1": {
+    "code": 0,
+    "signal": null,
+    "stderr": ""
+  }
+}

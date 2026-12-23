@@ -1,0 +1,832 @@
+[
+  {
+    "section": "settings",
+    "key": "allowManagedMcpServersOnly",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "64f03dbdb0"
+      },
+      "to": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "8980b14a61"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "allowedMcpServers",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "array<object>",
+        "descHash": "69388087f0"
+      },
+      "to": {
+        "optional": true,
+        "type": "array<object>",
+        "descHash": "7b0f61ad9c"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "attributionProject",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "string",
+        "descHash": "1dffe91a1e"
+      },
+      "to": {
+        "optional": true,
+        "type": "string",
+        "descHash": "eaddcff08e"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "autoMode.soft_deny",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "array<string>",
+        "descHash": "e4422c0fb6"
+      },
+      "to": {
+        "optional": true,
+        "type": "array<string>",
+        "descHash": "d8d881230a"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "blockedMarketplaces",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "array<object>",
+        "descHash": "cdb0953dbc"
+      },
+      "to": {
+        "optional": true,
+        "type": "array<object>",
+        "descHash": "46407173e9"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "crossSessionInbound",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "enum(accept|hold|refuse)",
+        "descHash": "b94c8abcbb"
+      },
+      "to": {
+        "optional": true,
+        "type": "enum(accept|hold|refuse)",
+        "descHash": "a81ac03569"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "customHeadersHelper",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "string",
+      "descHash": "b197d7f0aa"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "deniedMcpServers",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "array<object>",
+        "descHash": "3d98e1059d"
+      },
+      "to": {
+        "optional": true,
+        "type": "array<object>",
+        "descHash": "79f6f96559"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "desktopMcpServersListScope",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "string",
+        "descHash": "5b1d33d05d"
+      },
+      "to": {
+        "optional": true,
+        "type": "string",
+        "descHash": "109250c433"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "dialogExpiry",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "enum(10m|5m|60s|never)",
+        "descHash": "1714556a2d"
+      },
+      "to": {
+        "optional": true,
+        "type": "enum(10m|5m|60s|never)",
+        "descHash": "50ac708bfa"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "fastMode",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "7165130dff"
+      },
+      "to": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "8186169290"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "feedbackDrafts",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "enum(notify|off|quiet)",
+        "descHash": "182eacae28"
+      },
+      "to": {
+        "optional": true,
+        "type": "enum(notify|off|quiet)",
+        "descHash": "5e4ba8433b",
+        "deprecated": true
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "idleCompaction",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "ab3180862e"
+      },
+      "to": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "51ae6d9a44"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "inferenceIdpOidc",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "any",
+      "descHash": "9f3e880e4d"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "lockedEffortLevel",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "enum(high|low|medium|xhigh)",
+      "descHash": "36aeb3a127"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "managedSourcesBehavior",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "enum(first-wins|merge)",
+        "descHash": "f34edfe956"
+      },
+      "to": {
+        "optional": true,
+        "type": "enum(first-wins|merge)",
+        "descHash": "8087d3c21c"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "modelPricing",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "object",
+        "descHash": "fea6f7a6e4"
+      },
+      "to": {
+        "optional": true,
+        "type": "object",
+        "descHash": "d0ee79d037"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "permissions.blockReadsExemptPaths",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "array<string>",
+        "descHash": "270bc15679"
+      },
+      "to": {
+        "optional": true,
+        "type": "array<string>",
+        "descHash": "46213786da"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "permissions.blockReadsOutsideWorkingDirectories",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "9db7e205fa"
+      },
+      "to": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "623ae9fe56"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "permissions.webFetchAllowRulesSkipAsk",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "boolean",
+      "descHash": "46320493f7"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "permissions.workingDirectoriesAsGiven",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "array<string>",
+        "descHash": "4ef012ae21"
+      },
+      "to": {
+        "optional": true,
+        "type": "array<string>",
+        "descHash": "c73c399ddc"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "pluginRedirects",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "object",
+      "descHash": "a8f18d612b"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "pluginTrustMessage",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "string",
+        "descHash": "733fe98eb5"
+      },
+      "to": {
+        "optional": true,
+        "type": "string",
+        "descHash": "a4e6b07855"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "precomputeCompactionEnabled",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "a5830eff8e"
+      },
+      "to": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "b73d275f8a"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sandbox.allowManagedExcludedCommandsOnly",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "boolean",
+      "descHash": "9b9c6a2243"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sandbox.allowNewRepositories",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "boolean",
+      "descHash": "0e7fca589f"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sandbox.autoAllowBashIfSandboxed",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "70a01797f7"
+      },
+      "to": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "e0b1c176d8"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sandbox.credentials.preset",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "enum(none|standard)",
+      "descHash": "558daa656d"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sandbox.enabled",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "ef6826e327"
+      },
+      "to": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "f9342c84ae"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sandbox.excludedCommands",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "array<string>",
+        "descHash": "b5e8a6c478"
+      },
+      "to": {
+        "optional": true,
+        "type": "array<string>",
+        "descHash": "6890e9d759"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sandbox.filesystem.allow",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "array<object | string>",
+      "descHash": "0601dabdde"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sandbox.filesystem.deny",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "array<object | string>",
+      "descHash": "d3a533244d"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sandbox.filesystem.disabled",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "9e9a199bfa"
+      },
+      "to": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "c4da46494e"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sandbox.limits",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "enum(all|network)",
+      "descHash": "4d06221e5e"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sandbox.network.allow",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "array<object | string>",
+      "descHash": "0a47508366"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sandbox.network.allowLocalBinding",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "e7237c1086"
+      },
+      "to": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "086d474a5f"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sandbox.network.allowLocalPorts",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "array<integer>",
+      "descHash": "b870cc1388"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sandbox.network.allowUnixSockets",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "array<string>",
+        "descHash": "61d21e2dfc"
+      },
+      "to": {
+        "optional": true,
+        "type": "array<string>",
+        "descHash": "5bd8865f4e"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sandbox.network.ask",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "array<object | string>",
+      "descHash": "fa7984e973"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sandbox.network.covers",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "enum(commands|everything)",
+      "descHash": "c6cf029cee"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sandbox.network.deny",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "array<object | string>",
+      "descHash": "8aad0fe94f"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sandbox.network.httpProxyPort",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "number",
+        "descHash": "f3165631fa"
+      },
+      "to": {
+        "optional": true,
+        "type": "number",
+        "descHash": "6691c8b3f0"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sandbox.network.socksProxyPort",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "number",
+        "descHash": "114f858c1e"
+      },
+      "to": {
+        "optional": true,
+        "type": "number",
+        "descHash": "bba91b70f1"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sandbox.network.strictAllowlist",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "6ec8d458de"
+      },
+      "to": {
+        "optional": true,
+        "type": "boolean",
+        "descHash": "964e910007"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sandbox.network.tlsTerminate",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "object",
+        "descHash": "2df6127dd3"
+      },
+      "to": {
+        "optional": true,
+        "type": "object",
+        "descHash": "216184b7b2"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sandbox.network.tlsTerminate.excludeDomains",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "array<string>",
+      "descHash": "6aed1f2870"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sandbox.network.tlsTerminate.extraCaCertPaths",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "array<string>",
+      "descHash": "c2dadf7adc"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sandbox.network.tlsTerminate.onlyWhereNeeded",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "boolean",
+      "descHash": "d2dcb0bfd9"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sandbox.network.trustGitOverSsh",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "optional": true,
+      "type": "array<string>",
+      "descHash": "435bf33a6c"
+    }
+  },
+  {
+    "section": "settings",
+    "key": "sshHostCommands",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "array<any>",
+        "descHash": "9753f6abfd"
+      },
+      "to": {
+        "optional": true,
+        "type": "array<any>",
+        "descHash": "96b143ff60"
+      }
+    }
+  },
+  {
+    "section": "settings",
+    "key": "strictPluginOnlyCustomization",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "optional": true,
+        "type": "array<enum(agents|hooks|mcp|skills)> | boolean",
+        "descHash": "b197ffdf43"
+      },
+      "to": {
+        "optional": true,
+        "type": "array<enum(agents|hooks|mcp|skills)> | boolean",
+        "descHash": "be46335d22"
+      }
+    }
+  }
+]

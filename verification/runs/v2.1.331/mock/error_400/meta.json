@@ -1,0 +1,10 @@
+{
+  "scenario": "error_400",
+  "target": "mock",
+  "sessionId": "0b643088-a808-49f3-8cd0-0fea93c9a7f7",
+  "r1": {
+    "code": 1,
+    "signal": null,
+    "stderr": ""
+  }
+}

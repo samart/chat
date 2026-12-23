@@ -46,7 +46,7 @@ These rules apply in every phase. Each one exists because skipping it produced a
 | Manifests | `verification/manifests/{sdk,sdkmjs,bin-darwin,ext,settings-schema}-<ver>.json` | `verification/manifests/copilot-<ver>.json` |
 | Diffs | `verification/diff-{sdk,sdkmjs,bin,ext,settings}-O-N.{md,json}` | `verification/diff-copilot-<old>-<new>.{md,json}` |
 | Changelog cross-check | `verification/changelog-{cli,sdk}-O-N.json` | `verification/changelog-copilot-<old>-<new>.json` |
-| Recordings | `verification/runs/v2.1.N/` (36 scenarios + probe) | `verification/runs/copilot-<ver>/handshake/` |
+| Recordings | `verification/runs/v2.1.N/` (38 scenarios + probe + `help/`) | `verification/runs/copilot-<ver>/handshake/` |
 | Research notes (when a surface needs fresh study) | `research/…` | `research/copilot/…` |
 | **Differential spec** | `spec/differentials/claude-2.1.O-to-2.1.N.md` | `spec/differentials/copilot-1.0.O-to-1.0.N.md` |
 | Standing docs updated | spec (adoption report, tagged rules, release gating), design section 16, README, CLAUDE.md | `spec/copilot-cli-spec.md` §7 and any changed section, `research/copilot/versioning.md` §4, README, CLAUDE.md |
@@ -151,6 +151,7 @@ A failed integrity check stops the run. Report it to the user; don't analyze the
 ### Phase 2: Extract manifests
 
 - Commands: skill §2 (Claude), §10.3–10.4 (Copilot), §11.3–11.4 (OpenCode, where the recordings come before the manifest because it reads the recorded tool list).
+- Claude: save every help page of both versions with `tools/collect-claude-help.sh` and compare them with `diff -r`. From 2.1.339 this is the main evidence for the command line.
 - Copilot: always collect the help pages first and pass `--help-dir`. The `config` topic is rendered at run time, so the copy embedded in the binary can miss settings.
 - If a manifest for the old side is missing or was built by an older extractor, rebuild **both** sides with the current tools.
 
@@ -399,7 +400,8 @@ These are limits of the current tooling. State them in a differential spec when 
 - **Copilot 1.0.127 moved the slash-command catalogue into `cli-native.node`**, so `slashCommands` entries are artifacts until the extractor reads the native catalogue; the JS subcommand heuristic is noise; `schemas/runtime-contracts.schema.json` (new in 1.0.127) and `anyOf` RPC params are not read. Check these surfaces against the help pages and schemas by hand.
 - **Copilot manifest depth:** RPC methods are compared by top-level parameters and events by top-level `data` fields, so nested changes (about 30 or more methods in 1.0.109 → 1.0.118) appear only in a direct schema comparison. Undocumented environment names in native code are found only when cleanly delimited, so some show as "removed" while still present. Managed-policy keys and feature-flag names are not captured. Analysts must check these by hand.
 - **Claude paid scenarios** (real API) are off by default, so server-side message types the mock cannot produce are not covered.
-- **OpenCode runs use a mock model and one local model.** Hosted-provider behaviour is unseen, and `always` replies, MCP elicitation, revert, fork and compaction have no scenario yet.
+- **Claude binaries from 2.1.339 on hold no readable JavaScript**, only one run-together string pool. `tools/extract-bundle-pool.py` tells which names are present or gone, not how they are used. New names count as confirmed only when readable text (SDK, extension, help pages, changelog) also has them. Use the help pages and recordings as the second signal.
+- **OpenCode runs use a mock model and one local model.** Hosted-provider behaviour is unseen, so provider-specific events and errors are not covered.
 - **OpenCode environment names** come from a pattern search over the source, so a name built at run time is missed.
 - **One platform.** All three products are analyzed on macOS arm64 only.
 - **The VS Code extension's behaviour** is read by hand from minified code; the manifest captures only its literals.

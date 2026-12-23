@@ -1,0 +1,1551 @@
+{
+  "range": [
+    "0.3.331",
+    "0.3.353"
+  ],
+  "releases": [
+    {
+      "version": "0.3.353",
+      "bullets": [
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "openBlockers",
+            "tool_use_result"
+          ],
+          "text": "Added an optional `openBlockers` field to the TaskUpdate tool's `tool_use_result`: with agent teams on, the IDs of unfinished tasks that block the task it assigned or started"
+        },
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "tool_use_result"
+          ],
+          "text": "Added `tool_use_result` to the result of a subagent that another subagent started"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "result"
+          ],
+          "text": "Fixed `result` being empty when a reply switched to a fallback model partway through"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "prompt",
+            "systemPrompt"
+          ],
+          "text": "Fixed every turn failing with a 400 error when `systemPrompt` or the main agent's `prompt` was only whitespace"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Fixed MCP tool calls to HTTP servers failing when only the server's notification stream had dropped"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "alwaysLoad",
+            "setMcpServers()"
+          ],
+          "text": "Fixed `setMcpServers()` leaving an SDK MCP server's old tools after it was removed and added again while servers were still connecting, and an `alwaysLoad` server's tools after it was removed"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "PreToolUse"
+          ],
+          "text": "Fixed Claude being told that the user refused its tool calls when a `PreToolUse` callback couldn't run because the app had closed Claude Code's input"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "PreToolUse",
+            "tool_result"
+          ],
+          "text": "Fixed a prompt sent after a `PreToolUse` hook deferred a new tool call telling Claude that the result was missing; the call now gets a `tool_result` saying it wasn't run"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "CLAUDE_CODE_STOP_HOOK_BLOCK_CAP",
+            "SubagentHandback",
+            "SubagentStop",
+            "last_assistant_message"
+          ],
+          "text": "Fixed `SubagentStop` hooks being unable to block a subagent that reports through `SubagentHandback` (up to `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` times); `last_assistant_message` now holds that report"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "interrupt()"
+          ],
+          "text": "Fixed `interrupt()` not ending a running Bash command after a message had interrupted the turn, or an MCP tool call that waits for its server to restart"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "anthropic-user-profile-id"
+          ],
+          "text": "Fixed the `anthropic-user-profile-id` custom header having no effect on Amazon Bedrock for Sonnet 4.5, Opus 4.5 and Opus 4.6"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "resolveSettings()"
+          ],
+          "text": "Fixed `resolveSettings()` listing project settings that Claude Code ignores as if they were in effect"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "auto",
+            "disallowedTools"
+          ],
+          "text": "Changed `auto` permission mode to show Claude the block rules from settings and `disallowedTools` patterns, on every provider, so it runs into them less often"
+        },
+        {
+          "verb": "Updated",
+          "protocol": false,
+          "idents": [],
+          "text": "Updated to parity with Claude Code v2.1.353"
+        }
+      ]
+    },
+    {
+      "version": "0.3.352",
+      "bullets": [
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "code: 'SESSION_NOT_FOUND'",
+            "deleteSession()",
+            "renameSession()",
+            "tagSession()"
+          ],
+          "text": "Added `code: 'SESSION_NOT_FOUND'` to the errors that `renameSession()`, `tagSession()` and `deleteSession()` throw for a session that was not found"
+        },
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "/context",
+            "id"
+          ],
+          "text": "Added `id` to each category in `/context`'s structured usage, so a host can find a row without matching its display name"
+        },
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "fastMode",
+            "settings"
+          ],
+          "text": "Added fast mode on Claude Models on Google Cloud (Anthropic managed): sessions that pass `fastMode` in `settings` now run fast at the fast mode price; on Fable, only if they start or resume on it"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "result"
+          ],
+          "text": "Fixed `result` holding only the last text block of Claude's final reply, or nothing when the reply ended in thinking"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Fixed resumed sessions losing their earlier conversation, for example after an empty message or a background job's report"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "content: []"
+          ],
+          "text": "Fixed turns failing with \"This model does not support assistant message prefill\" when a user message with `content: []` followed a reply; it is now sent as \"(no content)\", like an empty string"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Fixed background subagents not resuming after their command or Monitor finished until the main conversation's first turn ended"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "TaskStop",
+            "maxBudgetUsd"
+          ],
+          "text": "Fixed subagents being told the user refused their tool calls when Claude stopped them with `TaskStop` or the system stopped them, such as when the `maxBudgetUsd` limit was reached"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Fixed hosts that end the Claude Code process right after its first control response signing the user out when a login token refresh was still in progress"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "setMcpServers()",
+            "type"
+          ],
+          "text": "Changed `setMcpServers()` to refuse an MCP server whose `type` is empty or null, with a clear error"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "--include-nits",
+            "--include-pre-existing",
+            "/code-review"
+          ],
+          "text": "Changed `/code-review`, on Opus 5.5 and Fable below max effort, to look for missed bugs and hide minor findings; `--include-nits` or `--include-pre-existing` shows them"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "subscriptionType"
+          ],
+          "text": "Changed `subscriptionType` in the account info to \"Claude subscription\", instead of \"Claude API\", for a subscription login whose plan is unknown"
+        },
+        {
+          "verb": "Updated",
+          "protocol": false,
+          "idents": [],
+          "text": "Updated to parity with Claude Code v2.1.352"
+        }
+      ]
+    },
+    {
+      "version": "0.3.351",
+      "bullets": [
+        {
+          "verb": "Updated",
+          "protocol": false,
+          "idents": [],
+          "text": "Updated to parity with Claude Code v2.1.351"
+        }
+      ]
+    },
+    {
+      "version": "0.3.350",
+      "bullets": [
+        {
+          "verb": "Updated",
+          "protocol": false,
+          "idents": [],
+          "text": "Updated to parity with Claude Code v2.1.350"
+        }
+      ]
+    },
+    {
+      "version": "0.3.349",
+      "bullets": [
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "args",
+            "command",
+            "errors",
+            "setMcpServers()",
+            "url"
+          ],
+          "text": "Fixed `setMcpServers()` ending the session or reporting an internal error for a server with an invalid `command`, `args` or remote `url`; that server now gets a clear entry in `errors`"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "args",
+            "setMcpServers()"
+          ],
+          "text": "Fixed `setMcpServers()` failing to start a stdio MCP server whose config leaves out `args`"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "forkSession()"
+          ],
+          "text": "Fixed `forkSession()` copies losing earlier messages after a very long message"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "/goal",
+            "forkSession"
+          ],
+          "text": "Fixed sessions resumed with the `forkSession` option taking over the original session's `/goal` while the original was still open in another process; the copy now leaves the goal with the original"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "context: fork"
+          ],
+          "text": "Fixed a skill with `context: fork` returning \"Skill execution completed\" or \"Command completed\" in place of its last text when a tool call, a hook or an empty reply ended its run"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "close()",
+            "interrupt()",
+            "mcpServers",
+            "onFailure: 'block'",
+            "settingsDelivery: 'initialize'"
+          ],
+          "text": "Fixed an `interrupt()` made just before `close()` at session start being dropped with `mcpServers`, `settingsDelivery: 'initialize'` or an `onFailure: 'block'` hook"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "_meta.ui",
+            "readMcpResource()",
+            "resources/list"
+          ],
+          "text": "Fixed `readMcpResource()` leaving out the `_meta.ui` that a server declares only in `resources/list`"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "sandbox.autoAllowBashIfSandboxed"
+          ],
+          "text": "Fixed sandboxed Monitor tool commands always needing permission when `sandbox.autoAllowBashIfSandboxed` is on. They now follow Bash's permission rules, and can still ask in a few cases"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "agents",
+            "mcpServers",
+            "prewarm()",
+            "query()",
+            "startup()"
+          ],
+          "text": "Changed `query()`, `startup()` and `prewarm()` to copy the options a session is sent, such as `mcpServers`, `agents`, settings and tool lists: later changes to those objects are not sent"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "AbortError",
+            "options.abortController",
+            "query()"
+          ],
+          "text": "Changed `query()` to start no Claude Code process when `options.abortController` is already aborted; the query fails with the usual `AbortError`"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "SpawnOptions.signal"
+          ],
+          "text": "Changed a session that the SDK refuses, as when Claude Code is too old, to stop its process at once on macOS and Linux, and to abort `SpawnOptions.signal`"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "'user'",
+            "CLAUDE_CONFIG_DIR",
+            "crossSessionInbound: 'accept'",
+            "settingSources",
+            "settings"
+          ],
+          "text": "Changed sessions with `CLAUDE_CONFIG_DIR` set and `settingSources` without `'user'` to refuse messages from another config directory's sessions, unless `settings` has `crossSessionInbound: 'accept'`"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "PreToolUse"
+          ],
+          "text": "Changed a tool call that a `PreToolUse` hook defers to be refused if a non-streamed response, as after a failed stream, holds other calls too; Claude is told to retry it alone"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "sleep"
+          ],
+          "text": "Changed commands that start with a long `sleep` to run instead of being blocked, and to move to the background at their timeout instead of being stopped"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION=true",
+            "promptSuggestions"
+          ],
+          "text": "Changed `promptSuggestions` to send fewer suggestions after 8 turns in a row with no action by the user. To get one after each turn, set `CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION=true`"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "replied_in_chat"
+          ],
+          "text": "Changed AskUserQuestion answers marked `replied_in_chat`: Claude is told to wait for the user's message, and auto mode ignores the picks made on the card until it arrives"
+        },
+        {
+          "verb": "Updated",
+          "protocol": false,
+          "idents": [],
+          "text": "Updated to parity with Claude Code v2.1.349"
+        }
+      ]
+    },
+    {
+      "version": "0.3.348",
+      "bullets": [
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "UserPromptSubmitHookInput",
+            "attachments"
+          ],
+          "text": "Added `attachments` to `UserPromptSubmitHookInput`: the images and documents sent with the prompt, with a file path for each image"
+        },
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "CLAUDE_CODE_RETRY_WATCHDOG",
+            "SDKAPIRetryMessage",
+            "rate_limit_type",
+            "resets_at",
+            "usage_limit"
+          ],
+          "text": "Added a `usage_limit` field (`rate_limit_type`, `resets_at`) to `SDKAPIRetryMessage`, sent while unattended retry mode (`CLAUDE_CODE_RETRY_WATCHDOG`) waits for a usage limit to reset"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "includePartialMessages",
+            "message_stop"
+          ],
+          "text": "Fixed `includePartialMessages` sending an interrupted reply's `message_stop` only after the interrupt notice"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "anthropic-user-profile-id"
+          ],
+          "text": "Fixed the `anthropic-user-profile-id` custom header having no effect on Amazon Bedrock: the ID now goes in the request body, for models that accept it"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "Bash",
+            "toolAliases"
+          ],
+          "text": "Changed auto mode to check an MCP tool that `toolAliases` puts in place of `Bash` in the same way as it checks `Bash`"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "replied_in_chat"
+          ],
+          "text": "Changed AskUserQuestion answers marked `replied_in_chat` to wait up to 10 seconds for the user's message before Claude responds"
+        },
+        {
+          "verb": "Updated",
+          "protocol": false,
+          "idents": [],
+          "text": "Updated to parity with Claude Code v2.1.348"
+        }
+      ]
+    },
+    {
+      "version": "0.3.347",
+      "bullets": [
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "rewindFiles()",
+            "skippedForFailedBackup"
+          ],
+          "text": "Added `skippedForFailedBackup` to the `rewindFiles()` result, also on dry runs: how many files it left alone because a backup had failed"
+        },
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "get_task_output",
+            "task_id"
+          ],
+          "text": "Added `task_id` to the `get_task_output` control response, so that clients sharing a session can tell which task a reply is for"
+        },
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "CLAUDE_AUTO_BACKGROUND_TASKS=1"
+          ],
+          "text": "Added MCP tasks for subagents, and on Bedrock, Vertex and Foundry or with telemetry off, in sessions with `CLAUDE_AUTO_BACKGROUND_TASKS=1` and streaming input"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "getSessionMessages()"
+          ],
+          "text": "Fixed `getSessionMessages()` leaving out a session's later turns after a question or permission prompt that was left unanswered"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "enabledPlugins"
+          ],
+          "text": "Fixed plugins in the user's `enabledPlugins` settings missing from pre-started sessions when they weren't installed on the machine"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "renameSession()",
+            "tagSession()"
+          ],
+          "text": "Fixed `renameSession()` and `tagSession()` on a running session being undone when a large message or tool result followed"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "authentication_failed",
+            "error"
+          ],
+          "text": "Fixed a firewall's or proxy's 403 starting with \"Failed to authenticate\"; `error` is still `authentication_failed`"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "/model",
+            "setModel()"
+          ],
+          "text": "Fixed `/model` not switching back to the session's first model after `setModel()` had changed it"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Fixed auto mode not seeing a user's message when the app put a note in front of it"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "command.describe",
+            "supportedCommands()"
+          ],
+          "text": "Fixed slash commands that a mod hides with `command.describe` still being listed in the init message and by `supportedCommands()`"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "$",
+            "acceptEdits",
+            "canUseTool",
+            "dontAsk"
+          ],
+          "text": "Changed (breaking) read-only or `acceptEdits` Bash commands with `$`, brackets, comments, assignments, newlines or non-ASCII letters to go to `canUseTool`; `dontAsk` or no callback denies them"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "filesChanged",
+            "rewindFiles()",
+            "skippedLinks"
+          ],
+          "text": "Changed `rewindFiles()` to leave a file whose backup failed, and files created since, as they are; both count in `skippedLinks` and not in a dry run's `filesChanged`"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "prewarm()"
+          ],
+          "text": "Changed a claimed `prewarm()` session to deliver messages from other sessions after its first turn begins, not ahead of its prompt"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "spawnClaudeCodeProcess"
+          ],
+          "text": "Changed the SDK to ignore a last line of Claude Code's output that has no newline; a custom `spawnClaudeCodeProcess` must end every line with one"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "credential_expires_at"
+          ],
+          "text": "Changed `credential_expires_at` on result messages to also cover an Enterprise Admin Console sign-in: it gives the earlier of that sign-in's end and the login's"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "/code-review"
+          ],
+          "text": "Changed `/code-review`'s findings list: it no longer says Important or uses emoji. Treat a finding as important unless it's labeled Nit, Pre-existing or Ungraded"
+        },
+        {
+          "verb": "Updated",
+          "protocol": true,
+          "idents": [
+            "classifierContext"
+          ],
+          "text": "Updated the `classifierContext` description: the API's own auto mode check doesn't receive it, so send a person's typed words as a user message"
+        },
+        {
+          "verb": "Removed",
+          "protocol": true,
+          "idents": [
+            "SendFeedback",
+            "SendFeedbackInput",
+            "SendFeedbackOutput"
+          ],
+          "text": "Removed the `SendFeedbackInput` and `SendFeedbackOutput` types: the `SendFeedback` tool that they described is gone"
+        },
+        {
+          "verb": "Updated",
+          "protocol": false,
+          "idents": [],
+          "text": "Updated to parity with Claude Code v2.1.347"
+        }
+      ]
+    },
+    {
+      "version": "0.3.346",
+      "bullets": [
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "Settings",
+            "sandbox.allowNewRepositories"
+          ],
+          "text": "Added `sandbox.allowNewRepositories` to the `Settings` type: on macOS, it lets sandboxed commands clone or create git repositories in the working directory"
+        },
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "cells",
+            "firstCell",
+            "part",
+            "totalCells"
+          ],
+          "text": "Added an optional `part` field (`firstCell`, `totalCells`) to the Read tool's notebook output, set when `cells` holds only some of the notebook"
+        },
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "notText"
+          ],
+          "text": "Added an optional `notText` field to the Read tool's file output, which says why Edit and Write would refuse the file"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "BASH_MAX_TIMEOUT_MS",
+            "timeout"
+          ],
+          "text": "Fixed shell commands with a `timeout` over `BASH_MAX_TIMEOUT_MS` being stopped early after they moved to the background"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "context: fork",
+            "maxTurns"
+          ],
+          "text": "Fixed skills with `context: fork` reporting only success when their agent hit `maxTurns` or wasn't loaded"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "tools.listChanged",
+            "tools/list_changed"
+          ],
+          "text": "Fixed MCP tools not updating when a server sends `tools/list_changed` without declaring `tools.listChanged`"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "CLAUDE_CONFIG_DIR",
+            "sessionStore"
+          ],
+          "text": "Fixed `sessionStore` resume failing on macOS and Linux once the login expired, and on macOS not finding a Keychain login when `CLAUDE_CONFIG_DIR` is set"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "SpareProcess.claim()",
+            "prewarm()"
+          ],
+          "text": "Fixed `SpareProcess.claim()` failing as busy when another session had sent a message to the `prewarm()` process"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "Query.streamInput()",
+            "TypeError",
+            "query()",
+            "update_environment_variables"
+          ],
+          "text": "Changed prompt streams and `Query.streamInput()` to refuse control messages with a `TypeError`, which ends a `query()`; `update_environment_variables` items are skipped with a process warning"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "credentials.files",
+            "filesystem.disabled: true",
+            "sandbox",
+            "settings"
+          ],
+          "text": "Changed the `sandbox` option: an inline `settings` `filesystem.disabled: true` no longer applies if the option lists any `credentials.files`; set it in the option instead"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "/compact",
+            "slash_commands",
+            "supportedCommands()"
+          ],
+          "text": "Changed the order of `supportedCommands()` and of `slash_commands` in the init message: among Claude Code's own commands, the most used, such as `/compact`, now come first"
+        },
+        {
+          "verb": "Updated",
+          "protocol": false,
+          "idents": [],
+          "text": "Updated to parity with Claude Code v2.1.346"
+        }
+      ]
+    },
+    {
+      "version": "0.3.345",
+      "bullets": [
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "sandbox",
+            "settings",
+            "settingsDelivery: 'initialize'"
+          ],
+          "text": "Added `settingsDelivery: 'initialize'`, which sends inline `settings` and `sandbox` to Claude Code once it has started, and not on its command line; needs Claude Code 2.1.327 or newer"
+        },
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "@anthropic-ai/claude-agent-sdk/testing",
+            "SessionStore",
+            "runSessionStoreConformance"
+          ],
+          "text": "Added `@anthropic-ai/claude-agent-sdk/testing` (alpha), which exports `runSessionStoreConformance` for testing a `SessionStore` adapter in any test runner"
+        },
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "BaseHookInput",
+            "context_window",
+            "model"
+          ],
+          "text": "Added optional `model` and `context_window` fields to `BaseHookInput`"
+        },
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "Settings",
+            "permissions.webFetchAllowRulesSkipAsk",
+            "sandbox.allowManagedExcludedCommandsOnly"
+          ],
+          "text": "Added `permissions.webFetchAllowRulesSkipAsk` and `sandbox.allowManagedExcludedCommandsOnly` to the `Settings` type"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "setModel()"
+          ],
+          "text": "Fixed `setModel()` being ignored for a whole turn when it arrived just as the turn started"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "Fixed the browser SDK's event stream dropping background-task progress that the server sends without storing it"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "AskUserQuestion"
+          ],
+          "text": "Changed tool calls written after `AskUserQuestion` in the same reply: those that have not started get a skipped result once it is answered, and only read-only tools start before"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "allowRead",
+            "denyRead",
+            "sandbox",
+            "settings"
+          ],
+          "text": "Changed the `sandbox` option: an inline `settings` `allowRead` inside the option's `denyRead` no longer applies; list it in the option's `allowRead` instead"
+        },
+        {
+          "verb": "Deprecated",
+          "protocol": true,
+          "idents": [
+            "'argv'",
+            "'initialize'",
+            "settingsDelivery"
+          ],
+          "text": "Deprecated leaving `settingsDelivery` unset: a future release defaults to `'initialize'`; apps on an older Claude Code must update or set `'argv'`"
+        },
+        {
+          "verb": "Deprecated",
+          "protocol": true,
+          "idents": [
+            "assistant",
+            "compact_boundary",
+            "query()",
+            "resume",
+            "streamInput()"
+          ],
+          "text": "Deprecated passing `assistant` or `compact_boundary` messages to a `query()` prompt stream or `streamInput()`: they now warn, and a later release will refuse them. Use `resume` to continue a chat"
+        },
+        {
+          "verb": "Updated",
+          "protocol": false,
+          "idents": [],
+          "text": "Updated to parity with Claude Code v2.1.345"
+        }
+      ]
+    },
+    {
+      "version": "0.3.344",
+      "bullets": [
+        {
+          "verb": "Updated",
+          "protocol": false,
+          "idents": [],
+          "text": "Updated to parity with Claude Code v2.1.344"
+        }
+      ]
+    },
+    {
+      "version": "0.3.343",
+      "bullets": [
+        {
+          "verb": "Updated",
+          "protocol": false,
+          "idents": [],
+          "text": "Updated to parity with Claude Code v2.1.343"
+        }
+      ]
+    },
+    {
+      "version": "0.3.342",
+      "bullets": [
+        {
+          "verb": "Updated",
+          "protocol": false,
+          "idents": [],
+          "text": "Updated to parity with Claude Code v2.1.342"
+        }
+      ]
+    },
+    {
+      "version": "0.3.341",
+      "bullets": [
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "customHeadersHelper"
+          ],
+          "text": "Added the `customHeadersHelper` setting: a command that prints HTTP headers as JSON, which are added to model requests and to requests to a Claude apps gateway"
+        },
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "stream-json"
+          ],
+          "text": "Added a warning when the sandbox is turned on but can't start on Linux or WSL: a message in the conversation with `stream-json` output, and a line on stderr otherwise"
+        },
+        {
+          "verb": "Added",
+          "protocol": false,
+          "idents": [],
+          "text": "Added a line on stderr when a marketplace or plugin from managed settings can't be installed; apps that merge stderr into stdout will see it"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "agents"
+          ],
+          "text": "Fixed one invalid definition in the `agents` option silently dropping every agent; valid agents now load, and a warning lists the problems"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "forkSession",
+            "resumeSessionAt"
+          ],
+          "text": "Fixed `resumeSessionAt` with `forkSession` failing for a message from before a compaction"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "plugin_errors"
+          ],
+          "text": "Changed `plugin_errors` in the init message to also list managed plugins that are missing because they or their marketplace weren't installed, so a check on it can newly fail"
+        },
+        {
+          "verb": "Updated",
+          "protocol": false,
+          "idents": [],
+          "text": "Updated to parity with Claude Code v2.1.341"
+        }
+      ]
+    },
+    {
+      "version": "0.3.340",
+      "bullets": [
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "Settings",
+            "lockedEffortLevel"
+          ],
+          "text": "Added `lockedEffortLevel` to the `Settings` type: a managed setting for an effort level that people can't change"
+        },
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "CLAUDE_CODE_ENABLE_BG_SHELL_PRESSURE_REAP"
+          ],
+          "text": "Added `CLAUDE_CODE_ENABLE_BG_SHELL_PRESSURE_REAP`: with it set, an idle headless session stops its background commands when memory runs critically low"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Fixed forked sessions telling Claude that background tasks still running in the original session had stopped"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "Bash(mv *)",
+            "acceptEdits",
+            "canUseTool",
+            "mv"
+          ],
+          "text": "Changed the `acceptEdits` permission mode to no longer cover `mv`: it goes to `canUseTool` unless a rule such as `Bash(mv *)` allows it"
+        },
+        {
+          "verb": "Deprecated",
+          "protocol": true,
+          "idents": [
+            "@modelcontextprotocol/sdk",
+            "@modelcontextprotocol/server",
+            "^2.3.0"
+          ],
+          "text": "Deprecated the peer dependency `@modelcontextprotocol/sdk` (MCP SDK v1): a 0.3.x release, 7 days or more after this one, replaces it with `@modelcontextprotocol/server` `^2.3.0` (MCP SDK v2)"
+        },
+        {
+          "verb": "Deprecated",
+          "protocol": true,
+          "idents": [
+            "@modelcontextprotocol/sdk"
+          ],
+          "text": "Deprecated imports from `@modelcontextprotocol/sdk` in an app that does not declare it: add it to your own dependencies now, because the release with the v2 peer removes it"
+        },
+        {
+          "verb": "Deprecated",
+          "protocol": true,
+          "idents": [
+            "createSdkMcpServer().instance",
+            "createSdkMcpServer({ name, tools })",
+            "tool()"
+          ],
+          "text": "Deprecated the MCP SDK v1 server in `createSdkMcpServer().instance`: the release with the v2 peer makes it v2, with a new type. `createSdkMcpServer({ name, tools })` and `tool()` keep their arguments"
+        },
+        {
+          "verb": "Updated",
+          "protocol": false,
+          "idents": [],
+          "text": "Updated to parity with Claude Code v2.1.340"
+        }
+      ]
+    },
+    {
+      "version": "0.3.339",
+      "bullets": [
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "askWhenAutoModeCannotCheck",
+            "canUseTool"
+          ],
+          "text": "Added the `askWhenAutoModeCannotCheck` option: where auto mode's safety check isn't available, actions go to `canUseTool` instead of being refused. Set it only if a person answers"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "aborted: true"
+          ],
+          "text": "Fixed a reply's partly streamed text being lost when the connection broke off and no retry finished it; the text is now kept as an assistant message marked `aborted: true`"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Fixed apps started inside a local Desktop Code session waiting on a background status request after each turn"
+        },
+        {
+          "verb": "Removed",
+          "protocol": true,
+          "idents": [
+            "ClaudeDesignInput",
+            "ClaudeDesignOutput",
+            "sdk-tools.d.ts"
+          ],
+          "text": "Removed the unused `ClaudeDesignInput` and `ClaudeDesignOutput` types from `sdk-tools.d.ts`"
+        },
+        {
+          "verb": "Updated",
+          "protocol": false,
+          "idents": [],
+          "text": "Updated to parity with Claude Code v2.1.339"
+        }
+      ]
+    },
+    {
+      "version": "0.3.338",
+      "bullets": [
+        {
+          "verb": "Updated",
+          "protocol": false,
+          "idents": [],
+          "text": "Updated to parity with Claude Code v2.1.338"
+        }
+      ]
+    },
+    {
+      "version": "0.3.337",
+      "bullets": [
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "reason: \"unfinished_at_resume\"",
+            "task_notification",
+            "task_type"
+          ],
+          "text": "Added `reason: \"unfinished_at_resume\"` and `task_type` to the `task_notification` message that closes a task left unfinished by an earlier process"
+        },
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "api-request-route",
+            "forkSession"
+          ],
+          "text": "Added `api-request-route` entries to transcripts and session stores, naming the API provider a conversation may have used; `forkSession` copies them"
+        },
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "auto_mode_unchecked",
+            "permission_denials"
+          ],
+          "text": "Added `auto_mode_unchecked` to `permission_denials` entries for actions auto mode could not check"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "--replay-user-messages"
+          ],
+          "text": "Fixed `--replay-user-messages` never echoing a message whose turn was interrupted by a follow-up before any output"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "rewindFiles()"
+          ],
+          "text": "Changed the error of a failed `rewindFiles()` to hold the reason alone, without \"Failed to rewind: \" in front"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "origin: { kind: 'human' }"
+          ],
+          "text": "Changed auto mode to read a message sent with `origin: { kind: 'human' }` together with the question from Claude that it answers; set it only on text that a person typed"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1",
+            "is_error: true"
+          ],
+          "text": "Changed a run with an action that auto mode could not check to end with `is_error: true` and throw; `CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1` opts out"
+        },
+        {
+          "verb": "Updated",
+          "protocol": false,
+          "idents": [],
+          "text": "Updated to parity with Claude Code v2.1.337"
+        }
+      ]
+    },
+    {
+      "version": "0.3.336",
+      "bullets": [
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "PermissionDecisionClassification",
+            "config"
+          ],
+          "text": "Added `config` to `PermissionDecisionClassification`, so a host can report a permission answer that it made without asking anyone"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "Fixed SDK-hosted Remote Control sessions losing messages and tool results when an upload was rejected: it is now sent again in smaller parts, leaving out oversized content"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "query()"
+          ],
+          "text": "Fixed `query()` throwing only an exit code, without the error's text, when a background agent reported back after a failed turn"
+        },
+        {
+          "verb": "Updated",
+          "protocol": false,
+          "idents": [],
+          "text": "Updated to parity with Claude Code v2.1.336"
+        }
+      ]
+    },
+    {
+      "version": "0.3.335",
+      "bullets": [
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "Interrupt",
+            "InterruptHookInput"
+          ],
+          "text": "Added the `Interrupt` hook event and `InterruptHookInput` type"
+        },
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "get_usage",
+            "model_scoped",
+            "utilization_precise"
+          ],
+          "text": "Added `utilization_precise` to the `get_usage` response's rate-limit windows and `model_scoped` rows: the same percentage to one decimal place, when the server sends it"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "content",
+            "tool_use_result"
+          ],
+          "text": "Changed the Agent tool's `tool_use_result` so `content` no longer opens with the list of tools a subagent called"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "PostToolUse",
+            "file.outputDir",
+            "tool_result"
+          ],
+          "text": "Changed Read's PDF page results: read the images from `tool_result`, or in a `PostToolUse` hook the call waits for, not from `file.outputDir` afterwards"
+        },
+        {
+          "verb": "Updated",
+          "protocol": false,
+          "idents": [],
+          "text": "Updated to parity with Claude Code v2.1.335"
+        }
+      ]
+    },
+    {
+      "version": "0.3.334",
+      "bullets": [
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "duration_ms",
+            "task_notification"
+          ],
+          "text": "Added `duration_ms` to `task_notification` for shell commands: how long the command ran"
+        },
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "consumer_terms_accept_on_web",
+            "consumer_terms_review_in_terminal",
+            "startup_failure_reason"
+          ],
+          "text": "Added `consumer_terms_review_in_terminal` and `consumer_terms_accept_on_web` to `startup_failure_reason`, for a start that ends because the updated Consumer Terms wait for an answer"
+        },
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "NotebookEdit",
+            "delete",
+            "old_cell_type",
+            "replace"
+          ],
+          "text": "Added `old_cell_type` to `NotebookEdit` tool results for `replace` and `delete` operations"
+        },
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "tool_use_result"
+          ],
+          "text": "Added `tool_use_result` to a subagent's PushNotification result message, and to its WebFetch result message when the fetch got no page"
+        },
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "--resume",
+            "resume_target_not_found",
+            "startup_failure_reason"
+          ],
+          "text": "Added `resume_target_not_found` to `startup_failure_reason`, for the result Claude Code writes when `--resume` finds no conversation to load"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "SYSTEM_PROMPT_DYNAMIC_BOUNDARY"
+          ],
+          "text": "Fixed `SYSTEM_PROMPT_DYNAMIC_BOUNDARY` being ignored on Bedrock, Agent Platform, Foundry, gateways or with experimental betas off: the text above it gets a cache breakpoint. The text sent is unchanged"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [],
+          "text": "Fixed the browser SDK's WebSocket transport leaving a pending write and a connection behind when closed or aborted before it connected"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Fixed a tool call to an in-process MCP server ending early when the server sent a request of its own with the same id"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "autoCompactWindow",
+            "modelSettings"
+          ],
+          "text": "Changed auto-compact's per-model default to near 400K on most current 1M models (rolling out; on now with third-party providers); to keep 1M, set a model's `autoCompactWindow` under `modelSettings`"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "SlashCommand",
+            "commands"
+          ],
+          "text": "Changed `SlashCommand` rows in `commands` lists: a command whose display name runs another command (no row if it is hidden) or can't be sent as a slash command is now listed under its own name"
+        },
+        {
+          "verb": "Updated",
+          "protocol": false,
+          "idents": [],
+          "text": "Updated to parity with Claude Code v2.1.334"
+        }
+      ]
+    },
+    {
+      "version": "0.3.333",
+      "bullets": [
+        {
+          "verb": "",
+          "protocol": true,
+          "idents": [
+            "'argv'",
+            "'initialize'",
+            "mcpServers",
+            "mcpServersDelivery"
+          ],
+          "text": "**Breaking:** Changed the `mcpServersDelivery` default to `'initialize'`: apps that start their own Claude Code older than 2.1.326 with stdio, HTTP or SSE `mcpServers` must update it or set `'argv'`"
+        },
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "description",
+            "tool_progress"
+          ],
+          "text": "Added `description` to `tool_progress` heartbeat messages of Bash, PowerShell, Agent and Monitor calls, so a host that connects mid-call can say what is running"
+        },
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "false",
+            "gitOperation.pr.changed"
+          ],
+          "text": "Added optional `gitOperation.pr.changed` to Bash and PowerShell results: `false` when gh reported that it had nothing to do"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "getSubagentMessages()"
+          ],
+          "text": "Fixed `getSubagentMessages()` dropping tool calls and results when a subagent ran several tools in parallel"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "forkSession",
+            "getSessionMessages",
+            "getSubagentMessages"
+          ],
+          "text": "Fixed `getSessionMessages` hanging forever on transcripts over 2 GiB, and `getSubagentMessages` and `forkSession` on Bun"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": false,
+          "idents": [],
+          "text": "Fixed hosts not being told when some permission rules in their answer could not be saved to their settings file"
+        },
+        {
+          "verb": "Updated",
+          "protocol": false,
+          "idents": [],
+          "text": "Updated to parity with Claude Code v2.1.333"
+        }
+      ]
+    },
+    {
+      "version": "0.3.332",
+      "bullets": [
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "session.append",
+            "tool_result_meta[].rewritten_by_plugin"
+          ],
+          "text": "Added `tool_result_meta[].rewritten_by_plugin`, set when a mod's `session.append` hook changed a tool result"
+        },
+        {
+          "verb": "Added",
+          "protocol": true,
+          "idents": [
+            "PreSkillShellCommand"
+          ],
+          "text": "Added the `PreSkillShellCommand` hook event with its input and output types"
+        },
+        {
+          "verb": "Fixed",
+          "protocol": true,
+          "idents": [
+            "isSynthetic: true"
+          ],
+          "text": "Fixed auto mode missing mid-turn user messages where feature flags aren't fetched, as on clouds or with telemetry off, from Opus 4.8 on. They count as the user's: mark other text `isSynthetic: true`"
+        },
+        {
+          "verb": "Changed",
+          "protocol": true,
+          "idents": [
+            "Promise<void>",
+            "Query.setPermissionMode()",
+            "undefined",
+            "{ mode }"
+          ],
+          "text": "Changed `Query.setPermissionMode()` to resolve with `{ mode }`, the mode now in effect, or `undefined`; code that holds its promise as `Promise<void>` no longer compiles"
+        },
+        {
+          "verb": "Updated",
+          "protocol": false,
+          "idents": [],
+          "text": "Updated to parity with Claude Code v2.1.332"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "releases": 22,
+    "bullets": 159,
+    "protocolBullets": 127
+  },
+  "crossCheck": {
+    "explained": [
+      "sdkMessages:system:api_retry changed-shape",
+      "sdkMessages:system:task_notification changed-shape",
+      "sdkMessages:tool_progress changed-shape",
+      "stdoutWire:system:api_retry changed-shape",
+      "stdoutWire:system:task_notification changed-shape",
+      "stdoutWire:tool_progress changed-shape",
+      "controlRequests:can_use_tool changed-shape",
+      "controlRequests:initialize changed-shape",
+      "controlRequests:rename_session changed-shape",
+      "controlRequests:update_settings changed-shape",
+      "controlResponses:SDKControlGetTaskOutputResponse changed-shape",
+      "tools:ArtifactInput changed-shape",
+      "tools:BashOutput changed-shape",
+      "tools:ClaudeDesignInput removed",
+      "tools:ClaudeDesignOutput removed",
+      "tools:NotebookEditOutput changed-shape",
+      "tools:ReportFindingsInput changed-shape",
+      "tools:ReportFindingsOutput changed-shape",
+      "tools:SendFeedbackInput removed",
+      "tools:SendFeedbackOutput removed",
+      "tools:TaskUpdateOutput changed-shape",
+      "options:askWhenAutoModeCannotCheck added",
+      "options:settingsDelivery added",
+      "queryMethods:setPermissionMode changed-shape",
+      "settings:customHeadersHelper added",
+      "settings:lockedEffortLevel added",
+      "settings:permissions changed-shape",
+      "settings:sandbox changed-shape",
+      "exports:BaseHookInput changed-shape",
+      "exports:CanUseTool changed-shape",
+      "exports:HookEvent changed-shape",
+      "exports:HookInput changed-shape",
+      "exports:InterruptHookInput added",
+      "exports:Options changed-shape",
+      "exports:PermissionDecisionClassification changed-shape",
+      "exports:Query changed-shape",
+      "exports:RewindFilesResult changed-shape",
+      "exports:SDKAPIRetryMessage changed-shape",
+      "exports:Settings changed-shape",
+      "exports:Transport changed-shape",
+      "exports:UserPromptSubmitHookInput changed-shape",
+      "stringEnums:HOOK_EVENTS changed-shape",
+      "stringEnums:HookEvent changed-shape",
+      "stringEnums:PermissionDecisionClassification changed-shape",
+      "stringEnums:SDKStartupFailureReason changed-shape"
+    ],
+    "silent": [
+      "controlRequests:list_permission_rules changed-shape",
+      "controlResponses:SDKControlGetUsageResponse changed-shape",
+      "controlResponses:SDKControlInitializeResponse changed-shape",
+      "controlResponses:SDKControlMcpStatusResponse added",
+      "controlResponses:SDKControlSetPermissionModeResponse added",
+      "tools:ArtifactOutput changed-shape",
+      "tools:BashInput changed-shape",
+      "tools:ExitPlanModeOutput changed-shape",
+      "tools:FileReadOutput changed-shape",
+      "tools:MonitorInput changed-shape",
+      "tools:MonitorOutput changed-shape",
+      "tools:ProjectsOutput changed-shape",
+      "tools:ReadMcpResourceDirOutput changed-shape",
+      "tools:ScheduleWakeupOutput changed-shape",
+      "tools:ToolInputSchemas changed-shape",
+      "tools:ToolOutputSchemas changed-shape",
+      "settings:inferenceIdpOidc added",
+      "settings:modelPricing changed-shape",
+      "settings:pluginRedirects added",
+      "exports:HOOK_EVENTS changed-shape",
+      "exports:McpServerProvenance changed-shape",
+      "exports:PreSkillShellCommandHookInput added",
+      "exports:PreSkillShellCommandHookSpecificOutput added",
+      "exports:ResolveSettingsOptions changed-shape",
+      "exports:ResolvedSettings changed-shape",
+      "exports:SDKContextUsageCategory changed-shape",
+      "exports:SDKControlGetUsageResponse changed-shape",
+      "exports:SDKControlInitializeResponse changed-shape",
+      "exports:SDKControlSetPermissionModeResponse added",
+      "exports:SDKPermissionDenial changed-shape",
+      "exports:SDKStartupFailureReason changed-shape",
+      "exports:SDKTaskNotificationMessage changed-shape",
+      "exports:SDKToolProgressMessage changed-shape",
+      "exports:SyncHookJSONOutput changed-shape",
+      "exports:TerminalReason changed-shape",
+      "stringEnums:TerminalReason changed-shape"
+    ]
+  }
+}

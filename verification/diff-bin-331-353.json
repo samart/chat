@@ -1,0 +1,483 @@
+[
+  {
+    "section": "cliFlags",
+    "key": "--allow-account-switch",
+    "change": "added",
+    "impact": "additive",
+    "stability": "stable",
+    "detail": {
+      "descHash": "string-pool",
+      "optional": true,
+      "type": "unknown"
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--id-token",
+    "change": "removed",
+    "impact": "breaking",
+    "stability": "stable",
+    "detail": {
+      "descHash": "1f2f794a04",
+      "optional": true,
+      "type": "<jwt>"
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--issuer",
+    "change": "removed",
+    "impact": "breaking",
+    "stability": "stable",
+    "detail": {
+      "descHash": "f877d71db7",
+      "optional": true,
+      "type": "<url>"
+    }
+  },
+  {
+    "section": "cliFlags",
+    "key": "--xaa",
+    "change": "removed",
+    "impact": "breaking",
+    "stability": "stable",
+    "detail": {
+      "descHash": "73248a27c8",
+      "optional": true,
+      "type": "boolean"
+    }
+  },
+  {
+    "section": "cliHiddenFlags",
+    "key": "--args-from-env",
+    "change": "added",
+    "impact": "additive",
+    "stability": "observed",
+    "detail": {
+      "descHash": "string-pool",
+      "optional": true,
+      "type": "unknown"
+    }
+  },
+  {
+    "section": "cliHiddenFlags",
+    "key": "--commit-format-refused",
+    "change": "added",
+    "impact": "additive",
+    "stability": "observed",
+    "detail": {
+      "descHash": "string-pool",
+      "optional": true,
+      "type": "unknown"
+    }
+  },
+  {
+    "section": "cliHiddenFlags",
+    "key": "--dangerously-skip-sandbox",
+    "change": "added",
+    "impact": "additive",
+    "stability": "observed",
+    "detail": {
+      "descHash": "string-pool",
+      "optional": true,
+      "type": "unknown"
+    }
+  },
+  {
+    "section": "cliHiddenFlags",
+    "key": "--health-host",
+    "change": "added",
+    "impact": "additive",
+    "stability": "observed",
+    "detail": {
+      "descHash": "string-pool",
+      "optional": true,
+      "type": "unknown"
+    }
+  },
+  {
+    "section": "cliHiddenFlags",
+    "key": "--hide-token-from-sandbox",
+    "change": "added",
+    "impact": "additive",
+    "stability": "observed",
+    "detail": {
+      "descHash": "string-pool",
+      "optional": true,
+      "type": "unknown"
+    }
+  },
+  {
+    "section": "cliHiddenFlags",
+    "key": "--include-nits",
+    "change": "added",
+    "impact": "additive",
+    "stability": "observed",
+    "detail": {
+      "descHash": "string-pool",
+      "optional": true,
+      "type": "unknown"
+    }
+  },
+  {
+    "section": "cliHiddenFlags",
+    "key": "--include-pre-existing",
+    "change": "added",
+    "impact": "additive",
+    "stability": "observed",
+    "detail": {
+      "descHash": "string-pool",
+      "optional": true,
+      "type": "unknown"
+    }
+  },
+  {
+    "section": "cliHiddenFlags",
+    "key": "--locked-off",
+    "change": "added",
+    "impact": "additive",
+    "stability": "observed",
+    "detail": {
+      "descHash": "string-pool",
+      "optional": true,
+      "type": "unknown"
+    }
+  },
+  {
+    "section": "cliHiddenFlags",
+    "key": "--magic-file",
+    "change": "added",
+    "impact": "additive",
+    "stability": "observed",
+    "detail": {
+      "descHash": "string-pool",
+      "optional": true,
+      "type": "unknown"
+    }
+  },
+  {
+    "section": "cliHiddenFlags",
+    "key": "--only-plugins",
+    "change": "added",
+    "impact": "additive",
+    "stability": "observed",
+    "detail": {
+      "descHash": "string-pool",
+      "optional": true,
+      "type": "unknown"
+    }
+  },
+  {
+    "section": "cliHiddenFlags",
+    "key": "--session-args-file",
+    "change": "added",
+    "impact": "additive",
+    "stability": "observed",
+    "detail": {
+      "descHash": "string-pool",
+      "optional": true,
+      "type": "unknown"
+    }
+  },
+  {
+    "section": "cliHiddenFlags",
+    "key": "--trust-only",
+    "change": "added",
+    "impact": "additive",
+    "stability": "observed",
+    "detail": {
+      "descHash": "string-pool",
+      "optional": true,
+      "type": "unknown"
+    }
+  },
+  {
+    "section": "slashCommands",
+    "key": "/daemon",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "3e407e09cb",
+        "optional": true,
+        "type": "local-jsx"
+      },
+      "to": {
+        "descHash": "missing",
+        "optional": true,
+        "type": "local-jsx"
+      }
+    }
+  },
+  {
+    "section": "slashCommands",
+    "key": "/design-consent",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "1f9de0436f",
+        "optional": true,
+        "type": "local"
+      },
+      "to": {
+        "descHash": "missing",
+        "optional": true,
+        "type": "local"
+      }
+    }
+  },
+  {
+    "section": "slashCommands",
+    "key": "/design-login",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "8b2971f168",
+        "optional": true,
+        "type": "local-jsx"
+      },
+      "to": {
+        "descHash": "missing",
+        "optional": true,
+        "type": "local-jsx"
+      }
+    }
+  },
+  {
+    "section": "slashCommands",
+    "key": "/design-revoke",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "stable",
+    "detail": {
+      "from": {
+        "descHash": "f91fa95fdc",
+        "optional": true,
+        "type": "local"
+      },
+      "to": {
+        "descHash": "missing",
+        "optional": true,
+        "type": "local"
+      }
+    }
+  },
+  {
+    "section": "observedWire",
+    "key": "subtypeLiterals",
+    "change": "changed-shape",
+    "impact": "additive",
+    "stability": "observed",
+    "detail": {
+      "added": [
+        "ask_remote_control",
+        "decide_held_peer_message",
+        "get_spend_tags",
+        "quick_reply",
+        "report_under_notice",
+        "set_peer_delivery",
+        "set_spend_tags",
+        "subagent_file_changes",
+        "ui_view"
+      ],
+      "removed": []
+    }
+  },
+  {
+    "section": "binaryStrings",
+    "key": "envVars",
+    "change": "changed-shape",
+    "impact": "neutral",
+    "stability": "internal",
+    "detail": {
+      "added": [
+        "CLAUDE_CODE_ACCOUNT_AUTO_COMPACT_WINDOWS",
+        "CLAUDE_CODE_ACCOUNT_CONTENT_VIA_SESSION",
+        "CLAUDE_CODE_AGENT_PROXY_GH_API",
+        "CLAUDE_CODE_AMBER_TRESTLE",
+        "CLAUDE_CODE_ARGS_FROM_ENV",
+        "CLAUDE_CODE_ASK_BEFORE_CLOUD_UPLOAD",
+        "CLAUDE_CODE_AWAIT_FIRST_MESSAGE",
+        "CLAUDE_CODE_BLANK_LAUNCH_ENV",
+        "CLAUDE_CODE_BRIDGE_SERVED_DIR",
+        "CLAUDE_CODE_CCR_EARLY_MODEL_CATALOG",
+        "CLAUDE_CODE_CCR_EARLY_START_HOOKS",
+        "CLAUDE_CODE_CCR_OWN_TURNS",
+        "CLAUDE_CODE_CHECK_ALL_SHELL_RULES",
+        "CLAUDE_CODE_CHECK_SKILL_SHELL_RULES",
+        "CLAUDE_CODE_CHROME_SCRIPTS",
+        "CLAUDE_CODE_COWORK_GUEST_WRITES_CONFIG",
+        "CLAUDE_CODE_COWORK_LABELS_TYPED_WORDS",
+        "CLAUDE_CODE_COWORK_SAVE_CARDS",
+        "CLAUDE_CODE_CUSTOM_HEADERS_HELPER_TTL_MS",
+        "CLAUDE_CODE_DESKTOP_CLOUD_READ",
+        "CLAUDE_CODE_DESKTOP_REQUEST_CARD",
+        "CLAUDE_CODE_DIM_BEHIND_DIALOGS",
+        "CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG",
+        "CLAUDE_CODE_DISABLE_ALT_HOSTS",
+        "CLAUDE_CODE_DISABLE_BOOT_IDLE_REPORT",
+        "CLAUDE_CODE_DISABLE_CURRENT_DATE",
+        "CLAUDE_CODE_DISABLE_ENVIRONMENT_INFO",
+        "CLAUDE_CODE_DISABLE_GIT_REPLY_CHECK",
+        "CLAUDE_CODE_DISABLE_IN_PLACE_DELTAS",
+        "CLAUDE_CODE_DISABLE_IN_PROCESS_SHELL_READS",
+        "CLAUDE_CODE_DISABLE_POWERSHELL_LIBRARY_LOAD_GUARD",
+        "CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP",
+        "CLAUDE_CODE_DISABLE_REPLAYED_THINKING_PROBE",
+        "CLAUDE_CODE_DISABLE_STARTUP_TOKEN_ASK",
+        "CLAUDE_CODE_DISABLE_STREAM_DAMAGE_CHECK",
+        "CLAUDE_CODE_DISABLE_SUBAGENT_NAMES",
+        "CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR",
+        "CLAUDE_CODE_EMIT_STOP_HOOK_EVENTS",
+        "CLAUDE_CODE_ENABLE_BG_SHELL_PRESSURE_REAP",
+        "CLAUDE_CODE_ENABLE_CHAPTERS",
+        "CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR",
+        "CLAUDE_CODE_ENDPOINT_SERVES_WEB_SEARCH",
+        "CLAUDE_CODE_EVAL_AWAIT_SETTINGS",
+        "CLAUDE_CODE_EVAL_MOCKED_TOOLS",
+        "CLAUDE_CODE_EVAL_REVIEW",
+        "CLAUDE_CODE_EXIT_CAUSE_ON_STDERR",
+        "CLAUDE_CODE_FLAG_SURFACE",
+        "CLAUDE_CODE_FORCE_PROMPT_REFRESH_VERSION",
+        "CLAUDE_CODE_FORK_EACH_MESSAGE",
+        "CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS",
+        "CLAUDE_CODE_HAD_REPO_FILTER",
+        "CLAUDE_CODE_HORIZONTAL_SCROLL",
+        "CLAUDE_CODE_HOST_ALLOWS_CLOUD_PLATFORM_FLAGS",
+        "CLAUDE_CODE_HOST_AUTH_WAIT",
+        "CLAUDE_CODE_HOST_AUTO_COMPACT_WINDOW",
+        "CLAUDE_CODE_HOST_DROPS_OLD_LIMITS",
+        "CLAUDE_CODE_HOST_FIRST_TURN_PLUGIN_FETCH_TIMEOUT_MS",
+        "CLAUDE_CODE_HOST_GATEWAY_KEY_HELPER",
+        "CLAUDE_CODE_HOST_GUARDS_SETUP_TERMINAL",
+        "CLAUDE_CODE_HOST_HOLDS_MODEL",
+        "CLAUDE_CODE_HOST_HONORS_DEFAULT_TO_NO_IN_CHROME",
+        "CLAUDE_CODE_HOST_HONORS_DEFAULT_TO_NO_IN_DIFF",
+        "CLAUDE_CODE_HOST_KEEPS_PROJECT_CONFIG",
+        "CLAUDE_CODE_HOST_KEEPS_ROUTE",
+        "CLAUDE_CODE_HOST_KEPT_ENV",
+        "CLAUDE_CODE_HOST_LANGUAGE",
+        "CLAUDE_CODE_HOST_NARROWS_SERVED_SETTINGS",
+        "CLAUDE_CODE_HOST_ROUTES_TO_PROVIDER",
+        "CLAUDE_CODE_HOST_SHELL_HANDOFF",
+        "CLAUDE_CODE_HOST_SHORT_SCRATCHPAD",
+        "CLAUDE_CODE_HOST_STARTED_TO_SIGN_IN",
+        "CLAUDE_CODE_IMAGE_THUMBNAILS",
+        "CLAUDE_CODE_INDEXED_SALAMANDER",
+        "CLAUDE_CODE_INPUT_WAITS_FOR_AUTO_MODE",
+        "CLAUDE_CODE_INTERACTIVE_INIT",
+        "CLAUDE_CODE_IN_CLAUDES_TERMINAL",
+        "CLAUDE_CODE_JOYFUL_DOVE",
+        "CLAUDE_CODE_KEEP_AGENT_MEMORY",
+        "CLAUDE_CODE_KEEP_LAUNCH_SIGN_IN",
+        "CLAUDE_CODE_LAUNCH_FOLDER_PLUGINS_TRUSTED",
+        "CLAUDE_CODE_LINEN_TAMARACK",
+        "CLAUDE_CODE_LINKED_COMPUTER_NEEDS_VERDICT",
+        "CLAUDE_CODE_LOOKING_GLASS",
+        "CLAUDE_CODE_MARL_SORREL",
+        "CLAUDE_CODE_MCP_START_AFTER_RESUME_LOAD",
+        "CLAUDE_CODE_MCP_TASK_ROUND_BACKGROUND_MS",
+        "CLAUDE_CODE_MCP_TOOL_DISCOVERY",
+        "CLAUDE_CODE_NEW_PAINTER",
+        "CLAUDE_CODE_NEW_VIRTUAL_LIST",
+        "CLAUDE_CODE_OWNER_TYPING_WAKE_AT",
+        "CLAUDE_CODE_OWN_APPENDED_PROMPT",
+        "CLAUDE_CODE_PAINTER_V2",
+        "CLAUDE_CODE_PANE_FOLDER_HASH",
+        "CLAUDE_CODE_PARKED_WAITS_FOR_PERSON",
+        "CLAUDE_CODE_PERMISSION_ASKS_REACH_PERSON",
+        "CLAUDE_CODE_PICKED_PROJECT",
+        "CLAUDE_CODE_PLUGIN_RULES",
+        "CLAUDE_CODE_POST_TURN_MEMORY_ASK_FIRST",
+        "CLAUDE_CODE_PROJECT_CLIENT_DATA",
+        "CLAUDE_CODE_PROJECT_STEERS_GIT",
+        "CLAUDE_CODE_QUIET_GIRAFFE",
+        "CLAUDE_CODE_RELAUNCH_FOLDERS_LEFT_OUT",
+        "CLAUDE_CODE_RELAUNCH_SEAT_LAUNCH",
+        "CLAUDE_CODE_RELOAD_LOCAL_NETWORK_RULES",
+        "CLAUDE_CODE_REMOTE_CONNECTOR_LIMITS_SENT",
+        "CLAUDE_CODE_REMOTE_TOOLS_LINKED_MACHINE",
+        "CLAUDE_CODE_REMOTE_TOOLS_MCP_ONLY",
+        "CLAUDE_CODE_RENDERER_V2",
+        "CLAUDE_CODE_REPOSITORY_HOOKS_IN_CHECKOUT",
+        "CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP",
+        "CLAUDE_CODE_RESUME_FILES_KEPT",
+        "CLAUDE_CODE_RESUME_TRANSCRIPT_PATH",
+        "CLAUDE_CODE_RETRY_GROUP_HEADER",
+        "CLAUDE_CODE_RETRY_WATCHDOG_END_AT_ADMIN_LIMIT",
+        "CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS",
+        "CLAUDE_CODE_RUNNER_FORWARDER_ORIGIN",
+        "CLAUDE_CODE_RUNNER_MODEL_BETAS",
+        "CLAUDE_CODE_RUNS_UNTRUSTED_CODE",
+        "CLAUDE_CODE_SDK_HAS_QUIET_SESSIONS_ASK",
+        "CLAUDE_CODE_SESSION_IDENTITY_TOKEN",
+        "CLAUDE_CODE_SESSION_OWNER",
+        "CLAUDE_CODE_SIDE_CHAT",
+        "CLAUDE_CODE_SIGNED_CALLS",
+        "CLAUDE_CODE_SIGNED_CALLS_NO_ONE_TO_ASK",
+        "CLAUDE_CODE_SIGNED_CALLS_READS_PACKED",
+        "CLAUDE_CODE_SKIP_GOOGLE_CREDENTIAL_CHECK",
+        "CLAUDE_CODE_SPEND_PROJECT",
+        "CLAUDE_CODE_SPEND_TAGS",
+        "CLAUDE_CODE_SPEND_TAGS_ORGANIZATION",
+        "CLAUDE_CODE_STARTER_HOLDS_CHAT_TEXT",
+        "CLAUDE_CODE_STARTER_READS_FOLDER_SETTINGS",
+        "CLAUDE_CODE_STARTER_SAVES_NOTHING",
+        "CLAUDE_CODE_STOP_HOLD_SECONDS",
+        "CLAUDE_CODE_STREAM_SUBAGENT_TOOL_INPUT",
+        "CLAUDE_CODE_SUBAGENT_NO_SMALL_MODELS",
+        "CLAUDE_CODE_SWITCH_MODELS",
+        "CLAUDE_CODE_TIMED_MODEL",
+        "CLAUDE_CODE_UPLOADS_KEPT_IN",
+        "CLAUDE_CODE_USAGE_HOURLY",
+        "CLAUDE_CODE_USER_DELEGATED_SESSION_ROUTINE_SERVER_CHECK_PROVIDERS",
+        "CLAUDE_CODE_VIRTUAL_LIST_V2",
+        "CLAUDE_CODE_WAIT_FOR_MANAGED_PLUGINS",
+        "CLAUDE_CODE_WEBFETCH_SILENCE_MS",
+        "CLAUDE_CODE_WEB_SEARCH_MODEL",
+        "CLAUDE_CODE_WOBBLY_TOUCAN",
+        "CLAUDE_CODE_WORKFLOW_RESEND_STALLED",
+        "CLAUDE_CODE_ZSTD_REQUEST_BODIES"
+      ],
+      "removed": [
+        "ANTHROPIC_DEFAULT_FABLE_MODEL_SUPPORTED_CAPABILITIES4",
+        "ANTHROPIC_DEFAULT_HAIKU_MODEL_SUPPORTED_CAPABILITIES3",
+        "CLAUDE_CODE_AGENT_RULE_DISABLED",
+        "CLAUDE_CODE_AMBER_ASTROLABE",
+        "CLAUDE_CODE_ARTIFACT_FD",
+        "CLAUDE_CODE_ARTIFACT_PREVIEW",
+        "CLAUDE_CODE_ARTIFACT_PREVIEW_EMULATOR",
+        "CLAUDE_CODE_ARTIFACT_ROOM",
+        "CLAUDE_CODE_AUTO_MODE_CLASSIFY_ASK_USER_QUESTION",
+        "CLAUDE_CODE_AUTO_MODE_GIT_STATUSJ",
+        "CLAUDE_CODE_BASALT_COVE",
+        "CLAUDE_CODE_CCR_AFFINITY_KEY",
+        "CLAUDE_CODE_COLD_COMPACT",
+        "CLAUDE_CODE_COLD_COMPACT2",
+        "CLAUDE_CODE_CRYPTIC_HORIZON",
+        "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS0",
+        "CLAUDE_CODE_DISABLE_VITALS_EMITTER",
+        "CLAUDE_CODE_ENABLE_XAA",
+        "CLAUDE_CODE_FIRST_CALL_THINKING_TITLES",
+        "CLAUDE_CODE_FORCE_EVALUATE_MEMORY",
+        "CLAUDE_CODE_FOUND_REPOSITORY_GITD",
+        "CLAUDE_CODE_GORSE_PLOVER",
+        "CLAUDE_CODE_HOST_HTTP_PROXY_PORT",
+        "CLAUDE_CODE_HOST_SOCKS_PROXY_PORT",
+        "CLAUDE_CODE_I_ACCEPT_CROSS_ORG_DATA_RISK",
+        "CLAUDE_CODE_MCP_SERVE_MEMORY_WALKS_DEADLINE_MS",
+        "CLAUDE_CODE_PLAN_V2_AGENT_COUNT",
+        "CLAUDE_CODE_PLAN_V2_EXPLORE_AGENT_COUNT",
+        "CLAUDE_CODE_PROJECT_DOC_LOOK_TIMEOUT_MS",
+        "CLAUDE_CODE_RESTRICTEDY",
+        "CLAUDE_CODE_RETRY_WATCHDOG_SCOPE1",
+        "CLAUDE_CODE_SUBAGENT_CACHE_EVICT"
+      ]
+    }
+  }
+]

@@ -17,7 +17,7 @@ for s in text thinking tool_allow tool_deny file_edit plan_mode mcp_tool interru
          subagent subagent_background subagent_stop subagent_stop_bg subagent_permission subagent_forward_text subagent_nested \
          subagent_parallel subagent_to_background subagent_interrupt subagent_bg_interrupt subagent_bg_interrupt_affordance subagent_failed \
          interrupt_pending_approval ask_user_question compact queued_message queued_interrupt queued_cancel \
-         slash_prompt_command slash_prompt_command_replay task_output; do
+         slash_prompt_command slash_prompt_command_replay task_output plan_mode_file plan_mode_nofile; do
   node run-scenario.mjs --bin $BIN --target mock --mock-url $MOCK --scenario $s --out $OUT/mock/$s > $OUT/mock-$s.log 2>&1; echo "$s exit $?"
 done
 node shape.mjs infer $OUT/mock/shapes.json $OUT/mock/*/transcript.ndjson > /dev/null 2>&1

@@ -1,0 +1,10 @@
+{
+  "scenario": "subagent_nested",
+  "target": "mock",
+  "sessionId": "a4ec47da-4271-4586-8a6b-a706bea39553",
+  "r1": {
+    "code": 0,
+    "signal": null,
+    "stderr": ""
+  }
+}
